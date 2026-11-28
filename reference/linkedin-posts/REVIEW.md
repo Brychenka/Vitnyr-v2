@@ -261,3 +261,34 @@ common вариант is in Russian. Slide 1 is "Variant ≠ «вариант»"
 - **Search:** «вариант по-английски», "variant or option".
 - **Drafts** for Igor (NQ21): the translation and headline, the phrases,
   the A/B row, the test sentences.
+
+## Ninth note: chief / chef, decided before building (2026-11-29)
+
+The post (31 August; `BACKLOG.md` #28) and its five-page carousel "My boss
+is not a cook." carry nearly everything: clients read CEO as a cook; the C
+is chief; Russian шеф covers both начальник and повар, English has two
+words. Slide 1: «Ты сказал chef. Собеседник услышал повара.» Slide 2: one
+root (French chef, "head"), two words, шеф doing both jobs. Slide 3:
+exercise, chief, chef or boss. Slide 4: four wrong sentences and their
+fixes. Slide 5: the rule (chief = a rank, at the head; chef = the kitchen,
+nowhere else; at work, boss or manager, not chief).
+
+- **Kind: Vocabulary.** Slug `chief-chef`.
+- **Hero: the serial ladder,** slide 1 as type: "My chef told me to fix the
+  bug." / they hear «Мой повар велел починить баг.» / "My manager told me…".
+- **Headline:** the carousel's title. "My boss / is not a cook."; «Мой
+  шеф — / не повар.» (DRAFT, the same line).
+- **Standfirst:** the post, then slide 5 in one line.
+- **01 The fix:** slide 5's rule as the lede; then a table of eight roles
+  (DRAFT beyond the slides' chief engineer, chief of staff, head chef, boss,
+  manager, head of department, tech lead): CEO and CTO spelled out.
+- **02 Why:** slide 2. French chef, "head"; English took it twice; Russian
+  once, as шеф. `.pull` rows with British IPA, and a footnote that the two
+  sound different too (DRAFT). The slide says "Old French" for both; chef
+  came in the 1820s from modern French; the note says both "go back to" Old French.
+- **03 Practice:** the ear test, all eight sentences from slides 3 and 4
+  (five wrong, three right); the comma splice and the em dash in two of
+  them tidied.
+- **Search:** "chief vs chef", «шеф по-английски».
+- **Drafts** for Igor (NQ22): the translation and headline, the table rows
+  beyond the slides, the IPA footnote.

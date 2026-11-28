@@ -7017,3 +7017,35 @@ CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 226 passed. Full suite not run.
 
+## Note: chief / chef (2026-11-29, `feature/note-chief`)
+
+The thirteenth note, from Igor's post and five-page carousel of 31 August
+("My boss is not a cook."; `BACKLOG.md` #28). The carousel holds the hook
+(«Ты сказал chef. Собеседник услышал повара.»), the etymology (one root,
+two words, шеф doing both), two exercises and the rule, so the test is all
+his sentences. Everything else past his material is NQ22. Planned in
+`REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer and Russian
+checklist pass, then a final read. No CSS or JS change.
+
+- **Vocabulary,** slug `chief-chef`. Hero: serial's ladder, slide 1 as
+  type (My chef told me… / «Мой повар велел…» / My manager told me…).
+  01: slide 5's rule over an eight-row `register` of titles. 02: slide 2
+  as `.pull` rows with British IPA, and a rhyme footnote. 03: the ear test,
+  slides 3 and 4, five wrong and three right.
+- **The carousel's images were saved out of order** (ceo-1 was page 5);
+  renamed so ceo-1…5 are pages 1…5.
+- **Cold review fixes:** the pull row glossed chief as «начальник», the
+  very mapping the note warns against (now «главный, глава»); "nobody says
+  my chief" was absolute where slide 5 limits it to work (police chiefs,
+  "Cheers, chief"), now "At work, nobody calls them my chief"; the
+  standfirst's X-not-Y and "what CEO means" → "stands for"; two test items
+  shared the habit «мой шеф» and «шеф команды» isn't Russian (now «шеф
+  велел», «шеф позвал», «шеф нашего отдела», «шеф нашей команды»); the
+  etymology said English "took it twice and split it", and modern French
+  chef doesn't mean голова, so it is now Old French and two borrowings
+  centuries apart; deaf as the rhyme for chef is itself a trap (many say
+  /diːf/), now Jeff; «Глава аппарата» → «Руководитель аппарата»; "rank" →
+  "title" throughout.
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` 242 passed. Full suite not run.
+
