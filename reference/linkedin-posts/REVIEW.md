@@ -228,3 +228,36 @@ the cover (`~/Downloads/cafe-slide.png`, «Что не так с «кафэ»
   "how to pronounce café".
 - **Drafts** for Igor (NQ20): the translation and headline, the footnote,
   the why, the six-word table, the practice sentences.
+
+## Eighth note: variant, decided before building (2026-11-29)
+
+The post (15 September; `BACKLOG.md` #22) and its two slides
+(`~/Downloads/variant-cream-slide-1.png`, `-2.png`) carry the whole note:
+natives hear variant as a mutation, a strain of a virus; Russian вариант
+has three meanings (option, version, idea); English variant is a narrow
+word for something that departs from the usual form (a variant of the
+virus, variant spelling grey/gray); the cause is the sound-alike plus how
+common вариант is in Russian. Slide 1 is "Variant ≠ «вариант»" with
+"say instead" option / version / idea; slide 2 is «Слово звучит знакомо —
+и мозг перестаёт проверять. Sound-alike ≠ same meaning.»
+
+- **Kind: Vocabulary,** the same shape as actual and manage: the
+  dictionary-entry hero, a phrase table, why, the ear test.
+- **Hero: the entry.** variant /ˈveəriənt/; looks like «вариант»; means
+  разновидность, отклонение от нормы; say instead option, version, idea
+  (slide 1).
+- **Headline:** the post's own pun. «Variant — / не вариант.»; English
+  "Variant / isn’t an option." (DRAFT; the same joke).
+- **Standfirst:** the post's opening, then the answer from slide 1.
+- **01 The fix:** "Option, version or idea." Eight phrases with вариант,
+  grouped by slide 1's three meanings, each answered with one of its three
+  words (DRAFT: the phrases are the note's).
+- **02 Why:** the post's two reasons (the sound-alike, and вариант is
+  everywhere in Russian) and what variant does mean, as `.pull` rows: the
+  post's virus and spelling examples, plus one the note adds (DRAFT): in an
+  A/B test the variant is the version that differs from the control, a
+  right use an IT reader will meet.
+- **03 Practice:** the ear test, five wrong and three right (DRAFT).
+- **Search:** «вариант по-английски», "variant or option".
+- **Drafts** for Igor (NQ21): the translation and headline, the phrases,
+  the A/B row, the test sentences.
