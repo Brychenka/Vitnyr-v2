@@ -292,3 +292,32 @@ nowhere else; at work, boss or manager, not chief).
 - **Search:** "chief vs chef", «шеф по-английски».
 - **Drafts** for Igor (NQ22): the translation and headline, the table rows
   beyond the slides, the IPA footnote.
+
+## Tenth note: normal, decided before building (2026-11-29)
+
+The post (2 September; `BACKLOG.md` #23) and its one slide, a lab report
+for «созвон с лидом» ("how did the demo go?", result NORMAL, reference
+values fine · good · went well · all good; «Normal — это отсутствие
+патологии. Не оценка.»). The post: normal is what a doctor says about
+your tests; «Как прошло демо?» "Normal." means «хорошо» to you and «без
+патологий» to the lead; нормально is Russian's default positive answer,
+normal is medical; say fine, good, went well, all good; a native will
+catch it but can't explain it ("sounds a bit off"; «Честно и
+бесполезно»). Part 1 of «Знать язык ≠ уметь учить».
+
+- **Kind: Vocabulary.** Practice is the ear test.
+- **Hero: the ladder,** four rows: they ask "How did the demo go?" / you
+  say "Normal." / they hear «Без патологий.» / say "It went well."
+- **Headline (DRAFT):** "Normal / is for lab results." / «Normal — / это
+  про анализы.», from the post's first line and the slide.
+- **Standfirst:** the post's first line and its why, then the four answers.
+- **01 The fix:** six phrases with нормально and what English says (DRAFT
+  beyond the post's four).
+- **02 Why:** нормально is a grade, normal means as expected. Where normal
+  is right, as `.pull` rows (DRAFT): a normal day, normal test results,
+  it's normal to be nervous. The post says "medical register"; the note
+  keeps the lab report but doesn't claim normal is only medical.
+- **03 Practice:** five wrong, three right (DRAFT).
+- **Contact:** the post's native-speaker paragraph, which is the case for a
+  coach who knows Russian.
+- **Drafts** for Igor (NQ23).

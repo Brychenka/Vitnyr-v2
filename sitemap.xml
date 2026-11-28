@@ -68,6 +68,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/"/>
   </url>
   <url>
+    <loc>https://vitnyrcoach.com/notes/normal/</loc>
+    <lastmod>2026-09-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/normal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/normal/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/normal/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/normal/?lang=ru</loc>
+    <lastmod>2026-09-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/normal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/normal/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/normal/"/>
+  </url>
+  <url>
     <loc>https://vitnyrcoach.com/notes/chief-chef/</loc>
     <lastmod>2026-08-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/chief-chef/"/>
