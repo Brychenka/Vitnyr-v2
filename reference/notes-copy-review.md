@@ -195,3 +195,24 @@ the 1820s. Kept: "eight titles" (row 01 is a relationship, not a title, but
 the table is about titles), the shared practice heading, «Руководитель
 аппарата». Noted for the whole site: the middleware doesn't rewrite
 og:title / twitter:title for ?lang=ru.
+
+## The normal note (2026-11-29, `feature/note-normal`)
+
+Cold review by an outside bilingual editor first (applied apart from
+unifying how Cyrillic is set in the English, since mono for the word under
+examination is the house style; `BUILD-NOTES.md`). Then the humanizer and
+Russian checklists: the why's bold line repeated the standfirst's "as an
+answer to 'How did it go?'" (now "So when someone asks how it went…" /
+«Поэтому на вопрос, как всё прошло…»).
+
+Then a final read by a fresh bilingual editor (2026-11-29). Applied: the
+first test item was the hero's dialogue word for word (now an interview);
+the RU caption's «услышал «здоров»» was odd for a demo (now «услышал
+диагноз»); «Какие-то верны…» → «Верных несколько, остальные — нет»; the
+standfirst's "when things are going well" didn't fit the past tense ("When
+it went well…"); one right test item was medical again (now an API response
+time); "cover most answers" → "most situations"; нормально in «» in the
+Russian standfirst, as elsewhere in the Russian. Kept: «Без патологий.» in
+the English ladder (serial's ladder does the same with «хлопья»), and fine
+in Igor's list of answers, though "It was fine" can sound lukewarm (noted
+for him under NQ23).

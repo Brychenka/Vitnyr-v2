@@ -7049,3 +7049,32 @@ checklist pass, then a final read. No CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 242 passed. Full suite not run.
 
+## Note: normal (2026-11-29, `feature/note-normal`)
+
+The fourteenth note, from Igor's post of 2 September (`BACKLOG.md` #23)
+and its one slide, a lab report for a call ("how did the demo go?", result
+NORMAL, reference values fine · good · went well · all good). Everything
+past the post is NQ23. Planned in `REVIEW.md`, built, cold-reviewed,
+rebuilt, the humanizer and Russian checklist pass, then a final read. No
+CSS or JS change.
+
+- **Vocabulary.** Hero: the ladder in four rows (they ask / you say Normal /
+  they hear «Без патологий.» / say It went well). 01: the slide's four
+  answers as the heading, six phrases with нормально. 02: "A result, not a
+  grade." (the slide's last line); нормально is a grade, normal means
+  usual; three `.pull` rows where normal is right. 03: the ear test. The
+  contact lede is the post's own last paragraph (a native catches it but
+  can't explain it: "sounds a bit off", «Честно и бесполезно»).
+- **Cold review fixes:** the standfirst said normal sounds medical
+  everywhere, which 02 and the test contradicted; now scoped to the answer
+  to "How did it go?". "A normal salary" is good English (an average one),
+  so the test uses "How's the coffee here?" "Normal." instead; two right
+  test items repeated the why's examples (now a build time and blood
+  pressure); the standfirst, 01 and 02 said the same things (01 now explains
+  okay and decent, 02 opens on нормально as a grade); «лид слышит» read as
+  a team lead (now «собеседник»); "Honest, and no help" → "Honest, and
+  useless", nearer to «Честно и бесполезно»; the house test lede "Some are
+  fine" punned on fine, so this note says "A few are right".
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` 258 passed. Full suite not run.
+
