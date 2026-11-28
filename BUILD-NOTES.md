@@ -7101,3 +7101,11 @@ note) already carries that attribute, so no page or generator changed.
   the old middleware.
 - **Not done:** `og:image:alt` stays English on `?lang=ru` (no Russian twin
   exists either).
+- **Decided (Igor, 2026-11-29): the Russian share title stays the page's
+  Russian `<title>`.** A follow-up branch, `feature/ru-og-title-short`
+  (00f9b66), gave every page a shorter Russian share title mirroring the
+  English og:title (e.g. «Мой шеф — не повар: chief или chef»). Igor kept the
+  live ones: they read like what a Russian reader searches for («Шеф
+  по-английски: chief, chef или boss?»), and home keeps "коуч по
+  английскому, шахматам и скалолазанию". Don't propose separate Russian
+  share titles again; a new note needs only its `title_ru_head`.
