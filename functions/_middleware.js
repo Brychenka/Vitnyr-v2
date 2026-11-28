@@ -41,6 +41,11 @@ async function handle(context, url) {
   return new HTMLRewriter()
     .on('html', { element(e) { e.setAttribute('lang', 'ru'); e.setAttribute('data-lang', 'ru'); } })
     .on('title', { element(e) { if (title) e.setInnerContent(title); } })
+    // the share title: the Russian <title>, as og:description takes the
+    // Russian meta description (the English og:title is a shorter line, but
+    // no Russian twin of it exists, and inventing one would be new copy)
+    .on('meta[property="og:title"]', set('content', title))
+    .on('meta[name="twitter:title"]', set('content', title))
     .on('meta[name="description"]', set('content', desc))
     .on('meta[property="og:description"]', set('content', desc))
     .on('meta[name="twitter:description"]', set('content', desc))

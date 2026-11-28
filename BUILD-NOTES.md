@@ -7078,3 +7078,26 @@ CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 258 passed. Full suite not run.
 
+
+## Russian share titles (2026-11-29, `feature/ru-og-title`)
+
+A proofreader of the notes found that a Russian link (`?lang=ru`) previewed
+in Telegram or LinkedIn with the English title. `functions/_middleware.js`
+already swapped the description, locale, `og:url` and the share card for
+crawlers, but never `og:title` or `twitter:title`. Both now take the
+page's Russian `<title data-head-ru>`, the same way `og:description` takes
+the Russian meta description. Every page (the four, the notes index, every
+note) already carries that attribute, so no page or generator changed.
+
+- **Why not a Russian twin of the short English og:title** ("Chess
+  coaching — Igor Shatsev"): none exists, and writing one would be new copy
+  for Igor to approve. If he wants the short form, add `data-head-ru` to the
+  og:title meta (four pages plus `tools/notes/lib.py` `page()`) and have the
+  middleware prefer it.
+- **Test:** the suite serves static files and can't run the edge function,
+  so `tests/test_seams.py` gains a seam guard. It checks that the middleware
+  writes `title` into both tags and that every page has a Russian
+  `data-head-ru` title and exactly one of each tag. The guard fails against
+  the old middleware.
+- **Not done:** `og:image:alt` stays English on `?lang=ru` (no Russian twin
+  exists either).
