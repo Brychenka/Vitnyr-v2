@@ -48,3 +48,23 @@ def test_masthead_is_the_same_on_all_four_pages():
     base = norm(PAGES[0])
     for path in PAGES[1:]:
         assert norm(path) == base, f"{path}: masthead has drifted from index.html's"
+
+
+# --- functions/_middleware.js rewrites the <head> of ?lang=ru for crawlers,
+# which never run theme.js. It reads the Russian title from <title
+# data-head-ru> and writes it into og:title and twitter:title; a page missing
+# either side shares an English title from a Russian link. The suite can't
+# run the edge function itself, so this checks both ends of the seam. ---
+
+def test_every_page_gives_the_ru_middleware_a_share_title():
+    mw = (ROOT / "functions/_middleware.js").read_text()
+    for sel in ('meta[property="og:title"]', 'meta[name="twitter:title"]'):
+        assert re.search(r"\.on\('" + re.escape(sel) + r"',\s*set\('content',\s*title\)\)", mw), \
+            f"middleware no longer writes the Russian title into {sel}"
+    pages = PAGES + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "notes").rglob("index.html"))
+    for path in pages:
+        head = _block(path, r"<head>.*?</head>")
+        ru = re.search(r'<title data-head-ru="([^"]+)">', head)
+        assert ru and re.search("[а-яё]", ru.group(1), re.I), f"{path}: no Russian <title data-head-ru>"
+        for tag in (r'<meta property="og:title" content="[^"]+">', r'<meta name="twitter:title" content="[^"]+">'):
+            assert len(re.findall(tag, head)) == 1, f"{path}: expected one {tag}"
