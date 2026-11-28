@@ -170,3 +170,28 @@ bold line read as if English speakers would otherwise say «вариант» (no
 «Там, где мы говорим «вариант», …»); «форма с отличиями от основной» →
 «форма, отличная от основной»; the RU caption began on a lowercase variant
 (now «Английское variant…»); "something like it" → "its look-alike".
+
+## The chief / chef note (2026-11-29, `feature/note-chief`)
+
+Cold review by an outside bilingual editor first (applied but for the
+headline dash, which is an intonation choice and carries the line break;
+`BUILD-NOTES.md`). Then the humanizer and Russian checklists: both 01
+ledes began a sentence on a lowercase mono word (now "The word chief…" /
+«Слово chief…», and "A chef works in a kitchen…" / «А chef…»); the
+English description and count still said "roles" after the page moved to
+"titles".
+
+Then a final read by a fresh bilingual editor (2026-11-29). Applied: §01
+repeated the standfirst's bold line and "at work, nobody calls them my
+chief" was still too wide (police, fire, the military), now "In an office,
+… [[Never my chief.]]" / «В офисе … [[Но не my chief.]]»; the RU
+standfirst read as "CEO is a cook", now «часто слышу, что C — это chef,
+повар»; the descriptions said "chef is the kitchen" and "your boss is your
+boss" (now "a chef cooks, and the person you report to is your boss or
+manager"); "marks whoever is at the head" → "means whoever is in charge";
+the §02 heading matches the slide's punctuation ("One root. Two words.");
+chief in the Middle Ages was "for a leader", not "a rank"; chef's date is
+the 1820s. Kept: "eight titles" (row 01 is a relationship, not a title, but
+the table is about titles), the shared practice heading, «Руководитель
+аппарата». Noted for the whole site: the middleware doesn't rewrite
+og:title / twitter:title for ?lang=ru.
