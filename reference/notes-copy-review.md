@@ -147,3 +147,26 @@ said "two sounds" right before the 01 heading did (now "The first vowel and
 the ending both change." / «Меняются первый гласный и конец.»). Kept: the
 post's present tense («поголовно говорят»), and кæфэй without a stress mark
 (Igor's own transcription; the 01 footnote gives the stress).
+
+## The variant note (2026-11-29, `feature/note-variant`)
+
+Cold review by an outside bilingual editor first (applied, apart from a
+chess row, new material, and the softened English standfirst, which stays
+faithful to the post; `BUILD-NOTES.md`). Then the humanizer checklist and
+the Russian checklist: the English contact said "nobody stops to check"
+where the Russian says «редко» (now "people rarely stop to check"); «А
+английское variant — нишевое слово: форма чего-то…» put a bare definition
+after «слово:» (now «А у английского variant значение нишевое: …»).
+Kept: the post's «Разберём, почему variant — не вариант», the informal
+«созвон» (Igor's readers are in IT).
+
+Then a final read of the finished page by a fresh bilingual editor
+(2026-11-29). Applied: the page said variant "can’t stand in for вариант"
+and then showed вариант написания → variant spelling, so the why now ends
+"the few places where вариант really is variant" / «в этих немногих
+случаях «вариант» и правда variant», and its A/B label says «вариант»,
+not «версия» (the word the table pairs with version); the RU standfirst's
+bold line read as if English speakers would otherwise say «вариант» (now
+«Там, где мы говорим «вариант», …»); «форма с отличиями от основной» →
+«форма, отличная от основной»; the RU caption began on a lowercase variant
+(now «Английское variant…»); "something like it" → "its look-alike".

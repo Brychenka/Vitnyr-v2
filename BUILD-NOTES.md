@@ -6983,3 +6983,37 @@ final read. No CSS or JS change.
   practice line; the table now says its IPA is British.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 210 passed. Full suite not run.
+
+## Note: variant (2026-11-29, `feature/note-variant`)
+
+The twelfth note, from Igor's post of 15 September (`BACKLOG.md` #22, one
+of the 37 older posts the activity feed never loaded) and his two slides.
+The post gives the mistake, the three meanings of вариант (option, version,
+idea, slide 1's "say instead"), what variant does mean (the virus, variant
+spelling) and why (the sound-alike, and how common вариант is). Everything
+past the post is NQ21. Planned in `REVIEW.md`, built, cold-reviewed,
+rebuilt, the humanizer and Russian checklist pass, then a final read. No
+CSS or JS change.
+
+- **Vocabulary,** actual's shape: the `.entry` hero (variant /ˈveəriənt/,
+  looks like вариант, means разновидность, say option, version, idea), an
+  eight-row `register` of phrases with вариант answered by slide 1's three
+  words, the why as `.pull` rows (virus, variant spelling, the A/B-test
+  variant), the ear test, five wrong and three right.
+- **Headline:** the post's pun, «Variant — / не вариант.»; English
+  "Variant / isn’t an option." (DRAFT), which row 03 of the table echoes.
+- **Cold review fixes:** the gloss "departs from the norm" / «отклонение
+  от нормы» read as abnormal («отклонения от нормы» is the doctor's word),
+  contradicted the note's own grey/gray and A/B examples, and would lose
+  IT readers who use variants daily; now "a different form of the same
+  thing" / «разновидность, другая форма того же самого». «Второй
+  виновник» had no first (now «Главный виновник — созвучие»); «носители»
+  beside «штамм вируса» read as virus carriers (now «носители языка»);
+  "a draft is a version" (draft is itself a right answer) → slide 1's
+  "version for a document"; "It isn’t the dictionary" → "The dictionary
+  isn’t the problem."; the contact lede started on a lowercase variant;
+  the test swapped a second idea item for "the English variant of the
+  website" and dropped "Three of them…", which gave the count away.
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` 226 passed. Full suite not run.
+
