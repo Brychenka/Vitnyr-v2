@@ -7211,6 +7211,41 @@ final read. No CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
 
+## Search words (2026-11-30, `feature/seo-search-words`)
+
+Igor ranked 4th on Google for "climbing coach yerevan" and nowhere for
+chess or English. The audit found the technical side sound (every page
+200 for Googlebot, titles with the city, sitemap with hreflang, Person and
+Service schema, Russian heads rewritten at the edge). Two gaps were left:
+there are no local signals (no Business Profile, almost no links in, a
+six-week-old domain), and the pages leave out the words people type.
+"Tutor", "teacher" and "lessons" never appeared on the English page,
+and "chess lessons" never appeared on the chess page. The SERPs for chess
+and English are Lichess coach profiles, Preply, italki and Superprof.
+
+What changed, without changing the look:
+
+- **Titles**: English "English Tutor & Coach in Yerevan and Online"
+  (RU «Репетитор по английскому в Ереване и онлайн»), chess "Chess Coach &
+  Lessons in Yerevan and Online". Climbing already ranks, so its title
+  stays.
+- **Descriptions** (the search snippet, never shown on the page) open with
+  the search phrase: "English tutor and coach for Russian speakers…",
+  "Chess lessons for kids and adults…", «Уроки шахмат…».
+- **Eyebrow**: the existing small line above each hero now says "English
+  lessons / Уроки английского", "Chess lessons / Уроки шахмат", "Climbing
+  coaching" (RU stays «Скалолазание»). It uses the same element and style.
+  The longer Russian person nouns («Репетитор по английскому», «Тренер по
+  шахматам») pushed the eyebrow to three lines at 375px, so they are only
+  in the titles. On main, the eyebrow already wraps to two lines on most
+  phones. Now it does at 375-414 on every page, and the Russian English page
+  takes three lines at 320px.
+- **Schema**: each Service's `alternateName` is a list of the search
+  phrases in both languages, the Person gets "English tutor" in `jobTitle`
+  and the Lichess profile in `sameAs` (`test_content.py` updated).
+
+Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
+
 ## Note: upper / higher (2026-11-30, `feature/note-upper-higher`)
 
 The twentieth note, from Igor's post of 18 August (`BACKLOG.md` #32) and
