@@ -7210,3 +7210,37 @@ final read. No CSS or JS change.
   row; «красная нить книги» → «красной нитью проходит через».
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
+
+## Note: fun / funny (2026-11-29, `feature/note-fun-funny`)
+
+The eighteenth note, from Igor's post of 28 August (`BACKLOG.md` #29) and
+seven of the eight pages of his carousel "Fossilized mistakes" (page 02
+was never uploaded; the files renamed into page order). Everything past
+the post is NQ27. Planned in `REVIEW.md`, built, cold-reviewed, rebuilt,
+the humanizer and Russian checklist pass, then a final read. No CSS or JS
+change.
+
+- **Vocabulary, with the post's own method as practice.** Hero: the ladder
+  (you say "My vacation was funny." / they hear «Отпуск был смешной. Или
+  странный.» / say "My vacation was fun."). 01: page 03, six minimal pairs
+  (the same frame on both sides, glosses under each phrase as on used to).
+  02: page 05's brain line, then page 04's three reasons as `.pull` rows
+  with Igor's Russian. 03: page 06's steps as the lede and two columns to
+  say out loud, three sentences a word as page 06 asks (page 07's four
+  plus one each). Contact: page 08.
+- **Cold review fixes:** "a laugh" means fun in British English (funny is
+  now "amusing, or odd"); funny didn't always mean something went wrong;
+  five of six pairs had different subjects (now minimal pairs); "three
+  things keep the old choice alive" made knowledge a cause (now "why a
+  correction alone doesn't work"); "Start with these" contradicted page
+  06's «про свою жизнь» (now "These are mine; say yours"); the writing step
+  was lost; "today" was added to the schedule (dropped); the Russian gloss
+  for fun changed four times.
+- **Final read fixes:** the English headline's "not the fix" against the
+  section label "The fix" (now "not the correction"); «она смешная» can
+  read as ridiculous («смешно шутит»); a dangling "Speaking fast, your
+  brain…"; page 06's real point, don't write the right word on its own,
+  was missing; the schedule now page 07's "tomorrow, and again in a week";
+  the video pair now matches.
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` passed.

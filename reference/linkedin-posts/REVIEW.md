@@ -420,3 +420,37 @@ campaign theme, theme of the conference; a four-gap exercise; «Theme не
 - **03 Practice:** page 05's four sentences plus four more (DRAFT); the
   lede is page 06's last line.
 - **Drafts** for Igor (NQ26).
+
+## Fourteenth note: fun / funny, decided before building (2026-11-29)
+
+The post (28 August; `BACKLOG.md` #29) and its carousel "Fossilized
+mistakes" (seven of eight pages; page 02 was never uploaded; the files are
+now in page order, funny-1 = 01 … funny-7 = 08). The post: "My vacation was
+funny", heard a few times this summer from B2/C1 people, who meant neither
+смешной nor странный but fun (приятный, классный); the words are confused
+because they sound alike, and the mistake stayed even after he corrected it
+several times; some mistakes sit deep but don't matter enough to the
+student to make the effort. Pages: 01 «Ошибки, которые не уходят»; 03 fun
+(приятный, классный: The trip was fun, you had a good time) and funny
+(смешной, странный: The trip was funny, something went wrong and people
+laughed); 04 knowledge, habit, the cost of the mistake («Так ошибка
+доживает до C1»); 05 «Тренируйте пару, а не поправку» (the brain doesn't
+delete the wrong link, it learns to choose between two); 06 three steps
+(pair the words, say your own sentences aloud, three for each, come back
+three times); 07 the example (four sentences); 08 «Одна поправка не
+убирает ошибку. Убирает выбор, сделанный двадцать раз.»
+
+- **Kind: Vocabulary.** Practice is two columns to say out loud, which is
+  the post's own method (page 06), three sentences a word, as page 06 says.
+- **Hero: the ladder:** "My vacation was funny." (you say) / «Отпуск был
+  смешной. Или странный.» (they hear) / "My vacation was fun." (say).
+- **Headline:** page 05's «Тренируйте пару, / а не поправку.» / "Train the
+  pair, / not the fix." (DRAFT English).
+- **Standfirst:** the post's first lines.
+- **01 The fix:** page 03; six pairs (page 03's trip plus five DRAFT).
+- **02 Why:** page 04's heading and three reasons as `.pull` rows, page 05's
+  brain line as the lede.
+- **03 Practice:** page 06's steps as the lede; page 07's four sentences
+  plus one more for each word (DRAFT, funny's in the "odd" sense).
+- **Contact:** page 08.
+- **Drafts** for Igor (NQ27).
