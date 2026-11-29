@@ -454,3 +454,39 @@ three times); 07 the example (four sentences); 08 «Одна поправка н
   plus one more for each word (DRAFT, funny's in the "odd" sense).
 - **Contact:** page 08.
 - **Drafts** for Igor (NQ27).
+
+## Fifteenth note: percent / percentage, decided before building (2026-11-29)
+
+The post (26 August; `BACKLOG.md` #30) and its two-page carousel "Percent
+vs Percentage". The post: a client asked yesterday about the difference;
+Igor had never thought about it, so it was good ground for a post; the
+mistake turns out to be common, because Russian процент covers both and we
+put an equals sign between them by instinct. Percent always goes with a
+number ("Only 15 percent of the team finished early"); percentage is used
+when there is no number ("A small percentage of the team finished early").
+Page 01: five gaps (15 … of applicants; a high … of corporate clients; what
+… of employees; a small … of the budget; grew by 20 …). Page 02: the
+answers (percent, percentage, percentage, percentage, percent), the rule
+(percent with a number or %, percentage when no number is mentioned) and
+the two-second trick: swap in portion ("a large portion of users" works,
+so percentage; "15 portion of users" is broken, so percent).
+
+- **Kind: Vocabulary.** Practice is the ear test (the post says "check
+  yourself on the slides before reading on").
+- **Hero: the ladder:** "A high percent of clients asked for a refund."
+  (you say) / "A high percentage of clients…" (say) / "Only 15 percent of
+  clients…" (with a number). Page 01's sentence 2, shortened.
+- **Headline:** the post's rule, «Percent — / всегда с числом.» / "Percent
+  always / takes a number." (DRAFT English).
+- **Standfirst:** the post's first paragraph.
+- **01 The fix:** the rule as the lede; six pairs, the same frame on both
+  sides (the post's pair and page 01's budget; four DRAFT); a footnote
+  (DRAFT) on what the slides leave out: American "what percent",
+  percentage points, British per cent.
+- **02 Why:** "Swap in portion." The post's why (one Russian word) and page
+  02's trick as the lede; three `.pull` rows from Russian, each with the
+  portion check.
+- **03 Practice:** page 01's five sentences (sentence 3 kept right as "what
+  percentage", since "what percent" is also American usage) plus three
+  more (DRAFT).
+- **Drafts** for Igor (NQ28).
