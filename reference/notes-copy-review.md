@@ -258,3 +258,12 @@ a colon and two sentences) and two Russian sentences in a row began with
 
 Then a final read by a fresh bilingual editor (2026-11-29), all applied
 (`BUILD-NOTES.md`).
+
+## The fun / funny note (2026-11-29, `feature/note-fun-funny`)
+
+Cold review by an outside bilingual editor first, applied apart from the
+contact's "free" said twice, which is the boilerplate every note shares.
+Then the humanizer and Russian checklists: the table and the practice
+repeated two sentences almost word for word (two swapped), and a comma
+before "because". Then a final read by a fresh bilingual editor
+(2026-11-29), all applied (`BUILD-NOTES.md`).
