@@ -356,3 +356,31 @@ check the microphones.
 - **Contact:** the mistake turns up in the first minute, while we check the
   mic (DRAFT).
 - **Drafts** for Igor (NQ24).
+
+## Twelfth note: used to, decided before building (2026-11-29)
+
+The post (17 September; `BACKLOG.md` #25) and its cover (USED with a raised
+"to", «как отличить на слух», «used to — раньше · used — использовал»). A
+student asked how to tell used to (раньше) from used (использовал). After
+«использовал» there's no to, but in fast speech the to is easy to miss.
+The other cue is the s: used to is said with a voiceless [s], «юстə»,
+because the voiceless t after it devoices the z (assimilation, the same for
+both meanings); used as an ordinary verb (used a laptop, used this method)
+keeps its voiced z, «юзд», with no to to devoice it. «Шипит — раньше.
+Звенит — использовал.»
+
+- **Kind: Pronunciation** (his cover says «ошибка на слух»). Practice is
+  two columns to say out loud, as on dev / deaf.
+- **Hero: the ladder,** two rows with IPA: "I used to work from home."
+  /ˈjuːs tə/ (hisses) and "I used a laptop." /juːzd/ (buzzes). The caption
+  is his last line.
+- **Headline (DRAFT):** "Listen / for the s." / «Слушайте / звук s.»
+- **Standfirst:** the post's first paragraph, then the s.
+- **01 The fix:** "both meanings" read as used to (раньше) and be used to
+  (привык); six pairs, hiss and buzz (DRAFT), with Russian glosses.
+- **02 Why:** assimilation, with Russian's own (сказка said [скаска]) as the
+  familiar case (DRAFT); `.pull` rows mapping раньше, привык, использовал to
+  their sounds. A footnote on the one trap: passive "was used to open" keeps
+  the z (DRAFT).
+- **03 Practice:** six sentences each side, said out loud (DRAFT).
+- **Drafts** for Igor (NQ25).

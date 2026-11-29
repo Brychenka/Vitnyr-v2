@@ -234,3 +234,14 @@ contact lede repeated the standfirst; "Do you understand?" sounds stern;
 "Are you agree?" swapped for "Are you remember the file name?". Kept: the
 Russian table caption «…и как сказать по-английски», the pattern every
 note uses; the masculine «не расслышал» (Igor is the speaker).
+
+## The used to note (2026-11-29, `feature/note-used-to`)
+
+Cold review by an outside bilingual editor first, applied apart from
+«шипит» (Igor's word; с is свистящий, flagged under NQ25). Then the
+humanizer and Russian checklists: the Russian meta description still had
+neuter letters («s глухое», now «s глухой… z звонкий»); nothing else.
+
+Then a final read by a fresh bilingual editor (2026-11-29), all applied
+(`BUILD-NOTES.md`). Kept: «пользовалась моим ноутбуком» for "She used my
+laptop", which the English leaves open either way.
