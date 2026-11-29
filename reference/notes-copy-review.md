@@ -259,6 +259,15 @@ a colon and two sentences) and two Russian sentences in a row began with
 Then a final read by a fresh bilingual editor (2026-11-29), all applied
 (`BUILD-NOTES.md`).
 
+## The percent / percentage note (2026-11-30, `feature/note-percent`)
+
+Cold review by an outside bilingual editor first, all applied except the
+table's visually hidden "Number" header (shared by every note). Then the
+humanizer and Russian checklists: "a high proportion works, a high portion
+doesn't" was an X-not-Y contrast (reworded), and the habit labels repeated.
+Then a final read by a fresh bilingual editor (2026-11-30), applied apart
+from «хорошая почва для поста», which is Igor's own line (`BUILD-NOTES.md`).
+
 ## The fun / funny note (2026-11-29, `feature/note-fun-funny`)
 
 Cold review by an outside bilingual editor first, applied apart from the

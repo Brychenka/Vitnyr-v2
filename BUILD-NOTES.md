@@ -7211,6 +7211,41 @@ final read. No CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
 
+## Note: percent / percentage (2026-11-30, `feature/note-percent`)
+
+The nineteenth note, from Igor's post of 26 August (`BACKLOG.md` #30) and
+the two pages of his carousel "Percent vs Percentage". Everything past the
+post and the slides is NQ28. Planned in `REVIEW.md`, built, cold-reviewed,
+rebuilt, the humanizer and Russian checklist pass, then a final read. No
+CSS or JS change.
+
+- **Vocabulary, with the ear test.** Hero: the ladder ("A high percent of
+  clients asked for a refund." / "A high percentage…" / "Only 15 percent…",
+  with a number). 01: the post's rule and six pairs in one frame (the
+  post's pair, page 01's budget, four more), then a footnote on what the
+  rule leaves out (American "a high percent" / "what percent", percentage
+  points, British "per cent"). 02: page 02's portion trick, with three
+  `.pull` rows from Russian. 03: page 01's five sentences plus three.
+- **The ear test's habit line isn't de-duplicated** (`main.js` joins every
+  miss's `data-habit-*`), so each wrong item needs its own label: shared
+  "percent with no number" labels would read out twice. Each now names its
+  Russian phrase, as the other notes do.
+- **`both()` writes attributes,** so markup inside it (an `<em>`) shows up
+  as literal text; the pull asides use quotation marks.
+- **Cold review fixes:** the portion trick breaks on "high" ("a high
+  portion" isn't said; the lede adds proportion); the pull asides read as
+  sentences ("users works"); "with a number, or the % sign" was muddled;
+  "always" needed the American hedge; two test items repeated table rows;
+  "or 40 percent" implied the same thing as two points; calques ("put an
+  equals sign", "good ground for a post", «покрывает оба слова»); "yesterday"
+  on a note read months later; the contact text said the question came in a
+  lesson, which the post doesn't.
+- **Final read fixes:** "casual American speech" and "most usage guides"
+  overstated it; two of page 01's sentences lightly reworded ("employees in
+  your company work remotely", "The company's revenue… last quarter"); the
+  settings pair's article; «в относительном выражении»; «подставьте portion
+  на место этого слова».
+
 ## Note: fun / funny (2026-11-29, `feature/note-fun-funny`)
 
 The eighteenth note, from Igor's post of 28 August (`BACKLOG.md` #29) and
