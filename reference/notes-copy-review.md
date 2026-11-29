@@ -216,3 +216,21 @@ Russian standfirst, as elsewhere in the Russian. Kept: «Без патологи
 the English ladder (serial's ladder does the same with «хлопья»), and fine
 in Igor's list of answers, though "It was fine" can sound lukewarm (noted
 for him under NQ23).
+
+## The hear note (2026-11-29, `feature/note-hear`)
+
+Cold review by an outside bilingual editor first (applied apart from the
+"two anchors" heading, Igor's slide line, flagged under NQ24, and «Вы меня
+услышали?» for "Do you hear me?", kept with its tone now said). Then the
+humanizer and Russian checklists: a sentence began with a lowercase hear
+("The second is the verb. hear is…", now "the verb itself: hear is…"); the
+"stern" line read as a list of commas; «Проверяя микрофон, спрашивают» was
+a dangling participle (now «Когда… проверяют микрофон, спрашивают»);
+"Away from the mic" → "Outside a mic check".
+
+Then a final read by a fresh bilingual editor (2026-11-29). Applied:
+"got through" read as the sound; "On a call" contradicted the heading; the
+contact lede repeated the standfirst; "Do you understand?" sounds stern;
+"Are you agree?" swapped for "Are you remember the file name?". Kept: the
+Russian table caption «…и как сказать по-английски», the pattern every
+note uses; the masculine «не расслышал» (Igor is the speaker).
