@@ -7211,6 +7211,38 @@ final read. No CSS or JS change.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
 
+## Note: upper / higher (2026-11-30, `feature/note-upper-higher`)
+
+The twentieth note, from Igor's post of 18 August (`BACKLOG.md` #32) and
+the seven pages of his carousel "Higher vs Upper" (the files renamed into
+page order). Everything past the post and the slides is NQ29. Planned in
+`REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer and Russian
+checklist pass, then a final read. No CSS or JS change.
+
+- **Vocabulary, with the ear test.** Hero: the ladder (you say "I want an
+  upper salary." / they hear «Хочу верхнюю зарплату.» / say "a higher
+  salary"). 01: the post's two definitions and six pairs, higher | upper
+  (page 06, page 04's jaw, the post's floor, aim higher / upper class),
+  then a footnote on fixed phrases. 02: one question, "Can you add than?",
+  and upper only before a noun; `.pull` rows from Russian, page 05's lip
+  first. 03: the post's two wrong sentences, page 05's lip, five more.
+  Contact: page 07's line.
+- **The first draft's test was wrong.** "Is there a lower one?" breaks
+  because lower is also the comparative of low: lower prices and a lower
+  security level exist, so the test pointed readers to upper on three of
+  the test's wrong items. The question is now whether you can add than.
+- **Cold review fixes:** that test; "always" a hidden lower (the upper
+  hand, a stiff upper lip; now "usually"); "fixed top half" (the upper
+  atmosphere isn't a half); "a salary can only be more"; «сравнительная
+  степень»; the stand-first's "…play games, used to mean" misparsed as
+  habitual used to; "Prices got higher" changed two things at once; three
+  table cells were fragments.
+- **Final read fixes:** "a cavity in her upper jaw" (cavities are in
+  teeth; now surgery on the jaw); "hidden" lower part → implied; "the
+  upper hand" means having the advantage; the post's "both describe
+  something placed higher up" was circular ("both point upward");
+  «частая… часто» side by side; "more than it was" didn't fit position.
+
 ## Note: percent / percentage (2026-11-30, `feature/note-percent`)
 
 The nineteenth note, from Igor's post of 26 August (`BACKLOG.md` #30) and

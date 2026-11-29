@@ -490,3 +490,38 @@ so percentage; "15 portion of users" is broken, so percent).
   percentage", since "what percent" is also American usage) plus three
   more (DRAFT).
 - **Drafts** for Igor (NQ28).
+
+## Sixteenth note: upper / higher, decided before building (2026-11-30)
+
+The post (18 August; `BACKLOG.md` #32) and its seven-page carousel "Higher
+vs Upper" (the files now in page order: cover; 02 distance vs location; 03
+higher, the comparison; 04 upper, the fixed location; 05 the anatomy test;
+06 everyday examples; 07 the close). The post: the most common gamer
+mistake; people in IT and gamers use upper to mean выше, probably from up
+→ high, up + er → higher; upper can't replace higher or the other way
+round. Upper is the fixed half of a pair inside one structure, with a
+hidden lower part (upper lip and lower lip, upper floor, upper management,
+upper class); higher is the real comparative of high (higher salary,
+higher price, aim higher). ❌ I want an upper salary → a higher salary (a
+salary isn't half of an upper/lower pair); ❌ Prices became upper →
+higher. Slides: higher measures a relative distance, upper names a part of
+a whole; "the higher lip" sounds like two lips competing; page 06's four
+contexts (physical space, work, anatomy, weather); page 07 "Clear
+communication is all about the details."
+
+- **Kind: Vocabulary.** Practice is the ear test.
+- **Hero: the ladder:** "I want an upper salary." (you say) / «Хочу
+  верхнюю зарплату.» (they hear, from the post's parenthesis) / "I want a
+  higher salary." (say).
+- **Headline (DRAFT):** from the post's hidden pair, "Every upper / has a
+  lower." / «У каждого upper / есть lower.»
+- **Standfirst:** the post's first lines.
+- **01 The fix:** page 02's line as the heading, the post's two
+  definitions as the lede; six pairs, higher | upper (page 06's four rows,
+  page 04's jaw, the post's floor, aim higher and upper class).
+- **02 Why:** "Look for the lower one", the test as the lede, with
+  верхний / выше; `.pull` rows from Russian, page 05's lip first.
+- **03 Practice:** the post's two wrong sentences, page 05's lip, plus five
+  more (DRAFT).
+- **Contact:** page 07's line.
+- **Drafts** for Igor (NQ29).
