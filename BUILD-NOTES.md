@@ -7144,3 +7144,37 @@ final read. No CSS or JS change.
   own note.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed. Full suite not run.
+
+## Note: used to (2026-11-29, `feature/note-used-to`)
+
+The sixteenth note, from Igor's post of 17 September (`BACKLOG.md` #25)
+and its cover (USED with a raised "to", «как отличить на слух»).
+Everything past the post is NQ25. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Pronunciation, dev / deaf's shape.** Hero: a three-row ladder with IPA
+  (/ˈjuːzd tə/ by the spelling, struck; /ˈjuːs tə/ hisses; "I used a
+  laptop." /juːzd/ buzzes). 01: six pairs, hiss and buzz, each phrase over
+  its Russian gloss (a `<br>` in the cell: inline, the gloss read as part of
+  the sentence on a phone). 02: the d merging into the t, assimilation with
+  сказка, the s now fixed; `.pull` rows раньше / привык / использовал to
+  their sounds; a footnote on the passive trap. 03: two columns to say out
+  loud.
+- **The figure needs a mistake.** `test_note_shows_the_mistake_and_the_fix`
+  wants a `del.mark--specimen` in every hero; the post is about hearing,
+  not saying, so the first row is the z said as spelt (DRAFT, NQ25).
+- **Cold review fixes:** the why said the t devoices the z, which the
+  passive trap contradicted (now: assimilation made the s, and it is fixed
+  in used to; plain used keeps its z even before to); the d of used was
+  missing from the explanation; "no to after used" was too absolute;
+  letters were neuter and masculine by turns in the Russian (now
+  masculine); «мягкое d» means palatalised (now «лёгкое»); two glosses; the
+  passive trap sat unmarked in the drill (now only in the footnote); "Did
+  you use it?" needed use /juːz/ in 01; the caption repeated the title.
+- **Final read fixes:** the why led with the rule the trap breaks (now "the
+  s stuck"); «невнятное tə» clashed with the page's /tə/; "anyway" in the
+  standfirst; Russian in the English standfirst ("made use of"); the card
+  and ledger spec now match the figure's /ˈjuːzd tə/.
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` passed.
