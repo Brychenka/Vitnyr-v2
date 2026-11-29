@@ -7178,3 +7178,35 @@ final read. No CSS or JS change.
   and ledger spec now match the figure's /ˈjuːzd tə/.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
+
+## Note: theme / topic (2026-11-29, `feature/note-theme-topic`)
+
+The seventeenth note, from Igor's post of 3 September (`BACKLOG.md` #27)
+and its eight-page carousel "Theme vs Topic" (the page files renamed into
+page order: the cover, then 01 to 06 by their labels, then the close).
+Everything past the post is NQ26. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Vocabulary.** Hero: the ladder (you say "What's the theme of today's
+  meeting?" / they hear «В чём художественный замысел встречи?», page 01 /
+  say "What's the topic…"). 01: page 02's heading, eight phrases with тема
+  from pages 02 to 04 and 06. 02: the close's heading ("Theme won't impress
+  an interviewer."), page 01's footnote and page 04's calque line; three
+  `.pull` rows; a footnote on /θiːm/. 03: the ear test, page 05's four
+  sentences plus four; the lede is page 06's last line.
+- **Cold review fixes:** page 03's "only one of them isn't theme" pointed
+  at three rows on the slide but sat under eight here; 01 said a meeting is
+  what you talk about; the conference row needed a line (an event can have
+  a theme, each talk a topic); "discuss this theme at the next sync" is
+  defensible in IT (Agile and UX research use theme), now "going off
+  topic"; the caption repeated the definition a third time; "calque" is
+  loose in English ("comes straight from Russian"; «калька» stays, Igor's
+  word); «по нему» had no antecedent and «вы на ступеньку ниже» said you,
+  not your English; dark mode added beside dark theme.
+- **Final read fixes:** the 1920s party theme was right in the test but
+  untaught (01 now has theme as a style); "within it" after a list of three;
+  the standfirst said every meeting has a topic, against the conference
+  row; «красная нить книги» → «красной нитью проходит через».
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` passed.
