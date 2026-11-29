@@ -321,3 +321,38 @@ catch it but can't explain it ("sounds a bit off"; «Честно и
 - **Contact:** the post's native-speaker paragraph, which is the case for a
   coach who knows Russian.
 - **Drafts** for Igor (NQ23).
+
+## Eleventh note: hear, decided before building (2026-11-29)
+
+The post (11 September; `BACKLOG.md` #24) and its three-page carousel "Are
+you hear?" (the files are now in page order). Page 1: "Are you hear me? I'm
+hear you.", «Ни present continuous, ни present simple. Разбираем, откуда
+берётся эта помесь.» Page 2, «два якоря, которые тянут в разные стороны»:
+«сейчас» pulls to continuous, so the brain reaches for are; hear is a stative
+verb, almost never seen with -ing, so -ing isn't added; «Одна сила добавляет
+are, вторая не даёт добавить -ing. Получается форма, недоделанная в обе
+стороны.» Page 3, «как правильно»: Can you hear me? (is it audible, a mic
+check), Do you hear me? (did it get through: meaning, not sound), I hear
+you. (the straight answer to a mic check), I can hear you. (about the line:
+audible now, not a minute ago); «Hear живёт только в simple. Забываем про
+cont.» The post: every other lesson starts with this mistake, while we
+check the microphones.
+
+- **Kind: Grammar.** Practice is the ear test.
+- **Hero: the ladder,** three rows: «Слышите меня?» (you mean) / "Are you
+  hear me?" (you say) / "Can you hear me?" (say). The caption is page 2's
+  two forces.
+- **Headline (DRAFT):** "Neither continuous / nor simple." / «Ни continuous,
+  / ни simple.», the post's own line.
+- **Standfirst:** the post's first lines, then page 3's rule.
+- **01 The fix:** page 3's four answers, with their glosses, as a table of
+  Russian phrase and English; two more rows (DRAFT): I can't hear you,
+  Sorry, I didn't hear that.
+- **02 Why:** page 2's two anchors as the lede, then (DRAFT) other verbs
+  that work like hear, as `.pull` rows: see (Can you see my screen?),
+  understand, know. They are the same mistake on the same calls.
+- **03 Practice:** five wrong, three right (DRAFT), on a call: hear, see,
+  understand.
+- **Contact:** the mistake turns up in the first minute, while we check the
+  mic (DRAFT).
+- **Drafts** for Igor (NQ24).

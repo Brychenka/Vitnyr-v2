@@ -7109,3 +7109,38 @@ note) already carries that attribute, so no page or generator changed.
   по-английски: chief, chef или boss?»), and home keeps "коуч по
   английскому, шахматам и скалолазанию". Don't propose separate Russian
   share titles again; a new note needs only its `title_ru_head`.
+
+## Note: hear (2026-11-29, `feature/note-hear`)
+
+The fifteenth note, from Igor's post of 11 September (`BACKLOG.md` #24)
+and its three-page carousel "Are you hear?" (the page files renamed into
+page order: hear-2 is now the two anchors, hear-3 the four answers).
+Everything past the post is NQ24. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Grammar.** Hero: the ladder in three rows (you mean «Слышите меня?» /
+  you say "Are you hear me?" / say "Can you hear me?"), the caption page
+  2's two forces. 01: page 3's rule as the heading, six phrases with
+  слышать (page 3's four answers plus two), and a footnote on "I hear you"
+  meaning "I get your point". 02: page 2's two anchors, then see,
+  understand and know as `.pull` rows. 03: the ear test, all on a call.
+- **Cold review fixes:** "Hear lives only in simple" is Igor's slide line,
+  but natives do say "I've been hearing…", so the body says "keep hear out
+  of continuous"; "I hear you" was the default answer to a mic check (now
+  "Yes, I can hear you", then "I hear you"); "Do you hear me?" is stern,
+  now said; row 04 gained "now"; "no pattern for hearing" (hearing is a
+  common noun) → "are you hearing"; "work the same way" → "also resist
+  -ing" (I'm seeing a doctor is fine); half the test recycled the hero and
+  the table (now new frames with see, know, understand, remember);
+  "Every other lesson of mine" → "Half my lessons"; the meta said "on
+  every call".
+- **Final read fixes:** "whether it got through" read as the sound (now
+  "whether your point landed"); "On a call, keep hear out of continuous"
+  implied it was fine elsewhere (the call moved to the mic sentence); the
+  contact lede repeated the standfirst's mic check; "Do you understand?" in
+  02 is as stern as "Do you hear me?" (now "I understand."). "Are you
+  agree?" left the test: «согласен» is a different mistake, parked as its
+  own note.
+- **Checked:** both themes and languages at 375 and 1280, no overflow, no
+  console errors; `tests/test_notes.py` passed. Full suite not run.
