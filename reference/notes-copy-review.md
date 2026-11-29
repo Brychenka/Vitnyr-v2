@@ -259,6 +259,16 @@ a colon and two sentences) and two Russian sentences in a row began with
 Then a final read by a fresh bilingual editor (2026-11-29), all applied
 (`BUILD-NOTES.md`).
 
+## The upper / higher note (2026-11-30, `feature/note-upper-higher`)
+
+Cold review by an outside bilingual editor first, all applied (its main
+catch: the "is there a lower one?" test failed on lower, the comparative).
+Then the humanizer and Russian checklists: two generic ты-forms («не
+замечаешь», «не повесишь») and "the top lip of one mouth". Then a final
+read by a fresh bilingual editor (2026-11-30), all applied, including two
+small changes to Igor's own Russian lines («Постоянно слышу», «хотя оба
+указывают вверх»), flagged in NQ29 (`BUILD-NOTES.md`).
+
 ## The percent / percentage note (2026-11-30, `feature/note-percent`)
 
 Cold review by an outside bilingual editor first, all applied except the

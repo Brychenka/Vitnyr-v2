@@ -698,7 +698,7 @@ learning, like 8-19.
 - Posted: 2026-08-18
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7495521809195466752/
 - Carousel: "Higher vs Upper", 7 pages
-- Images: `older/upper-*.jpg`, 7 pages: Higher vs. Upper; distance vs. location; higher, the comparison; upper, the fixed location; the anatomy test (upper lip); everyday examples; the close
+- Images: `older/upper-*.jpg`, 7 pages (renamed into page order 2026-11-30): Higher vs. Upper; distance vs. location; higher, the comparison; upper, the fixed location; the anatomy test (upper lip); everyday examples; the close
 
 > Самая частая ошибка геймеров в английском? Часто слышу слово upper от людей особенно в IT или любителей поиграть. Они его используют в значении "выше". Думаю в голове происходит что-то такое:
 > up вверх -> высокий = up+ er => выше. На самом деле слово upper не может заменить слово higher и наоборот хотя оба описывают предмет в более высоком положении.
