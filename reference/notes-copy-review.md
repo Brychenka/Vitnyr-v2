@@ -245,3 +245,16 @@ neuter letters («s глухое», now «s глухой… z звонкий»);
 Then a final read by a fresh bilingual editor (2026-11-29), all applied
 (`BUILD-NOTES.md`). Kept: «пользовалась моим ноутбуком» for "She used my
 laptop", which the English leaves open either way.
+
+## The theme / topic note (2026-11-29, `feature/note-theme-topic`)
+
+Cold review by an outside bilingual editor first (applied apart from Igor's
+own lines: the figure's «художественный замысел», flagged under NQ26, his
+"wrong subject" test sentence, kept with "subject line" as the fix, and
+«калька»). Then the humanizer and Russian checklists: 01's list hung on
+commas ("…together, a book, a campaign or a whole conference, while…", now
+a colon and two sentences) and two Russian sentences in a row began with
+«А».
+
+Then a final read by a fresh bilingual editor (2026-11-29), all applied
+(`BUILD-NOTES.md`).

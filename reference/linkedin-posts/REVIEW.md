@@ -384,3 +384,39 @@ keeps its voiced z, «юзд», with no to to devoice it. «Шипит — ра�
   the z (DRAFT).
 - **03 Practice:** six sentences each side, said out loud (DRAFT).
 - **Drafts** for Igor (NQ25).
+
+## Thirteenth note: theme / topic, decided before building (2026-11-29)
+
+The post (3 September; `BACKLOG.md` #27) and its eight-page carousel "Theme
+vs Topic" (the files are now in page order: cover; 01 the problem; 02
+meaning; 03 the trap; 04 the fix; 05 practice; 06 answers; the close).
+The post: most of the people Igor works with love theme, but that doesn't
+help them say or use it right. Theme is the motif of a work, a thought
+running through a project or concept like a red thread; topic / subject is
+what a talk, email or call is about. Do you want to change the topic of a
+conversation, switch the theme from dark to light, or change the narrative
+of an ad campaign? Theme can drop your level in a recruiter's eyes and
+confuse a native speaker. The slides: "What's the theme of today's
+meeting?" sounds like a question about the meeting's artistic concept
+(nobody says so; they just decide you're a step lower); тема диалога ×
+theme ✓ subject / topic, тёмная тема ✓ theme, тема рекламной кампании ✓
+theme; change the subject, get back on topic, stay on topic / dark theme,
+campaign theme, theme of the conference; a four-gap exercise; «Theme не
+оценят на собеседовании», it shows you were translating.
+
+- **Kind: Vocabulary.** Practice is the ear test.
+- **Hero: the ladder,** three rows: "What's the theme of today's meeting?"
+  (you say) / «В чём художественный замысел встречи?» (they hear, page 01)
+  / "What's the topic of today's meeting?" (say).
+- **Headline (DRAFT):** "Change the subject, / not the theme." (the post's
+  question and page 04's change the subject) / «Тема разговора — / не
+  theme.»
+- **Standfirst:** the post's first lines and its definitions.
+- **01 The fix:** pages 02 and 04: eight phrases with тема, all from the
+  slides (DRAFT wording of the Russian).
+- **02 Why:** page 04's calque line and pages 01 and the close as the lede;
+  page 02's meanings as `.pull` rows (plus a UI theme row); a footnote on
+  pronouncing theme, which the post mentions (DRAFT).
+- **03 Practice:** page 05's four sentences plus four more (DRAFT); the
+  lede is page 06's last line.
+- **Drafts** for Igor (NQ26).
