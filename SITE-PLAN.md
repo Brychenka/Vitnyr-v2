@@ -157,6 +157,37 @@ stop if any of its animation or theming breaks.
 Google Business Profile and Yandex Business for English, chess and
 climbing coaching in Yerevan, linking to the matching page. Free, shows up
 in map searches, and collects real reviews where people look for a coach.
+This is the biggest single lever for "chess coach Yerevan" and "English
+tutor Yerevan" (2026-11-30 audit, `feature/seo-search-words`): set it up
+as a service-area business (address hidden, area Yerevan), main category
+for English tutoring, chess and climbing instruction as extra categories,
+website `vitnyrcoach.com`, the free trial as the first post. Then ask real
+past clients for a Google review (see H2).
+
+### H5. Search engines and listings [new] · Igor, off the site
+
+The site's own side was done on `feature/seo-search-words` (2026-11-30):
+the words people search for are in the titles, descriptions, the eyebrow
+line and the schema. What's left needs Igor's accounts:
+
+1. **Google Search Console**: add the domain `vitnyrcoach.com` (verify
+   with the DNS TXT record, in Cloudflare → DNS), submit
+   `https://vitnyrcoach.com/sitemap.xml`, then URL Inspection → "Request
+   indexing" on `/english/`, `/chess/`, `/climbing/` and `/notes/`. After
+   two weeks, Performance shows which searches the pages already appear
+   for and at what position; bring that back to a chat.
+2. **Bing Webmaster Tools**: "Import from Google Search Console" (feeds
+   Bing, DuckDuckGo and ChatGPT search).
+3. **Yandex Webmaster**: add the site (DNS verification), submit the
+   sitemap. Many Russian speakers search with Yandex.
+4. **Profiles that already rank for these searches**, each with the
+   matching page as the website: a Lichess coach profile
+   (lichess.org/coach, the account is `yngvibrychenka`), a Chess.com coach
+   profile, a Preply or italki tutor profile, Spyur.am and a List.am
+   listing for lessons. Fill the website field on LinkedIn, Instagram and
+   the Telegram channel. Ask the climbing gym to mention or link the
+   climbing page.
+5. **Reviews**: every real review on Google lifts the map listing (H2).
 
 ### H2. Ask for chess and climbing reviews [Q9] · Igor, off the site
 
