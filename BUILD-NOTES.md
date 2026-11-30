@@ -7526,3 +7526,30 @@ drafted on a private page (https://claude.ai/artifact/4YEGpG6q4MdSmydRQUc5Qv);
   copy on all four pages (and that `test_seams.py` checked it; it checks
   only masthead and footer); it now says the scenes differ on purpose.
   `style.css` key 20261130e.
+
+## The contact scene's place (2026-11-30, `feature/contact-placement`)
+
+Igor asked whether the contact engraving sat in the best place. The section
+was right (the seat beside the ask); its spot inside it wasn't. At 1280 it
+sat alone bottom left under the text while the portrait's column ended
+~380px higher, an empty block; on a phone it came after the text and
+straight before the portrait, two pictures stacked at the section's end.
+
+- **Markup.** On English, chess and climbing the scene is now the third
+  child of `.contact__head` (after the text and the portrait), with
+  `.contact__head--scene` on the head. Home keeps its own layout
+  (`--chair`); the notes build strips the modifier with the scene
+  (`note_contact()`, a `must_sub`, so it stops if the English page changes).
+- **Under 900px** the portrait comes up beside the CTA (the notes' ending's
+  pattern, `.contact__text { display: contents }`), 96-140px wide, and the
+  scene closes the section on its own. Chess at 390: about 270px shorter.
+- **900-1279px** unchanged: the scene under the text. The right column
+  (220-290px) is too narrow to hold it at a readable size.
+- **From 1280px** the scene is in the portrait's column under the photo,
+  `justify-self: end` at 400px, reaching left into the column gap. Safe
+  because the lede stops at `--measure`: measured 80px or more of clear space
+  to the nearest line of text, EN and RU, 1280-1920. `grid-template-rows: auto 1fr`
+  keeps the text's height from pushing the photo's row down. The section
+  is ~130px shorter at 1280 and both columns end together.
+- Placement is grid only (the scene is a `.reveal`). `style.css` key
+  20261130f.

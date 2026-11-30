@@ -101,7 +101,7 @@ def must_sub(pattern, repl, text, flags=0):
 def note_contact(html):
     """The English page's contact section, cut down to a reading page's
     ending (2026-11-27): unnumbered (it is not a chapter of the note), no
-    empty-chair engraving, and .sec--contact-note, which sets the CTA at the
+    empty-chair engraving (and the class that lays it out), and .sec--contact-note, which sets the CTA at the
     section-heading size and the channels as one row. The CTA, its Telegram
     prefill, the portrait and the channels stay the English page's own, so
     a handle changed there changes here."""
@@ -109,6 +109,8 @@ def note_contact(html):
                     '<section class="sec sec--contact sec--contact-note" id="contact">', html)
     html = must_sub(r'<span class="num">\d+</span>', "", html)
     html = must_sub(r'\s*<figure class="vig vig--empty-chair.*?</figure>', "", html, re.S)
+    # the scene's layout (style.css .contact__head--scene) has nothing to place here
+    html = must_sub(r'class="contact__head contact__head--scene"', 'class="contact__head"', html)
     return html
 
 
