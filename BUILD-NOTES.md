@@ -7389,3 +7389,42 @@ C5's decision; the dock wrapping at 320px in English only).
   reduced motion: only the hints, the figures (phone) changed; the rest of
   the diff was photos and the fitted handwriting caught mid-load on one
   side. No console errors, no horizontal overflow.
+
+## Notes in the phone masthead (2026-11-30, `feature/phone-notes-link`)
+
+Notes had grown into a big part of the site but had no place in the phone
+masthead: from 940px only, otherwise the footer. Igor: "maybe the Coaching
+word is not necessary, or could be reworked to allow for a notes link."
+
+- **Measured first.** "Notes" needs ~66px (EN) / ~86px (RU, «Заметки») with
+  its gap and touch target; the phone rows had 20px free at 320 and 75px
+  at 375. Squeezing it in failed; the inline caption was what held the room.
+- **Two variants mocked on the real page** (drop "Coaching" / keep it as a
+  heading over the icons). Dropping it would have undone J9: the three
+  icons with no visible name, which touch readers never get from aria-label.
+  Igor chose the heading.
+- **The caption is a heading over the icons at every width.** The ≥603px
+  rules (11px heading on a hairline bracket spanning exactly the three) now
+  have no media query; the coarse-pointer tuck into the icons' 10px padding
+  is `(pointer: coarse)` at any width. The phone-only 13px inline sizing is
+  gone. Desktop and tablet are pixel-identical to main at 603, 768, 900,
+  1024 and 1280 (home, chess, notes; EN and RU).
+- **Notes closes the phone row** (`.tools__notes` shown ≤602px), 18px from
+  the icons, 81x49 on touch via the RU trick (padding 14px, margin -3px,
+  phones only so the desktop row's underline doesn't move). Its ::before
+  still reserves «Заметки», so EN and RU are the same width. On notes pages
+  it carries the existing aria-current underline.
+- **Heights.** Touch: 140px at rest, unchanged (`--head` untouched); 128px
+  scrolled, up from 120, because the scrolled row gap is 14px, not 6px: the
+  heading needs it. The heading clears the wordmark's ink by 5px at rest and
+  9px scrolled. With a mouse (a narrow desktop window) the icons carry 4px
+  padding, the heading rises 8px higher, so the rows stand 18/22px apart.
+- **Tests.** `test_phone_masthead_is_two_rows` now asserts Notes in row 2,
+  the heading over the icons and clear of the mark's ink;
+  `test_caption_is_a_heading_over_exactly_the_three_icons` runs at 320, 375
+  and 602 too, checked against the glyphs (the touch tuck sits inside the
+  icons' padding); the old "phone caption stays in the row" test became
+  three Notes tests (on screen at 320-602 with a 44px target, same width in
+  both languages, current on the notes).
+- Not done: Notes in the 603-939px row (tablets), which still has no room;
+  the footer link remains the way in there.
