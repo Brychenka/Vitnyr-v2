@@ -1026,6 +1026,14 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    and climbing pages fill the same slot with their own scene
    (.vig--chess-table, .vig--training-board), so it keeps the slot's name. */
 .vig--empty-chair { height: clamp(130px, 16vw, 200px); margin-top: clamp(28px, 4vw, 48px); }
+/* Under 900px the column is wide but 16vw pins the height at 130px, which
+   drew the scene at 260px wide, its smallest anywhere and on the screens
+   where its detail (pieces, shoes, holds) is hardest to see. Size it by the
+   column instead, up to its desktop size. */
+@media (max-width: 899px) {
+  .vig--empty-chair { height: auto; max-width: 400px; }
+  .vig--empty-chair .vig__svg { width: 100%; height: auto; }
+}
 /* The chess table's pieces. Plain ink would swap the sides in charcoal and
    give the reader black, so each side takes its fill from the theme pair:
    white is always the lighter of the two, black the darker. */

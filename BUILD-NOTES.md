@@ -7514,3 +7514,15 @@ drafted on a private page (https://claude.ai/artifact/4YEGpG6q4MdSmydRQUc5Qv);
   motion: the reveal runs and ends at `clip-path: inset(0)`, no console
   errors, no horizontal overflow; white pieces are the light fill in both
   themes.
+- **Review pass, same branch.** (1) Under 900px the slot's `16vw` height
+  pinned at its 130px floor and drew every contact scene at 260px wide in
+  a 335-691px column, smallest where the detail is hardest to see; it now
+  takes the column's width up to its desktop 400px (335px at 375, so about
+  30% larger). That applies to all four pages, English table included. (2) White had no queen;
+  a chess coach's reader shouldn't sit down a queen behind. (3) The
+  coach's arms on the mat crossed his shins; they now wrap them, hands
+  clasped. (4) The shoes, this scene's empty chair, up from 0.46 to 0.58
+  scale. (5) CLAUDE.md's four-page rule said the contact section was a
+  copy on all four pages (and that `test_seams.py` checked it; it checks
+  only masthead and footer); it now says the scenes differ on purpose.
+  `style.css` key 20261130e.

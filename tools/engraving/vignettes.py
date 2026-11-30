@@ -1,4 +1,4 @@
-"""The six small vignettes for the rest of the page — the plates' vocabulary
+"""The small vignettes for the rest of the page — the plates' vocabulary
 (ruled ground, bowed hatch strokes, one <path> per weight class, the stroke
 figure on a --bg halo) at spot size, with no labels. See .vig in style.css.
 
@@ -511,7 +511,7 @@ def chess_table():
     p.o["shadow"].append(p.hatch([(cx - 70, GY + 2), (cx + 80, GY + 2), (cx + 60, GY - 4), (cx - 80, GY - 6)], 0, 2.6))
     board(p, 292, 200, 112, 7, 18, [
         ("K", 0, 6, True), ("R", 0, 5, True), ("P", 1, 5, True), ("P", 1, 7, True), ("N", 2, 2, True),
-        ("P", 3, 4, True), ("B", 3, 1, True),
+        ("P", 3, 4, True), ("B", 3, 1, True), ("Q", 1, 3, True),
         ("P", 4, 3, False), ("N", 5, 5, False), ("Q", 5, 2, False), ("P", 6, 6, False), ("P", 6, 0, False),
         ("K", 7, 6, False), ("R", 7, 3, False)], 24)
     seat(p, 476, 534, 532, 4)
@@ -586,13 +586,13 @@ def training_board():
                 else: run.append((x, y))
             if len(run) > 1: runs.append(run)
             p.o["line"].append("".join("M" + "L".join(f"{f(x)} {f(y)}" for x, y in r) for r in runs))
-    s = .46
-    near = shoe_outline(300, MT + 4, s)
-    draw(shoe_outline(300 - 10 * s, MT + 4, s * .95, 10 * s), near["body"])
+    s = .58
+    near = shoe_outline(292, MT + 4, s)
+    draw(shoe_outline(292 - 10 * s, MT + 4, s * .95, 10 * s), near["body"])
     draw(near)
     hip = (500, MT)
     p.person((486, 194), [hip, (498, 246), (494, 220), (489, 204)],
-             [((492, 212), (470, 236), (458, 226)), ((496, 214), (478, 242), (464, 238))],
+             [((492, 212), (476, 238), (456, 250)), ((495, 214), (480, 241), (459, 252))],
              [(hip, (462, 238), (448, MT + 2)), (hip, (472, 242), (462, MT + 4))], r=8.5)
     return p.svg()
 

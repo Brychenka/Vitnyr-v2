@@ -88,8 +88,12 @@ Shared files, each with one job, plus one HTML file per page:
   shared files by absolute path, with a `?v=` cache key per file (bump it
   on every change; `/assets/*` is cached for a year, so vendor and font
   files carry their version in the name). **The four-page rule:** the
-  masthead, footer and contact section are copies, so a change to one goes
-  to all four; `tests/test_seams.py` fails if they drift. `main.js`'s
+  masthead and footer are copies, so a change to one goes to all four;
+  `tests/test_seams.py` fails if they drift. The contact section shares its
+  structure but not its words or its engraving: home and English show the
+  English table (`empty-chair`), chess and climbing their own
+  (`chess-table`, `training-board`), all in the `.vig--empty-chair` slot.
+  That difference is deliberate; don't copy one page's scene to another. `main.js`'s
   initialisers return early when their section is missing, which is how one
   script serves every page. `<!-- SWAPPABLE BLOCK -->` marks where a
   positioning change (Framing A vs. the current Framing B) would be a copy
