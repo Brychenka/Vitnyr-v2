@@ -1988,6 +1988,47 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   }
 }
 
+/* English, chess, climbing: the scene (.vig--empty-chair) is the head's third
+   child, after the text and the portrait, and moves with the width.
+   - Under 900px the portrait comes up beside the CTA (the notes' ending does
+     the same) and the scene closes the section on its own; before, the two
+     pictures stacked at the end.
+   - 900-1279px: the scene under the text, as it always was. The right
+     column is too narrow to hold it at a readable size.
+   - From 1280px: in the portrait's column, under the photo, right-aligned
+     and wider than the column (justify-self: end lets it reach left into the
+     gap, which the text never does: the lede stops at --measure, measured
+     at least 399px clear in both languages up to 1680). Before, the right
+     column ended ~380px above the text and the scene sat alone at bottom
+     left.
+   Placement is grid only: the scene is a .reveal. The notes build strips the
+   modifier with the scene. */
+@media (max-width: 899.98px) {
+  .contact__head--scene {
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 27vw, 140px);
+    column-gap: 20px; align-items: start;
+  }
+  .contact__head--scene .contact__text { display: contents; }
+  .contact__head--scene .contact__big { grid-column: 1; grid-row: 1; }
+  .contact__head--scene .contact__via { grid-column: 1; grid-row: 2; }
+  .contact__head--scene .contact__portrait { grid-column: 2; grid-row: 1 / span 2; margin: .3em 0 0; width: auto; }
+  .contact__head--scene .contact__draft,
+  .contact__head--scene .sec__lede,
+  .contact__head--scene .vig--empty-chair { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .contact__head--scene { row-gap: clamp(28px, 4vw, 48px); }
+  .contact__head--scene .contact__text { grid-column: 1; grid-row: 1; }
+  .contact__head--scene .contact__portrait { grid-column: 2; grid-row: 1 / span 2; }
+  .contact__head--scene .vig--empty-chair { grid-column: 1; grid-row: 2; margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  .contact__head--scene { grid-template-rows: auto 1fr; }
+  .contact__head--scene .contact__text { grid-row: 1 / span 2; }
+  .contact__head--scene .contact__portrait { grid-row: 1; }
+  .contact__head--scene .vig--empty-chair { grid-column: 2; grid-row: 2; justify-self: end; width: 400px; height: 200px; }
+}
+
 /* Home: the portrait is in the hero, so the empty chair takes this column,
    wider because the engraving is 2:1. */
 @media (min-width: 900px) {
