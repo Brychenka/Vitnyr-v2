@@ -1022,8 +1022,21 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .vig--chain { height: clamp(96px, 15vw, 186px); max-width: 980px; margin: 0 auto clamp(24px, 4vw, 48px); }
 .vig--chain .vig__svg { width: 100%; }
 
-/* §05: under the lede, in the text column beside the portrait */
+/* §05: under the lede, in the text column beside the portrait. The chess
+   and climbing pages fill the same slot with their own scene
+   (.vig--chess-table, .vig--training-board), so it keeps the slot's name. */
 .vig--empty-chair { height: clamp(130px, 16vw, 200px); margin-top: clamp(28px, 4vw, 48px); }
+/* The chess table's pieces. Plain ink would swap the sides in charcoal and
+   give the reader black, so each side takes its fill from the theme pair:
+   white is always the lighter of the two, black the darker. */
+.vig .piece__body { stroke: none; }
+.vig .piece--w .piece__body { fill: var(--bg); }
+.vig .piece--b .piece__body { fill: var(--fg); fill-opacity: .9; }
+.vig .piece__shade { fill: none; stroke: currentColor; stroke-width: .9; stroke-opacity: .72; stroke-linecap: round; }
+.vig .piece__line { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linejoin: round; }
+:root[data-theme="dark"] .vig .piece--w .piece__body { fill: var(--fg); fill-opacity: .92; }
+:root[data-theme="dark"] .vig .piece--w .piece__shade { stroke: var(--bg); stroke-opacity: .5; }
+:root[data-theme="dark"] .vig .piece--b .piece__body { fill: var(--bg); fill-opacity: 1; }
 /* footer: at the right end of .foot__end, standing on the colophon's rule.
    Not a .reveal: the curtain is what uncovers it. */
 .vig--chess-clock { height: clamp(72px, 20vw, 96px); align-self: flex-end; }

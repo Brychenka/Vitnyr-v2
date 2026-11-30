@@ -7472,3 +7472,45 @@ shows what is inside.
   failed on four notes pages because the lockup still carried `is-drawing`
   when read; it passed on the rerun (a timing flake, like
   `test_collage_view_switcher`).
+
+## The chess and climbing tables (2026-11-30, `feature/discipline-scenes`)
+
+The contact section's engraving (§05 on home and English, §04 on the
+discipline pages) was the English table on all four pages, coffee cups
+included, so the chess and climbing pages showed an English lesson. Igor
+asked for a version per discipline in the same style. Three ideas each were
+drafted on a private page (https://claude.ai/artifact/4YEGpG6q4MdSmydRQUc5Qv);
+**Igor picked chess B and climbing B.**
+
+- **Chess (`chess-table`).** A café table on one pedestal, a game a few
+  moves in, the coach leaning over it with his chin on his fist; the chair
+  opposite, on the white side, is the reader's. A full starting position was
+  tried and dropped: side-on, eight files deep, it blurs into two clumps at
+  spot size.
+- **Climbing (`training-board`).** A training board side-on, like the
+  tables: kicker, the face leaning out forty degrees, holds standing off its
+  underside, the two start holds ringed in `--ink-target`. It runs out of
+  the top of the picture: a first draft hung it from a post and beam, which
+  read as a gallows. The coach sits on the mat looking up at it; beside him
+  a second pair of shoes (the still life's, half size, strap in plain ink
+  rather than amber) is set out for the reader. Kept at floor level because
+  the page's §02 plate is already a climber on a wall.
+- **Generator.** Both in `tools/engraving/vignettes.py`, same 640x320 frame
+  as `empty-chair`. New there: a `mid` layer on `Plate` (each piece is its
+  own paper + ink group, drawn back to front, because the shared layers
+  can't occlude one object with another); `piece()`/`board()`; `hold()`;
+  the shoe outline hoisted to `shoe_outline()` for reuse. The six existing
+  vignettes regenerate byte-identical.
+- **Piece colours.** Plain ink would swap the sides in charcoal and give the
+  reader black. `.piece--w` / `.piece--b` take their fill from the theme
+  pair instead, so white is always the lighter, black the darker; no new
+  colour.
+- **Markup.** The figures keep the slot's class, `vig--empty-chair` (it sizes
+  the slot and the notes' build cuts it by that name on the English page),
+  plus `vig--chess-table` / `vig--training-board`. The contact section is
+  not under `test_seams.py`, so nothing else had to change. `style.css` key
+  20261130d on all four pages; notes regenerated for the key.
+- Verified at 1280 and 375 (touch), cream and charcoal, EN and RU, reduced
+  motion: the reveal runs and ends at `clip-path: inset(0)`, no console
+  errors, no horizontal overflow; white pieces are the light fill in both
+  themes.
