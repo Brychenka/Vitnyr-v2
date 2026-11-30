@@ -297,8 +297,9 @@ def test_message_me_closes_the_row_on_the_margin(open_site, lang):
 @pytest.mark.parametrize("scrolled", [False, True])
 def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     """C5: row 1 is the mark with theme + language beside it, row 2 the
-    caption and the three icons, right-aligned. Same layout before and
-    after scrolling; the caption never steps aside."""
+    three icons and Notes, right-aligned. Since 2026-11-30 the caption is a
+    heading over the icons (as from 603px), which made room for Notes; it
+    clears the wordmark's ink. Same layout before and after scrolling."""
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
     if scrolled:
         page.evaluate("window.scrollTo(0, 50)")
@@ -309,6 +310,7 @@ def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     theme = page.locator(".masthead .themeswitch").bounding_box()
     lang_btn = page.locator(".masthead .langswitch").bounding_box()
     label = page.locator(".tools__label").bounding_box()
+    notes = page.locator(".masthead .tools__notes").bounding_box()
     icons = [_icons(page).nth(i).bounding_box() for i in range(3)]
 
     lock_mid = lockup["y"] + lockup["height"] / 2
@@ -317,8 +319,15 @@ def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
         assert box["x"] >= lockup["x"] + lockup["width"]
     row2 = icons[0]["y"]
     assert row2 > lockup["y"] + lockup["height"] - 1   # row 2, under it
-    for box in icons + [label]:
+    for box in icons + [notes]:
         assert abs(box["y"] + box["height"] / 2 - (row2 + icons[0]["height"] / 2)) < 6
+    assert notes["x"] > icons[2]["x"] + icons[2]["width"], "Notes closes the row"
+    # the caption: over the icons, under the mark's ink
+    assert label["y"] + label["height"] <= row2 + 8
+    ink = page.evaluate("""() => Math.max(...[...document.querySelectorAll(
+        '.masthead .lockup .wm text, .masthead .lockup .lockmark__part')]
+        .map(e => e.getBoundingClientRect().bottom))""")
+    assert label["y"] >= ink + 2, f"{width}/{lang}: the heading touches the wordmark"
     assert page.locator(".tools__label").evaluate("el => getComputedStyle(el).display") != "none"
     height = page.locator(".masthead").bounding_box()["height"]
     assert height <= 150, f"{width}/{lang}: masthead {height}px tall"
@@ -436,18 +445,22 @@ def _heading(page):
             .filter(n => getComputedStyle(n).opacity === '1').map(n => n.textContent.trim());
         return {top: r.top, bottom: r.bottom, left: r.left, right: r.right,
                 iconsTop: Math.min(...icons.map(i => i.top)),
+                glyphTop: Math.min(...[...document.querySelectorAll('.masthead .tools__group--nav .tool--icon svg')]
+                    .map(g => g.getBoundingClientRect().top)),
                 iconsLeft: icons[0].left, iconsRight: icons[2].right,
                 ml: parseFloat(after.marginLeft), mr: parseFloat(after.marginRight),
                 shown, width: r.width};
     }""")
 
 
-@pytest.mark.parametrize("width", [603, 900, 1280])
+@pytest.mark.parametrize("width", [320, 375, 602, 603, 900, 1280])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_caption_is_a_heading_over_exactly_the_three_icons(open_site, width, lang):
-    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang)
+    """At every width since 2026-11-30 (phones used to carry it inline)."""
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, has_touch=width <= 602)
     h = _heading(page)
-    assert h["bottom"] <= h["iconsTop"] + 1, "the heading sits above the icons"
+    # on touch it tucks into the icons' 10px padding, still above the glyphs
+    assert h["bottom"] <= h["glyphTop"] + 1, "the heading sits above the icons"
     assert h["top"] >= 0, "the heading stays inside the masthead"
     assert h["left"] == pytest.approx(h["iconsLeft"], abs=1)
     assert h["right"] == pytest.approx(h["iconsRight"], abs=1)
@@ -490,7 +503,34 @@ def test_icon_names_in_the_heading_are_hidden_from_screen_readers(open_site):
     assert all(names.nth(i).get_attribute("aria-hidden") == "true" for i in range(3))
 
 
-def test_phone_caption_stays_in_the_row_and_does_not_swap(open_site):
-    page, _ = open_site(viewport={"width": 375, "height": 780}, has_touch=True)
-    names = page.locator(".masthead .tools__name:not(.is-rest)")
-    assert all(names.nth(i).evaluate("el => getComputedStyle(el).display") == "none" for i in range(3))
+@pytest.mark.parametrize("width", [320, 375, 393, 430, 602])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_notes_is_in_the_phone_row(open_site, width, lang):
+    """2026-11-30: Notes, from 940px in the desktop row, is on phones too,
+    closing row 2: on screen, a 44px target on touch, and the same width in
+    both languages so the row doesn't move on a switch."""
+    page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
+    page.wait_for_timeout(200)
+    notes = page.locator(".masthead .tools__notes")
+    assert notes.is_visible()
+    box = notes.bounding_box()
+    vw = page.evaluate("innerWidth")
+    assert box["x"] >= 0 and box["x"] + box["width"] <= vw + 0.5
+    assert box["height"] >= 44 and box["width"] >= 44
+    assert notes.get_attribute("href") == "/notes/"
+
+
+def test_notes_link_keeps_its_width_across_languages(open_site):
+    widths = []
+    for lang in ("en", "ru"):
+        page, _ = open_site(viewport={"width": 375, "height": 780}, has_touch=True, lang=lang)
+        widths.append(page.locator(".masthead .tools__notes").bounding_box()["width"])
+    assert widths[0] == pytest.approx(widths[1], abs=0.5)
+
+
+@pytest.mark.parametrize("path", ["notes/", "notes/upper-higher/"])
+def test_phone_notes_link_is_current_on_the_notes(open_site, path):
+    page, _ = open_site(viewport={"width": 375, "height": 780}, has_touch=True, path=path)
+    notes = page.locator(".masthead .tools__notes")
+    assert notes.get_attribute("aria-current") == "page"
+    assert notes.evaluate("el => getComputedStyle(el, '::after').transform") == "matrix(1, 0, 0, 1, 0, 0)"
