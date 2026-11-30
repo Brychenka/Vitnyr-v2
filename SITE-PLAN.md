@@ -257,7 +257,10 @@ The notes are generated; never edit `notes/**/index.html` by hand.
    its `NOTE` (both languages) and `body()`.
 2. Add `<name>` at the front of `ORDER` in `tools/notes/build.py`.
 3. `python3 tools/notes/build.py`. This writes the page, the ledger row and
-   JSON-LD, every pager, the sitemap entries and the share card's text.
+   JSON-LD, every pager, the sitemap entries, the share card's text, and
+   the notes strip on the home and English pages (the three newest as
+   cards, and the count), so a new note is a visible change to those two
+   pages: republish the artifact.
 4. `tests/.venv/bin/python tools/notes/export_cards.py` writes the two
    share-card PNGs.
 5. Run `tests/test_notes.py`, then the full suite.

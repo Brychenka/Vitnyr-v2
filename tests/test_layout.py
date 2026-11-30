@@ -290,7 +290,8 @@ def test_channels_no_longer_carry_the_cta_style_arrow(open_site):
     # the collage entry link keeps its arrow — the channels list lost the
     # shared device (J3), and the CTA's own arrow was removed 2026-09-24
     assert page.locator(".contact__cta-arrow").count() == 0
-    assert page.locator(".proof__arrow").count() == 1
+    # (scoped to the photo band: the notes strip reuses the same link style)
+    assert page.locator(".proof .proof__arrow").count() == 1
 
 
 def test_channels_read_quieter_than_the_cta(open_site):
@@ -351,7 +352,7 @@ def test_contact_cta_prefill_text_is_localized(open_site):
 
 def test_see_the_work_reads_at_full_foreground_and_underlined_at_rest(open_site):
     page, _ = open_site(theme="dark", viewport=WIDE)
-    link = page.locator(".proof__link")
+    link = page.locator(".proof .proof__link")
     text_color = link.locator(".proof__text").evaluate("el => getComputedStyle(el).color")
     body_fg = page.evaluate("getComputedStyle(document.body).color")
     assert text_color == body_fg == "rgb(242, 239, 232)"  # --fg on charcoal, not --fg2
@@ -490,7 +491,7 @@ def test_who_section_lede_says_who_it_is_for_in_plain_weight(open_site):
 def test_proof_band_shows_photos_inside_its_one_link(open_site):
     for viewport, shown in ((WIDE, 5), (NARROW, 3)):
         page, _ = open_site(viewport=viewport, has_touch=viewport is NARROW)
-        strip = page.locator(".proof__link .proof__strip")
+        strip = page.locator(".proof .proof__link .proof__strip")
         assert strip.count() == 1
         imgs = strip.locator("img")
         assert imgs.count() == 5
@@ -506,5 +507,5 @@ def test_proof_band_shows_photos_inside_its_one_link(open_site):
             assert abs(ratio - 0.8) < 0.02
         # decoration inside a named link: the link's name is still the words
         assert strip.get_attribute("aria-hidden") == "true"
-        assert page.locator(".proof__link").get_attribute("href") == "#collage"
+        assert page.locator(".proof .proof__link").get_attribute("href") == "#collage"
         assert page.evaluate("document.documentElement.scrollWidth") <= viewport["width"]

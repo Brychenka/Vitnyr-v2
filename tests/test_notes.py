@@ -206,7 +206,7 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     import shutil
     import subprocess
     import sys
-    for rel in ("english/index.html", "sitemap.xml", "assets/share/share-card.html"):
+    for rel in ("index.html", "english/index.html", "sitemap.xml", "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
     shutil.copytree(REPO_ROOT / "tools" / "notes", tmp_path / "tools" / "notes",
@@ -216,7 +216,8 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     built = sorted(p.relative_to(tmp_path) for p in (tmp_path / "notes").rglob("index.html"))
     committed = sorted(p.relative_to(REPO_ROOT) for p in (REPO_ROOT / "notes").rglob("index.html"))
     assert built == committed, "a note page exists without its module, or the other way round"
-    for rel in built + [Path("sitemap.xml"), Path("assets/share/share-card.html")]:
+    for rel in built + [Path("sitemap.xml"), Path("assets/share/share-card.html"),
+                        Path("index.html"), Path("english/index.html")]:
         assert (tmp_path / rel).read_text() == (REPO_ROOT / rel).read_text(), \
             f"{rel} is stale: run python3 tools/notes/build.py"
 
@@ -451,3 +452,79 @@ def test_a_notes_test_scores_and_names_its_note_in_the_message(open_site):
     assert page.locator("#practice .ear__score").inner_text().startswith("You judged 8 of 8")
     msg = unquote(page.locator("#practice .ear__send").get_attribute("href"))
     assert "“actual”" in msg and "8/8" in msg
+
+
+# ---------------------------------------------------------------------------
+# The notes strip (2026-11-30, feature/notes-strip): the newest notes as cards
+# on the home and English pages, written by tools/notes/build.py.
+
+def _order():
+    import re
+    src = (REPO_ROOT / "tools" / "notes" / "build.py").read_text()
+    names = re.search(r"ORDER = \[(.*?)\]", src).group(1)
+    return [n.strip().strip('"').replace("_", "-") for n in names.split(",")]
+
+
+@pytest.mark.parametrize("path", ["index.html", "english/"])
+def test_the_strip_shows_the_three_newest_notes(open_site, path):
+    page, _ = open_site(path=path, reduced_motion=True)
+    hrefs = page.locator(".nstrip__card").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    assert hrefs == [f"/notes/{slug}/" for slug in _order()[:3]]
+    assert page.locator(".nstrip__head").get_attribute("href") == "/notes/"
+    count = len(_order())
+    assert page.locator(".nstrip__count").inner_text().strip() == f"{count} notes"
+
+
+def test_the_strip_count_is_good_russian(open_site):
+    page, _ = open_site(lang="ru", reduced_motion=True)
+    text = page.locator(".nstrip__count").inner_text().strip()
+    n = len(_order())
+    word = ("заметка" if n % 10 == 1 and n % 100 != 11 else
+            "заметки" if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else "заметок")
+    assert text == f"{n} {word}"
+
+
+def test_ru_count_plurals():
+    import sys
+    sys.path.insert(0, str(REPO_ROOT / "tools" / "notes"))
+    from build import ru_count
+    forms = ("заметка", "заметки", "заметок")
+    for n, word in [(1, "заметка"), (2, "заметки"), (5, "заметок"), (11, "заметок"), (12, "заметок"),
+                    (14, "заметок"), (20, "заметок"), (21, "заметка"), (22, "заметки"), (25, "заметок"),
+                    (101, "заметка"), (111, "заметок")]:
+        assert ru_count(n, *forms) == f"{n} {word}"
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 393])
+def test_the_strip_scrolls_sideways_on_a_phone(open_site, lang, width):
+    page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang,
+                        reduced_motion=True)
+    row = page.locator(".nstrip__row")
+    assert row.evaluate("r => r.scrollWidth > r.clientWidth"), "the row scrolls sideways"
+    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), "the page doesn't"
+    first = page.locator(".nstrip__card").first.bounding_box()
+    second = page.locator(".nstrip__card").nth(1).bounding_box()
+    assert second["x"] < width, "the next card peeks in"
+    # the heading's arrow stays on the heading's row, not a line of its own
+    text = page.locator(".nstrip__text").bounding_box()
+    arrow = page.locator(".nstrip__head .proof__arrow").bounding_box()
+    assert arrow["x"] >= text["x"] + text["width"] - 0.5
+    assert text["y"] <= arrow["y"] <= text["y"] + text["height"]
+    assert first["x"] >= 0
+
+
+def test_the_strip_is_three_across_on_desktop(open_site):
+    page, _ = open_site(path="english/", reduced_motion=True)
+    row = page.locator(".nstrip__row")
+    assert not row.evaluate("r => r.scrollWidth > r.clientWidth + 1")
+    tops = page.locator(".nstrip__card").evaluate_all("els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+    assert len(set(tops)) == 1
+
+
+def test_the_strip_marks_wrong_and_right_for_screen_readers(open_site):
+    page, _ = open_site(reduced_motion=True)
+    card = page.locator(".nstrip__card").first
+    assert card.locator(".vh").first.inner_text().strip().startswith("Incorrect")
+    assert card.locator("del.mark--specimen").count() == 1
+    assert card.locator("ins.mark--target").count() == 1

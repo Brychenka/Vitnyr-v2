@@ -86,7 +86,7 @@
 <link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="/style.css?v=20261130b">
+<link rel="stylesheet" href="/style.css?v=20261130c">
 <script src="/theme.js?v=20261121b"></script>
 </head>
 <body>
@@ -319,10 +319,42 @@
       <p class="spec__more"><a class="more-link" href="/notes/could-you/" data-magnetic><span data-en="The full note" data-ru="Полная заметка">The full note</span><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></p>
     </article>
   </div>
-  <!-- the way into /notes/, the library of mistakes -->
-  <p class="more-links reveal">
-    <a class="more-link" href="/notes/" data-magnetic><span data-en="More mistakes: notes from the lessons" data-ru="Ещё ошибки: заметки с занятий">More mistakes: notes from the lessons</span><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-  </p>
+  <!-- The way into /notes/: the newest notes as cards, more of the same
+       mistakes. Written by tools/notes/build.py between the markers. -->
+  <!-- notes:strip (tools/notes/build.py) -->
+  <div class="nstrip reveal">
+    <a class="proof__link nstrip__head" href="/notes/">
+      <span class="nstrip__text">
+        <span class="proof__text" data-en="More mistakes: notes from the lessons" data-ru="Ещё ошибки: заметки с занятий">More mistakes: notes from the lessons</span>
+        <span class="nstrip__count" data-en="20 notes" data-ru="20 заметок">20 notes</span>
+      </span>
+      <span class="proof__arrow" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="proof__arrow--echo" aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <ol class="nstrip__row">
+      <li>
+        <a class="nstrip__card" href="/notes/upper-higher/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">an <del class="mark--specimen">upper</del> salary</span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a <ins class="mark--target">higher</ins> salary</span></span>
+          <span class="ledger__title" data-en="Every upper has a lower." data-ru="У каждого upper есть lower.">Every upper has a lower.</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card" href="/notes/percent/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">a high <del class="mark--specimen">percent</del></span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a high <ins class="mark--target">percentage</ins></span></span>
+          <span class="ledger__title" data-en="Percent always takes a number." data-ru="Percent — всегда с числом.">Percent always takes a number.</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card" href="/notes/fun-funny/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">my vacation was <del class="mark--specimen">funny</del></span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">was <ins class="mark--target">fun</ins></span></span>
+          <span class="ledger__title" data-en="Train the pair, not the correction." data-ru="Тренируйте пару, а не поправку.">Train the pair, not the correction.</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <!-- /notes:strip -->
 
   <!-- Who it is for and the session format, as chess and climbing carry below
        their specimens. English has no numeric bar (chess has a rating, climbing
