@@ -1,11 +1,13 @@
-"""The six small vignettes for the rest of the page — the plates' vocabulary
+"""The small vignettes for the rest of the page — the plates' vocabulary
 (ruled ground, bowed hatch strokes, one <path> per weight class, the stroke
 figure on a --bg halo) at spot size, with no labels. See .vig in style.css.
 
     python3 vignettes.py still-life > still-life.svg
 
 still-life (hero), runestone (§01), chain (§02), mirror (§04),
-empty-chair (§05), chess-clock (footer; its hands are turned by main.js)."""
+empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
+chess-table and training-board (the chess and climbing pages' §04, in the
+empty chair's place)."""
 import math, random, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -31,7 +33,7 @@ class Plate:
         self.W, self.H = W, H
         self.rng = random.Random(seed)
         self.o = {k: [] for k in self.KEYS}
-        self.heads, self.extra = [], []
+        self.heads, self.extra, self.mid = [], [], []
         self.par = "xMidYMid meet"
 
     def ink(self, pts, amp=.4, step=8, scale=30):
@@ -120,7 +122,7 @@ class Plate:
 {G("eng eng--3", "line")}
 {G("vig__weak", "weak")}
 {G("vig__weakline", "weakline")}
-<path class="plate__dot" stroke="none" d="{"".join(o["dot"])}"/>
+<path class="plate__dot" stroke="none" d="{"".join(o["dot"])}"/>{"".join(self.mid)}
 </g>
 <g class="plate__figure">
 {G("plate__halo", "halo")}{heads}
@@ -130,6 +132,21 @@ class Plate:
 {"".join(self.extra)}
 </g>
 </svg>'''
+
+
+def shoe_outline(tx, gy, s, dy=0):
+    """A downturned climbing shoe, toe left, standing on gy."""
+    S = lambda pts: [(tx + u*s, gy - dy - v*s) for u, v in pts]
+    sole = [(103, 22), (101, 12), (97, 5), (90, 1), (82, 0), (70, 3), (58, 6), (46, 7), (34, 5), (22, 2), (12, 0),
+            (5, 1), (1, 4), (0, 8), (1, 14)]
+    upper = [(4, 19), (9, 23), (16, 26), (26, 29), (38, 34), (48, 40), (56, 46), (60, 49), (64, 47), (74, 44),
+             (84, 45), (90, 48), (96, 50), (100, 44), (103, 34)]
+    rand_top = [(2, 12), (10, 10), (22, 9), (34, 11), (46, 13), (58, 12), (70, 9), (82, 7), (92, 9), (99, 14), (103, 22)]
+    return dict(body=S(sole + upper), rand=S(rand_top + sole[1:-1]),
+                toe=S([(1, 14), (4, 19), (9, 23), (16, 26), (24, 28), (27, 19), (22, 9), (10, 10), (2, 12)]),
+                heel=S([(84, 7), (92, 9), (99, 14), (103, 22), (103, 34), (100, 44), (95, 41), (93, 28), (89, 15)]),
+                strap=S([(34, 32), (46, 39), (59, 15), (47, 11)]),
+                lip=S([(61, 46), (72, 42), (86, 43)]), tab=S([(91, 48), (94, 56), (99, 50)]))
 
 
 # ---------------------------------------------------------------- 1. hero still life
@@ -182,18 +199,7 @@ def still_life():
     p.o["coil"].append("".join(coil))
     # a pair of climbing shoes beside the coil: downturned, toe to the rope,
     # the straps in the specimen ink, the one bit of amber in the hero
-    def shoe(tx, s, dy=0):
-        S = lambda pts: [(tx + u*s, GY - dy - v*s) for u, v in pts]
-        sole = [(103, 22), (101, 12), (97, 5), (90, 1), (82, 0), (70, 3), (58, 6), (46, 7), (34, 5), (22, 2), (12, 0),
-                (5, 1), (1, 4), (0, 8), (1, 14)]
-        upper = [(4, 19), (9, 23), (16, 26), (26, 29), (38, 34), (48, 40), (56, 46), (60, 49), (64, 47), (74, 44),
-                 (84, 45), (90, 48), (96, 50), (100, 44), (103, 34)]
-        rand_top = [(2, 12), (10, 10), (22, 9), (34, 11), (46, 13), (58, 12), (70, 9), (82, 7), (92, 9), (99, 14), (103, 22)]
-        return dict(body=S(sole + upper), rand=S(rand_top + sole[1:-1]),
-                    toe=S([(1, 14), (4, 19), (9, 23), (16, 26), (24, 28), (27, 19), (22, 9), (10, 10), (2, 12)]),
-                    heel=S([(84, 7), (92, 9), (99, 14), (103, 22), (103, 34), (100, 44), (95, 41), (93, 28), (89, 15)]),
-                    strap=S([(34, 32), (46, 39), (59, 15), (47, 11)]),
-                    lip=S([(61, 46), (72, 42), (86, 43)]), tab=S([(91, 48), (94, 56), (99, 50)]))
+    def shoe(tx, s, dy=0): return shoe_outline(tx, GY, s, dy)
     def outside_runs(pts, poly):
         runs, run = [], []
         for x, y in densify(pts, 2):
@@ -423,8 +429,177 @@ def chess_clock():
     return p.svg()
 
 
+# ------------------------------------------- 7-8. the discipline pages' tables
+# The chess and climbing pages' contact sections carry their own version of
+# the empty chair, in the same 640x320 frame and the same idea: the coach is
+# already there, and the empty place is the reader's.
+
+def seat(p, x0, x1, back_x, lean, sy=232, gy=300, back_h=96):
+    """empty_chair()'s chair, with its cast shadow."""
+    p.solid(rect(x0, sy - 5, x1, sy + 2), 0, 2.2)
+    p.solid([(back_x - 4, sy), (back_x - 4 + lean, sy - back_h), (back_x + 3 + lean, sy - back_h), (back_x + 3, sy)], 92, 2.2)
+    p.o["line"].append(line_d((x0 + 3, sy + 2), (x0 + 1, gy)) + line_d((x1 - 3, sy + 2), (x1 - 1, gy)))
+    p.o["shadow"].append(p.hatch([(x0 - 8, gy), (x1 + 10, gy), (x1, gy - 6), (x0 - 18, gy - 8)], 0, 2.4))
+
+
+# Staunton profiles as right halves, unit height, base at 0 (the knight is
+# whole: it is not symmetric). Mirrored and scaled by piece().
+PIECE_HALF = {
+    "P": (.58, [(.36, 0), (.34, -.09), (.2, -.14), (.13, -.5), (.25, -.56), (.12, -.61), (.19, -.68), (.2, -.8), (.13, -.92), (0, -.97)]),
+    "R": (.7, [(.36, 0), (.34, -.1), (.22, -.15), (.19, -.7), (.3, -.74), (.3, -1), (.18, -1), (.18, -.9), (.06, -.9), (.06, -1), (0, -1)]),
+    "B": (.82, [(.36, 0), (.34, -.08), (.2, -.13), (.12, -.52), (.24, -.57), (.12, -.61), (.18, -.7), (.18, -.8), (.1, -.9), (.05, -.92), (.07, -.97), (0, -1)]),
+    "Q": (.92, [(.38, 0), (.36, -.08), (.22, -.13), (.13, -.55), (.26, -.6), (.14, -.64), (.27, -.88), (.17, -.82), (.12, -.92), (.06, -.84), (0, -.95)]),
+    "K": (1.0, [(.38, 0), (.36, -.08), (.22, -.13), (.13, -.58), (.26, -.63), (.14, -.67), (.21, -.8), (.05, -.82), (.05, -.87), (.11, -.87), (.11, -.92), (.05, -.92), (.05, -1), (0, -1)]),
+}
+KNIGHT = [(.36, 0), (.34, -.09), (.2, -.14), (.24, -.45), (.28, -.68), (.22, -.86), (.08, -.96), (-.04, -.98), (-.1, -.9),
+          (-.3, -.74), (-.37, -.63), (-.3, -.56), (-.13, -.6), (-.19, -.4), (-.2, -.14), (-.34, -.09), (-.36, 0)]
+
+
+def piece(p, kind, x, y, H, white):
+    """One piece into the mid layer, so nearer pieces cover farther ones.
+    Its colours come from .piece--w / .piece--b in style.css, which keep the
+    reader's side white in both themes (plain ink would swap them)."""
+    if kind == "N":
+        h = .8 * H
+        face = 1 if white else -1                      # each side's knights look at the other
+        pts = [(x + u * h * face, y + v * h) for u, v in KNIGHT]
+    else:
+        k, half = PIECE_HALF[kind]
+        h = k * H
+        right = [(x + u * h, y + v * h) for u, v in half]
+        pts = right + [(2 * x - a, b) for a, b in right[::-1][1:-1]]
+    d = poly_d(pts)
+    shade = p.hatch(pts, 90, 1.9, minlen=2, keep=lambda a, b: a > x + .06 * h) if white else ""
+    p.mid.append(f'<g class="piece piece--{"w" if white else "b"}"><path class="piece__body" d="{d}"/>'
+                 + (f'<path class="piece__shade" d="{shade}"/>' if shade else "")
+                 + f'<path class="piece__line" d="{d}"/></g>')
+
+
+def board(p, x0, y0, W, DX, DY, pieces, H):
+    """A board lying on a table, seen from the side and a little above:
+    u runs between the players (0 = the reader's side), v into the picture.
+    pieces: (kind, rank 0-7 from the reader, file 0-7 from the front, white)."""
+    P = lambda u, v: (x0 + u * W + v * DX, y0 - v * DY)
+    top = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]
+    p.o["paper"].append(poly_d(top))
+    p.o["hatch"].append("".join(
+        p.hatch([P(i / 8, j / 8), P((i + 1) / 8, j / 8), P((i + 1) / 8, (j + 1) / 8), P(i / 8, (j + 1) / 8)], 0, 1.15, minlen=1)
+        for i in range(8) for j in range(8) if (i + j) % 2))
+    p.o["line"].append(poly_d(top))
+    (fx0, fy0), (fx1, fy1), (bx1, by1) = P(0, 0), P(1, 0), P(1, 1)
+    p.solid([(fx0, fy0), (fx1, fy1), (fx1, fy1 + 4), (fx0, fy0 + 4)], 0, 1.4)
+    p.solid([(fx1, fy1), (bx1, by1), (bx1, by1 + 4), (fx1, fy1 + 4)], 90, 1.6)
+    for kind, rank, fl, white in sorted(pieces, key=lambda t: -t[2]):
+        x, y = P((rank + .5) / 8, (fl + .5) / 8)
+        piece(p, kind, x, y + 1, H, white)
+
+
+def chess_table():
+    """Chess: a café table and a game a few moves in. The coach leans over it,
+    chin on his fist; the chair opposite, on the white side, is the reader's."""
+    p = Plate(640, 320, 57)
+    GY = 300
+    p.ruled(8, GY - 6, p.vignette(320, 170, 360, 200, .75))
+    p.ground(GY, 20, 620)
+    seat(p, 150, 212, 152, -10)
+    fy, depth, skew, x0, x1 = 204, 26, 10, 262, 440
+    p.solid([(x0, fy), (x1, fy), (x1 + skew, fy - depth), (x0 + skew, fy - depth)], 0, 3.0, minlen=4, keep=lambda x, y: p.rng.random() < .45)
+    p.solid(rect(x0, fy, x1, fy + 6), 0, 2.0)
+    cx = (x0 + x1) / 2
+    p.solid(rect(cx - 5, fy + 6, cx + 5, GY - 6), 90, 2.2, keep=lambda x, y: x > cx)
+    p.solid([(cx - 46, GY), (cx + 46, GY), (cx + 34, GY - 7), (cx - 34, GY - 7)], 0, 2.0)
+    p.o["shadow"].append(p.hatch([(cx - 70, GY + 2), (cx + 80, GY + 2), (cx + 60, GY - 4), (cx - 80, GY - 6)], 0, 2.6))
+    board(p, 292, 200, 112, 7, 18, [
+        ("K", 0, 6, True), ("R", 0, 5, True), ("P", 1, 5, True), ("P", 1, 7, True), ("N", 2, 2, True),
+        ("P", 3, 4, True), ("B", 3, 1, True), ("Q", 1, 3, True),
+        ("P", 4, 3, False), ("N", 5, 5, False), ("Q", 5, 2, False), ("P", 6, 6, False), ("P", 6, 0, False),
+        ("K", 7, 6, False), ("R", 7, 3, False)], 24)
+    seat(p, 476, 534, 532, 4)
+    p.person((452, 142), [(494, 228), (488, 200), (474, 172), (461, 155)],
+             [((464, 164), (432, 192), (446, 152)), ((468, 166), (442, 194), (410, 196))],
+             [((494, 228), (450, 234), (454, 296))], r=8.5)
+    p.o["thin"].append(line_d((454, 296), (440, 298)))
+    p.o["halo"].append(line_d((454, 296), (440, 298)))
+    return p.svg()
+
+
+def hold(p, cx, cy, r, ang):
+    """A climbing hold: a lumpy oval, one end fuller, densely hatched."""
+    rng = p.rng
+    pts = []
+    for k in range(9):
+        t = math.radians(ang + k * 40)
+        rr = r * rng.uniform(.7, 1.15) * (1.25 if k < 2 else 1)
+        pts.append((cx + rr * math.cos(t), cy + rr * .78 * math.sin(t)))
+    sm = jitter(pts + pts[:1], rng, .3, 3, 6)
+    p.o["paper"].append(poly_d(sm))
+    p.o["hatch"].append(p.hatch(sm, rng.choice((30, 60, 120)), 1.5, minlen=2))
+    p.o["line"].append(poly_d(sm))
+
+
+def training_board():
+    """Climbing: a training board side-on, like the tables (kicker, then the
+    face leaning out forty degrees, running out of the top of the picture, so
+    no frame: a post and beam read as a gallows). The two start holds are
+    ringed in the target ink. The coach sits on the mat looking up at it;
+    beside him a second pair of shoes is set out for the reader."""
+    p = Plate(640, 320, 95)
+    GY, MT = 300, 276                          # ground, mat top
+    p.ruled(8, GY - 6, p.vignette(300, 150, 360, 200, .75))
+    p.ground(GY, 20, 620)
+    a = math.radians(40)
+    kx, ky = 180, MT - 30
+    nx, ny = math.cos(a), math.sin(a)          # the face's normal, down and out
+    at = lambda y: kx + (ky - y) * math.tan(a)
+    FY = 54                                    # where the slab starts to fade
+    p.solid(rect(kx - 8, ky, kx, MT), 90, 1.8)
+    p.solid([(kx - 8, ky), (kx, ky), (at(FY), FY), (at(FY) - 10, FY)], 50, 1.8)
+    tail = [(at(FY) - 10, FY), (at(FY), FY), (at(0), 0), (at(0) - 10, 0)]
+    p.o["paper"].append(poly_d(tail))
+    p.o["hatch"].append(p.hatch(tail, 50, 1.8, minlen=2, keep=lambda x, y: p.rng.random() < y / FY))
+    p.o["eng1"].append(line_d((at(FY), FY), (at(0), 0)) + line_d((at(FY) - 10, FY), (at(0) - 10, 0)))
+    tx, ty = at(18), 18
+    for k, t in enumerate([.06, .16, .27, .38, .5, .61, .72, .83, .93]):
+        bx, by = kx + (tx - kx) * t, ky + (ty - ky) * t
+        r = 5 + p.rng.uniform(0, 2.5)
+        cx, cy = bx + nx * (r * .6), by + ny * (r * .6)
+        hold(p, cx, cy, r, 40)
+        if k < 2:
+            p.o["rope"].append(smooth(ellipse(cx + nx * 2, cy + ny * 2, r + 5, r + 4, 0, 360, 20, rot=40)))
+    p.solid([(130, MT + 10), (560, MT + 10), (574, MT), (144, MT)], 0, 3.4, minlen=5, keep=lambda x, y: p.rng.random() < .35)
+    p.solid(rect(130, MT + 10, 560, GY), 0, 2.0, keep=lambda x, y: y > GY - 8 or x > 530)
+    p.o["line"].append(line_d((290, MT + 10), (290, GY)) + line_d((430, MT + 10), (430, GY)) +
+                       line_d((290, MT + 10), (304, MT)) + line_d((430, MT + 10), (444, MT)))
+    # the reader's shoes, the still life's pair at half size, in plain ink
+    def draw(sh, hidden=None):
+        vis = lambda k: (lambda x, y: not (hidden and inside(hidden, x, y)) and k(x, y))
+        p.o["paper"].append(poly_d(sh["body"]))
+        p.o["hatch"].append(p.hatch(sh["body"], 70, 3.0, minlen=2, keep=vis(lambda x, y: not inside(sh["rand"], x, y) and not inside(sh["strap"], x, y))))
+        p.o["hatch"].append(p.hatch(sh["rand"], 0, 1.3, minlen=2, keep=vis(lambda x, y: True)))
+        p.o["hatch"].append(p.hatch(sh["strap"], 60, 1.8, minlen=2, keep=vis(lambda x, y: not inside(sh["rand"], x, y))))
+        for k in ("body", "rand", "strap"):
+            runs, run = [], []
+            for x, y in densify(sh[k] + sh[k][:1], 2):
+                if hidden and inside(hidden, x, y):
+                    if len(run) > 1: runs.append(run)
+                    run = []
+                else: run.append((x, y))
+            if len(run) > 1: runs.append(run)
+            p.o["line"].append("".join("M" + "L".join(f"{f(x)} {f(y)}" for x, y in r) for r in runs))
+    s = .58
+    near = shoe_outline(292, MT + 4, s)
+    draw(shoe_outline(292 - 10 * s, MT + 4, s * .95, 10 * s), near["body"])
+    draw(near)
+    hip = (500, MT)
+    p.person((486, 194), [hip, (498, 246), (494, 220), (489, 204)],
+             [((492, 212), (476, 238), (456, 250)), ((495, 214), (480, 241), (459, 252))],
+             [(hip, (462, 238), (448, MT + 2)), (hip, (472, 242), (462, MT + 4))], r=8.5)
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain,
-          "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock}
+          "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
+          "chess-table": chess_table, "training-board": training_board}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
