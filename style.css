@@ -376,8 +376,13 @@ html.js .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem 1s l
   transform: scaleX(0); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
-.tool:hover { color: var(--fg); }
-.tool:hover::after { transform: scaleX(1); }
+/* Mouse only: a touch browser keeps :hover on whatever was tapped last, so
+   the theme switch would keep this green line, which reads as the masthead's
+   "you are here" underline. */
+@media (hover: hover) {
+  .tool:hover { color: var(--fg); }
+  .tool:hover::after { transform: scaleX(1); }
+}
 
 /* The language switch changes every label's width at once, and .tools is
    right-anchored, so RU/EN would jump sideways. A zero-height ::before
@@ -510,6 +515,10 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 @media (pointer: coarse) { .tool { padding-block: 11px; padding-inline: 4px; } }
 /* 24 + 10 + 10 = a 44px target */
 @media (pointer: coarse) { .tool--icon { padding: 10px; } }
+/* "RU" is one short word, so .tool's touch padding left it 28x38. Padding
+   lifts the target to 44x44; the matching negative margin hands the extra
+   back, so the row's layout box (and its fit at 320px) is unchanged. */
+@media (pointer: coarse) { .langswitch { padding: 14px 12px; margin: -3px -8px; } }
 
 /* ---------- "message me" ----------
    The last thing in the row, after its own rule: the way into #contact,
@@ -1124,7 +1133,11 @@ html:not(.js) .sec--ear { display: none; }
   width: 14px; height: 14px; border: 1px solid var(--fg2);
   transition: background-color var(--t) var(--e), border-color var(--t) var(--e);
 }
-.ear__pick:not(:disabled):hover .ear__box { border-color: var(--fg); }
+/* Mouse only: on touch the last-tapped box would keep this darker edge after
+   being unticked, unlike its neighbours. */
+@media (hover: hover) {
+  .ear__pick:not(:disabled):hover .ear__box { border-color: var(--fg); }
+}
 .ear__pick[aria-pressed="true"] .ear__box { background: var(--fg); border-color: var(--fg); }
 .ear.is-checked .ear__item[data-right="false"] { border-left-color: var(--ink-specimen); }
 .ear.is-checked .ear__item[data-right="true"] { border-left-color: var(--ink-target); }
@@ -1881,11 +1894,12 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 }
 
 /* Each channel's "why this one" line: the row's quiet second tier, always
-   visible. */
+   visible. Quiet by size and face, not by opacity: --fg2 at .75 measured
+   3.26:1 on cream, under the 4.5:1 floor for 12.5px (full --fg2: 5.45:1). */
 .ch__hint {
   display: block;
   font-family: var(--mono); font-size: clamp(12.5px, 1.3vw, 14px);
-  color: var(--fg2); opacity: .75;
+  color: var(--fg2);
   letter-spacing: .01em;
   padding-block: 6px clamp(20px, 2.6vw, 32px);
 }
@@ -1894,7 +1908,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    section's spacing is unchanged. */
 .contact__via {
   font-family: var(--mono); font-size: clamp(12.5px, 1.3vw, 14px);
-  color: var(--fg2); opacity: .75; letter-spacing: .01em;
+  color: var(--fg2); letter-spacing: .01em;
   margin: calc(-1 * clamp(24px, 3vw, 40px) + 10px) 0 clamp(24px, 3vw, 40px);
 }
 /* The composed Telegram message while a "who" row is picked, so the reader
@@ -2486,6 +2500,19 @@ html.js .collage .reveal.is-in .collage__slot {
    their gloss in the label voice. */
 .creds { display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3.4vw, 44px); border-top: 1px solid var(--rule); padding-top: 16px; }
 .creds li { display: grid; gap: 2px; }
+/* On a phone the free wrap broke the figures into rows whose second column
+   started at a different x each time (chess: 137px, then 169px). Two equal
+   columns keep every figure on one of two left edges. */
+@media (max-width: 719.98px) {
+  .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a taller neighbour must not push this label down off its number */
+  .creds li, .creds__link { align-content: start; }
+  /* half a phone's width wraps the longer labels; body leading is too open
+     for two lines of spaced caps */
+  .creds__v { line-height: 1.4; }
+  /* an odd one out has the row to itself, so its label needn't wrap */
+  .creds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .creds__k { font-family: var(--serif); font-weight: 500; font-size: clamp(19px, 1.6vw, 22px); color: var(--fg); letter-spacing: -.01em; }
 .creds__v { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 /* A checkable figure: the number carries the same hairline underline as

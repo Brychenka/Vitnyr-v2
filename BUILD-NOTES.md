@@ -7346,3 +7346,46 @@ change.
   the video pair now matches.
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` passed.
+
+## Phone fixes from the mobile review (2026-11-30, `feature/mobile-touch-fixes`)
+
+A review of the phone version as an Apple designer would see it, then a
+second pass that re-checked every suggestion against the code, these notes
+and fresh measurements. Measuring at the full 852px screen height was the
+first pass's mistake: Safari leaves about 660px visible on an iPhone 15, and
+that alone retired the "portrait cut off on the first screen" point. Four
+held; the rest were dropped or left to Igor (the two-row masthead, which is
+C5's decision; the dock wrapping at 320px in English only).
+
+- **Contact hints at 4.5:1.** `.ch__hint` and `.contact__via` were `--fg2`
+  at `opacity: .75`: 3.26:1 on cream at 12.5px. Light needs about .93 to
+  clear 4.5:1, so the opacity is gone in both themes (5.45:1 cream, 7.97:1
+  charcoal). The tier still reads quieter by face, size and its own line.
+- **No hover left behind by a tap.** A touch browser keeps `:hover` on the
+  last thing tapped. After a tap the theme switch kept `.tool`'s green
+  underline, which reads as the masthead's "you are here" mark, and an
+  unticked "Test yourself" box kept a darker edge than its neighbours.
+  `.tool:hover` and the `.ear__box` hover now sit under `@media (hover:
+  hover)`. The other ungated hovers were left: they are on links that leave
+  the page, or (the scroll cue) scroll themselves off screen.
+- **"RU" is a 44x44 target on touch.** It was 28x38; a tap 6px off either
+  side hit nothing. `padding: 14px 12px` with `margin: -3px -8px` on a
+  coarse pointer: the target grows, the layout box doesn't. The masthead is
+  pixel-identical to main at 320, 375 and 1280 in both languages.
+- **The figures keep two left edges on a phone.** `.creds` free-wrapped, so
+  chess put its second column at 137px in the first row and 169px in the
+  second, and climbing ran 2+1+1. Below 720px it is a two-column grid; a
+  lone last figure spans the row; `align-content: start` keeps each label
+  under its own number when a neighbour's label wraps; labels at
+  `line-height: 1.4` there, since half a phone's width wraps the longer ones.
+  Desktop untouched. Still open: between 720 and ~1000px the flex row can
+  wrap 3+1 (climbing EN at 768); not a phone width, left alone.
+- **Tests.** `tests/test_touch.py`: hint contrast on four pages and both
+  themes, no underline after tapping the theme switch, the 44px RU target at
+  320/375/393 in both languages (not reaching the theme switch), and the
+  figures' two left edges with labels under their numbers. Run against main,
+  13 of its 21 fail, each on the fault it guards.
+- **Checked:** whole-page diffs against main at 375 and 1280, both themes,
+  reduced motion: only the hints, the figures (phone) changed; the rest of
+  the diff was photos and the fitted handwriting caught mid-load on one
+  side. No console errors, no horizontal overflow.
