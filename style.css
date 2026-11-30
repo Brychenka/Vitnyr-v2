@@ -2924,6 +2924,52 @@ html.js .collage .reveal.is-in .collage__slot {
 .ledger__link:hover .ledger__arrow, .ledger__link:focus-visible .ledger__arrow { color: var(--fg); }
 .ledger__link:hover .ledger__arrow svg, .ledger__link:focus-visible .ledger__arrow svg { transform: translateX(6px); }
 
+/* ---------- the notes strip ----------
+   The newest notes as cards on the home and English pages (written by
+   tools/notes/build.py). Every piece is borrowed: the heading is the
+   "See me at work" link (.proof__link), each card is a ledger row's kind,
+   mistake line and rule, and the row is the method cards' (native sideways
+   scroll and snap below 900px, the next card peeking in; hairlines between
+   cards, the outer two on the content edge). The reveal is on the whole
+   block, since a card clipped off to the side would never fire its own. */
+.nstrip { margin-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+/* The heading and its count stack on the left, the arrow stays on the right
+   at any width (the photo link's wrap is for its strip, which this has not). */
+.nstrip__head { flex-wrap: nowrap; }
+.nstrip__text { display: grid; gap: 6px; min-width: 0; }
+.nstrip__text .proof__text { line-height: 1.15; }   /* it can wrap (RU, phone); the photo link's never does */
+.nstrip__count { font-family: var(--mono); font-size: 13px; color: var(--fg2); }
+.nstrip__row {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 320px);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.nstrip__row::-webkit-scrollbar { display: none; }
+.nstrip__row > li { border-right: 1px solid var(--rule); scroll-snap-align: start; }
+.nstrip__row > li:last-child { border-right: 0; }
+/* position: relative holds the absolutely placed .vh labels ("Incorrect: ")
+   inside the scrolling row; without it the ones in cards off to the side
+   escaped the row and widened the page by ~200px. */
+.nstrip__card {
+  position: relative;
+  display: grid; gap: 12px; align-content: start; height: 100%;
+  padding: clamp(22px, 2.6vw, 32px) clamp(18px, 2vw, 28px);
+  color: var(--fg);
+}
+.nstrip__row > li:first-child .nstrip__card { padding-left: 0; }
+.nstrip__row > li:last-child .nstrip__card { padding-right: 0; }
+.nstrip__card .ledger__spec { font-size: clamp(17px, 1.7vw, 21px); }
+.nstrip__card:focus-visible { outline: 2px solid var(--ink-target); outline-offset: -2px; }
+.nstrip__card:focus-visible .ledger__title { color: var(--fg); text-decoration-color: currentColor; }
+@media (hover: hover) {
+  .nstrip__card:hover .ledger__title { color: var(--fg); text-decoration-color: currentColor; }
+}
+@media (min-width: 900px) {
+  .nstrip__row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .note-pager__all svg, .note-pager__t svg, .ledger__arrow svg, .ledger__title,
   .note-source__link { transition: none; }

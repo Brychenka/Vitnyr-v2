@@ -133,7 +133,7 @@
 <link rel="icon" href="assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="style.css?v=20261130b">
+<link rel="stylesheet" href="style.css?v=20261130c">
 <script src="theme.js?v=20261121b"></script>
 <script>
 /* Render-blocking, like theme.js: if the URL already points at the collage,
@@ -449,6 +449,42 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
       </span>
     </a>
   </div>
+  <!-- The newest notes, as cards: the library's proof, under the photos'.
+       Written by tools/notes/build.py between the markers; edit it there. -->
+  <!-- notes:strip (tools/notes/build.py) -->
+  <div class="nstrip reveal">
+    <a class="proof__link nstrip__head" href="/notes/">
+      <span class="nstrip__text">
+        <span class="proof__text" data-en="Notes from the lessons" data-ru="Заметки с занятий">Notes from the lessons</span>
+        <span class="nstrip__count" data-en="20 notes" data-ru="20 заметок">20 notes</span>
+      </span>
+      <span class="proof__arrow" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="proof__arrow--echo" aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <ol class="nstrip__row">
+      <li>
+        <a class="nstrip__card" href="/notes/upper-higher/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">an <del class="mark--specimen">upper</del> salary</span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a <ins class="mark--target">higher</ins> salary</span></span>
+          <span class="ledger__title" data-en="Every upper has a lower." data-ru="У каждого upper есть lower.">Every upper has a lower.</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card" href="/notes/percent/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">a high <del class="mark--specimen">percent</del></span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a high <ins class="mark--target">percentage</ins></span></span>
+          <span class="ledger__title" data-en="Percent always takes a number." data-ru="Percent — всегда с числом.">Percent always takes a number.</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card" href="/notes/fun-funny/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">my vacation was <del class="mark--specimen">funny</del></span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">was <ins class="mark--target">fun</ins></span></span>
+          <span class="ledger__title" data-en="Train the pair, not the correction." data-ru="Тренируйте пару, а не поправку.">Train the pair, not the correction.</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <!-- /notes:strip -->
   <div class="origin__coda">
     <p class="origin__note reveal" data-l="en"><strong>Vitnyr</strong> is a word created from two Old Norse roots: <em>vit</em>, meaning sense or understanding, and <em>nýr</em>, meaning new. Together: new understanding. The word is a call to look for fresh perspectives on old skills, and to stay endlessly curious. The mark merges its initials, V and Y, into one shape.</p>
     <p class="origin__note reveal" data-l="ru"><strong>Vitnyr</strong> — слово, созданное из двух древнескандинавских корней: <em>vit</em> — понимание, разумение — и <em>nýr</em> — новый. Вместе: новое понимание. Это слово — призыв искать свежий взгляд на старые навыки и оставаться бесконечно любопытным. Знак сливает его инициалы, V и Y, в одну форму.</p>

@@ -5,6 +5,7 @@ Writes, all committed like hand-written files (no build step at deploy):
   notes/<slug>/index.html      one page per note, in ORDER below
   sitemap.xml                  the notes block (both languages, lastmod)
   assets/share/share-card.html the notes block of the card source
+  index.html, english/index.html  the "notes strip": the newest notes as cards
 
 Each note is one module next to this file (au.py, noun_verb_stress.py, ...)
 that defines NOTE. The masthead, contact section and footer are taken from
@@ -199,6 +200,62 @@ def build_cards(notes):
     p.write_text(html[:i] + "\n" + block + "\n    " + html[j:], encoding="utf-8")
 
 
+# The notes strip: the newest notes as a sideways row of cards on the home
+# and English pages (2026-11-30), between these markers, so a new note shows
+# there on the next run. Each page keeps its own heading.
+STRIP_START, STRIP_END = "<!-- notes:strip (tools/notes/build.py) -->", "<!-- /notes:strip -->"
+STRIP_PAGES = {
+    "index.html": ("Notes from the lessons", "Заметки с занятий"),
+    "english/index.html": ("More mistakes: notes from the lessons", "Ещё ошибки: заметки с занятий"),
+}
+STRIP_COUNT = 3
+
+
+def ru_count(n, one, few, many):
+    """20 заметок, 21 заметка, 22 заметки."""
+    if n % 10 == 1 and n % 100 != 11:
+        return f"{n} {one}"
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return f"{n} {few}"
+    return f"{n} {many}"
+
+
+def strip_block(notes, head_en, head_ru):
+    total = len(notes)
+    count_en = f"{total} note" + ("" if total == 1 else "s")
+    count_ru = ru_count(total, "заметка", "заметки", "заметок")
+    echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
+    cards = "\n".join(f"""    <li>
+      <a class="nstrip__card" href="/notes/{n['slug']}/">
+        <span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span>
+        <span class="ledger__spec">{ledger_spec(n)}</span>
+        <span class="ledger__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
+      </a>
+    </li>""" for n in notes[:STRIP_COUNT])
+    return f"""<div class="nstrip reveal">
+  <a class="proof__link nstrip__head" href="/notes/">
+    <span class="nstrip__text">
+      <span class="proof__text" data-en="{head_en}" data-ru="{head_ru}">{head_en}</span>
+      <span class="nstrip__count" data-en="{count_en}" data-ru="{count_ru}">{count_en}</span>
+    </span>
+    <span class="proof__arrow" aria-hidden="true">{ARROW}{echo}</span>
+  </a>
+  <ol class="nstrip__row">
+{cards}
+  </ol>
+</div>"""
+
+
+def build_strips(notes):
+    for rel, (head_en, head_ru) in STRIP_PAGES.items():
+        p = ROOT / rel
+        html = p.read_text(encoding="utf-8")
+        i, j = html.index(STRIP_START) + len(STRIP_START), html.index(STRIP_END)
+        block = "\n".join("  " + line if line else line
+                          for line in strip_block(notes, head_en, head_ru).split("\n"))
+        p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
+
+
 def main():
     notes = load()
     for i, note in enumerate(notes):
@@ -208,6 +265,7 @@ def main():
     build_index(notes)
     build_sitemap(notes)
     build_cards(notes)
+    build_strips(notes)
     print("built", len(notes), "notes:", ", ".join(n["slug"] for n in notes))
 
 

@@ -7428,3 +7428,47 @@ word is not necessary, or could be reworked to allow for a notes link."
   both languages, current on the notes).
 - Not done: Notes in the 603-939px row (tablets), which still has no room;
   the footer link remains the way in there.
+
+## The notes strip (2026-11-30, `feature/notes-strip`)
+
+Option C of the phone review's Notes mockups, after Notes got its place in
+the phone masthead: a link only helps a reader who already knows the notes
+exist, and on a phone people scroll rather than open the bar. The strip
+shows what is inside.
+
+- **Where.** Home, under "See me at work" in #origin; the English page, in
+  place of the "More mistakes: notes from the lessons" link at the end of
+  the specimens (that wording is now the strip's heading there). Home's
+  heading is the notes' own title, "Notes from the lessons" / «Заметки с
+  занятий». No new copy beyond the count.
+- **Generated.** `tools/notes/build.py` (`build_strips`) writes it between
+  `<!-- notes:strip -->` markers, as it already does for the share card: the
+  three newest in ORDER, and the count ("20 notes" / «20 заметок», with
+  Russian plurals in `ru_count`). A new note therefore changes the home and
+  English pages; `SITE-PLAN.md` H4's checklist says so (republish the
+  artifact). `test_the_notes_are_up_to_date_with_their_generator` now
+  copies and checks both pages.
+- **Nothing new to look at.** The heading is the "See me at work" link
+  (`.proof__link`, its travelling arrow), with the count under it in mono;
+  each card is a ledger row's kind, amber/green mistake line and italic rule
+  (`.ledger__kind/__spec/__title`, the screen-reader "Incorrect:/Correct:"
+  labels included); the row is the method cards' (sideways scroll and snap
+  below 900px, the next card peeking in, hairlines between, the outer two
+  on the content edge); three across from 900px. Reveal on the whole block.
+- **Bug caught by the suite, not by eye.** The `.vh` labels are absolutely
+  placed; with no positioned ancestor inside the scrolling row, the ones in
+  off-screen cards escaped it and widened the home page to 574px at 375.
+  A full mobile emulation (`is_mobile`) hid it; the suite's has_touch-only
+  context showed it. `.nstrip__card { position: relative }` holds them.
+- **Tests** (`tests/test_notes.py`): the three newest on both pages and the
+  count, the Russian plural on the page and in `ru_count` (1/2/5/11-14/21/
+  22/101/111), the phone row scrolls while the page doesn't (320-393, EN/RU)
+  with the arrow on the heading's row, three across on desktop, the
+  screen-reader labels and del/ins marks.
+- **Suite.** Three `test_layout.py` tests found the photo link by bare
+  `.proof__link` / `.proof__arrow`, which the strip's heading now shares;
+  they are scoped to `.proof` (the photo band), unchanged in what they
+  assert. Seen once: `test_masthead_and_footer_match_the_english_page`
+  failed on four notes pages because the lockup still carried `is-drawing`
+  when read; it passed on the rerun (a timing flake, like
+  `test_collage_view_switcher`).
