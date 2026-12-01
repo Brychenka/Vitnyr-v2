@@ -203,6 +203,7 @@ def test_person_json_ld_carries_only_confirmed_facts(open_site):
         "https://www.linkedin.com/in/vitnyrcoach/",
         "https://www.instagram.com/brychenka/",
         "https://lichess.org/@/yngvibrychenka",
+        "https://www.google.com/search?kgmid=/g/11p374td56",
     ]
     assert "FIDE" not in str(graph)
     assert [o["itemOffered"]["name"] for o in data["makesOffer"][1:]] == [
