@@ -579,3 +579,27 @@ recipe. Igor's key: recipe {Рэсипи} рецепт, receipt {Рисит} ч�
 - **03 Practice:** the ear test, five wrong (one the other way round:
   receipt for a cake), three right.
 - **Drafts** for Igor (NQ31).
+
+## Nineteenth note: angry with, decided before building (2026-12-01)
+
+The post (13 August; `BACKLOG.md` #33) and its four-page carousel "Angry
+on???" (renamed into page order: 1 the #1 preposition mistake, "Are you
+angry on me?"; 2 why the brain defaults to ON, «Я злюсь НА тебя», НА = ON;
+3 the rule, with for people, at / about for situations, six sentences and
+the memory trick; 4 a self-test, two blanks). The post: on feels natural
+because of Russian, the mistake turns up even at B2, switch intuition off
+for prepositions until you've seen enough.
+
+- **Kind: Grammar** (the notes have no preposition kind).
+- **Hero: hear's ladder:** «Ты на меня злишься?» / "Are you angry on me?"
+  / "Are you angry with me?".
+- **Headline (DRAFT):** "Angry with you, / not on you." / «Злюсь на тебя
+  — / angry with you.»
+- **01 The fix:** page 3's rule and memory trick; page 3's six sentences,
+  page 4's team question and one more in the table; a footnote scoping
+  page 3's "never use ON" (American angry at / mad at a person; angry on
+  someone's behalf).
+- **02 Why:** page 2's НА = ON and the post's advice; `.pull` rows with
+  other на verbs (shout at, upset with).
+- **03 Practice:** the ear test, pages 1 and 4 plus page 3's sentences.
+- **Drafts** for Igor (NQ32).

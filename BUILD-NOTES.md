@@ -7246,6 +7246,30 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: angry with (2026-12-01, `feature/note-angry`)
+
+The twenty-third note, from Igor's post of 13 August (`BACKLOG.md` #33)
+and the four pages of his carousel "Angry on???" (renamed into page
+order). Everything past the post and the slides is NQ32. Planned in
+`REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer and Russian
+checklist pass, then a final read. No CSS or JS change.
+
+- **Grammar.** Hero: hear's ladder («Ты на меня злишься?» / "Are you
+  angry on me?" / "Are you angry with me?"). 01: page 3's rule and memory
+  trick; page 3's six sentences, page 4's team question and "angry with
+  myself"; a footnote scoping page 3's "never use ON". 02: page 2's НА =
+  ON and the post's advice; `.pull` rows with other на verbs. 03: the ear
+  test, pages 1 and 4.
+- **Cold review fixes:** the table said "злиться на" but three rows used
+  из-за (now all на, which makes the lesson); «Чувства делят» (calque);
+  the RU standfirst called the preposition the mistake; the footnote's
+  "on appears only in on someone's behalf" (angry on the phone) and
+  "mad at" (American only); the why's first row repeated the topic (now
+  complain about); "upset with" without be; B2 said twice; two right test
+  items copied the table; «злы на».
+- **Final read fixes:** RU heading, lede and standfirst named the
+  non-person case three ways; the EN caption opened on lowercase Russian.
+
 ## Note: recipe / receipt (2026-12-01, `feature/note-recipe`)
 
 The twenty-second note, from Igor's text-only post of 12 August

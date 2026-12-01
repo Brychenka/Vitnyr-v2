@@ -720,10 +720,12 @@ learning, like 8-19.
 
 ## 33. "Angry on"
 
+Built as `/notes/angry/` (2026-12-01).
+
 - Posted: 2026-08-13
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7493697806046703616/
 - Carousel: "Angry on???", 4 pages
-- Images: `older/angry-*.jpg`, 4 pages: the #1 preposition mistake (angry ~~on~~ with me); why the brain defaults to on (злюсь НА); angry with people, at/about things; a self-test
+- Images: `older/angry-*.jpg`, 4 pages (renamed into page order 2026-12-01): the #1 preposition mistake (angry ~~on~~ with me); why the brain defaults to on (злюсь НА); angry with people, at/about things; a self-test
 
 > Сегодняшняя убер частая ошибка это предлог со словом angry.
 > Для русскоязычного спикера предлог on кажется наиболее интуитивным из-за схожести с русским. Ошибка часто всплывает даже на б2 уровне.
