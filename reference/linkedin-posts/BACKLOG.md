@@ -469,6 +469,8 @@ learning, like 8-19.
 
 ## 21. Cook vs cooker
 
+Built as `/notes/cook/` (2026-12-01).
+
 - Posted: 2026-09-09
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7503406957270106112/
 - Images: `older/cooker-*.jpg`, the slide: ~~I am cooker.~~ / I am a cook.; cooker плита, toaster, printer, blender, timer: "They are all appliances, not professions."

@@ -603,3 +603,25 @@ for prepositions until you've seen enough.
   other на verbs (shout at, upset with).
 - **03 Practice:** the ear test, pages 1 and 4 plus page 3's sentences.
 - **Drafts** for Igor (NQ32).
+
+## Twentieth note: cook / cooker, decided before building (2026-12-01)
+
+The post (9 September; `BACKLOG.md` #21) and its slide: a mistake that
+makes people laugh; Russian speakers link -er with professions and are
+often right (builder, dancer, singer), but cooker means плита; he has seen
+native speakers smile at "I'm a cooker"; fluency is built from a thousand
+small things. Slide: ~~I am cooker.~~ / I am a cook.; cooker, toaster,
+printer, blender, timer: "They are all appliances, not professions."
+
+- **Kind: Vocabulary.** Hero: serial's ladder ("I'm a cooker." / «Я
+  плита.» / "I'm a cook.").
+- **Headline (DRAFT):** "A cooker / is a stove." / «Cooker — / это
+  плита.»
+- **01 The fix:** eight words, who or what: cook twice, cooker three
+  times (gas, rice, pressure), the post's builder, dancer, singer; a
+  footnote that cooker for the stove is British.
+- **02 Why:** the post's -er habit, the slide's line as the heading, its
+  five appliances as `.pull` rows.
+- **03 Practice:** the ear test, two items the other way (cook for the
+  stove).
+- **Drafts** for Igor (NQ33).
