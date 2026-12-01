@@ -164,6 +164,13 @@ for English tutoring, chess and climbing instruction as extra categories,
 website `vitnyrcoach.com`, the free trial as the first post. Then ask real
 past clients for a Google review (see H2).
 
+**Done 2026-12-01:** the profile is live as "Igor Shatsev · Vitnyr"
+(Tutor; Chess instructor; Rock climbing instructor), with services, the
+description, the website, LinkedIn and Instagram, and a first post. Its
+Knowledge Graph id `/g/11p374td56` is in the home page's Person `sameAs`
+(`feature/seo-business-profile`). Left for Igor: the cover photo, the
+gallery, the public phone and hours, and asking clients for reviews.
+
 ### H5. Search engines and listings [new] · Igor, off the site
 
 The site's own side was done on `feature/seo-search-words` (2026-11-30):
