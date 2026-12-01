@@ -525,3 +525,34 @@ communication is all about the details."
   more (DRAFT).
 - **Contact:** page 07's line.
 - **Drafts** for Igor (NQ29).
+
+## Seventeenth note: redact / edit, decided before building (2026-12-01)
+
+The post (7 October; `BACKLOG.md` #3): ask a colleague to redact your text
+and you get a document with black bars; редактировать sounds like redact;
+heard it from students a couple of times; Igor first saw the word when the
+Epstein files came out, mostly blacked out ("there was no editing, more
+like censorship"); redact => цензурировать, edit => редактировать. The
+picture is a press photo, not Igor's, so the note has no picture from the
+post. The earlier verdict ("thin: one pair") is answered the way variant
+was: the table is every everyday use of редакт-, the why is his story.
+
+- **Kind: Vocabulary.** Shape: variant's (entry hero, eight-phrase table,
+  why as `.pull` rows, the ear test). No new component.
+- **Hero: the entry figure:** redact /rɪˈdækt/; looks like
+  редактировать; means: hiding parts of a text before it's released (his
+  цензурировать); say instead: edit.
+- **Headline (DRAFT):** his opening joke, "Say redact, / get black bars." /
+  «Сказали redact — / получите чёрные полосы.»
+- **Standfirst:** the post's first line, then the answer.
+- **01 The fix:** "Edit changes a text. Redact hides parts of it." Eight
+  phrases with редактировать / редактор / редакция (Telegram's edit, edit
+  profile, code editor, editor-in-chief, the magazine's editors, a new
+  version of a contract).
+- **02 Why:** the sound-alike, the shared Latin root, and his story of the
+  blacked-out files; `.pull` rows where redact is right (names, a redacted
+  version, passwords in logs).
+- **03 Practice:** the ear test, five wrong (his post's text, a cover
+  letter, a presentation, a redactor, a text redactor) and three right.
+- **Contact:** the variant pattern.
+- **Drafts** for Igor (NQ30), including whether to keep the Epstein files.

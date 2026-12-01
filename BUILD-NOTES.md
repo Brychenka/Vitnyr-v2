@@ -7246,6 +7246,30 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: redact / edit (2026-12-01, `feature/note-redact`)
+
+The twenty-first note, from Igor's post of 7 October (`BACKLOG.md` #3).
+The post's picture is a press photo, not his, so the note uses none of it.
+Everything past the post is NQ30. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Vocabulary, variant's shape.** Hero: the entry figure (redact
+  /rɪˈdækt/; looks like редактировать; means his цензурировать; say
+  edit). 01: eight everyday phrases with редакт-, the root marked. 02: the
+  sound-alike, the Latin root, his story of the blacked-out files; `.pull`
+  rows where redact is right (names, a redacted version, secrets in
+  logs). 03: the ear test, five wrong, three right.
+- **Cold review fixes:** "redact is for one job only" (dictionaries still
+  give an old "edit" sense; now "in everyday English"); "whatever you'd
+  say with редакция" contradicted row 8 (новая редакция = revised
+  version); "the logs redact passwords" (logs don't act); «Сказали
+  redact» read as past tense; the root line's "so" made the shared root
+  the cause; the files "came out" (the post says they were all over the
+  news), "most of them blacked out" softened; «вымаранными»,
+  «маскировать»; "to improve a text is to edit it".
+- **Final read fix:** «получите» twice in a row (headline, standfirst).
+
 ## Note: upper / higher (2026-11-30, `feature/note-upper-higher`)
 
 The twentieth note, from Igor's post of 18 August (`BACKLOG.md` #32) and
