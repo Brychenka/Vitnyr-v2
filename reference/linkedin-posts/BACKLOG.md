@@ -736,6 +736,8 @@ learning, like 8-19.
 
 ## 34. Recipe vs receipt
 
+Built as `/notes/recipe/` (2026-12-01).
+
 - Posted: 2026-08-12
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7493377298679812096/
 - Images: none (text only)

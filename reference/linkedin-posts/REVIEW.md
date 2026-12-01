@@ -556,3 +556,26 @@ was: the table is every everyday use of редакт-, the why is his story.
   letter, a presentation, a redactor, a text redactor) and three right.
 - **Contact:** the variant pattern.
 - **Drafts** for Igor (NQ30), including whether to keep the Epstein files.
+
+## Eighteenth note: recipe / receipt, decided before building (2026-12-01)
+
+The post (12 August; `BACKLOG.md` #34), text only: in the hostel where Igor
+stayed, the owner's son checked a guest in, repeating "recipe recipe
+recipe" to her puzzled face; later he said he'd always thought чек was
+recipe. Igor's key: recipe {Рэсипи} рецепт, receipt {Рисит} чек.
+
+- **Kind: Vocabulary.** No picture in the post, so the hero is type.
+- **Hero: serial's ladder:** "Can I have the recipe?" (you say) / «Можно
+  рецепт?» (they hear) / "Can I have the receipt?" (say). Caption: both
+  sounds, and the silent p.
+- **Headline (DRAFT):** "A recipe / is for cooking." / «Recipe — / это про
+  кухню.» (normal's "Normal is for lab results." pattern).
+- **Standfirst:** his hostel story, then the answer.
+- **01 The fix:** eight phrases with рецепт and чек: recipe twice,
+  prescription (рецепт от врача is the third trap), receipt three times,
+  the bill / check in a restaurant, "confirm receipt" in email.
+- **02 Why:** recipe, receipt and рецепт share the Latin recipere; `.pull`
+  rows with the sound of each.
+- **03 Practice:** the ear test, five wrong (one the other way round:
+  receipt for a cake), three right.
+- **Drafts** for Igor (NQ31).

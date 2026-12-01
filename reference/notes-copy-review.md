@@ -293,3 +293,10 @@ Cold review by an outside bilingual editor first, all applied except the
 Epstein story, kept and softened as Igor's own (NQ30 asks him). Then the
 humanizer and Russian checklist pass, and a final read of the rendered
 page in both languages (`BUILD-NOTES.md`).
+
+## The recipe / receipt note (2026-12-01, `feature/note-recipe`)
+
+Cold review by an outside bilingual editor first, all applied except the
+Russian test lede (shared by every note). Then the humanizer and Russian
+checklist pass, and a final read of the rendered page in both languages
+(`BUILD-NOTES.md`).
