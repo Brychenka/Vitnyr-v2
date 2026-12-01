@@ -7246,6 +7246,32 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: recipe / receipt (2026-12-01, `feature/note-recipe`)
+
+The twenty-second note, from Igor's text-only post of 12 August
+(`BACKLOG.md` #34): the hostel owner's son who thought чек was recipe.
+Everything past the post is NQ31. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Vocabulary.** Hero: serial's ladder ("Can I have the recipe?" /
+  «Можно рецепт?» / "Can I have the receipt?"). 01: eight Russian phrases
+  (recipe, prescription, receipt, the bill / US check, "confirm
+  receipt"). 02: the shared Latin recipere, рецепт meaning recipe but
+  spelled like receipt; `.pull` rows with each word's sound, IPA in
+  `ipa()` (the mono face has no IPA glyphs; the first build fell back).
+  03: the ear test, one item the other way round.
+- **Cold review fixes:** "the receipt for that cake" was a right
+  sentence (proof of purchase), now banana bread "I want to bake it";
+  the standfirst added "more and more puzzled" and dropped the third
+  "recipe"; the table caption said every row had рецепт or чек; the
+  descriptions claimed a frequency; the why's "sounds like each of them";
+  [рЭсэпи] → his [рЭсипи]; "a recipe for success"; «говорит, как
+  приготовить» (calque); "in case you want to return it" had no
+  antecedent.
+- **Final read fix:** the silent p was said three times on the first
+  screen; the standfirst now just names чек → receipt.
+
 ## Note: redact / edit (2026-12-01, `feature/note-redact`)
 
 The twenty-first note, from Igor's post of 7 October (`BACKLOG.md` #3).
