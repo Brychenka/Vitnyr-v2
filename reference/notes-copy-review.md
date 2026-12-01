@@ -286,3 +286,10 @@ Then the humanizer and Russian checklists: the table and the practice
 repeated two sentences almost word for word (two swapped), and a comma
 before "because". Then a final read by a fresh bilingual editor
 (2026-11-29), all applied (`BUILD-NOTES.md`).
+
+## The redact / edit note (2026-12-01, `feature/note-redact`)
+
+Cold review by an outside bilingual editor first, all applied except the
+Epstein story, kept and softened as Igor's own (NQ30 asks him). Then the
+humanizer and Russian checklist pass, and a final read of the rendered
+page in both languages (`BUILD-NOTES.md`).
