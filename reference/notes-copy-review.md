@@ -307,3 +307,10 @@ Cold review by an outside bilingual editor first, all applied except the
 Telegram prefill wording (shared by every note). Then the humanizer and
 Russian checklist pass, and a final read of the rendered page in both
 languages (`BUILD-NOTES.md`).
+
+## The cook / cooker note (2026-12-01, `feature/note-cook`)
+
+Cold review by an outside bilingual editor first, all applied except the
+shared test lede and Telegram prefill. Then the humanizer and Russian
+checklist pass, and a final read of the rendered page in both languages
+(`BUILD-NOTES.md`).

@@ -7246,6 +7246,30 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: cook / cooker (2026-12-01, `feature/note-cook`)
+
+The twenty-fourth note, from Igor's post of 9 September (`BACKLOG.md`
+#21) and its slide. Everything past the post and the slide is NQ33.
+Planned in `REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer and
+Russian checklist pass, then a final read. No CSS or JS change.
+
+- **Vocabulary.** Hero: serial's ladder ("I'm a cooker." / «Я плита.» /
+  "I'm a cook."). 01: eight phrases, a person or a thing (cook, cooker
+  for the stove and in rice / pressure cooker, the post's builder, dancer,
+  singer); a footnote that cooker for the stove is British. 02: the
+  post's -er habit, the slide's line as the heading, its appliances as
+  `.pull` rows, the post's "thousand small things" as the closing line.
+  03: the ear test.
+- **Cold review fixes:** "one more cooker in the kitchen" was right (an
+  extra stove); the contact lede said cooker follows the pattern; "the end
+  of a few kitchen appliances"; the table said "words" over sentences;
+  "an appliance" five times (a printer and a timer aren't kitchen
+  appliances: now where each lives); "a rice cook" swapped for a forward
+  error; "The printer is out of ink" tested nothing; «носителей языка»;
+  «Cook — и глагол, и человек».
+- **Final read fixes:** "the person who cooks is a cook" three times on
+  the first screen; "a few more like it" listed cooker itself.
+
 ## Note: angry with (2026-12-01, `feature/note-angry`)
 
 The twenty-third note, from Igor's post of 13 August (`BACKLOG.md` #33)
