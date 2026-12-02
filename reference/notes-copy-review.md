@@ -314,3 +314,11 @@ Cold review by an outside bilingual editor first, all applied except the
 shared test lede and Telegram prefill. Then the humanizer and Russian
 checklist pass, and a final read of the rendered page in both languages
 (`BUILD-NOTES.md`).
+
+## The drink / drank / drunk note (2026-12-02, `feature/note-drunk`)
+
+Cold review by an outside bilingual editor first, all applied except the
+shared test heading ("Which would a native speaker say?", which it
+thought some American speakers could dispute) and the shared section
+labels. Then the humanizer and Russian checklist pass, and a final read of
+the rendered page in both languages (`BUILD-NOTES.md`).

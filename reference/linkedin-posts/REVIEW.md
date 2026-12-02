@@ -625,3 +625,29 @@ printer, blender, timer: "They are all appliances, not professions."
 - **03 Practice:** the ear test, two items the other way (cook for the
   stove).
 - **Drafts** for Igor (NQ33).
+
+## Twenty-first note: drink / drank / drunk, decided before building (2026-12-02)
+
+The post (22 August; `BACKLOG.md` #31) and its infographic "DRANK vs
+DRUNK" (procedural memory, motor cortex, the jaw drop). The post: going
+through his clients' mistakes, the irregular verb most often confused at
+A2–B1 was drink; two reasons (the sound [ʌ] is more comfortable for a
+Russian mouth than the open [æ]; drunk, «пьяный», is heard all the time in
+films and memes); Fix A, tie the form to the muscle: if your jaw didn't
+drop, you said drunk; Fix B, the i → a → u chain (begin, sing, swim),
+drilled as drank, began, sang, swam. The infographic is not used (the
+repo is public and it isn't a photo); its "15–25°" figure is left out.
+
+- **Kind: Grammar.** Hero: hear's ladder (you mean / you say / say):
+  «Вчера я выпил кофе.» / "Yesterday I drunk coffee." / "Yesterday I
+  drank coffee."
+- **Headline (DRAFT):** "I drank. / I’ve drunk." / «Выпил — drank. /
+  Drunk — после have.»
+- **01 The fix:** the three forms; eight Russian sentences with пить /
+  выпить / пьян and what English says (drank, did … drink, have drunk,
+  drunk as пьяный); a footnote that did and didn't take drink.
+- **02 Why:** the post's two reasons and Fix A as the lede, Fix B's chain
+  as `.pull` rows (drink, begin, sing, swim).
+- **03 Practice:** the ear test, two items the other way (have drank, did
+  … drank).
+- **Drafts** for Igor (NQ34).

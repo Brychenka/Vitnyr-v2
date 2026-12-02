@@ -7246,6 +7246,30 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: drink / drank / drunk (2026-12-02, `feature/note-drunk`)
+
+The twenty-fifth note, from Igor's post "I drunk" of 22 August
+(`BACKLOG.md` #31). Its infographic is not used and its 15–25° figure is
+left out. Everything past the post is NQ34. Planned in `REVIEW.md`, built,
+cold-reviewed, rebuilt, the humanizer and Russian checklist pass, then a
+final read. No CSS or JS change.
+
+- **Grammar.** Hero: hear's ladder («Вчера я выпил кофе.» / "Yesterday I
+  drunk coffee." / "Yesterday I drank coffee."). 01: the three forms,
+  eight sentences (drank, did … drink, have drunk, drunk as пьяный), a
+  footnote on did and didn't. 02: the post's two reasons and Fix A (the
+  jaw) as the lede, Fix B's i → a → u chain as `.pull` rows and the drill
+  as the closing line. 03: the ear test, two items the other way (have
+  drank, did … drank).
+- **Cold review fixes:** "easier to say" overclaimed the post's
+  «привычнее»; the second reason lost "it comes to mind first"; "he's
+  drunk" right after "I've drunk" read as has; had was missing; the
+  contact lede's "so people rarely notice them" didn't follow; «формы
+  сбиваются»; the table caption. Not applied: the shared test heading and
+  section labels.
+- **Final read fixes:** the past-tense rule three times on the first
+  screen; пьяный twice in one lede; a «привычнее … привычнее» repeat.
+
 ## Note: cook / cooker (2026-12-01, `feature/note-cook`)
 
 The twenty-fourth note, from Igor's post of 9 September (`BACKLOG.md`
