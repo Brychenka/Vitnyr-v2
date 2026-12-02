@@ -776,6 +776,8 @@ Built as `/notes/recipe/` (2026-12-01).
 
 ## 36. The third-person -s
 
+Built as `/notes/third-s/` (2026-12-02).
+
 - Posted: 2026-08-05
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7490798930742538240/
 - Images: `older/third-s-*.jpg`, a photo of Igor: "my face when they forgot -s again"

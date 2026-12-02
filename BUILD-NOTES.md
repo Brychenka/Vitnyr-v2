@@ -7246,6 +7246,28 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: the third-person -s (2026-12-02, `feature/note-third-s`)
+
+The twenty-sixth note, from Igor's post of 5 August (`BACKLOG.md` #36).
+Its photo is not used. Everything past the post is NQ35. Planned in
+`REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer and Russian
+checklist pass, then a final read. No CSS or JS change.
+
+- **Grammar.** Hero: hear's ladder («Она работает в Ереване.» / "She
+  work in Yerevan." / "She works in Yerevan."); headline from his "final
+  boss". 01: whatever could be he, she or it takes the -s (my boss, the
+  app, everyone); eight sentences; a footnote on does and doesn't. 02: his
+  three reasons; the spellings (-es, -ies, has) as `.pull` rows. 03: the
+  ear test, two items the other way (does … works, the app don't).
+- **Cold review fixes:** "one person or thing" also fits I and you (now
+  "could be replaced with he, she or it"); "has, the irregular one" (is is
+  too); "watches series"; the spelling tacked on as a fourth reason;
+  reason two called the -s a habit; the standfirst lost the post's future
+  perfect continuous; "even fluent speakers" three times; «идти» for
+  habits; z missing from -es.
+- **Final read fixes:** "present simple, and the -s"; a comma splice in
+  reason two; «А … А» in the Russian lede.
+
 ## Note: drink / drank / drunk (2026-12-02, `feature/note-drunk`)
 
 The twenty-fifth note, from Igor's post "I drunk" of 22 August
