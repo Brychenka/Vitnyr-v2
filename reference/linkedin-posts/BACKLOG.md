@@ -673,6 +673,8 @@ Built as `/notes/cook/` (2026-12-01).
 
 ## 31. "I drunk"
 
+Built as `/notes/drunk/` (2026-12-02).
+
 - Posted: 2026-08-22
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7496949827596095488/
 - Images: `older/drank-*.jpg`, an infographic: DRANK vs DRUNK, procedural memory, motor cortex, the jaw drop
