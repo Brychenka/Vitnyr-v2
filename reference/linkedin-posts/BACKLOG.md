@@ -758,6 +758,8 @@ Built as `/notes/recipe/` (2026-12-01).
 
 ## 35. will be
 
+Built as `/notes/will-be/` (2026-12-02).
+
 - Posted: 2026-08-10
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7492613236169576449/
 - Images: `older/will-be-*.jpg`, a stock picture: "to be or not to be?" with a skull; **not Igor's, gitignored:** `will-be-1.jpg` (a watermarked stock picture)

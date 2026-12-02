@@ -7246,6 +7246,28 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: will be (2026-12-02, `feature/note-will-be`)
+
+The twenty-eighth note, from Igor's post of 10 August (`BACKLOG.md` #35),
+text only (its stock picture is gitignored). Everything past the post is
+NQ37. Planned in `REVIEW.md`, built, cold-reviewed, rebuilt, the humanizer
+and Russian checklist pass, then a final read. No CSS or JS change.
+
+- **Grammar.** Hero: hear's ladder («Это будет происходить каждый
+  день.» / "It will be happen every day." / "It will happen every day.").
+  01: is there another verb? If so it follows will; a place, state or time
+  takes be; eight sentences with будет; a footnote that will be is right
+  before -ing and in the passive. 02: his explanation of both examples,
+  four `.pull` rows. 03: the ear test, three with a be too many and two
+  missing one.
+- **Cold review fixes:** "two verbs after will, or none" broke on will be
+  + -ing, the passive and will have done (now "will be + a bare verb is
+  always wrong"); "is there an action?" failed on stative verbs (will
+  have, will cost), now "is there another verb?"; rows 02 and 04 could
+  also be continuous, said in the footnote; «появляются лишние»; «чтобы
+  „будет" было»; "but" in "It will happen, but I will be there"; "verb …
+  action" repeats. Not changed: the Russian head title, worded for search.
+
 ## Note: word order (2026-12-02, `feature/note-word-order`)
 
 The twenty-seventh note, from Igor's post "Hurt people hurt people" of 16
