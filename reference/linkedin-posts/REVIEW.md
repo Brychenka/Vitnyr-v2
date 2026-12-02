@@ -651,3 +651,26 @@ repo is public and it isn't a photo); its "15–25°" figure is left out.
 - **03 Practice:** the ear test, two items the other way (have drank, did
   … drank).
 - **Drafts** for Igor (NQ34).
+
+## Twenty-second note: the third-person -s, decided before building (2026-12-02)
+
+The post (5 August; `BACKLOG.md` #36): from ten years of teaching, the
+surprise final boss for learners from A2 to C1 is basic present simple,
+the -s on the verb in the singular; people keep using the base form, and
+even fluent speakers keep the habit, for three reasons: it isn't critical
+for understanding, it's one of the first things learned and the habit is
+hard to dig out, and cognitive load leaves no room for a small thing. The
+photo (his face "when they forgot -s again") is not used.
+
+- **Kind: Grammar.** Hero: hear's ladder: «Она работает в Ереване.» /
+  "She work in Yerevan." / "She works in Yerevan."
+- **Headline (DRAFT), his metaphor:** "The final boss / is one letter." /
+  «Финальный босс — / одна буква.»
+- **01 The fix:** any one person or thing takes the -s (he, she, it, my
+  boss, the app, everyone); eight sentences; a footnote that does and
+  doesn't take the -s in questions and negatives.
+- **02 Why:** his three reasons as the lede; the spellings (-es, -ies,
+  has) as `.pull` rows.
+- **03 Practice:** the ear test, two items the other way (does … works,
+  the app don't).
+- **Drafts** for Igor (NQ35).
