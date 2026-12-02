@@ -7246,6 +7246,27 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: "I am agree" published (2026-12-02, `feature/note-agree`)
+
+Igor: "publish i am agree" (NQ9, parked since 2026-11-20 on
+`feature/notes-agree`, c4e6e17). Not a revert of the parking commit: the
+generator has changed since, so `tools/notes/agree.py` is the parked
+module ported to the current `section()` and fields (no nav, "Рис."
+for "Фиг.", dated December 2026), first in `ORDER`. The English page's
+first specimen gets its "The full note" link back, in the current
+`more-link` style. Cold-reviewed, the copy pass, then a final read. The
+full suite's note tests (510) and the page, content and seam tests pass.
+
+- **Cold review fixes:** the caption repeated the standfirst (now "the
+  same meaning: Russian uses a word for a state, English a verb"); "every
+  tense" when the table shows questions, negatives and the past; "it still
+  sounds fine" against the Russian «понятна» (now "you're still
+  understood"); «в любое время»; «(официально)»; the Russian table heads;
+  "a verb · no am"; "Agree is the verb" said twice. Added before the
+  review: a footnote that agreed does follow be (We're agreed, It was
+  agreed that…). Not changed: the Russian head title (worded for search)
+  and the "state or action" frame, which is the English page's own.
+
 ## Note: will be (2026-12-02, `feature/note-will-be`)
 
 The twenty-eighth note, from Igor's post of 10 August (`BACKLOG.md` #35),

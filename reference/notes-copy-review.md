@@ -341,3 +341,10 @@ Cold review by an outside bilingual editor first, all applied except
 aligning the Russian head title with the English (it is worded for
 search). Then the humanizer and Russian checklist pass, and a final read
 of the rendered page in both languages (`BUILD-NOTES.md`).
+
+## The "I am agree" note (2026-12-02, `feature/note-agree`)
+
+Parked since 2026-11-20, published on Igor's word. Cold review by an
+outside bilingual editor first, all applied except the Russian head title
+and the "state or action" frame (the English page's own). Then the
+humanizer and Russian checklist pass, and a final read (`BUILD-NOTES.md`).

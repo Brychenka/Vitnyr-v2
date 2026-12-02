@@ -55,17 +55,31 @@
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/?lang=ru</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/agree/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/agree/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/agree/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/agree/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/agree/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/agree/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/agree/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/agree/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/will-be/</loc>
