@@ -674,3 +674,31 @@ photo (his face "when they forgot -s again") is not used.
 - **03 Practice:** the ear test, two items the other way (does … works,
   the app don't).
 - **Drafts** for Igor (NQ35).
+
+## Twenty-third note: word order, decided before building (2026-12-02)
+
+The post (16 September; `BACKLOG.md` #26) and its two slides: "Hurt
+people hurt people" can trip up a B2, the first thought is a typo; Russian
+endings show a word's role before you reach the end, hurt has no ending
+and works as verb and noun, so in English word order does what endings do;
+four sentences said in Russian order ("This we can discuss later.", "The
+task solves the team.", "Report manager project", "I know well this
+service"); that's why people ask you to repeat; "The review blocked the
+merge", three words that could each be verbs. Slides: the phrase parsed
+(кто / что делают / кого); «Проверка перед тем, как сказать»: who acts
+first, then the action, then the object; request the review / review the
+request.
+
+- **Kind: Grammar.** Hero: hear's ladder with his sentence: «Задачу
+  решает команда.» / "The task solves the team." / "The team solves the
+  task."
+- **Headline (DRAFT):** "Hurt people / hurt people." / «Hurt people hurt
+  people — / и это не опечатка.» (his slide's heading).
+- **01 The fix:** the slide's check as the lede; eight sentences, his four
+  plus the review / request pair, the merge and the phrase itself; a
+  footnote that fronting for emphasis exists but is marked.
+- **02 Why:** endings vs order as the lede, slide 2's parse as `.pull`
+  rows, the merge sentence as the closing line.
+- **03 Practice:** the ear test (adverb placement, object first, verb at
+  the end).
+- **Drafts** for Igor (NQ36).

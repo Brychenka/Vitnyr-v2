@@ -328,3 +328,9 @@ the rendered page in both languages (`BUILD-NOTES.md`).
 Cold review by an outside bilingual editor first, all applied. Then the
 humanizer and Russian checklist pass, and a final read of the rendered
 page in both languages (`BUILD-NOTES.md`).
+
+## The word-order note (2026-12-02, `feature/note-word-order`)
+
+Cold review by an outside bilingual editor first, all applied. Then the
+humanizer and Russian checklist pass, and a final read of the rendered
+page in both languages (`BUILD-NOTES.md`).

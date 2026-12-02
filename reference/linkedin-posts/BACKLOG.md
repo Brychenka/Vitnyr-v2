@@ -561,6 +561,8 @@ Built as `/notes/cook/` (2026-12-01).
 
 ## 26. "Hurt people hurt people": word order
 
+Built as `/notes/word-order/` (2026-12-02).
+
 - Posted: 2026-09-16
 - Link: https://www.linkedin.com/feed/update/urn:li:activity:7505913498514939905/
 - Images: `older/word-order-*.jpg`, two slides: hurt people hurt people parsed (кто, что делают, кого); «Проверка перед тем, как сказать», request the review / review the request

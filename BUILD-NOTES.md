@@ -7246,6 +7246,32 @@ What changed, without changing the look:
 
 Off-site work for Igor is in `SITE-PLAN.md` H1 and H5.
 
+## Note: word order (2026-12-02, `feature/note-word-order`)
+
+The twenty-seventh note, from Igor's post "Hurt people hurt people" of 16
+September (`BACKLOG.md` #26) and its two slides. Everything past the post
+and the slides is NQ36. Planned in `REVIEW.md`, built, cold-reviewed,
+rebuilt, the humanizer and Russian checklist pass, then a final read. No
+CSS or JS change.
+
+- **Grammar.** Hero: hear's ladder with his "The task solves the team".
+  Headline: his phrase; the Russian second line is his slide's heading.
+  01: slide 1's check (who, then what, then whom; request the review /
+  review the request); eight sentences, his four and four more; a footnote
+  that fronting for emphasis exists. 02: endings vs order, slide 2's parse
+  as `.pull` rows, his "that's why people ask you to repeat" and the merge
+  line. 03: the ear test.
+- **Cold review fixes:** the table's last four rows (the review pair, the
+  merge, the phrase) had the same order in both languages, so four new
+  ones; «и как глагол, и как существительное» (hurt people is adjectival);
+  "three words" in a five-word sentence; the repeat-yourself line led into
+  the parse; the Russian claim was absolute where the English hedged;
+  "This bug found our tester" is grammatical, just absurd, so swapped;
+  «дочитали», «делает работу окончаний», «подчёркнуто», "marked",
+  «Первая мысль — опечатка» after «не опечатка».
+- **Final read fixes:** "for emphasis … sounds emphatic"; the merge
+  sentence quoted.
+
 ## Note: the third-person -s (2026-12-02, `feature/note-third-s`)
 
 The twenty-sixth note, from Igor's post of 5 August (`BACKLOG.md` #36).
