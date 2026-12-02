@@ -702,3 +702,27 @@ request.
 - **03 Practice:** the ear test (adverb placement, object first, verb at
   the end).
 - **Drafts** for Igor (NQ36).
+
+## Twenty-fourth note: will be, decided before building (2026-12-02)
+
+The post (10 August; `BACKLOG.md` #35), text only (its picture is stock,
+gitignored): the second post on the commonest mistakes at every level; he
+keeps a Google Doc of his clients' mistakes, and one that turns up in
+almost everyone's is be after will, extra or missing, because in your
+head both translate as будет / буду. "It will be happen" (will wasn't
+heard as будет, so be went in to carry it); "I will there in 5 minutes"
+(will already read as буду, a second буду felt extra). "That's how Russian
+gets into English grammar."
+
+- **Kind: Grammar.** Hero: hear's ladder: «Это будет происходить каждый
+  день.» / "It will be happen every day." / "It will happen every day."
+- **Headline (DRAFT):** "After will, one verb. / Be is a verb too." /
+  «После will — один глагол. / Be — тоже глагол.»
+- **01 The fix:** will + one verb; when there's no action (a place, a
+  state, a time) the verb is be; eight sentences with будет; a footnote
+  that will be + -ing is a different tense.
+- **02 Why:** his two explanations as the lede, four `.pull` rows
+  (будет происходить, буду там, будет готов, будет дождь), his closing
+  line.
+- **03 Practice:** the ear test, both directions.
+- **Drafts** for Igor (NQ37).
