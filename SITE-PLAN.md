@@ -187,6 +187,14 @@ line and the schema. What's left needs Igor's accounts:
    Bing, DuckDuckGo and ChatGPT search).
 3. **Yandex Webmaster**: add the site (DNS verification), submit the
    sitemap. Many Russian speakers search with Yandex.
+   **Done 2026-12-02:** verified (already by DNS on 2026-10-25 from the
+   `brychenka` account; now also by the `yandex-verification` meta tag on
+   the home page, from a second account). The ten main URLs (four pages
+   and /notes/, both languages) are queued for reindexing. The Sitemap
+   tool was read-only that day; robots.txt names the sitemap, so Yandex
+   finds it anyway. Add it by hand once the tool works again. Yandex
+   Business listing ("Igor Shatsev · Vitnyr", Teryan 3A) submitted the
+   same day and in moderation (H1).
 4. **Profiles that already rank for these searches**, each with the
    matching page as the website: a Lichess coach profile
    (lichess.org/coach, the account is `yngvibrychenka`), a Chess.com coach
