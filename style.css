@@ -452,6 +452,15 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
   transform: scaleX(0); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
+/* The current page's underline is an element of its own, not the hover
+   ::after: a page change can only carry a real element across, and this one
+   slides from the link of the page you left to the link of the page you open
+   (the page view transition, further down). */
+.tool__now {
+  display: none; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--ink-target); pointer-events: none;
+}
+.tool[aria-current="page"] .tool__now { display: block; }
 /* Mouse only: a touch browser keeps :hover on whatever was tapped last, so
    the theme switch would keep this green line, which reads as the masthead's
    "you are here" underline. */
@@ -493,9 +502,9 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
    of air (55px is the floor); below that the footer's link is the way in. */
 .tools__notes { text-align: left; }
 .tools__notes::before { content: ""; width: 5.5794em; }
-.tools__notes::after { right: auto; width: 3.8446em; }
-html[data-lang="ru"] .tools__notes::after { width: 5.5794em; }
-@media (pointer: coarse) { .tools__notes::after { left: 4px; } }
+.tools__notes::after, .tools__notes .tool__now { right: auto; width: 3.8446em; }
+html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .tool__now { width: 5.5794em; }
+@media (pointer: coarse) { .tools__notes::after, .tools__notes .tool__now { left: 4px; } }
 @media (max-width: 939.98px) { .tools__notes { display: none; } }
 
 /* ---------- progress hairline ----------
@@ -978,14 +987,14 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    scroll and snap, the next card peeking in); from 1100px all five sit side
    by side. Hairlines between cards; the first and last sit on the content
    edge, so the text lines up with the section label. */
-.mechanisms--cards, .nstrip__row {
+.mechanisms--cards, .nstrip__row, .voices__list {
   display: grid; grid-auto-flow: column;
   overflow-x: auto; scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain; scrollbar-width: none;
 }
-.mechanisms--cards::-webkit-scrollbar, .nstrip__row::-webkit-scrollbar { display: none; }
-.mechanisms--cards > li, .nstrip__row > li { border-right: 1px solid var(--rule); scroll-snap-align: start; }
-.mechanisms--cards > li:last-child, .nstrip__row > li:last-child { border-right: 0; }
+.mechanisms--cards::-webkit-scrollbar, .nstrip__row::-webkit-scrollbar, .voices__list::-webkit-scrollbar { display: none; }
+.mechanisms--cards > li, .nstrip__row > li, .voices__list > li { border-right: 1px solid var(--rule); scroll-snap-align: start; }
+.mechanisms--cards > li:last-child, .nstrip__row > li:last-child, .voices__list > li:last-child { border-right: 0; }
 .mechanisms--cards {
   grid-auto-columns: min(80%, 340px);
   border-bottom: 1px solid var(--rule);
@@ -1616,6 +1625,20 @@ html:active-view-transition-type(page) .masthead { view-transition-name: masthea
   animation-duration: var(--t);
   animation-timing-function: var(--e);
 }
+/* The "you are here" underline moves with the reader: from chess to climbing
+   it slides from one icon to the other over the same --t. Where only one end
+   has it (home has no current link) it draws in from the left, or out to it,
+   the way the hover underline does. */
+html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { view-transition-name: tool-now; }
+::view-transition-group(tool-now) {
+  animation-duration: var(--t);
+  animation-timing-function: var(--e);
+}
+::view-transition-old(tool-now), ::view-transition-new(tool-now) { transform-origin: left; }
+::view-transition-new(tool-now):only-child { animation: tool-now-in var(--t) var(--e) both; }
+::view-transition-old(tool-now):only-child { animation: tool-now-out var(--t) var(--e) both; }
+@keyframes tool-now-in  { from { transform: scaleX(0); } }
+@keyframes tool-now-out { to   { transform: scaleX(0); } }
 
 /* ---------- collage lightbox ----------
    A layer on top of the view, not a nested route, built entirely at runtime
@@ -1847,12 +1870,12 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   .proof__strip img:nth-child(n+4) { display: block; }
 }
 
-/* ---------- in their words (testimonials marquee) ----------
-   The base rules are the static state (no JS, no GSAP, reduced motion): a
-   plain grid, every quote readable. .is-marquee (JS only) turns the list
-   into one long row, cloned once, that main.js drifts with translate3d on
-   .voices__track. The reveal rises .voices__band instead, so the drift and
-   the reveal never share an element's transform. */
+/* ---------- in their words (testimonials) ----------
+   One still row that moves only when the reader moves it: a swipe on a
+   phone, a trackpad or the arrows on a computer, the arrow keys once the row
+   has focus. It is the sideways row the method cards and the notes strip use
+   (the shared rules above), so it is the same row with no JS, minus the
+   arrows. The reveal rises .voices__band; the row scrolls inside it. */
 #voices .sec__head { text-align: center; }
 #voices .sec__head h2 { max-width: var(--measure); margin-inline: auto; }
 @media (min-width: 900px) {
@@ -1862,24 +1885,23 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .voices__band {
   margin-inline: calc(50% - 50vw);
   border-block: 1px solid var(--rule);
-  overflow: hidden;
   padding-block: clamp(36px, 5vw, 72px);
 }
-.voices__track { padding-inline: var(--gut); }
 .voices__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: clamp(40px, 5vw, 72px) clamp(28px, 4vw, 64px);
-  max-width: calc(var(--maxw) - 2 * var(--gut));
-  margin-inline: auto;
+  grid-auto-columns: clamp(300px, 30vw, 480px);   /* a fourth peeks in at 1280 */
+  padding-inline: var(--gut);
+  scroll-padding-inline: var(--gut);
 }
-.voices__list.is-clone { display: none; }
+@media (max-width: 602px) { .voices__list { grid-auto-columns: 82vw; } }
+.voices__list:focus-visible { outline: 1px solid var(--fg); outline-offset: -1px; }
 
 .voice {
   display: flex; flex-direction: column;
   color: var(--fg);
-  transition: color var(--t) var(--e);
+  padding-inline: clamp(28px, 3.2vw, 56px);
 }
+.voices__list > li:first-child { padding-left: 0; }
+.voices__list > li:last-child { padding-right: 0; }
 /* Display glyph, well over 24px, so accent ink is allowed here — and green
    because a student's outcome IS the target, not the specimen. */
 .voice__glyph {
@@ -1910,58 +1932,39 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
 
-/* marquee state */
-.voices__band.is-marquee .voices__track {
-  display: flex; width: max-content; padding-inline: 0;
-  will-change: transform;
-}
-.voices__band.is-marquee .voices__list,
-.voices__band.is-marquee .voices__list.is-clone {
-  display: flex; max-width: none; margin: 0; gap: 0;
-}
-.voices__band.is-marquee .voice {
-  flex: none;
-  width: clamp(300px, 32vw, 520px);
-  padding-inline: clamp(28px, 3.2vw, 56px);
-  border-left: 1px solid var(--rule);
-}
-@media (max-width: 602px) {
-  .voices__band.is-marquee .voice { width: 82vw; }
-}
-/* Holding the row under the pointer brings the one being read forward and
-   lets the rest recede — colour only, no scale, nothing that moves text. */
-@media (hover: hover) and (pointer: fine) {
-  .voices__band.is-marquee:hover .voice { color: var(--fg2); }
-  .voices__band.is-marquee:hover .voice:hover { color: var(--fg); }
-}
-
 .voices__foot {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; margin-top: 18px;
 }
 .voices__actions { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-left: auto; }
-.voices__hint[hidden], .voices__toggle[hidden] { display: none; }
-.voices__hint {
-  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
+/* The arrows step the row one review at a time; main.js shows them when the
+   row overflows and dims the one at an end. A phone swipes instead. */
+.voices__step:not([hidden]) { display: flex; gap: 4px; margin-left: -10px; }
+.voices__arrow {
+  appearance: none; background: none; border: 0; margin: 0;
+  padding: 10px; color: var(--fg); cursor: pointer;
+  transition: color var(--t) var(--e), opacity var(--t) var(--e);
 }
-.voices__more, .voices__toggle {
+.voices__arrow svg { display: block; width: 26px; height: 8px; }
+.voices__arrow:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) { .voices__arrow:not(:disabled):hover { color: var(--ink-target); } }
+@media (hover: none) { .voices__step { display: none !important; } }
+.voices__more {
   appearance: none; background: none; border: 0; margin: 0; padding: 6px 0;
   font: 500 12px/1.35 var(--sans); letter-spacing: .1em; text-transform: uppercase;
   color: var(--fg); cursor: pointer;
   position: relative;
 }
-.voices__more::after, .voices__toggle::after {
+.voices__more::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
   background: var(--fg); transform: scaleX(0); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
-.voices__more:hover::after, .voices__more:focus-visible::after,
-.voices__toggle:hover::after, .voices__toggle:focus-visible::after { transform: scaleX(1); }
+.voices__more:hover::after, .voices__more:focus-visible::after { transform: scaleX(1); }
 /* The link's underline rests drawn at a third of its width, so it reads as a
-   link before any hover — the pause control's doesn't, since it's a button. */
+   link before any hover. */
 .voices__more::after { transform: scaleX(.33); }
-@media (pointer: coarse) { .voices__more, .voices__toggle { padding-block: 13px; } }
-@media (max-width: 602px), (hover: none) { .voices__hint { display: none !important; } }
+@media (pointer: coarse) { .voices__more { padding-block: 13px; } }
 
 /* ---------- contact ---------- */
 .sec--contact { padding-bottom: clamp(60px, 8vh, 110px); }
@@ -2616,10 +2619,9 @@ html.js .collage .reveal.is-in .collage__slot {
    Nothing below names a discipline except the inks.
    ========================================================================== */
 
-/* The current page's icon wears the same underline as an in-view section
-   link. */
+/* The current page's icon is in full ink and wears .tool__now, the underline
+   a page change carries across (see .tool__now). */
 .tool[aria-current="page"] { color: var(--fg); }
-.tool[aria-current="page"]::after { transform: scaleX(1); }
 
 /* Hero: the home hero's line-mask title and its timing, smaller, because a
    discipline page's H1 is a sentence, not three words. */

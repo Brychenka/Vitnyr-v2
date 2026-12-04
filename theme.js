@@ -27,6 +27,22 @@
      main.js); on every later page it is there from the first frame. */
   try { if (sessionStorage.getItem('vitnyr-mark-drawn')) document.documentElement.classList.add('mark-drawn'); } catch (e) {}
 
+  /* The page being left, in a page-to-page view transition: name what
+     carries across, the masthead and the current link's underline (which
+     slides to the next page's link). style.css names them on the page being
+     opened, but Chrome captures the old page without restyling it for the
+     transition's type, so here they are named by hand, and unnamed again if
+     the page comes back from the back/forward cache, where the collage
+     route's own transition must not pick them up. */
+  function carryNames(on) {
+    var m = document.querySelector('.masthead');
+    var n = document.querySelector('.tool[aria-current="page"] .tool__now');
+    if (m) m.style.viewTransitionName = on ? 'masthead' : '';
+    if (n) n.style.viewTransitionName = on ? 'tool-now' : '';
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition) carryNames(true); });
+  addEventListener('pageshow', function (e) { if (e.persisted) carryNames(false); });
+
   function stored(key, a, b) {
     var v = null;
     try { v = localStorage.getItem(key); } catch (e) {}
