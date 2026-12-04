@@ -7896,3 +7896,5 @@ frame, the masthead ground the full window wide. Suite: 963 passed before;
 `test_hero_foot_is_visible_at_rest_without_scrolling` asserted the cue's
 `.is-in`, the old mechanism; it now asserts what the reader gets, the cue
 and paragraph at full opacity on the first screen at load, with no reveal.
+
+Merged to main and pushed 2026-12-04 (bb7670f); artifact republished as v74.
