@@ -2,15 +2,15 @@
 <!--
   Source for the LinkedIn profile banner (1584x396, exported at 2x). Not part
   of the site (reference/ isn't deployed). The share cards' sibling, in
-  the cream pair (?theme=dark for charcoal): same tokens, mark path data and wordmark colours as
+  the cream pair (?theme=dark for charcoal): same tokens as style.css and
   assets/share/share-card.html; never let it drift into its own palette.
 
   Export: tests/.venv/bin/python reference/linkedin/export.py
   ?lang=ru gives the Russian banner ("Igor Shatsev" stays Latin).
 
-  Layout: the profile photo covers the bottom-left on desktop, so the words
-  start at 440px and the empty table takes the right edge, with a clear gap
-  between them.
+  Layout: three things only, the profile photo (LinkedIn's, bottom-left),
+  the words and the empty table. Nothing else: the logo and the website are
+  already on the profile. See the U comment in the style block.
 -->
 <html>
 <head>
@@ -33,31 +33,25 @@
   [data-l] { display: none; }
   html[data-lang="en"] [data-l="en"], html[data-lang="ru"] [data-l="ru"] { display: revert; }
 
-  .block {
-    position: absolute; left: 440px; width: 540px; top: 0; bottom: 0;
-    display: flex; flex-direction: column; justify-content: center;
-  }
+  /* One unit, U = 48px: the right and bottom margins, the gap between the
+     words and the scene. The words start one U clear of the profile photo
+     (which reaches about x = 362 on desktop). */
+  .block { position: absolute; left: 410px; right: calc(48px + var(--scene-w) + 48px); }
   .headline {
     font-family: Lora, Georgia, serif; font-weight: 500;
-    font-size: 46px; line-height: 1.16; text-wrap: balance; letter-spacing: -0.01em;
+    font-size: 54px; line-height: 1.16; text-wrap: balance; letter-spacing: -0.01em;
     color: var(--fg);
   }
-  /* the Russian lines run longer; keep them to two */
-  html[data-lang="ru"] .headline { font-size: 40px; }
+  html[data-lang="ru"] .headline { font-size: 42px; }
   .headline em { font-style: italic; color: var(--fg2); }
-  .foot {
-    margin-top: 40px; padding-top: 22px;
-    border-top: 1px solid var(--rule);
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .lockup { display: flex; align-items: center; gap: 14px; }
-  .lockup svg { width: 30px; height: 30px; flex: none; }
-  .lockup .wm { font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; }
-  .facts { font-family: Inter, system-ui, sans-serif; font-size: 19px; color: var(--fg2); }
+  .bl { display: inline-block; width: 0; height: 0; }
   /* The empty table: the engraving under the home page's contact
      (index.html .vig--empty-chair), fetched from the page at load so its
      path data is never copied here. Rules as style.css's .vig/.plate. */
-  .scene { position: absolute; right: 40px; bottom: 28px; height: 240px; color: var(--fg); }
+  :root { --scene-h: 236px; --scene-w: calc(var(--scene-h) * 2); }
+  .scene { position: absolute; right: 48px; bottom: 48px; height: var(--scene-h); width: var(--scene-w); color: var(--fg); }
+  /* half the sky hatching, as the site does on a phone: it greys out when small */
+  .scene .eng--alt { display: none; }
   .scene svg { display: block; height: 100%; width: auto; overflow: visible; }
   .scene .eng { fill: none; stroke: currentColor; stroke-linecap: round; }
   .scene .eng--sky { stroke-width: .6; stroke-opacity: .36; }
@@ -73,7 +67,6 @@
   .scene .person--leg { stroke-width: 5.6; }
   .scene .person--thin { stroke-width: 3.4; }
   .scene .person__head { fill: currentColor; stroke: none; }
-  .facts b { color: var(--fg); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -87,26 +80,25 @@
     fetch('/index.html').then(function (r) { return r.text(); }).then(function (t) {
       var svg = new DOMParser().parseFromString(t, 'text/html')
         .querySelector('.vig--empty-chair .vig__svg');
-      document.getElementById('scene').appendChild(document.importNode(svg, true));
-      document.documentElement.setAttribute('data-ready', '');
+      var scene = document.getElementById('scene');
+      scene.appendChild(document.importNode(svg, true));
+      // Set the italic line's baseline on the tabletop (y = 203 of the
+      // engraving's 320-unit viewBox), so words and table share a horizon.
+      document.fonts.ready.then(function () {
+        var r = scene.getBoundingClientRect();
+        var top = r.top + 203 * r.height / 320;
+        var block = document.querySelector('.block');
+        var bl = block.querySelector('[data-l="' + document.documentElement.getAttribute('data-lang') + '"] .bl');
+        block.style.top = '0px';
+        block.style.top = (top - bl.getBoundingClientRect().bottom) + 'px';
+        document.documentElement.setAttribute('data-ready', '');
+      });
     });
   </script>
   <div class="block">
     <!-- the home hero's own words (index.html .hero__title) -->
-    <p class="headline" data-l="en">Every plateau is a habit.<br><em>English, chess, climbing.</em></p>
-    <p class="headline" data-l="ru">Каждое плато — это привычка.<br><em>Английский, шахматы, скалолазание.</em></p>
-    <div class="foot">
-      <div class="lockup">
-        <!-- identical d= to share-card.html / index.html; do not redraw -->
-        <svg viewBox="0 0 100 100" role="img" aria-label="Vitnyr">
-          <path d="M 44.5 50 A 5.5 5.5 0 0 1 55.5 50 L 55.5 78 A 5.5 5.5 0 0 1 44.5 78 Z" style="fill:var(--green)"/>
-          <path d="M 18.1109 25.8891 L 46.1109 53.8891 A 5.5 5.5 0 0 0 53.8891 53.8891 L 81.8891 25.8891 A 5.5 5.5 0 0 0 74.1109 18.1109 L 50 42.2218 L 25.8891 18.1109 A 5.5 5.5 0 0 0 18.1109 25.8891 Z" style="fill:var(--amber)"/>
-        </svg>
-        <span class="wm"><b style="color:var(--amber)">V</b><span style="color:var(--fg)">ITN</span><b style="color:var(--green)">Y</b><span style="color:var(--fg)">R</span></span>
-      </div>
-      <span class="facts" data-l="en"><b>vitnyrcoach.com</b> &nbsp;·&nbsp; Yerevan &amp; online</span>
-      <span class="facts" data-l="ru"><b>vitnyrcoach.com</b> &nbsp;·&nbsp; Ереван и онлайн</span>
-    </div>
+    <p class="headline" data-l="en">Every plateau is a habit.<br><em>English, chess, climbing.</em><span class="bl"></span></p>
+    <p class="headline" data-l="ru">Каждое плато — это привычка.<br><em>Английский, шахматы, скалолазание.</em><span class="bl"></span></p>
   </div>
 </body>
 </html>
