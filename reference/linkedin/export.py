@@ -1,7 +1,7 @@
 """Export the LinkedIn banner: tests/.venv/bin/python reference/linkedin/export.py
 
 Serves the repo on a free local port, opens reference/linkedin/banner.html and
-writes banner.png (no logo) and banner-a..e.png (the five logo options) (3168x792, 2x of
+writes banner.png (the chosen banner, logo a) and banner-a..e.png (the five logo options) (3168x792, 2x of
 LinkedIn's 1584x396) next to this file. Same approach as
 tools/notes/export_cards.py.
 """
@@ -28,7 +28,7 @@ def main():
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={"width": 1584, "height": 396}, device_scale_factor=2)
-            jobs = [("en", "none", "banner")] + [("en", k, f"banner-{k}") for k in "abcde"]
+            jobs = [("en", "a", "banner")] + [("en", k, f"banner-{k}") for k in "abcde"]
             for lang, logo, name in jobs:
                 pg.goto(f"http://127.0.0.1:{port}/reference/linkedin/banner.html?lang={lang}&logo={logo}",
                         wait_until="networkidle")
