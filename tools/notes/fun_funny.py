@@ -117,7 +117,7 @@ NOTE = dict(
     og_alt="Train the pair, not the correction. A note by Igor Shatsev on fun and funny.",
     ld_headline="Train the pair, not the correction: fun and funny",
     # Page 08.
-    contact_lede_en="One correction doesn’t remove a mistake. A choice made twenty times does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="One correction doesn’t remove a mistake. A choice made twenty times does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Одна поправка не убирает ошибку. Убирает выбор, сделанный двадцать раз. Какая ошибка живёт у вас годами, хотя вы давно знаете, как правильно? На пробном занятии мы её найдём. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “fun” and “funny”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «fun» и «funny». Хочу записаться на бесплатное занятие по английскому.",

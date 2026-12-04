@@ -7976,3 +7976,26 @@ arrow at the far right of a full-width label. `.page-cta` is now
 inline-block text with `text-wrap: balance` and an inline arrow, so the
 arrow follows the last word (14px after it at 1280, 390 and 320, EN and RU).
 `style.css` → `?v=20261205a`; notes regenerated. Suite: 979 passed.
+
+## Copy humanize pass (2026-12-05, `feature/copy-humanize`)
+
+The whole site (four pages, 29 notes, notes index, photo view) went through
+the li-human detector, the humanizer patterns and Igor's voice profile, with
+each flag re-checked by an "Apple site reviewer" read. No stock AI words
+turned up; the tells were templated sentences repeated across pages. Fixed:
+the who-rows' shared endings ("what's actually stuck", "when it counts",
+"let the rest slide. Time to fix that", "That's a reflex…", EN and RU), the
+§01 intros' "which is why" tail, the English hero slogan, the method
+headlines built on "the real skill / not X", the chess Retrieval body, the
+home method paragraph's staged negatives and closing filler, the photo
+view's chess and climbing slogans, RU ты→вы in the chess and climbing
+specimens and «мы» in the agree why-line, «лезут»→«лазают», "no strings
+attached" (EN only; RU «без обязательств» kept), twelve near-identical note
+closings replaced by one fixed line, and the percent/third-s/upper-higher
+slips. "I combine neuroscience…" left alone (B6 waits on Q4).
+
+Every before/after is in `reference/copy-drafts-2026-12-05.md`; Igor merged
+it unreviewed ("I'll figure it out later"), so treat the new lines as drafts,
+especially the chess "In lessons we play those positions out on purpose",
+the climbing photo line and the fixed note closing. Suite: 979 passed.
+Artifact not republished.

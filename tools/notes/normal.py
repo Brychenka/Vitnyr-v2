@@ -122,7 +122,7 @@ NOTE = dict(
     og_alt="Normal is for lab results. A note by Igor Shatsev on the word normal.",
     ld_headline="Normal is for lab results: what to say instead of normal",
     # The post's last paragraph.
-    contact_lede_en="A native speaker will catch this mistake but can’t explain where it comes from: for that, you need to know Russian. They’ll say it “sounds a bit off”. Honest, and useless. In the trial lesson I’ll show you where your mistakes come from. [[It’s 30 minutes, free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="A native speaker will catch this mistake but can’t explain where it comes from: for that, you need to know Russian. They’ll say it “sounds a bit off”. Honest, and useless. In the trial lesson I’ll show you where your mistakes come from. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Носитель эту ошибку заметит, но объяснить, откуда она взялась, не сможет: для этого нужно знать русский. Он скажет «sounds a bit off». Честно и бесполезно. На пробном занятии я покажу, откуда берутся ваши ошибки. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “normal”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «normal». Хочу записаться на бесплатное занятие по английскому.",

@@ -120,8 +120,8 @@ NOTE = dict(
     # The post's rule. The English is a DRAFT.
     h1_en=["Percent always", "takes a number."], h1_ru=["Percent —", "всегда с числом."],
     # The post's first paragraph. The English is a DRAFT.
-    stand_en="Recently a client asked me about the difference between percent and percentage. I’d never thought about it, which is exactly why it made a good post. It turns out to be a common mistake. [[As usual, Russian is to blame: процент covers both.]]",
-    stand_ru="Недавно один из клиентов спросил меня о разнице между percent и percentage. Я никогда над ней не задумывался, а значит, это хорошая почва для поста. Ошибка, оказывается, частая. [[Виноват, как обычно, русский: «процент» — это и percent, и percentage.]]",
+    stand_en="Recently a client asked me about the difference between percent and percentage. I’d never thought about it, so I looked into it. It turns out to be a common mistake. [[As usual, Russian is to blame: процент covers both.]]",
+    stand_ru="Недавно один из клиентов спросил меня о разнице между percent и percentage. Я никогда над ней не задумывался, поэтому решил разобраться. Ошибка, оказывается, частая. [[Виноват, как обычно, русский: «процент» — это и percent, и percentage.]]",
     figure=FIGURE,
     comment="/notes/percent/: Igor's LinkedIn post and carousel on percent and percentage, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“A high percent of”? Percent vs percentage — Igor Shatsev",
@@ -133,7 +133,7 @@ NOTE = dict(
     og_alt="Percent always takes a number. A note by Igor Shatsev on percent and percentage.",
     ld_headline="Percent always takes a number: percent and percentage",
     # DRAFT for Igor.
-    contact_lede_en="This note started with a client’s question. Bring yours: in the trial lesson we’ll go through the words you’re never quite sure about. [[It’s 30 minutes, free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="This note started with a client’s question. Bring yours: in the trial lesson we’ll go through the words you’re never quite sure about. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Эта заметка выросла из вопроса клиента. Приносите свои: на пробном занятии разберём слова, в которых вы не до конца уверены. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “percent” and “percentage”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «percent» и «percentage». Хочу записаться на бесплатное занятие по английскому.",
