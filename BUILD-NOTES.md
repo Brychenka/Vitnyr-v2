@@ -7945,3 +7945,5 @@ light and dark, 375 and 1280 (48 loads): no console errors, no sideways
 scroll. Before/after shots at 1280 and 390. Suite: 979 passed.
 
 Committed to main and pushed 2026-12-04 (750db2a); artifact republished as v75.
+
+Follow-up 2026-12-05 (Igor): the RU §01 line «Откройте своё: там ошибки…» → «Под каждым направлением: ошибки…» («там» dropped, it doubled the place).
