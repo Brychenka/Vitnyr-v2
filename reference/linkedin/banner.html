@@ -47,7 +47,7 @@
   .headline em { font-style: italic; color: var(--fg2); }
   .bl, .bl1 { display: inline-block; width: 0; height: 0; }
   /* The Vitnyr lockup, placed by ?logo= (five options to choose from):
-     a  mark + name at the left, one U in, on the headline's first baseline
+     a  mark + name at the left, one U in, cap tops level with the headline's
      b  mark + name above the words, as on the share cards
      c  the mark alone above the words
      d  the name alone in the top-right corner, one U in
@@ -114,12 +114,17 @@
         block.style.top = '0px';
         block.style.top = (top - bl.getBoundingClientRect().bottom) + 'px';
         var lk = document.querySelector('.lockup');
-        // a: the name's baseline on the headline's first baseline
+        // a: the name's cap tops level with the headline's (Lora's cap
+        // height is 0.7em), so both hang from one top edge
         if (document.documentElement.getAttribute('data-logo') === 'a') {
           var lang = document.documentElement.getAttribute('data-lang');
-          var b1 = block.querySelector('[data-l="' + lang + '"] .bl1').getBoundingClientRect().bottom;
+          var CAP = 0.7;
+          var hl = block.querySelector('.headline[data-l="' + lang + '"]');
+          var wm = lk.querySelector('.lockup__wm');
+          var capH = hl.querySelector('.bl1').getBoundingClientRect().bottom - CAP * parseFloat(getComputedStyle(hl).fontSize);
           lk.style.top = '0px';
-          lk.style.top = (b1 - lk.querySelector('.bl1').getBoundingClientRect().bottom) + 'px';
+          var capL = wm.querySelector('.bl1').getBoundingClientRect().bottom - CAP * parseFloat(getComputedStyle(wm).fontSize);
+          lk.style.top = (capH - capL) + 'px';
         }
         if (document.documentElement.getAttribute('data-logo') === 'e') {
           lk.style.top = (r.top + 300 * r.height / 320 - lk.getBoundingClientRect().height + 4) + 'px';
