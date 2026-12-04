@@ -764,7 +764,9 @@ def test_origin_mark_holds_still_for_the_hover_states(open_site):
     is-active/is-dim states. Focusing a hit-region after the draw lights that
     stroke without disturbing the (now full) clip geometry."""
     page, _ = open_site()
-    page.locator("#origin").scroll_into_view_if_needed()
+    # the mark itself: #origin also holds the notes strip and the name story,
+    # so scrolling to the section centres a point well below the mark
+    page.locator("#origin .doors__mark").scroll_into_view_if_needed()
     # D2.5: the draw only starts once the hero has landed (event, or the
     # sequence's own fallback timeout) — wait for that handoff first.
     page.wait_for_function(

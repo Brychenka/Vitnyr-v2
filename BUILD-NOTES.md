@@ -7898,3 +7898,48 @@ frame, the masthead ground the full window wide. Suite: 963 passed before;
 and paragraph at full opacity on the first screen at load, with no reveal.
 
 Merged to main and pushed 2026-12-04 (bb7670f); artifact republished as v74.
+
+## The rest of the copy (2026-12-04, on `main`)
+
+Batch 3 of the 2026-12-04 review, built straight on `main` at Igor's
+request. Russian lines are drafts for him to check.
+
+- **One verb for the one action.** The discipline heroes' "Book a free
+  trial lesson/session" opened a Telegram chat, and a booking calendar is
+  on the not-doing list. Now "Message me for a free trial lesson" (climbing:
+  "session"); RU «Написать мне — первое занятие бесплатно». The Telegram
+  prefills still say "book": that is the reader's own message.
+- **The easiest yes, up.** Each discipline page's smaller first step (the
+  voice message, the lost game, the clip) moved out of the end of the lede
+  into `.contact__alt`, right under "Opens Telegram". `note_contact()` in
+  `tools/notes/lib.py` strips it, so the notes still have no smaller step
+  (Igor, 2026-11-20).
+- **Home §01 says "pick one" once.** It said it four ways in a screen and a
+  half. The paragraph is cut to "English, chess and climbing: one stroke of
+  the mark for each. Open yours to see the mistakes I fix and who I coach.";
+  the hand-written "Choose your discipline" hint and its CSS are gone; the
+  hero cue reads "Three disciplines". The section is ~140px shorter at 1280.
+- **Microcopy.** "Tap" → "Pick" (nobody taps on a laptop); "The full note" →
+  "Read the full note"; the "I can teach anywhere." caption (a claim among
+  descriptions) → "Starting an online lesson from a bench in a Yerevan
+  square."; the photo view's lede, which repeated its h1, is cut (the h1
+  takes its bottom margin); the channel sublabels in one voice ("Messages,
+  any time" / "Posts about English", or "Coaching profile" on chess and
+  climbing, which already said that / "Climbing, tendon and nerve rehab");
+  the name story from 51 words to 28.
+- **House style: British, no Oxford comma.** memorized → memorised (×3),
+  afterward → afterwards, Over-gripping → Overgripping (the spec text already
+  said that), and the two Oxford commas (home §02, the photo view).
+- **Russian.** Climbing door «лезет» → «лазает»; the home hero's
+  «не застреваешь» → «не застреваете», the site's «вы».
+
+Cache key: `style.css` → `?v=20261204b`; notes regenerated.
+
+One test changed: `test_origin_mark_holds_still_for_the_hover_states`
+scrolled `#origin` into view, which centres the whole section (doors, notes
+strip, name story). With §01 shorter that point fell below the mark, the
+mark sat above the viewport and never drew. It now scrolls to the mark.
+
+Checked: home, the three pages, a note and the photo view; EN and RU,
+light and dark, 375 and 1280 (48 loads): no console errors, no sideways
+scroll. Before/after shots at 1280 and 390. Suite: 979 passed.

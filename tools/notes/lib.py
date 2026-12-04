@@ -111,6 +111,9 @@ def note_contact(html):
     html = must_sub(r'\s*<figure class="vig vig--empty-chair.*?</figure>', "", html, re.S)
     # the scene's layout (style.css .contact__head--scene) has nothing to place here
     html = must_sub(r'class="contact__head contact__head--scene"', 'class="contact__head"', html)
+    # no smaller first step on a note (Igor, 2026-11-20); on the English page
+    # it sits right under the CTA (2026-12-04)
+    html = must_sub(r'\s*<!-- A first step smaller than a lesson.*?-->\s*<div class="contact__alt">.*?</div>', "", html, re.S)
     return html
 
 

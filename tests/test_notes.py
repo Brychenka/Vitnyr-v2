@@ -341,7 +341,7 @@ def test_every_notes_ending_says_what_happens_next(open_site, path, lang):
 
 def test_the_index_says_linkedin_once():
     """The "I also write about English on LinkedIn" line sat right above the
-    channels row, which says the same ("I write about English here")."""
+    channels row, which says the same ("Posts about English")."""
     html = (REPO_ROOT / "notes" / "index.html").read_text()
     main = html[html.index("<main"):html.index("</main>")]
     assert "ledger__more" not in main

@@ -1298,8 +1298,7 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .line-spec__src + .line-spec { margin-top: 12px; }
 
 /* ---------- origin (name & mark) ---------- */
-/* How far the mark's column reaches, set on the section so .origin__hint (a
-   sibling of the mark) can inherit it. */
+/* How far the mark's column reaches, set on the section. */
 #origin {
   --mark-w: clamp(96px, 26vw, 170px);
 }
@@ -1382,29 +1381,6 @@ html.js .origin__mark.is-in #glyphClipStem  rect { animation: glyph-draw-stem .4
   outline: 2px solid var(--ink-target); outline-offset: 8px;
 }
 
-/* A hand-written aside in its own script face (--hand), tilted. Pulled up
-   into .sec__head's reserved margin, with a small swash bridging the gap
-   so it reads as one gesture. --green-text because it is text. */
-.origin__hint {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(6px, 1.2vw, 12px);
-  margin: -18px 0 clamp(28px, 4vw, 44px) var(--mark-w);
-  font-family: var(--hand);
-  font-size: clamp(26px, 3.6vw, 36px);
-  line-height: 1;
-  color: var(--green-text);
-}
-.origin__hint span {
-  transform: rotate(-5deg);
-  transform-origin: left bottom;
-}
-.origin__hint-arrow {
-  width: clamp(30px, 4vw, 40px);
-  height: auto;
-  flex-shrink: 0;
-  margin-bottom: 2px;
-}
 
 
 
@@ -1750,17 +1726,13 @@ html.js .view__bar {
 .view__body > h1 {
   font-size: clamp(27px, 3.6vw, 48px); font-weight: 500;
   line-height: 1.12; letter-spacing: -.02em;
-  max-width: 24ch; margin: 0 0 clamp(20px, 3vw, 32px);
+  max-width: 24ch; margin: 0 0 clamp(32px, 5vw, 64px);
 }
 html[data-lang="ru"] .view__body > h1 { letter-spacing: -.01em; }
 /* Focus lands on the h1 when the view opens, so screen readers start there.
    It is not a control, so no visible ring. */
 .view__body > h1:focus,
 .view__body > h1:focus-visible { outline: none; }
-.view__lede {
-  max-width: var(--measure); color: var(--fg2);
-  margin: 0 0 clamp(32px, 5vw, 64px);
-}
 
 /* ---------- collage domain groups ----------
    English, chess, climbing: each a labelled block with a .sec's top
@@ -2043,6 +2015,10 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   background: var(--ink-target);
 }
 .contact__draft.is-in { opacity: 1; }
+/* The smaller first step (a voice message, a lost game, a clip), right
+   under the main button and before the lede: the lede's voice, the same
+   gap below as "Opens Telegram". Discipline pages only. */
+.contact__alt { max-width: var(--measure); color: var(--fg2); margin: 0 0 clamp(24px, 3vw, 40px); }
 
 /* The contact portrait, in colour on purpose (in black and white a lone
    portrait read as a memorial card). The grade is baked into the file
@@ -2094,6 +2070,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   .contact__head--scene .contact__via { grid-column: 1; grid-row: 2; }
   .contact__head--scene .contact__portrait { grid-column: 2; grid-row: 1 / span 2; margin: .3em 0 0; width: auto; }
   .contact__head--scene .contact__draft,
+  .contact__head--scene .contact__alt,
   .contact__head--scene .sec__lede,
   .contact__head--scene .vig--empty-chair { grid-column: 1 / -1; }
 }
@@ -2531,12 +2508,6 @@ html.js .collage .reveal.is-in .collage__slot {
   line-height: 1.06; letter-spacing: -.022em;
 }
 .doors__head p { color: var(--fg2); }
-/* The doors' hint is centred over the mark; it needs #origin's id-level
-   weight to undo .origin__hint's placement. */
-#origin .doors__hint {
-  justify-content: center;
-  margin: clamp(32px, 5vw, 56px) 0 clamp(12px, 2vw, 20px);
-}
 .doors {
   --mark-w: clamp(190px, 54vw, 280px);
   display: grid; justify-items: stretch;
@@ -2644,7 +2615,7 @@ html.js .collage .reveal.is-in .collage__slot {
 .page-hero__photo .collage__slot { aspect-ratio: 3 / 2; }
 /* The photo has no frame. Where the screen is at least 880px tall its column
    grows to .85fr; "half the width" everywhere would wrap the credentials and
-   push "Book a free trial" below the fold at 1366x768 and 1280x800. */
+   push the trial button below the fold at 1366x768 and 1280x800. */
 .page-hero__photo .collage__slot { border: 0; padding: 0; }
 @media (min-width: 900px) and (min-height: 880px) {
   .hero__foot.page-hero__foot { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
