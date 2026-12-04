@@ -7795,3 +7795,104 @@ sentence shows at full opacity, the old ones are gone from the pages, no
 console errors, no sideways scroll. Suite: 963 passed before and after.
 
 Merged to main and pushed 2026-12-04; artifact republished.
+
+## Developer fixes (2026-12-04, `feature/developer-fixes`)
+
+The second batch of the 2026-12-04 review: what the site does wrong under
+the hood. Measured on the deploy build (`build.sh`, gzip) as a throttled
+phone (412px, 150ms latency, 1.6Mbps, 4x CPU), main before and the branch
+after. Local numbers run below the live site's (no TLS, no CDN hop), so
+compare them with each other, not with the live baseline (2.9s).
+
+| | main text appears | layout shift EN | layout shift RU |
+|---|---|---|---|
+| home | 1.61s → 0.81s (= first paint) | 0.015 → 0 | 0.047 → 0.003 |
+| /english/ | 1.58s → 0.77s | 0.113 → 0 | 0.039 → 0.004 |
+| /chess/ | 1.62s → 0.78s | 0.080 → 0 | 0.036 → 0.008 |
+| /climbing/ | 1.59s → 0.78s | 0.015 → 0 | 0.089 → 0.005 |
+
+- **Hero text no longer waits for the scripts.** Everything in a hero was a
+  `.reveal`, hidden until `main.js` ran, which on a phone is after GSAP and
+  Lenis download: the main paragraph appeared ~0.8s after first paint. The
+  hero now has no `.reveal` (all four pages, and the notes' heroes through
+  `tools/notes/build.py` and `lib.py`; a note's figure keeps its own, since
+  its drawing is keyed to it). The headline's line-mask entrance is the
+  hero's motion.
+- **Back keeps the reader's place.** `theme.js` turns the browser's scroll
+  restoration off so a refresh opens at the top. That also sent Back to the
+  top whenever the browser reloaded the page instead of using its
+  back/forward cache (a phone short of memory drops it). Now a
+  `back_forward` navigation gets `scrollRestoration = 'auto'`, and
+  `buildReveals()` shows every reveal above the restored place at once (on
+  the first scroll event, or at load). Headless Chromium can't use the
+  cache, which made it the test bench: 2400 → 2424, 3000 → 3024, 2000 →
+  2024 (the browser's own restore, which keeps a 24px anchor offset). The
+  home mark is left to draw when it comes into view, as on a cold visit.
+- **No Cyrillic font on English pages for hidden words.** Three zero-height
+  width reservers in the masthead carried Russian strings («Заметки»,
+  «напишите мне», and «Направления», which was already overridden). Hidden
+  text still downloads its font, so every English page fetched Inter's
+  Cyrillic file (19KB). They now reserve fixed widths measured with the
+  fonts loaded (5.5794em, 6.3073em); the row's positions are unchanged to
+  the pixel. /english/ and the notes still load it, for the Russian they
+  show. The Notes underline is now the width of the word showing (it was
+  always as wide as «Заметки»).
+- **Stand-in fonts sized to match.** The font swap rewrapped the first
+  screen: the hero paragraph gained a line on /english/ and /chess/, and
+  the /chess/ headline its second line. New `@font-face` stand-ins in
+  `style.css`: Georgia scaled to Lora (105.8% upright, 108.7% at 600,
+  100.2% italic), Times New Roman to Lora's Cyrillic (115.3%, 117.1%,
+  114.3%), and Arial to Inter (106.5%) on `.stand` only, since in capitals
+  scaled Arial runs ~6% wide (why it was dropped from `--sans` on
+  2026-11-27). Ratios measured on the site's own headlines and paragraphs;
+  the first try, from paragraph text, underestimated the headlines (1.5%
+  against a real 4-8%) and left /chess/ at 0.033. Android has neither
+  Georgia nor Arial nor Times, so there the faces fail and the stacks run
+  as before.
+- **Not done: font preloads.** Preloading Inter (and Lora) cost first
+  paint 100-150ms and fixed the /english/ shift only when the download won
+  the race. The stand-ins fix it every time, so the main pages don't
+  preload (the notes keep theirs).
+- **The footer clock.** `main.js` unhides "· 16:29 local time" once it
+  has the time, which rewrapped the footer row: 0.008 of layout shift on
+  every page, though the footer sits under the page. It now holds its place
+  invisibly while scripts run ("00:00" stands in).
+- **The masthead's ground spans the window.** It was painted on the bar
+  itself, which is the 1320px content column, so on a wider screen text
+  scrolled past beside the mark. A `::before` now paints it from edge to
+  edge, and the reading-progress line runs the same width; the bar's
+  content and markup are unchanged (`test_seams.py`).
+- **The mark draws once per visit, in 0.9s.** It drew 1s per stroke, back
+  to back, on every page. Now `.45s` per stroke on `--e`, `.22s` apart,
+  the home mark's own rhythm, and `main.js` sets a `sessionStorage` flag
+  that `theme.js` turns into `.mark-drawn` before first paint, so later
+  pages in the tab open with it drawn.
+- **One rule per boundary.** Lists drew a rule under their last item and
+  sections draw one on top, so where a list ended its section two
+  hairlines stood 88-158px apart with nothing between: after the
+  specimens, the notes strip, the who-rows, the notes ledger, and in the
+  notes the pull lists and 13 tables. A list's last item now leaves that
+  rule to whatever comes next (`style.css`, under `.sec`).
+  `tests/test_rules.py` scans the rendered pages for any two rules with
+  nothing between (16 cases; 14 of them fail on main).
+- **Not done: moving the engravings out of the HTML.** Inline SVG is
+  57-72% of a page raw, but gzip takes the four main pages to 46-59KB. Only
+  the drawings repeated across pages would gain from a shared cached file:
+  the chain (16KB compressed, four pages) and the footer clock (6KB, all 34).
+  That is ~22KB, about 0.1s on a slow phone, saved on the second and later
+  pages of a visit, and nothing on first paint. Against it: the engravings
+  are styled by the page's stylesheet, which can't reach into a shared file,
+  so the generator and the theme switch would need rework. Left for G5 if
+  the numbers ever call for it.
+
+Cache keys: `style.css`, `theme.js`, `main.js` → `?v=20261204a`; notes
+regenerated.
+
+Checked: home, the three pages, the notes index and a note; EN and RU,
+light and dark, 375, 1280 and 1920, motion on and off (108 loads): no
+console errors, no sideways scroll, hero text at full opacity on the first
+frame, the masthead ground the full window wide. Suite: 963 passed before;
+979 after (16 new in `test_rules.py`). One test changed:
+`test_hero_foot_is_visible_at_rest_without_scrolling` asserted the cue's
+`.is-in`, the old mechanism; it now asserts what the reader gets, the cue
+and paragraph at full opacity on the first screen at load, with no reveal.

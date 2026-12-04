@@ -163,6 +163,55 @@
   descent-override: 25.7%;
   line-gap-override: 0%;
 }
+/* Stand-ins for Lora and Inter in the moment before they arrive, scaled to
+   their widths and line metrics so the first screen doesn't rewrap when
+   they swap in (2026-12-04: the swap moved /english/ by 0.10 and /chess/
+   by 0.07 on a throttled phone). Widths measured on the site's own text:
+   on the 14 headline lines Lora 500 runs 4-8% wider than Georgia (5.8% on
+   average; 600 is 2.8% wider again), Lora italic as wide as Georgia
+   Italic; on the paragraphs Inter runs 6.5% wider than Arial (Latin and
+   Cyrillic alike). Russian headlines fall back to Times New Roman (see
+   --serif below), which Lora outruns by 15.3% upright, 14.3% italic. Lora's ascent and descent are 1.01 and
+   .27 em, Inter's .97 and .24. Where the local font is missing (Android has
+   neither Georgia nor Arial) the face fails and the stack goes on as before.
+   The Inter one is on the hero paragraph only (.stand): in capitals Arial
+   at 106.5% runs ~6% wide, which wrapped the phone breadcrumb when it was
+   tried on --sans (2026-11-27). */
+@font-face {
+  font-family: 'Lora Fallback'; font-style: normal; font-weight: 400 500;
+  src: local('Georgia');
+  size-adjust: 105.8%; ascent-override: 95.5%; descent-override: 25.5%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback'; font-style: normal; font-weight: 600 700;
+  src: local('Georgia');
+  size-adjust: 108.7%; ascent-override: 92.9%; descent-override: 24.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback'; font-style: italic; font-weight: 400 700;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 100.2%; ascent-override: 100.8%; descent-override: 26.9%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback RU'; font-style: normal; font-weight: 400 500;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 115.3%; ascent-override: 87.6%; descent-override: 23.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback RU'; font-style: normal; font-weight: 600 700;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 117.1%; ascent-override: 86.2%; descent-override: 23.1%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Lora Fallback RU'; font-style: italic; font-weight: 400 700;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  size-adjust: 114.3%; ascent-override: 88.4%; descent-override: 23.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Prose Fallback'; font-style: normal; font-weight: 400 700;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 106.5%; ascent-override: 91.1%; descent-override: 22.5%; line-gap-override: 0%;
+}
 
 :root {
   /* Cream pair, also the no-JS default. The charcoal values live in
@@ -195,7 +244,7 @@
   --amber-dim: #D0B484;
   --green-dim: #96A893;
 
-  --serif: Lora, Georgia, "Times New Roman", serif;
+  --serif: Lora, "Lora Fallback", Georgia, "Times New Roman", serif;
   --sans:  Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono:  "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* IPA (/lɔːntʃ/): none of the site's font files carry these glyphs, and
@@ -255,7 +304,7 @@
 /* Georgia carries no Cyrillic on most systems, so a Russian headline in the
    fallback window would take its letters from Times and its punctuation from
    Georgia — a mixed-face line at 124px. */
-html[data-lang="ru"] { --serif: Lora, "Times New Roman", "Noto Serif", "Liberation Serif", serif; }
+html[data-lang="ru"] { --serif: Lora, "Lora Fallback RU", "Times New Roman", "Noto Serif", "Liberation Serif", serif; }
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -314,15 +363,25 @@ html[data-lang="ru"] [data-l="en"] { display: none !important; }
   gap: 24px;
   padding-block: clamp(18px, 2.4vw, 30px);
   pointer-events: none;
-  /* Transparent at rest so the hero stays pure whitespace; opaque once the
-     page moves, because body copy was otherwise scrolling through the mark
-     and the brand forbids anything entering its clear space. */
-  background: transparent;
+  /* The 1px border is room for the rule the ground draws below. */
+  border-bottom: 1px solid transparent;
+}
+/* The ground: transparent at rest so the hero stays pure whitespace; opaque
+   once the page moves, because body copy was otherwise scrolling through
+   the mark and the brand forbids anything entering its clear space. Painted
+   by ::before at the full viewport width: the bar's content keeps the
+   page's --maxw column, but on a screen wider than that the ground did too,
+   and text scrolled past beside the mark in the side margins. Behind the
+   bar's children (z-index -1 inside its stacking context), and it rides the
+   phone bar's hide transform with it. */
+.masthead::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 calc(50% - 50vw) -1px;
   border-bottom: 1px solid transparent;
   transition: background var(--t) var(--e), border-color var(--t) var(--e);
 }
 .masthead > * { pointer-events: auto; }
-html.is-scrolled .masthead {
+html.is-scrolled .masthead::before {
   background: var(--bg);
   border-bottom-color: var(--rule);
 }
@@ -337,18 +396,21 @@ html.is-scrolled .masthead {
 .lockup .wm { opacity: 0; transition: opacity .3s var(--e); }
 html.lora-ready .lockup .wm { opacity: 1; }
 
-/* The V/Y mark draws itself once after load (initLockmark() adds
-   .is-drawing): left arm, right arm, stem, 1s each, back to back. linear,
-   not --e: a traced line moves at constant speed, and --e would stall at the
-   vertex. The arms grow over a band clipped to their ink (y 15..57) so the
-   whole run shows stroke. With JS off the clip rects stay full size and the
-   finished mark shows. */
-html.js .lockup #lockClipLeft  rect { height: 0; }
-html.js .lockup #lockClipRight rect { y: 57px; height: 0; }
-html.js .lockup #lockClipStem  rect { height: 0; }
-html.js .lockup.is-drawing #lockClipLeft  rect { animation: lockmark-arm-l  1s linear 0s forwards; }
-html.js .lockup.is-drawing #lockClipRight rect { animation: lockmark-arm-r  1s linear 1s forwards; }
-html.js .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem 1s linear 2s forwards; }
+/* The V/Y mark draws itself once per visit, a beat after the first page
+   loads (initLockmark() adds .is-drawing): left arm, right arm, stem, on
+   the home mark's own rhythm (.45s each on --e, .22s apart, ~.9s in all;
+   see .origin__mark). It used to run 1s per stroke, back to back, on every
+   page, so each click cost the reader 3s of a mark they had already seen.
+   theme.js stamps .mark-drawn before first paint on every later page of
+   the visit, and the mark is simply there. The arms grow over a band
+   clipped to their ink (y 15..57) so the whole run shows stroke. With JS
+   off the clip rects stay full size and the finished mark shows. */
+html.js:not(.mark-drawn) .lockup #lockClipLeft  rect { height: 0; }
+html.js:not(.mark-drawn) .lockup #lockClipRight rect { y: 57px; height: 0; }
+html.js:not(.mark-drawn) .lockup #lockClipStem  rect { height: 0; }
+html.js:not(.mark-drawn) .lockup.is-drawing #lockClipLeft  rect { animation: lockmark-arm-l  .45s var(--e) 0s forwards; }
+html.js:not(.mark-drawn) .lockup.is-drawing #lockClipRight rect { animation: lockmark-arm-r  .45s var(--e) .22s forwards; }
+html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem .45s var(--e) .44s forwards; }
 @keyframes lockmark-arm-l { from { height: 0; }             to { height: 42px; } }
 @keyframes lockmark-arm-r { from { y: 57px; height: 0; }    to { y: 15px; height: 42px; } }
 
@@ -386,15 +448,14 @@ html.js .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem 1s l
 
 /* The language switch changes every label's width at once, and .tools is
    right-anchored, so RU/EN would jump sideways. A zero-height ::before
-   carrying the widest string a label can show reserves that width. */
-/* The caption reserves the Russian width (the wider one) and sits flush
-   right, against the icons it names. */
+   reserves the widest width a label can show: the Latin string itself
+   where that is the wider one, a fixed width where the Russian one is.
+   Never a Cyrillic string: hidden text still downloads its font, and an
+   English page would fetch Inter's Cyrillic file for one hidden word. */
 .langswitch, .tools__label { text-align: center; }
 .langswitch::before,
 .tools__photos::before,
-.tools__notes::before,
-.tools__label::before {
-  content: "Направления";
+.tools__notes::before {
   display: block;
   height: 0;
   overflow: hidden;
@@ -411,11 +472,16 @@ html.js .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem 1s l
 .tools__photos { margin-left: calc(clamp(18px, 2.6vw, 30px) - 10px); text-align: left; }
 .tools__photos::before { content: "Photos"; }
 @media (max-width: 899.98px) { .tools__photos { display: none; } }
-/* "Notes" beside "Photos", the same pattern; reserves "Заметки". Only from
-   940px, where the mark keeps ~65px of air (55px is the floor); below that
-   the footer's link is the way in. */
+/* "Notes" beside "Photos", the same pattern; reserves the width of
+   "Заметки" (5.5794em in Inter 500 at .09em tracking, measured with the
+   font loaded). Its underline is the width of the word showing, not of the
+   reserve: 3.8446em for NOTES. Only from 940px, where the mark keeps ~65px
+   of air (55px is the floor); below that the footer's link is the way in. */
 .tools__notes { text-align: left; }
-.tools__notes::before { content: "Заметки"; }
+.tools__notes::before { content: ""; width: 5.5794em; }
+.tools__notes::after { right: auto; width: 3.8446em; }
+html[data-lang="ru"] .tools__notes::after { width: 5.5794em; }
+@media (pointer: coarse) { .tools__notes::after { left: 4px; } }
 @media (max-width: 939.98px) { .tools__notes { display: none; } }
 
 /* ---------- progress hairline ----------
@@ -425,8 +491,9 @@ html.js .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem 1s l
    (which would make a third colour). */
 .progress {
   position: absolute;
-  left: 0;
-  right: 0;
+  /* the full window, like the rule it rides on (.masthead::before) */
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
   bottom: 0;
   height: 1px;
   overflow: hidden;
@@ -461,7 +528,6 @@ html.past-origin .progress__fill--target { opacity: 1; }
   white-space: nowrap; flex-shrink: 0;
   display: inline-grid; cursor: default;
 }
-.tools__label::before { grid-area: 1 / 1; }
 .tools__name { grid-area: 1 / 1; transition: opacity var(--t) var(--e), color var(--t) var(--e); }
 .tools__name:not(.is-rest) { display: none; }
 /* one icon's box: 24px glyph + padding (4px fine, 10px coarse) */
@@ -471,7 +537,6 @@ html.past-origin .progress__fill--target { opacity: 1; }
   width: calc(3 * var(--icon) + 20px);
   font-size: 11px; letter-spacing: .12em; line-height: 1; text-align: center;
 }
-.tools__label::before { content: none; }
 .tools__name:not(.is-rest) { display: block; opacity: 0; }
 .tools__label::after {
   content: ""; grid-area: 2 / 1; height: 4px; margin: 5px 6px 0;
@@ -526,8 +591,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    The last thing in the row, after its own rule: the way into #contact,
    in the hand. --green-text because it is text. The tilt is on the inner
    text, so the link's own transform stays free for the magnetic pull.
-   A zero-height ::before reserves the Russian width (the wider one), so
-   the language switch doesn't move the row. Desktop only. */
+   A zero-height ::before reserves the width of "напишите мне", the wider
+   one (6.3073em of Marck Script, measured), so the language switch
+   doesn't move the row. Desktop only. */
 .tools__hint {
   font-family: var(--hand); font-size: 24px; line-height: 1;
   white-space: nowrap; flex-shrink: 0;
@@ -535,7 +601,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   color: var(--green-text);
 }
 .tools__hint::before {
-  content: "напишите мне";
+  content: ""; width: 6.3073em;
   display: block; height: 0; overflow: hidden;
   visibility: hidden; pointer-events: none;
 }
@@ -550,9 +616,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   :root { --head: calc(var(--lockup) * 0.2762 + 2 * clamp(18px, 2.4vw, 30px) + 54px); }
   /* Notes closes the phone row, where the caption used to open it: a cluster
      gap from the icons (8px here plus the group's 10px). Its ::before
-     reserves "Заметки", so the row doesn't move on a language switch. 44px
-     tall on touch the same way as "RU": the padding lifts the target, the
-     negative margin hands the extra back. */
+     reserves the width of «Заметки», so the row doesn't move on a
+     language switch. 44px tall on touch the same way as "RU": the padding
+     lifts the target, the negative margin hands the extra back. */
   .tools__notes { display: inline-block; margin-left: 8px; }
   /* a 16px floor, so the English row fits at 375 without the nav sliding on
      a language switch */
@@ -581,7 +647,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    reaches the bar and brings it back. */
 @media (max-width: 602px) {
   .masthead {
-    transition: background var(--t) var(--e), border-color var(--t) var(--e), transform var(--t) var(--e);
+    transition: transform var(--t) var(--e);
   }
   html.mast-hidden .masthead { transform: translateY(-100%); }
 }
@@ -685,6 +751,20 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   border-top: 1px solid var(--rule);
   scroll-margin-top: var(--head);
 }
+/* One rule per boundary. A section owns the rule at its top, and a ruled
+   list draws its rules between and above its items, so where a list ends
+   its section (or runs straight into a block that opens with its own rule)
+   its last item leaves the closing rule to whatever comes next. Before
+   this, eleven places on the site showed two hairlines 88-158px apart with
+   nothing between them (2026-12-04). tests/test_rules.py keeps it so. */
+.specimens-group:last-child > .specs:last-child > .spec:last-child,
+.specs:has(+ .nstrip) > .spec:last-child,
+.sec > .rows:last-child > li:last-child,
+.rows:has(+ .rows__status:empty) > li:last-child,
+.sec > .pull:last-child > .pull__row:last-child,
+.sec > .ledger:last-child > .ledger__item:last-child,
+.sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
+.specimens-group:last-child > .nstrip:last-child .nstrip__row { border-bottom: 0; }
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
@@ -774,6 +854,7 @@ html.js:not(.hero-done) .line__inner { will-change: transform; }
   .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
 }
 .stand { max-width: var(--measure); color: var(--fg2); }
+.stand { font-family: Inter, "Inter Prose Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
    Language-specific because --measure feeds other copy too. */
 html[data-lang="ru"] .stand { max-width: 68ch; }
@@ -2285,6 +2366,13 @@ html.js .foot__in { flex: 1; width: 100%; }
   .foot__place::before { content: none; }
 }
 .foot__time { font-variant-numeric: tabular-nums; }
+/* main.js unhides the clock once it has the time. Until then, with scripts
+   running, it holds its place invisibly ("00:00" stands in for the time),
+   so filling it in doesn't rewrap the row under it. The footer sits under
+   the page, but the browser still counted that rewrap as a layout shift
+   on every page (0.008). Without scripts [hidden] keeps it out. */
+html.js .foot__clock[hidden] { display: inline; visibility: hidden; }
+html.js .foot__clock[hidden] .foot__time:empty::before { content: "00:00"; }
 /* .foot__top reuses .tool, with no rules of its own. */
 /* The gallery's link, on every page and width, beside "Back to top";
    margin-left: auto keeps the pair together on the right when the row wraps. */

@@ -233,7 +233,7 @@ def article_ld(path, headline, desc, crumb, iso, card):
 # -------------------------------------------------------------- page pieces
 def byline():
     """Who wrote this, in the confirmed facts only (CLAUDE.md)."""
-    return """      <p class="note-byline reveal">
+    return """      <p class="note-byline">
         <span data-en="Igor Shatsev, English coach" data-ru="Igor Shatsev, коуч по английскому">Igor Shatsev, English coach</span>
         <span class="sep" aria-hidden="true">·</span>
         <span>C2 · IELTS 9</span>
@@ -249,9 +249,9 @@ def source_line(note):
     (no LinkedIn post behind it) shows only the date."""
     date = f'<time datetime="{note["iso"]}" data-en="{note["date_long_en"]}" data-ru="{note["date_long_ru"]}">{note["date_long_en"]}</time>'
     if not note.get("from_linkedin"):
-        return f'      <p class="note-source reveal">{date}</p>'
+        return f'      <p class="note-source">{date}</p>'
     href = note.get("linkedin") or LINKEDIN_ACTIVITY
-    return f"""      <p class="note-source reveal">
+    return f"""      <p class="note-source">
         <a class="note-source__link" href="{href}" target="_blank" rel="noopener" data-magnetic><span data-en="First posted on LinkedIn" data-ru="Впервые — в LinkedIn">First posted on LinkedIn</span><span class="vh" data-en=" (opens LinkedIn)" data-ru=" (откроется LinkedIn)"> (opens LinkedIn)</span></a>
         <span class="sep" aria-hidden="true">·</span>
         {date}
@@ -281,7 +281,7 @@ def hero_lines(ls):
 
 def hero(note):
     return f"""<section class="hero hero--page hero--note" id="hero">
-  <p class="eyebrow reveal">
+  <p class="eyebrow">
     <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
     <span class="sep">/</span>
     <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
@@ -298,8 +298,8 @@ def hero(note):
   </h1>
   <div class="hero__foot page-hero__foot">
     <div class="page-hero__text">
-      <p class="stand reveal" data-l="en">{strong(note['stand_en'])}</p>
-      <p class="stand reveal" data-l="ru">{strong(note['stand_ru'])}</p>
+      <p class="stand" data-l="en">{strong(note['stand_en'])}</p>
+      <p class="stand" data-l="ru">{strong(note['stand_ru'])}</p>
     </div>
 {note['figure']}
     <div class="note-meta">

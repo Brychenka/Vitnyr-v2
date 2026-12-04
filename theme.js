@@ -6,13 +6,26 @@
 
   /* A refresh opens at the top, not wherever the reader had scrolled to: the
      reveals and the hero entrance are built for a cold start from the top.
-     A #hash in the URL still scrolls to its section. */
-  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+     A #hash in the URL still scrolls to its section. Back and Forward are
+     the exception: they return the reader to their place. A page restored
+     from the back/forward cache keeps it anyway; one the browser has to
+     reload (a phone short of memory drops that cache) gets the browser's
+     own restore, and main.js shows what sits above the restored place. */
+  try {
+    if ('scrollRestoration' in history) {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      history.scrollRestoration = (navEntry && navEntry.type === 'back_forward') ? 'auto' : 'manual';
+    }
+  } catch (e) {}
 
   /* Marks the document as script-driven. The reveal animations hide their
      elements only under this class, so if the scripts never arrive the page
      still renders complete. main.js removes it if GSAP failed to load. */
   document.documentElement.classList.add('js');
+
+  /* The masthead mark draws itself once per visit (initLockmark in
+     main.js); on every later page it is there from the first frame. */
+  try { if (sessionStorage.getItem('vitnyr-mark-drawn')) document.documentElement.classList.add('mark-drawn'); } catch (e) {}
 
   function stored(key, a, b) {
     var v = null;
