@@ -7969,3 +7969,10 @@ uses).
 
 Checked: the chess hero at 1280, 390, 375 and 320 in both languages, no
 sideways scroll. Suite: 979 passed. Artifact not republished (Igor).
+
+Follow-up, same day: the batch-3 hero button ("Message me for a free trial
+lesson/session") wrapped on phones and, as an inline-flex row, left its
+arrow at the far right of a full-width label. `.page-cta` is now
+inline-block text with `text-wrap: balance` and an inline arrow, so the
+arrow follows the last word (14px after it at 1280, 390 and 320, EN and RU).
+`style.css` → `?v=20261205a`; notes regenerated. Suite: 979 passed.
