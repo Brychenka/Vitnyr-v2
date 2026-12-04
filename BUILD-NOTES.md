@@ -6003,7 +6003,7 @@ followed; this is its stage N1 plus K8, after Igor's answers.
   (mean 0.01/255), so the committed PNGs were kept.
 - `tools/notes/RECORDINGS.md` lists what Igor records for K6.
 
-Not merged, not pushed, artifact not republished.
+Merged to main and pushed 2026-12-04; artifact republished.
 
 ## Notes, K7 preview: the three English specimens as notes (2026-11-20, `feature/notes-specimens`)
 
@@ -6032,7 +6032,7 @@ he says so.
   says "reflexive word"; the English page's sentence is Igor's approved copy
   and is left for him.
 
-Not merged, not pushed, artifact not republished.
+Merged to main and pushed 2026-12-04; artifact republished.
 
 ## Notes merged: two specimen notes in, "I am agree" parked (2026-11-20)
 
@@ -7766,3 +7766,32 @@ straight before the portrait, two pictures stacked at the section's end.
   is ~130px shorter at 1280 and both columns end together.
 - Placement is grid only (the scene is a `.reveal`). `style.css` key
   20261130f.
+
+## Copy corrections (2026-12-04, `feature/copy-corrections`)
+
+A review on 2026-12-04 read every page's copy against the facts. Igor chose
+to start with the four sentences that were wrong or pointed at nothing. Each
+is fixed in both languages; the Russian is a draft for Igor.
+
+- **/english/, "Reflexive carried across"** (NQ10, now closed). The why
+  called чувствую себя a "reflexive ending built into the verb", but себя is
+  a separate word (see the `feel` entry above). Now "a separate reflexive
+  word", «отдельным возвратным словом». Like the old sentence, it doesn't
+  name the word the reader adds, which the page keeps hidden until asked.
+- **/english/, load management.** "It costs you six more months on a
+  plateau" put a number on something nobody measured. Now "the plateau just
+  gets longer" («и плато затянется»).
+- **/climbing/, load management.** "Climbers call it the crux": the crux is a
+  route's hardest move, not the right training load. Now "Climbers call it
+  projecting: routes just past what you can send" («Скалолазы называют это
+  проектом…»).
+- **Photo view, climbing.** The lede pointed at a readout that went when the
+  home page got its doors (2026-10-31), and at "the photo" of a board, in a
+  group that now has six photos. Now it says where the grades get earned: in
+  the gym, on rock and on the board.
+
+Checked: EN and RU, light and dark, 375 and 1280, motion on and off. Each new
+sentence shows at full opacity, the old ones are gone from the pages, no
+console errors, no sideways scroll. Suite: 963 passed before and after.
+
+Merged to main and pushed 2026-12-04; artifact republished.
