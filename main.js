@@ -319,6 +319,21 @@
     var heroIo = new IntersectionObserver(function (entries) { fireReveals(entries, heroIo); },
       { rootMargin: '0px', threshold: 0 });
     hero.forEach(function (el) { heroIo.observe(el); });
+
+    // Back or Forward into a page the browser had to reload: theme.js lets
+    // the browser restore the reader's place, which lands after this runs
+    // (by the first scroll event, or by load). Everything above that place
+    // is shown as it stands; only what is still ahead of the reader rises.
+    var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type === 'back_forward') {
+      var showAbove = function () {
+        rest.forEach(function (el) {
+          if (el.getBoundingClientRect().bottom <= 0) { el.classList.add('is-in'); io.unobserve(el); }
+        });
+      };
+      window.addEventListener('scroll', showAbove, { passive: true, once: true });
+      window.addEventListener('load', showAbove);
+    }
   }
 
   /* The collage tiles run the page's reveal rhythm off the view's own
@@ -863,17 +878,22 @@
   }
 
   /* ---------- masthead mark: draw-in ----------
-     The V/Y assembles from its three strokes once, a beat after load, then
-     holds; no hover replay. Past the reduced-motion return (the stylesheet
-     pins it open there). .is-drawing is all the CSS needs and is never
-     removed. */
+     The V/Y assembles from its three strokes once per visit, a beat after
+     the first page loads, then holds; no hover replay. Later pages of the
+     visit open with it drawn (theme.js reads the flag set here and stamps
+     .mark-drawn before first paint). Past the reduced-motion return (the
+     stylesheet pins it open there). .is-drawing is all the CSS needs and is
+     never removed. */
   var LOCKMARK_INTRO = 150;
   function initLockmark() {
     var lockup = document.querySelector('.lockup');
-    if (!lockup) return;
+    if (!lockup || root.classList.contains('mark-drawn')) return;
     // A short beat, not frame 0, so it reads as deliberate. failsafe() is the
     // backstop if this never fires.
-    setTimeout(function () { lockup.classList.add('is-drawing'); }, LOCKMARK_INTRO);
+    setTimeout(function () {
+      lockup.classList.add('is-drawing');
+      try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
+    }, LOCKMARK_INTRO);
   }
 
   /* ---------- specimen permalinks ----------

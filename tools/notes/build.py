@@ -112,7 +112,7 @@ def build_index(notes):
     origin_en = ' <strong class="mark">Each one starts as a post on LinkedIn.</strong>' if every_post else ""
     origin_ru = ' <strong class="mark">Каждая сначала выходит постом в LinkedIn.</strong>' if every_post else ""
     body = f"""<section class="hero hero--page hero--notes" id="hero">
-  <p class="eyebrow reveal">
+  <p class="eyebrow">
     <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
     <span class="sep">/</span>
     <span data-en="Notes" data-ru="Заметки">Notes</span>
@@ -131,8 +131,8 @@ def build_index(notes):
   </h1>
   <div class="hero__foot page-hero__foot">
     <div class="page-hero__text">
-      <p class="stand reveal" data-l="en">The mistakes I hear from Russian-speaking professionals, taken apart one at a time: what goes wrong, why, and what to say instead.{origin_en}</p>
-      <p class="stand reveal" data-l="ru">Ошибки, которые я слышу у русскоязычных специалистов. Каждая разобрана отдельно: в чём ошибка, откуда берётся и как правильно.{origin_ru}</p>
+      <p class="stand" data-l="en">The mistakes I hear from Russian-speaking professionals, taken apart one at a time: what goes wrong, why, and what to say instead.{origin_en}</p>
+      <p class="stand" data-l="ru">Ошибки, которые я слышу у русскоязычных специалистов. Каждая разобрана отдельно: в чём ошибка, откуда берётся и как правильно.{origin_ru}</p>
     </div>
   </div>
 </section>

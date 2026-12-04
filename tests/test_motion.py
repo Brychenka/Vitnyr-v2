@@ -47,22 +47,20 @@ def test_hero_replays_and_settles_after_language_switch(open_site):
 @pytest.mark.parametrize("height", [800, 900, 1080])
 def test_hero_foot_is_visible_at_rest_without_scrolling(open_site, height):
     """.hero is min-height:100svh, so .hero__foot (.stand + .scrollcue) sits
-    near the very bottom of the viewport at load — inside the -20% band the
-    page observer holds back for content the reader hasn't scrolled to yet.
-    .scrollcue's only job is to invite that scroll, so it above all must not
-    require scrolling to appear. Regression for buildReveals() giving the
-    hero its own rootMargin:0px observer instead of sharing the -20% one."""
+    near the very bottom of the viewport at load. .scrollcue's only job is
+    to invite the scroll, so it above all must not require scrolling to
+    appear. It once did, when the hero's reveals shared the page observer's
+    -20% band. Since 2026-12-04 the hero holds no .reveal at all: its text
+    paints with the first frame instead of waiting ~0.8s on a phone for
+    main.js, so this checks at load, with no wait for an entrance."""
     page, _ = open_site(viewport={"width": 1280, "height": height})
-    # 700, was 400 (2026-11-20). The cue is the hero's last stagger beat
-    # (.24s delay), and at 400ms main itself measured 0.954 against the 0.95
-    # bar, so the old wait was measuring easing jitter under suite load, not
-    # the bug below. A cue that never fires is still 0 at 700ms.
-    page.wait_for_timeout(700)
     for selector in (".scrollcue", ".stand:visible"):
         el = page.locator(selector)
         opacity = el.evaluate("el => parseFloat(getComputedStyle(el).opacity)")
-        assert opacity > 0.95, f"{selector} at {height}px: opacity {opacity}"
-        assert "is-in" in (el.get_attribute("class") or "")
+        assert opacity > 0.99, f"{selector} at {height}px: opacity {opacity}"
+        assert "reveal" not in (el.get_attribute("class") or "").split()
+        assert el.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), \
+            f"{selector} at {height}px: below the first screen"
 
 
 def test_reveals_start_hidden_then_show_on_scroll(open_site):
