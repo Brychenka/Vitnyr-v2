@@ -1,7 +1,7 @@
 """Export the LinkedIn banner: tests/.venv/bin/python reference/linkedin/export.py
 
-Serves the repo on a free local port, opens reference/linkedin/banner.html in
-English and Russian, and writes banner.png / banner-ru.png (3168x792, 2x of
+Serves the repo on a free local port, opens reference/linkedin/banner.html and
+writes banner.png (no logo) and banner-a..e.png (the five logo options) (3168x792, 2x of
 LinkedIn's 1584x396) next to this file. Same approach as
 tools/notes/export_cards.py.
 """
@@ -28,13 +28,14 @@ def main():
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={"width": 1584, "height": 396}, device_scale_factor=2)
-            for lang, suf in (("en", ""), ("ru", "-ru")):
-                pg.goto(f"http://127.0.0.1:{port}/reference/linkedin/banner.html?lang={lang}",
+            jobs = [("en", "none", "banner")] + [("en", k, f"banner-{k}") for k in "abcde"]
+            for lang, logo, name in jobs:
+                pg.goto(f"http://127.0.0.1:{port}/reference/linkedin/banner.html?lang={lang}&logo={logo}",
                         wait_until="networkidle")
                 pg.wait_for_selector("html[data-ready]", state="attached")
                 pg.evaluate("document.fonts.ready")
                 pg.wait_for_timeout(400)
-                out = HERE / f"banner{suf}.png"
+                out = HERE / f"{name}.png"
                 pg.screenshot(path=str(out), clip={"x": 0, "y": 0, "width": 1584, "height": 396})
                 print("wrote", out.relative_to(ROOT))
             b.close()

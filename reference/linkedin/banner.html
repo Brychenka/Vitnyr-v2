@@ -6,7 +6,8 @@
   assets/share/share-card.html; never let it drift into its own palette.
 
   Export: tests/.venv/bin/python reference/linkedin/export.py
-  ?lang=ru gives the Russian banner ("Igor Shatsev" stays Latin).
+  The words are the English page's, since LinkedIn is for English only.
+  ?lang=ru gives the Russian page's words; ?logo=a..e places the lockup.
 
   Layout: three things only, the profile photo (LinkedIn's, bottom-left),
   the words and the empty table. Nothing else: the logo and the website are
@@ -42,9 +43,28 @@
     font-size: 54px; line-height: 1.16; text-wrap: balance; letter-spacing: -0.01em;
     color: var(--fg);
   }
-  html[data-lang="ru"] .headline { font-size: 42px; }
+  html[data-lang="ru"] .headline { font-size: 46px; }
   .headline em { font-style: italic; color: var(--fg2); }
   .bl { display: inline-block; width: 0; height: 0; }
+  /* The Vitnyr lockup, placed by ?logo= (five options to choose from):
+     a  mark + name in the top-left corner, one U in
+     b  mark + name above the words, as on the share cards
+     c  the mark alone above the words
+     d  the name alone in the top-right corner, one U in
+     e  mark + name on the floor line, under the words (the table's second horizon)
+     none  no logo */
+  .lockup { display: none; align-items: center; gap: 14px; color: var(--fg); }
+  .lockup__mark { width: 30px; height: 30px; flex: none; }
+  .lockup__wm { font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; }
+  .lockup__wm b { font-weight: 600; }
+  html[data-logo="a"] .lockup { display: flex; position: fixed; left: 48px; top: 48px; }
+  html[data-logo="b"] .lockup { display: flex; margin-bottom: 30px; }
+  html[data-logo="c"] .lockup { display: flex; margin-bottom: 26px; }
+  html[data-logo="c"] .lockup__wm { display: none; }
+  html[data-logo="c"] .lockup__mark { width: 40px; height: 40px; margin-left: -5px; }
+  html[data-logo="d"] .lockup { display: flex; position: fixed; right: 48px; top: 48px; }
+  html[data-logo="d"] .lockup__mark { display: none; }
+  html[data-logo="e"] .lockup { display: flex; position: fixed; left: 410px; }
   /* The empty table: the engraving under the home page's contact
      (index.html .vig--empty-chair), fetched from the page at load so its
      path data is never copied here. Rules as style.css's .vig/.plate. */
@@ -73,6 +93,7 @@
   <script>
     var q = new URLSearchParams(location.search);
     document.documentElement.setAttribute('data-lang', q.get('lang') === 'ru' ? 'ru' : 'en');
+    document.documentElement.setAttribute('data-logo', /^[a-e]$/.test(q.get('logo')) ? q.get('logo') : 'none');
     document.documentElement.setAttribute('data-theme', q.get('theme') === 'dark' ? 'dark' : 'light');
   </script>
   <div class="scene" id="scene"></div>
@@ -91,14 +112,26 @@
         var bl = block.querySelector('[data-l="' + document.documentElement.getAttribute('data-lang') + '"] .bl');
         block.style.top = '0px';
         block.style.top = (top - bl.getBoundingClientRect().bottom) + 'px';
+        var lk = document.querySelector('.lockup');
+        if (document.documentElement.getAttribute('data-logo') === 'e') {
+          lk.style.top = (r.top + 300 * r.height / 320 - lk.getBoundingClientRect().height + 4) + 'px';
+        }
         document.documentElement.setAttribute('data-ready', '');
       });
     });
   </script>
   <div class="block">
-    <!-- the home hero's own words (index.html .hero__title) -->
-    <p class="headline" data-l="en">Every plateau is a habit.<br><em>English, chess, climbing.</em><span class="bl"></span></p>
-    <p class="headline" data-l="ru">Каждое плато — это привычка.<br><em>Английский, шахматы, скалолазание.</em><span class="bl"></span></p>
+    <div class="lockup" aria-label="Vitnyr">
+      <!-- identical d= to share-card.html / index.html; do not redraw -->
+      <svg class="lockup__mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M 44.5 50 A 5.5 5.5 0 0 1 55.5 50 L 55.5 78 A 5.5 5.5 0 0 1 44.5 78 Z" style="fill:var(--green)"/>
+        <path d="M 18.1109 25.8891 L 46.1109 53.8891 A 5.5 5.5 0 0 0 53.8891 53.8891 L 81.8891 25.8891 A 5.5 5.5 0 0 0 74.1109 18.1109 L 50 42.2218 L 25.8891 18.1109 A 5.5 5.5 0 0 0 18.1109 25.8891 Z" style="fill:var(--amber)"/>
+      </svg>
+      <span class="lockup__wm"><b style="color:var(--amber)">V</b>ITN<b style="color:var(--green)">Y</b>R</span>
+    </div>
+    <!-- the English page's own H1 (english/index.html .hero__title), its line breaks too -->
+    <p class="headline" data-l="en">You know English<br>far better than<br><em>you speak it.</em><span class="bl"></span></p>
+    <p class="headline" data-l="ru">Вы знаете английский<br>гораздо лучше,<br><em>чем на нём говорите.</em><span class="bl"></span></p>
   </div>
 </body>
 </html>
