@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  Source for the LinkedIn profile banner (1584x396, exported at 2x). Not part
+  of the site (reference/ isn't deployed). The share cards' sibling: same
+  charcoal pair, mark path data and wordmark colours as
+  assets/share/share-card.html; never let it drift into its own palette.
+
+  Export: tests/.venv/bin/python reference/linkedin/export.py
+  ?lang=ru gives the Russian banner ("Igor Shatsev" stays Latin).
+
+  Layout: the profile photo covers the bottom-left on desktop and the app
+  crops the sides on a phone, so everything sits in the right-hand block,
+  clear of the left ~38%.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vitnyr LinkedIn banner source</title>
+<style>
+  @font-face { font-family: Lora; font-weight: 400 700; font-style: normal; src: url(../../assets/fonts/lora-latin-v37.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Lora; font-weight: 400 700; font-style: normal; src: url(../../assets/fonts/lora-cyrillic-v37.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+  @font-face { font-family: Lora; font-weight: 400 700; font-style: italic; src: url(../../assets/fonts/lora-italic-latin-v37.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Lora; font-weight: 400 700; font-style: italic; src: url(../../assets/fonts/lora-italic-cyrillic-v37.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../assets/fonts/inter-latin-v20.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../assets/fonts/inter-cyrillic-v20.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; background: #171310; /* --bg, charcoal */ }
+  [data-l] { display: none; }
+  html[data-lang="en"] [data-l="en"], html[data-lang="ru"] [data-l="ru"] { display: revert; }
+
+  .block {
+    position: absolute; left: 600px; right: 96px; top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .headline {
+    font-family: Lora, Georgia, serif; font-weight: 500;
+    font-size: 54px; line-height: 1.16; letter-spacing: -0.01em;
+    color: #F2EFE8; /* --fg */
+  }
+  /* the Russian lines run longer; keep them to two */
+  html[data-lang="ru"] .headline { font-size: 45px; }
+  .headline em { font-style: italic; color: #A8ABA9; /* --fg2 */ }
+  .foot {
+    margin-top: 40px; padding-top: 22px;
+    border-top: 1px solid rgba(242,239,232,0.235); /* --rule, charcoal */
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .lockup { display: flex; align-items: center; gap: 14px; }
+  .lockup svg { width: 30px; height: 30px; flex: none; }
+  .lockup .wm { font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; }
+  .facts { font-family: Inter, system-ui, sans-serif; font-size: 19px; color: #A8ABA9; }
+  .facts b { color: #F2EFE8; font-weight: 500; }
+</style>
+</head>
+<body>
+  <script>
+    document.documentElement.setAttribute('data-lang',
+      new URLSearchParams(location.search).get('lang') === 'ru' ? 'ru' : 'en');
+  </script>
+  <div class="block">
+    <!-- the home hero's own words (index.html .hero__title) -->
+    <p class="headline" data-l="en">Every plateau is a habit.<br><em>English, chess, climbing.</em></p>
+    <p class="headline" data-l="ru">Каждое плато — это привычка.<br><em>Английский, шахматы, скалолазание.</em></p>
+    <div class="foot">
+      <div class="lockup">
+        <!-- identical d= to share-card.html / index.html; do not redraw -->
+        <svg viewBox="0 0 100 100" role="img" aria-label="Vitnyr">
+          <path d="M 44.5 50 A 5.5 5.5 0 0 1 55.5 50 L 55.5 78 A 5.5 5.5 0 0 1 44.5 78 Z" fill="#4C7A52"/>
+          <path d="M 18.1109 25.8891 L 46.1109 53.8891 A 5.5 5.5 0 0 0 53.8891 53.8891 L 81.8891 25.8891 A 5.5 5.5 0 0 0 74.1109 18.1109 L 50 42.2218 L 25.8891 18.1109 A 5.5 5.5 0 0 0 18.1109 25.8891 Z" fill="#B07C24"/>
+        </svg>
+        <span class="wm"><b style="color:#B07C24">V</b><span style="color:#F2EFE8">ITN</span><b style="color:#4C7A52">Y</b><span style="color:#F2EFE8">R</span></span>
+      </div>
+      <span class="facts" data-l="en"><b>vitnyrcoach.com</b> &nbsp;·&nbsp; Yerevan &amp; online</span>
+      <span class="facts" data-l="ru"><b>vitnyrcoach.com</b> &nbsp;·&nbsp; Ереван и онлайн</span>
+    </div>
+  </div>
+</body>
+</html>
