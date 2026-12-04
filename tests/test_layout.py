@@ -130,10 +130,13 @@ def test_row_dividers_content_keeps_its_original_inset(open_site):
     """The bleed is on the row/border box only — text inside still lines up
     with the section label above it, not with the section's raw edge. (Not the
     h2: the §02 head has been centred since 2026-09-18, so its box no longer
-    starts at the content edge.)"""
+    starts at the content edge.) Since 2026-12-05 the row itself bleeds too,
+    so its rule runs edge to edge; the text edge is its box plus its padding."""
     page, _ = open_site(viewport=WIDE)
     heading_x = page.locator("#method .label").bounding_box()["x"]
-    first_row_x = page.locator("#method .mechanisms > li").first.bounding_box()["x"]
+    first_row_x = page.locator("#method .mechanisms > li").first.evaluate(
+        "el => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft)"
+    )
     assert abs(heading_x - first_row_x) < 1
 
 

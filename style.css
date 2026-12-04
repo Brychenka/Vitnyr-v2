@@ -270,6 +270,20 @@
   --maxw: 1320px;
   --measure: 62ch;
 
+  /* One type scale: nine text steps, used by name. Display type (the hero
+     lines, the footer line, the home doors, the contact headline, the notes'
+     big numerals) is sized to fit its own space and stays out of it, and so
+     does the masthead, which is a fitted strip of controls. */
+  --fs-label:   12px;                          /* small caps (eyebrows, card names) and mono meta */
+  --fs-small:   13px;                          /* sans captions and meta */
+  --fs-aside:   15px;                          /* the why under a specimen, a name */
+  --fs-body:    17px;
+  --fs-mono:    clamp(17px, 1.6vw, 20px);      /* every sentence set in mono */
+  --fs-mono-l:  clamp(19px, 2vw, 25px);        /* the notes index: the specimen is the row's title */
+  --fs-serif-s: clamp(19px, 1.6vw, 22px);      /* row and card headings */
+  --fs-serif-m: clamp(22px, 2.2vw, 28px);      /* quotes, pull lines, links to a next page */
+  --fs-title:   clamp(27px, 3.6vw, 48px);      /* section titles and the lists that stand in for one */
+
   /* Collage grid gaps. Plain grids, no offsets: layout never takes the
      transform channel. */
   --collage-gap-x:    clamp(14px, 2.2vw, 30px);
@@ -314,7 +328,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1.65;
   font-weight: 400;
   overflow-x: hidden;
@@ -718,7 +732,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 
 /* ---------- shared type ---------- */
 .eyebrow {
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   display: flex; flex-wrap: wrap; gap: .7em;
 }
@@ -728,7 +742,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 
 .label {
   display: flex; align-items: baseline; gap: 14px;
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   line-height: 1.35;                 /* Russian labels wrap */
   margin-bottom: clamp(28px, 4vw, 56px);
@@ -800,6 +814,15 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   margin-inline: calc(var(--gut) * -1);
   padding-inline: var(--gut);
 }
+/* One list pattern: a ruled list's items bleed out the same way, so the rule
+   under each item runs edge to edge like the one on top and the block has a
+   single length of rule (the who-rows' .rows > li always did this). The text
+   stays on the content edge. The method cards and the notes strip are the
+   other pattern, a sideways row with rules between its cards. */
+.mechanisms:not(.mechanisms--cards) > li, .specs > .spec, .channels > li, .ledger > .ledger__item {
+  margin-inline: calc(var(--gut) * -1);
+  padding-inline: var(--gut);
+}
 
 /* ---------- hero ---------- */
 .hero {
@@ -861,7 +884,7 @@ html[data-lang="ru"] .stand { max-width: 68ch; }
 
 .scrollcue {
   display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   transition: color var(--t) var(--e);
 }
@@ -955,32 +978,33 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    scroll and snap, the next card peeking in); from 1100px all five sit side
    by side. Hairlines between cards; the first and last sit on the content
    edge, so the text lines up with the section label. */
+.mechanisms--cards, .nstrip__row {
+  display: grid; grid-auto-flow: column;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.mechanisms--cards::-webkit-scrollbar, .nstrip__row::-webkit-scrollbar { display: none; }
+.mechanisms--cards > li, .nstrip__row > li { border-right: 1px solid var(--rule); scroll-snap-align: start; }
+.mechanisms--cards > li:last-child, .nstrip__row > li:last-child { border-right: 0; }
 .mechanisms--cards {
-  grid-auto-flow: column;
   grid-auto-columns: min(80%, 340px);
   border-bottom: 1px solid var(--rule);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gut);
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
 }
-.mechanisms--cards::-webkit-scrollbar { display: none; }
 .mechanisms--cards:focus-visible { outline: 1px solid var(--fg); outline-offset: -1px; }
 .mechanisms--cards > li {
-  border-bottom: 0; border-right: 1px solid var(--rule);
-  scroll-snap-align: start;
+  border-bottom: 0;
   padding: clamp(24px, 2.6vw, 34px) clamp(18px, 2vw, 28px);
 }
 .mechanisms--cards > li:first-child { padding-left: 0; }
-.mechanisms--cards > li:last-child { border-right: 0; padding-right: 0; }
+.mechanisms--cards > li:last-child { padding-right: 0; }
 .mech__name {
   margin: 0 0 14px;
-  font-family: inherit; font-size: 12px; font-weight: 500;
+  font-family: inherit; font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
 }
 .mechanisms--cards .mech__core {
-  font-family: var(--serif); font-size: clamp(19px, 1.6vw, 22px); line-height: 1.3;
+  font-family: var(--serif); font-size: var(--fs-serif-s); line-height: 1.3;
   color: var(--fg); margin: 0;
 }
 @media (min-width: 1100px) {
@@ -1157,7 +1181,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 
 .spec__lines { min-width: 0; position: relative; }   /* positioning context for .spec__perform */
 .spec__label {
-  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-small); font-weight: 500;
   letter-spacing: .01em; text-transform: none; color: var(--fg2);
   line-height: 1.4;
   padding-bottom: 16px; margin-bottom: 18px;
@@ -1179,7 +1203,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .spec__permalink-status:not([hidden]) {
   display: inline-block;                 /* wrap as a unit, never mid-phrase */
   white-space: nowrap;
-  font-family: var(--mono); font-size: 12px; font-weight: 400;
+  font-family: var(--mono); font-size: var(--fs-label); font-weight: 400;
   letter-spacing: .02em; text-transform: none; color: var(--fg2);
   margin-left: .7em;
 }
@@ -1187,7 +1211,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    ink; only the culprit word and the fix word are coloured (.mark--specimen
    / .mark--target), so the sentence as a whole holds 4.5:1. */
 .line-spec {
-  font-family: var(--mono); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55;
+  font-family: var(--mono); font-size: var(--fs-mono); line-height: 1.55;
   display: flex; gap: 12px; align-items: baseline;
   border-left: 2px solid transparent;
   padding: 5px 0 5px 14px;
@@ -1203,7 +1227,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .right { border-left-color: var(--ink-target); }
 .wrong .sig { color: var(--ink-specimen); }
 .right .sig { color: var(--ink-target); }
-.spec__why { font-size: 15px; color: var(--fg2); max-width: var(--measure); }
+.spec__why { font-size: var(--fs-aside); color: var(--fg2); max-width: var(--measure); }
 /* No Inter italic is loaded. These words are English quoted inside prose,
    which is what the mono means here. */
 .spec__why em, .w { font-family: var(--mono); font-style: normal; font-size: .92em; }
@@ -1240,7 +1264,7 @@ html:not(.js) .sec--ear { display: none; }
   -webkit-appearance: none; appearance: none;
   width: 100%; margin: 0; background: none; border: 0;
   color: inherit; text-align: left; cursor: pointer;
-  font-family: var(--mono); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.5;
+  font-family: var(--mono); font-size: var(--fs-mono); line-height: 1.5;
   display: flex; gap: 14px; align-items: baseline;
   padding: 16px 0 16px 14px; min-height: 44px;
 }
@@ -1266,13 +1290,13 @@ html:not(.js) .sec--ear { display: none; }
   margin: 0; padding-left: calc(14px + 14px + 14px);   /* the sentence's own x: padding + box + gap */
 }
 .ear__fix {
-  font-family: var(--mono); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.5;
+  font-family: var(--mono); font-size: var(--fs-mono); line-height: 1.5;
   padding-bottom: 16px; margin-top: -8px;
 }
 .ear__fix ins { text-decoration: none; }
 .ear__verdict:not([hidden]) {
   display: block; margin-top: -10px; padding-bottom: 10px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
 .ear__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(28px, 4vw, 48px); margin-top: clamp(28px, 4vw, 44px); }
 button.page-cta { -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0 0 6px; cursor: pointer; text-align: left; }
@@ -1280,7 +1304,7 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
    otherwise out-specify the UA [hidden] rule. */
 .ear__result:not([hidden]) { margin-top: clamp(24px, 3vw, 36px); display: grid; gap: 10px; max-width: var(--measure); }
 .ear__actions [hidden] { display: none; }
-.ear__score { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); color: var(--fg); outline: none; }
+.ear__score { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); color: var(--fg); outline: none; }
 .ear__habit { color: var(--fg2); }
 .ear__send { justify-self: start; }
 
@@ -1292,7 +1316,7 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
   --glyph: clamp(11.56px, 1.156vw, 13.6px);
   margin: 2px 0 0;
   padding-left: calc(16px + var(--glyph) + 12px);
-  font-size: clamp(14px, 1.3vw, 15px); line-height: 1.5;
+  font-size: var(--fs-aside); line-height: 1.5;
   color: var(--fg2);
 }
 .line-spec__src + .line-spec { margin-top: 12px; }
@@ -1398,7 +1422,7 @@ html.js .origin__mark.is-in #glyphClipStem  rect { animation: glyph-draw-stem .4
   border-bottom: 1px solid var(--rule);
   display: grid; gap: 10px;
 }
-.rows h3 { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.25; }
+.rows h3 { font-size: var(--fs-serif-s); line-height: 1.25; }
 .rows p { color: var(--fg2); max-width: var(--measure); }
 @media (min-width: 900px) {
   .rows > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(30px, 5vw, 80px); align-items: baseline; }
@@ -1471,7 +1495,7 @@ html.js .rows > li.is-picked::before { opacity: 1; }
 
 .collage figcaption {
   margin-top: 14px;
-  font-size: 13px; color: var(--fg2); letter-spacing: .01em;
+  font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
   max-width: 42ch;
 }
 
@@ -1642,13 +1666,13 @@ html:active-view-transition-type(page) .masthead { view-transition-name: masthea
 .lightbox__caption {
   grid-row: 2;
   margin-top: 16px;
-  font-size: 13px; color: var(--fg2); letter-spacing: .01em;
+  font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
   text-align: center; max-width: 60ch;
 }
 .lightbox__count {
   position: absolute; top: clamp(20px, 5vw, 60px); left: 50%;
   transform: translateX(-50%);
-  font-family: var(--sans); font-size: 11px; letter-spacing: .06em; color: var(--fg2);
+  font-family: var(--sans); font-size: var(--fs-label); letter-spacing: .06em; color: var(--fg2);
 }
 .lightbox__close, .lightbox__prev, .lightbox__next {
   -webkit-appearance: none; appearance: none;
@@ -1708,7 +1732,7 @@ html.js .view__bar {
   -webkit-appearance: none; appearance: none;
   background: none; border: 0; margin: 0; padding: 8px 0;
   cursor: pointer; color: var(--fg2);
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase;
   display: inline-flex; align-items: center; gap: 10px;
   transition: color var(--t) var(--e);
@@ -1724,7 +1748,7 @@ html.js .view__bar {
 }
 .view__body > .label { margin-bottom: clamp(20px, 3vw, 32px); }
 .view__body > h1 {
-  font-size: clamp(27px, 3.6vw, 48px); font-weight: 500;
+  font-size: var(--fs-title); font-weight: 500;
   line-height: 1.12; letter-spacing: -.02em;
   max-width: 24ch; margin: 0 0 clamp(32px, 5vw, 64px);
 }
@@ -1741,7 +1765,7 @@ html[data-lang="ru"] .view__body > h1 { letter-spacing: -.01em; }
 .view__group + .view__group { margin-top: clamp(44px, 6vw, 88px); }
 .view__group > .label { margin-bottom: clamp(18px, 2.4vw, 28px); }
 .view__group > h2 {
-  font-size: clamp(21px, 2.4vw, 30px); font-weight: 500;
+  font-size: var(--fs-serif-m); font-weight: 500;
   line-height: 1.15; letter-spacing: -.015em;
   max-width: 24ch; margin: 0 0 clamp(14px, 2vw, 22px);
 }
@@ -1779,8 +1803,8 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .proof__link:hover::after, .proof__link:focus-visible::after { background: var(--ink-target); }
 
 .proof__text {
-  font-family: var(--serif); font-weight: 600; letter-spacing: -.02em;
-  font-size: clamp(24px, 4vw, 44px); color: var(--fg);
+  font-family: var(--serif); font-weight: 500; letter-spacing: -.02em;
+  font-size: var(--fs-title); color: var(--fg);
 }
 
 /* Two copies of the arrow: on hover the front one travels and the back one
@@ -1868,7 +1892,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .voice__q { margin: 0; }
 .voice__q p {
   font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: clamp(21px, 2vw, 29px); line-height: 1.26;
+  font-size: var(--fs-serif-m); line-height: 1.26;
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
@@ -1880,10 +1904,10 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .voice__who::before {
   content: ""; grid-row: 1; align-self: center; height: 1px; background: var(--rule);
 }
-.voice__name { font-size: 15px; font-weight: 500; }
+.voice__name { font-size: var(--fs-aside); font-weight: 500; }
 .voice__role {
   grid-column: 2;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
 
 /* marquee state */
@@ -1918,7 +1942,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .voices__actions { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-left: auto; }
 .voices__hint[hidden], .voices__toggle[hidden] { display: none; }
 .voices__hint {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
 .voices__more, .voices__toggle {
   appearance: none; background: none; border: 0; margin: 0; padding: 6px 0;
@@ -1964,8 +1988,8 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   gap: clamp(10px, 1.6vw, 18px); min-width: 0;
 }
 .channels .ch__k {
-  font-family: var(--serif); font-size: clamp(22px, 3.4vw, 44px);
-  font-weight: 600; letter-spacing: -.02em;
+  font-family: var(--serif); font-size: var(--fs-title);
+  font-weight: 500; letter-spacing: -.02em;
   color: var(--fg2);
   position: relative;
 }
@@ -1978,7 +2002,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .channels a:hover .ch__k::after,
 .channels a:focus-visible .ch__k::after { transform: scaleX(1); }
 .channels .ch__v {
-  font-family: var(--mono); font-size: clamp(14px, 1.5vw, 17px); color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-mono); color: var(--fg2);
   letter-spacing: .02em;
 }
 
@@ -1987,7 +2011,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    3.26:1 on cream, under the 4.5:1 floor for 12.5px (full --fg2: 5.45:1). */
 .ch__hint {
   display: block;
-  font-family: var(--mono); font-size: clamp(12.5px, 1.3vw, 14px);
+  font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2);
   letter-spacing: .01em;
   padding-block: 6px clamp(20px, 2.6vw, 32px);
@@ -1996,7 +2020,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    cancels .contact__big's own and hands the same gap on to the lede, so the
    section's spacing is unchanged. */
 .contact__via {
-  font-family: var(--mono); font-size: clamp(12.5px, 1.3vw, 14px);
+  font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2); letter-spacing: .01em;
   margin: calc(-1 * clamp(24px, 3vw, 40px) + 10px) 0 clamp(24px, 3vw, 40px);
 }
@@ -2006,7 +2030,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 .contact__draft {
   position: relative;
   margin: 0 0 clamp(24px, 3vw, 40px); max-width: var(--measure);
-  font-family: var(--mono); font-size: clamp(12.5px, 1.3vw, 14px);
+  font-family: var(--mono); font-size: var(--fs-label);
   line-height: 1.55; color: var(--fg2);
   opacity: 0; transition: opacity var(--t) var(--e);
 }
@@ -2105,7 +2129,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    should see who wrote the note; the three channels as one quiet row.
    Same markup, same order, same Telegram prefill as the four pages. */
 .sec--contact-note .contact__big {
-  font-size: clamp(27px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -.02em;
+  font-size: var(--fs-title); line-height: 1.12; letter-spacing: -.02em;
   max-width: 22ch;
 }
 /* Under 900px the portrait sits beside the CTA, not alone under the lede
@@ -2144,7 +2168,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   .sec--contact-note .channels li { border-bottom: 0; }
 }
 .sec--contact-note .channels a { padding-block: clamp(16px, 1.8vw, 22px) 0; }
-.sec--contact-note .channels .ch__k { font-size: clamp(20px, 1.9vw, 26px); }
+.sec--contact-note .channels .ch__k { font-size: var(--fs-serif-m); }
 .sec--contact-note .ch__hint { padding-block: 4px clamp(16px, 1.8vw, 22px); }
 
 /* Pick feedback, built by initWhoRows() (no-JS never sees it): silent until
@@ -2152,7 +2176,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    min-height reserves its box so a pick never shifts the page. */
 .rows__status {
   min-height: 1.6em; margin-top: 20px;
-  font-family: var(--mono); font-size: 13px; color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
 }
 .rows__status a {
   display: inline-flex; align-items: center; gap: 8px;
@@ -2192,10 +2216,10 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   }
   html.js.collage-open .dock { opacity: 0; visibility: hidden; }
 }
-.dock__k { font-family: var(--mono); font-size: 13px; color: var(--fg2); letter-spacing: .02em; }
+.dock__k { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); letter-spacing: .02em; }
 .dock__v {
   display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--fg);
+  font-family: var(--sans); font-size: var(--fs-aside); font-weight: 500; color: var(--fg);
 }
 .dock__arrow { display: block; width: 26px; aspect-ratio: 26 / 8; color: var(--fg2); }
 .dock__arrow svg { display: block; width: 100%; height: 100%; transition: transform var(--t) var(--e), color var(--t) var(--e); }
@@ -2333,7 +2357,7 @@ html.js .foot__in { flex: 1; width: 100%; }
 }
 .foot__print {
   display: flex; flex-wrap: wrap; gap: 4px .5em;
-  font-family: var(--sans); font-size: 12px; letter-spacing: .06em; color: var(--fg2);
+  font-family: var(--sans); font-size: var(--fs-small); letter-spacing: .06em; color: var(--fg2);
 }
 /* Place + clock is one unit. Joined by a dot on a wide line; on a phone it
    takes its own line instead, so nothing wraps into a stranded "· © 2026". */
@@ -2540,7 +2564,7 @@ html.js .collage .reveal.is-in .collage__slot {
 .door__line { grid-column: 1; color: var(--fg2); max-width: 34ch; }
 .door__facts {
   grid-column: 1;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .02em; color: var(--fg2);
 }
 .door__go {
   grid-column: 2; grid-row: 1 / span 3; align-self: center;
@@ -2629,7 +2653,7 @@ html.js .collage .reveal.is-in .collage__slot {
   object-fit: cover; filter: var(--collage-filter);
 }
 .page-hero__photo figcaption, .page-photos figcaption {
-  margin-top: 12px; font-size: 13px; color: var(--fg2); letter-spacing: .01em;
+  margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
 }
 
 /* Credential strip: one hairline row, the numbers in the serif at body size,
@@ -2649,8 +2673,8 @@ html.js .collage .reveal.is-in .collage__slot {
   /* an odd one out has the row to itself, so its label needn't wrap */
   .creds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.creds__k { font-family: var(--serif); font-weight: 500; font-size: clamp(19px, 1.6vw, 22px); color: var(--fg); letter-spacing: -.01em; }
-.creds__v { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+.creds__k { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); color: var(--fg); letter-spacing: -.01em; }
+.creds__v { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 /* A checkable figure: the number carries the same hairline underline as
    .lede__link, firming to the text colour on hover/focus. */
 .creds__link { display: grid; gap: 2px; color: inherit; text-decoration: none; }
@@ -2668,7 +2692,7 @@ html.js .collage .reveal.is-in .collage__slot {
    even, so the arrow is never left alone on a line. */
 .page-cta {
   position: relative; display: inline-block; text-wrap: balance;
-  font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2vw, 28px);
+  font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m);
   line-height: 1.3; color: var(--fg); padding-bottom: 6px;
 }
 .page-cta::after {
@@ -2700,7 +2724,7 @@ html.js .collage .reveal.is-in .collage__slot {
 .more-link {
   --link-ink: var(--ink-specimen);
   position: relative; display: inline-flex; align-items: center; gap: 12px;
-  font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
   color: var(--fg); padding-bottom: 6px;
 }
 .more-link::after {
@@ -2747,7 +2771,7 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .note-source {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .6em;
-  font-size: 13px; color: var(--fg2); letter-spacing: .01em;
+  font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
 }
 .note-source .sep { color: var(--fg2); }
 .note-source__link {
@@ -2760,12 +2784,12 @@ html.js .collage .reveal.is-in .collage__slot {
    same small type, one step darker. */
 .note-byline {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .6em;
-  font-size: 13px; color: var(--fg); letter-spacing: .01em;
+  font-size: var(--fs-small); color: var(--fg); letter-spacing: .01em;
 }
 .note-byline .sep { color: var(--fg2); }
 
 .note-fig { margin: 0; min-width: 0; }
-.note-fig figcaption { margin-top: 14px; font-size: 13px; color: var(--fg2); letter-spacing: .01em; }
+.note-fig figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; }
 
 /* The au figure: Igor's Scrabble slide in the site's own terms. Hairline
    tiles, square, no shadow, and no letter scores (2026-11-27: they teach
@@ -2805,7 +2829,7 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .weights__light { font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); color: var(--fg2); }
 .weights__role {
-  font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
+  font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
 }
 
 /* The grammar notes' figure: a sentence per row, from the Russian through
@@ -2818,7 +2842,7 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .ladder__s {
   font-family: Lora, 'Lora Ladder Fallback', Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.2; letter-spacing: -.005em;
-  font-size: clamp(22px, 2.3vw, 32px); color: var(--fg);
+  font-size: var(--fs-serif-m); color: var(--fg);
 }
 .ladder__s[lang="ru"] { color: var(--fg2); }
 
@@ -2837,7 +2861,7 @@ html.js .collage .reveal.is-in .collage__slot {
   font-weight: 500; font-size: clamp(56px, 6.8vw, 96px); line-height: 1; letter-spacing: -.015em;
   color: var(--fg);
 }
-.entry__head .ipa { font-size: clamp(15px, 1.5vw, 19px); color: var(--fg2); }
+.entry__head .ipa { font-size: var(--fs-mono); color: var(--fg2); }
 .entry .ladder__s[lang="ru"] { color: var(--fg); }
 
 /* A specimen on /english/ points to its note. */
@@ -2848,7 +2872,7 @@ html.js .collage .reveal.is-in .collage__slot {
    mistake is the subject, not a spoiler. */
 .note-spec { max-width: 760px; margin-bottom: clamp(36px, 5vw, 60px); }
 .note-spec__as {
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   margin-inline: .5em;
 }
@@ -2863,23 +2887,25 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Word list: a real table, set like the carousel's register. */
 .register {
   width: 100%; border-collapse: collapse;
-  font-family: var(--mono); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5;
+  font-family: var(--mono); font-size: var(--fs-mono); line-height: 1.5;
 }
 .register th, .register td {
   text-align: left; font-weight: 400; vertical-align: baseline;
   padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule);
 }
 .register thead th {
-  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   padding-top: 0; border-bottom-color: var(--fg2);
 }
 .register > caption.vh { white-space: normal; }   /* .vh's nowrap would lay the clipped text out as one line past the viewport */
-.register__n { width: 3em; font-size: 13px; color: var(--fg2); }
+.register__n { width: 3em; font-size: var(--fs-label); color: var(--fg2); }
 /* Narrow phones: a transcription doesn't break (.ipa is nowrap), so the
    au table's longest row, authenticate /ɔːˈθentɪkeɪt/, needs the gutters
-   back to fit 320px. */
+   back to fit 320px, and the table keeps the 16px it was set at before the
+   type scale (--fs-mono bottoms out at 17px, one px too wide for that row). */
 @media (max-width: 400px) {
+  .register { font-size: 16px; }
   .register th, .register td { padding-right: 10px; }
   .register__n { width: 2.2em; }
 }
@@ -2920,21 +2946,21 @@ html.js .collage .reveal.is-in .collage__slot {
    follows the dots across). */
 .pull__from { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
 .pull__to { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
-.pull__ru { font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.2; }
+.pull__ru { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); line-height: 1.2; }
 .pull__arrow { flex: 1; display: flex; align-items: center; min-width: 26px; color: var(--fg2); }
 .pull__arrow::before {
   content: ""; flex: 1; height: 1px; margin-right: -1px;
   background: linear-gradient(to right, currentColor 1px, transparent 1px) 0 0 / 5px 1px repeat-x;
 }
 .pull__arrow svg { display: block; flex: none; width: 26px; height: 8px; overflow: visible; }
-.pull__en { font-family: var(--mono); font-size: clamp(16px, 1.6vw, 19px); }
-.pull__ipa { font-family: var(--mono); font-size: clamp(15px, 1.5vw, 17px); color: var(--fg2); }
+.pull__en { font-family: var(--mono); font-size: var(--fs-mono); }
+.pull__ipa { font-family: var(--mono); font-size: var(--fs-mono); color: var(--fg2); }
 /* At 320 "представиться" and "introduce" still overran the gutter by 12px
    (2026-11-28); after the base rules so it wins. */
 @media (max-width: 359px) {
   .pull__row { column-gap: 10px; }
   .pull__from { gap: 8px; }
-  .pull__ru { font-size: 19px; }
+  .pull__ru { font-size: var(--fs-serif-s); }
 }
 
 /* Two figures from the stress post, set as display numerals. */
@@ -2950,7 +2976,7 @@ html.js .collage .reveal.is-in .collage__slot {
   line-height: 1; letter-spacing: -.02em; color: var(--fg);
 }
 .note-stats dd { margin: 0; color: var(--fg2); max-width: 32ch; }
-.note-cite { margin-top: clamp(24px, 3vw, 36px); font-size: 13px; color: var(--fg2); max-width: var(--measure); }
+.note-cite { margin-top: clamp(24px, 3vw, 36px); font-size: var(--fs-small); color: var(--fg2); max-width: var(--measure); }
 
 /* Practice: numbered like the carousel's slides (i–vi). */
 .practice-pair { display: grid; gap: clamp(44px, 6vw, 80px); }
@@ -2958,19 +2984,19 @@ html.js .collage .reveal.is-in .collage__slot {
 .practice-wrap { min-width: 0; }
 .practice__h {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em 1em;
-  font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2;
+  font-weight: 500; font-size: var(--fs-serif-m); line-height: 1.2;
   margin-bottom: 18px;
 }
-.practice__rule { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+.practice__rule { font-family: var(--sans); font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 .practice { border-top: 1px solid var(--rule); }
 .practice li {
   display: grid; grid-template-columns: 2.6em minmax(0, 1fr); align-items: baseline;
   padding: 14px 0; border-bottom: 1px solid var(--rule);
 }
-.practice__n { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 15px; color: var(--fg2); }
+.practice__n { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: var(--fs-aside); color: var(--fg2); }
 /* Lines to say out loud, in the serif the Fig. 1 sentences use: mono is
    for the word under examination, and a whole sentence in it reads as code. */
-.practice__s { font-family: var(--serif); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--fg); }
+.practice__s { font-family: var(--serif); font-size: var(--fs-serif-s); line-height: 1.45; color: var(--fg); }
 .practice__s b {
   font-weight: 400;
   text-decoration: underline; text-decoration-color: var(--ink-target);
@@ -2986,17 +3012,17 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .note-pager__all {
   display: inline-flex; align-items: center; gap: 12px;
-  font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
   color: var(--fg2); transition: color var(--t) var(--e);
 }
 .note-pager__all svg { width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
 .note-pager__all:hover, .note-pager__all:focus-visible { color: var(--fg); }
 .note-pager__all:hover svg, .note-pager__all:focus-visible svg { transform: translateX(-6px); }
 .note-pager__next { display: grid; gap: 6px; justify-items: end; text-align: right; margin-left: auto; }
-.note-pager__k { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+.note-pager__k { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 .note-pager__t {
   display: inline-flex; align-items: center; gap: 14px;
-  font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; color: var(--fg);
+  font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); line-height: 1.2; color: var(--fg);
 }
 .note-pager__t svg { flex: none; width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
 .note-pager__next:hover .note-pager__t svg, .note-pager__next:focus-visible .note-pager__t svg { transform: translateX(6px); }
@@ -3027,18 +3053,20 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .ledger__meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 @media (min-width: 900px) { .ledger__meta { display: grid; } }
-.ledger__kind { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
-.ledger__count { font-family: var(--mono); font-size: 13px; color: var(--fg2); }
+.ledger__kind { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+.ledger__count { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); }
 .ledger__main { grid-area: main; display: grid; gap: 10px; min-width: 0; }
-.ledger__spec { font-family: var(--mono); font-size: clamp(18px, 2vw, 25px); line-height: 1.4; color: var(--fg); }
+.ledger__spec { font-family: var(--mono); font-size: var(--fs-mono-l); line-height: 1.4; color: var(--fg); }
 .ledger__spec del, .ledger__spec ins { text-decoration: none; }
 /* Each side stays whole, so a narrow screen breaks the line at the arrow
-   ("I feel myself good →" / "I feel good"), never inside a side. */
-.ledger__spec > [lang] { white-space: nowrap; }
+   ("I feel myself good →" / "I feel good"), and inside a side only when that
+   side alone is wider than the screen ("I managed to fix it yesterday" at
+   320px), which nowrap used to push past the edge. */
+.ledger__spec > [lang] { display: inline-block; max-width: 100%; }
 .ledger__to { margin-inline: .25em; color: var(--fg2); }
 .ledger__title {
   font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: clamp(17px, 1.6vw, 20px); line-height: 1.3; color: var(--fg2);
+  font-size: var(--fs-serif-s); line-height: 1.3; color: var(--fg2);
   text-decoration: underline; text-decoration-color: transparent;
   text-decoration-thickness: 1px; text-underline-offset: .18em;
   transition: text-decoration-color var(--t) var(--e), color var(--t) var(--e);
@@ -3063,17 +3091,12 @@ html.js .collage .reveal.is-in .collage__slot {
 .nstrip__head { flex-wrap: nowrap; }
 .nstrip__text { display: grid; gap: 6px; min-width: 0; }
 .nstrip__text .proof__text { line-height: 1.15; }   /* it can wrap (RU, phone); the photo link's never does */
-.nstrip__count { font-family: var(--mono); font-size: 13px; color: var(--fg2); }
+.nstrip__count { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); }
 .nstrip__row {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 320px);
+  grid-auto-columns: min(80%, 320px);
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-  overflow-x: auto; scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain; scrollbar-width: none;
 }
-.nstrip__row::-webkit-scrollbar { display: none; }
-.nstrip__row > li { border-right: 1px solid var(--rule); scroll-snap-align: start; }
-.nstrip__row > li:last-child { border-right: 0; }
 /* position: relative holds the absolutely placed .vh labels ("Incorrect: ")
    inside the scrolling row; without it the ones in cards off to the side
    escaped the row and widened the page by ~200px. */
@@ -3085,7 +3108,7 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 .nstrip__row > li:first-child .nstrip__card { padding-left: 0; }
 .nstrip__row > li:last-child .nstrip__card { padding-right: 0; }
-.nstrip__card .ledger__spec { font-size: clamp(17px, 1.7vw, 21px); }
+.nstrip__card .ledger__spec { font-size: var(--fs-mono); }
 .nstrip__card:focus-visible { outline: 2px solid var(--ink-target); outline-offset: -2px; }
 .nstrip__card:focus-visible .ledger__title { color: var(--fg); text-decoration-color: currentColor; }
 @media (hover: hover) {

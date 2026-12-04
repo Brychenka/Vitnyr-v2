@@ -7999,3 +7999,60 @@ it unreviewed ("I'll figure it out later"), so treat the new lines as drafts,
 especially the chess "In lessons we play those positions out on purpose",
 the climbing photo line and the fixed note closing. Suite: 979 passed.
 Artifact not republished.
+
+## Design batch: one type scale, one list pattern (2026-12-05, `feature/type-scale`)
+
+Batch 4 of the 4 Dec review, re-judged before building:
+
+- **One type scale: built.** Each page set text at 17-20 sizes (mono alone
+  in up to seven: 17, 18, 19, 20, 21 and two meta sizes). `:root` now has
+  nine named steps (`--fs-label` 12 for small caps and mono meta,
+  `--fs-small` 13 for sans captions, `--fs-aside` 15, `--fs-body` 17,
+  `--fs-mono` 17-20 for every sentence set in mono, `--fs-mono-l` 19-25 for
+  the notes index only, `--fs-serif-s` 19-22 for row and card headings,
+  `--fs-serif-m` 22-28 for quotes, pull lines and next-page links,
+  `--fs-title` 27-48 for section titles), and 72 rules use them by name. At
+  1280px a discipline page is down from 17-20 sizes to 14, and seven of
+  those are display type. Left out on purpose: display type that is sized
+  to fit its own space (hero lines, the footer line, the home doors, the
+  contact headline, the notes' numerals and tiles), the masthead (a fitted
+  strip of controls, 11 and 13px), the handwritten labels, and `.w`, which
+  is relative (`.92em`) to the text around it.
+  - The contact channel names (Lora 44/600) and the "See me at work" /
+    "Notes from the lessons" links (44/600) were a near-duplicate of the
+    section title (48/500); they are on `--fs-title` at 500 now.
+  - `--fs-serif-s` is set so the method cards keep their exact height
+    (Igor asked for that section smaller on 23 Nov): at 1.7vw one card ran
+    a line longer. The who-row headings come down from 23 to 20.5px with it.
+  - Mono meta stays at 12px (`--fs-label`), not 13: at 13 the home doors'
+    facts line wrapped on a phone and the doors stopped fitting one screen,
+    and "Opens Telegram · @vitnyr" wrapped beside the contact portrait.
+- **One list pattern: built, smaller than proposed.** The double rules the
+  review blamed on mismatched lists were fixed on 4 Dec (`test_rules.py`).
+  What was left: most lists ran their top rule edge to edge but stopped
+  their item rules at the text edge, while the who-rows ran both edge to
+  edge. Every list in the shared set (home method names, specimens, contact
+  channels, the notes ledger) now bleeds its items the same way, so a block
+  has one length of rule; the text doesn't move. (The channels' 2px top
+  rule stays: it is the CTA hierarchy from Jury Pass II, and a test holds
+  it.) The method cards and the notes
+  strip, the site's other list pattern (a sideways row), share one rule set
+  for their scrolling instead of two copies. Blocks whose top rule already
+  sits on the text edge (the doors, the notes' pull lists and practice
+  pairs, the listening test) were already one length and are unchanged.
+- **Method cards folded into the who-row layout: dropped.** It answered a
+  3 + 2 orphan row that no longer exists (five across from 1100px since
+  23 Nov), and it would undo Igor's 23 Nov request to make the section
+  smaller and swipeable: five rows run taller than one row of cards.
+
+Found on the way: on a 320px phone the notes index was 13px wider than the
+screen (31px with the new mono step), because each side of a specimen was
+`nowrap` and "I managed to fix it yesterday" is wider than the screen on
+its own. Each side is an inline block now: the line still breaks at the
+arrow first, and inside a side only when that side can't fit. The au note's
+word table keeps its old 16px under 400px (one local exception to the
+scale): at 17px "authenticate /ɔːˈθentɪkeɪt/" no longer fit 320px.
+
+Checked: no horizontal overflow on 7 pages at 320, 375, 768 and 1280px in
+both languages, no script errors; before/after shots against `main` in both
+themes and languages. Artifact not republished.
