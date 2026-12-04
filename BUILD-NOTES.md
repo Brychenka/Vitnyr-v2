@@ -6003,7 +6003,7 @@ followed; this is its stage N1 plus K8, after Igor's answers.
   (mean 0.01/255), so the committed PNGs were kept.
 - `tools/notes/RECORDINGS.md` lists what Igor records for K6.
 
-Not merged, not pushed, artifact not republished.
+Merged to main and pushed 2026-12-04; artifact republished.
 
 ## Notes, K7 preview: the three English specimens as notes (2026-11-20, `feature/notes-specimens`)
 
@@ -6032,7 +6032,7 @@ he says so.
   says "reflexive word"; the English page's sentence is Igor's approved copy
   and is left for him.
 
-Not merged, not pushed, artifact not republished.
+Merged to main and pushed 2026-12-04; artifact republished.
 
 ## Notes merged: two specimen notes in, "I am agree" parked (2026-11-20)
 
@@ -7794,4 +7794,4 @@ Checked: EN and RU, light and dark, 375 and 1280, motion on and off. Each new
 sentence shows at full opacity, the old ones are gone from the pages, no
 console errors, no sideways scroll. Suite: 963 passed before and after.
 
-Not merged, not pushed, artifact not republished.
+Merged to main and pushed 2026-12-04; artifact republished.
