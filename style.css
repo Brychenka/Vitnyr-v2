@@ -452,6 +452,15 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
   transform: scaleX(0); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
+/* The current page's underline is an element of its own, not the hover
+   ::after: a page change can only carry a real element across, and this one
+   slides from the link of the page you left to the link of the page you open
+   (the page view transition, further down). */
+.tool__now {
+  display: none; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--ink-target); pointer-events: none;
+}
+.tool[aria-current="page"] .tool__now { display: block; }
 /* Mouse only: a touch browser keeps :hover on whatever was tapped last, so
    the theme switch would keep this green line, which reads as the masthead's
    "you are here" underline. */
@@ -493,9 +502,9 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
    of air (55px is the floor); below that the footer's link is the way in. */
 .tools__notes { text-align: left; }
 .tools__notes::before { content: ""; width: 5.5794em; }
-.tools__notes::after { right: auto; width: 3.8446em; }
-html[data-lang="ru"] .tools__notes::after { width: 5.5794em; }
-@media (pointer: coarse) { .tools__notes::after { left: 4px; } }
+.tools__notes::after, .tools__notes .tool__now { right: auto; width: 3.8446em; }
+html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .tool__now { width: 5.5794em; }
+@media (pointer: coarse) { .tools__notes::after, .tools__notes .tool__now { left: 4px; } }
 @media (max-width: 939.98px) { .tools__notes { display: none; } }
 
 /* ---------- progress hairline ----------
@@ -1616,6 +1625,20 @@ html:active-view-transition-type(page) .masthead { view-transition-name: masthea
   animation-duration: var(--t);
   animation-timing-function: var(--e);
 }
+/* The "you are here" underline moves with the reader: from chess to climbing
+   it slides from one icon to the other over the same --t. Where only one end
+   has it (home has no current link) it draws in from the left, or out to it,
+   the way the hover underline does. */
+html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { view-transition-name: tool-now; }
+::view-transition-group(tool-now) {
+  animation-duration: var(--t);
+  animation-timing-function: var(--e);
+}
+::view-transition-old(tool-now), ::view-transition-new(tool-now) { transform-origin: left; }
+::view-transition-new(tool-now):only-child { animation: tool-now-in var(--t) var(--e) both; }
+::view-transition-old(tool-now):only-child { animation: tool-now-out var(--t) var(--e) both; }
+@keyframes tool-now-in  { from { transform: scaleX(0); } }
+@keyframes tool-now-out { to   { transform: scaleX(0); } }
 
 /* ---------- collage lightbox ----------
    A layer on top of the view, not a nested route, built entirely at runtime
@@ -2616,10 +2639,9 @@ html.js .collage .reveal.is-in .collage__slot {
    Nothing below names a discipline except the inks.
    ========================================================================== */
 
-/* The current page's icon wears the same underline as an in-view section
-   link. */
+/* The current page's icon is in full ink and wears .tool__now, the underline
+   a page change carries across (see .tool__now). */
 .tool[aria-current="page"] { color: var(--fg); }
-.tool[aria-current="page"]::after { transform: scaleX(1); }
 
 /* Hero: the home hero's line-mask title and its timing, smaller, because a
    discipline page's H1 is a sentence, not three words. */

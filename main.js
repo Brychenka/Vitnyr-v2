@@ -24,9 +24,10 @@
      calls are scroll physics.
        micro: a thing appearing or disappearing outright
        state: a hover, a magnet, a theme settling (--t in the sheet)
-       hero:  the single longest move on the page, used once
+       hero:  the opening phrase, used once: the headline lines rise and the
+              masthead mark draws on the same frame, both in by ~1.1s
      The reveal's own 0.9s lives in the stylesheet, where the transition is. */
-  var D = { micro: 0.3, state: 0.6, hero: 1.05 };
+  var D = { micro: 0.3, state: 0.6, hero: 0.9 };
   var STAGGER = 0.08;
 
   /* ---------- first-frame gate ----------
@@ -237,8 +238,9 @@
        are measured fresh the next time they are the ones on screen. */
     if (parked.length) gsap.set(parked, { clearProps: 'transform' });
     gsap.set(visible, { y: '110%' });
+    startLockmark();   // the mark is part of the same phrase, not a beat after it
     heroTween = gsap.to(visible, {
-      y: '0%', duration: D.hero, ease: EASE, stagger: 0.09, delay: 0.15,
+      y: '0%', duration: D.hero, ease: EASE, stagger: STAGGER,
       onComplete: function () {
         root.classList.add('hero-done');
         // The mark sequences its own draw-in after this, listening for the event
@@ -878,22 +880,26 @@
   }
 
   /* ---------- masthead mark: draw-in ----------
-     The V/Y assembles from its three strokes once per visit, a beat after
-     the first page loads, then holds; no hover replay. Later pages of the
+     The V/Y assembles from its three strokes once per visit, then holds; no
+     hover replay. On a page with a hero it starts on the hero's first frame
+     (playHero calls startLockmark), so the mark and the headline land
+     together as one phrase; a page without one draws it after a short beat. Later pages of the
      visit open with it drawn (theme.js reads the flag set here and stamps
      .mark-drawn before first paint). Past the reduced-motion return (the
      stylesheet pins it open there). .is-drawing is all the CSS needs and is
      never removed. */
   var LOCKMARK_INTRO = 150;
-  function initLockmark() {
+  function startLockmark() {
     var lockup = document.querySelector('.lockup');
-    if (!lockup || root.classList.contains('mark-drawn')) return;
+    if (!lockup || root.classList.contains('mark-drawn') || lockup.classList.contains('is-drawing')) return;
+    lockup.classList.add('is-drawing');
+    try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
+  }
+  function initLockmark() {
+    if (document.querySelector('.line__inner')) return;   // playHero starts it
     // A short beat, not frame 0, so it reads as deliberate. failsafe() is the
     // backstop if this never fires.
-    setTimeout(function () {
-      lockup.classList.add('is-drawing');
-      try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
-    }, LOCKMARK_INTRO);
+    setTimeout(startLockmark, LOCKMARK_INTRO);
   }
 
   /* ---------- specimen permalinks ----------

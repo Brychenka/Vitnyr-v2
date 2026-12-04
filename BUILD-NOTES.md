@@ -8056,3 +8056,28 @@ scale): at 17px "authenticate /ɔːˈθentɪkeɪt/" no longer fit 320px.
 Checked: no horizontal overflow on 7 pages at 320, 375, 768 and 1280px in
 both languages, no script errors; before/after shots against `main` in both
 themes and languages. Artifact not republished.
+
+## Motion batch: better, not more (2026-12-05, `feature/motion`)
+
+Batch 5 of the 2026-12-04 review. Built without running the suite (Igor's
+call); a sweep of 6 pages x 320/375/768/1280 x EN/RU, with and without
+reduced motion, found no overflow, no console errors and no stuck hero.
+
+- **The hero is one phrase.** The headline lines and the masthead mark now
+  start on the same frame (`playHero` calls `startLockmark`); before, the mark
+  ran on its own 150ms timer. `D.hero` 1.05 -> 0.9, stagger 0.09 -> the shared
+  `STAGGER`, no 0.15s delay. Measured settle: 1.39s -> 1.06s, mark and lines
+  together. A page without a hero (notes) still draws the mark after 150ms.
+- **The "you are here" underline carries across pages.** It is now a real
+  element, `.tool__now`, in the three icon links and Notes (the hover line is
+  still `::after`), named `tool-now` in the page view transition: chess ->
+  climbing slides it between icons, home -> a discipline draws it in from the
+  left. Bug found on the way: Chrome captures the page being *left* without
+  restyling it for `:active-view-transition-type(page)`, so the masthead had
+  never actually held still either. `theme.js` now names both by hand on
+  `pageswap` and clears them on a bfcache `pageshow`.
+- **The testimonials stay a marquee.** A still swipe row with arrow buttons
+  was built here, and Igor preferred the marquee as it was, so it was reverted
+  to main's version (markup, CSS and `initVoices` all as before). Don't
+  re-propose the swipe row.
+- **The theme-switch wipe was not added**: the switch stays instant.
