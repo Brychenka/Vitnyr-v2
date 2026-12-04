@@ -31,6 +31,7 @@ def main():
             for lang, suf in (("en", ""), ("ru", "-ru")):
                 pg.goto(f"http://127.0.0.1:{port}/reference/linkedin/banner.html?lang={lang}",
                         wait_until="networkidle")
+                pg.wait_for_selector("html[data-ready]", state="attached")
                 pg.evaluate("document.fonts.ready")
                 pg.wait_for_timeout(400)
                 out = HERE / f"banner{suf}.png"

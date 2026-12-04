@@ -8,9 +8,9 @@
   Export: tests/.venv/bin/python reference/linkedin/export.py
   ?lang=ru gives the Russian banner ("Igor Shatsev" stays Latin).
 
-  Layout: the profile photo covers the bottom-left on desktop and the app
-  crops the sides on a phone, so everything sits in the right-hand block,
-  clear of the left ~38%.
+  Layout: the profile photo covers the bottom-left on desktop, so the words
+  start at 440px and the empty table takes the right edge, with a clear gap
+  between them.
 -->
 <html>
 <head>
@@ -34,16 +34,16 @@
   html[data-lang="en"] [data-l="en"], html[data-lang="ru"] [data-l="ru"] { display: revert; }
 
   .block {
-    position: absolute; left: 600px; right: 96px; top: 0; bottom: 0;
+    position: absolute; left: 440px; width: 540px; top: 0; bottom: 0;
     display: flex; flex-direction: column; justify-content: center;
   }
   .headline {
     font-family: Lora, Georgia, serif; font-weight: 500;
-    font-size: 54px; line-height: 1.16; letter-spacing: -0.01em;
+    font-size: 46px; line-height: 1.16; text-wrap: balance; letter-spacing: -0.01em;
     color: var(--fg);
   }
   /* the Russian lines run longer; keep them to two */
-  html[data-lang="ru"] .headline { font-size: 45px; }
+  html[data-lang="ru"] .headline { font-size: 40px; }
   .headline em { font-style: italic; color: var(--fg2); }
   .foot {
     margin-top: 40px; padding-top: 22px;
@@ -54,6 +54,25 @@
   .lockup svg { width: 30px; height: 30px; flex: none; }
   .lockup .wm { font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.22em; }
   .facts { font-family: Inter, system-ui, sans-serif; font-size: 19px; color: var(--fg2); }
+  /* The empty table: the engraving under the home page's contact
+     (index.html .vig--empty-chair), fetched from the page at load so its
+     path data is never copied here. Rules as style.css's .vig/.plate. */
+  .scene { position: absolute; right: 40px; bottom: 28px; height: 240px; color: var(--fg); }
+  .scene svg { display: block; height: 100%; width: auto; overflow: visible; }
+  .scene .eng { fill: none; stroke: currentColor; stroke-linecap: round; }
+  .scene .eng--sky { stroke-width: .6; stroke-opacity: .36; }
+  .scene .eng--1 { stroke-width: .7; stroke-opacity: .5; }
+  .scene .eng--2 { stroke-width: .9; stroke-opacity: .72; }
+  .scene .eng--3 { stroke-width: 1.5; stroke-opacity: .82; }
+  .scene .plate__halo { fill: none; stroke: var(--bg); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .plate__paper { fill: var(--bg); }
+  .scene .plate__dot { fill: currentColor; fill-opacity: .9; }
+  .scene .person { fill: none; stroke: currentColor; stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .person--torso { stroke-width: 8.5; }
+  .scene .person--thick { stroke-width: 4.6; }
+  .scene .person--leg { stroke-width: 5.6; }
+  .scene .person--thin { stroke-width: 3.4; }
+  .scene .person__head { fill: currentColor; stroke: none; }
   .facts b { color: var(--fg); font-weight: 500; }
 </style>
 </head>
@@ -62,6 +81,15 @@
     var q = new URLSearchParams(location.search);
     document.documentElement.setAttribute('data-lang', q.get('lang') === 'ru' ? 'ru' : 'en');
     document.documentElement.setAttribute('data-theme', q.get('theme') === 'dark' ? 'dark' : 'light');
+  </script>
+  <div class="scene" id="scene"></div>
+  <script>
+    fetch('/index.html').then(function (r) { return r.text(); }).then(function (t) {
+      var svg = new DOMParser().parseFromString(t, 'text/html')
+        .querySelector('.vig--empty-chair .vig__svg');
+      document.getElementById('scene').appendChild(document.importNode(svg, true));
+      document.documentElement.setAttribute('data-ready', '');
+    });
   </script>
   <div class="block">
     <!-- the home hero's own words (index.html .hero__title) -->
