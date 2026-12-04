@@ -129,8 +129,8 @@ NOTE = dict(
     og_alt="Change the subject, not the theme. A note by Igor Shatsev on theme and topic.",
     ld_headline="Change the subject, not the theme: theme, topic and subject",
     # DRAFT for Igor.
-    contact_lede_en="Words like this one are hard to notice in your own speech and easy to hear in anyone else’s. In the trial lesson I’ll catch them as you talk. [[It’s 30 minutes, free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Такие слова трудно заметить у себя и легко услышать у других. На пробном занятии я буду ловить их прямо по ходу разговора. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “theme” and “topic”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «theme» и «topic». Хочу записаться на бесплатное занятие по английскому.",
     body=body,

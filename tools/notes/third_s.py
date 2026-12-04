@@ -109,7 +109,7 @@ NOTE = dict(
     # DRAFT in both languages; the final boss is his.
     h1_en=["The final boss", "is one letter."], h1_ru=["Финальный босс —", "одна буква."],
     # The post's opening, cleaned. The English is a DRAFT.
-    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 is no future perfect continuous. It’s the most basic tense, present simple, or more exactly the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
+    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 isn’t the future perfect continuous. It’s the most basic tense, present simple, or more exactly the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
     stand_ru="За 10 лет преподавания английского я понял: неожиданный финальный босс для всех от A2 до C1 — не какой-нибудь future perfect continuous, а самый базовый present simple. Точнее, {{-s}} на конце глагола после he, she и it. [[Её теряют даже те, кто говорит свободно.]]",
     figure=FIGURE,
     comment="/notes/third-s/: Igor's LinkedIn post on the third-person -s, set as a note. The Russian standfirst is his post, lightly cleaned; the rest is a draft for Igor to confirm.",
@@ -121,8 +121,8 @@ NOTE = dict(
     og_desc="After he, she and it, the verb takes an -s. Why even fluent speakers drop it, eight sentences and a test.",
     og_alt="The final boss is one letter. A note by Igor Shatsev on the third-person -s.",
     ld_headline="The final boss is one letter: the third-person -s",
-    contact_lede_en="The -s drops out even in fluent speech, and you rarely hear it yourself. In the trial lesson I’ll catch it as you talk. [[It’s 30 minutes, free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="-s теряется даже в беглой речи, и сами вы этого обычно не слышите. На пробном занятии я буду замечать это прямо по ходу разговора. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about the -s. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про -s. Хочу записаться на бесплатное занятие по английскому.",
     body=body,
