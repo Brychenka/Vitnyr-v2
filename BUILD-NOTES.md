@@ -7947,3 +7947,25 @@ scroll. Before/after shots at 1280 and 390. Suite: 979 passed.
 Committed to main and pushed 2026-12-04 (750db2a); artifact republished as v75.
 
 Follow-up 2026-12-05 (Igor): the RU §01 line «Откройте своё: там ошибки…» → «Под каждым направлением: ошибки…» («там» dropped, it doubled the place).
+
+## Chess and climbing hero lines (2026-12-05, on `main`)
+
+Igor's rewrite, in his own voice ("Привычки пускают корни и помочь
+избавиться от них это моя работа"), after the chess hero read as copywriting
+(a mirrored headline, a "name it, train it" slogan the English page also
+uses).
+
+- **Climbing hero paragraph**, second sentence, EN and RU: "Habits take
+  root, and helping you get rid of them is my job." / «Привычки пускают
+  корни, и помочь избавиться от них — моя работа.»
+- **Chess headline**: "You keep losing / the same game, / just in different
+  openings." / «Вы проигрываете / одну и ту же партию, / просто в разных
+  дебютах.» («и ту же» held together with non-breaking spaces: at 375 the
+  line broke between «ту» and «же».) Paragraph: "When your rating stops
+  moving, it's usually a few habits losing you the same games. Finding them
+  in your games and training them out is my job." / RU to match. The meta
+  description (EN and RU), og/twitter descriptions and the share card
+  (`og-chess.png`, `og-chess-ru.png`, re-exported) follow the new headline.
+
+Checked: the chess hero at 1280, 390, 375 and 320 in both languages, no
+sideways scroll. Suite: 979 passed. Artifact not republished (Igor).
