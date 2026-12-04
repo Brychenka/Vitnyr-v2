@@ -155,7 +155,6 @@
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
   initMethodCards();      // same: no motion, only keyboard reach for the sideways row
-  initVoices();           // the reviews row moves only when the reader moves it
   initEarTest();          // an affordance, not motion
 
   /* ---------- reduced motion: show the finished state and stop ---------- */
@@ -744,6 +743,88 @@
      halfway out and back to zero at the rim. Past the reduced-motion return.
      The home mark is also a .reveal, so on first hover it drops `transform`
      from its transition list and quickTo owns the channel from then on. */
+  /* ---------- in their words: the testimonials marquee ----------
+     Past the reduced-motion return, so reduced motion keeps the static grid.
+     The list is cloned once (aria-hidden and inert, so screen readers and the
+     tab order meet each quote once) and the track drifts one list-width, then
+     wraps. The page's scroll steers it: down pushes it left and faster, up
+     swings it right, then it eases back to a slow drift. Velocity comes from
+     scrollPos() deltas, so native touch scrolling steers it too. Hover holds
+     it, Pause stops it, and it idles while off screen. */
+  function initVoices() {
+    var band = document.querySelector('.voices__band');
+    var track = band && band.querySelector('.voices__track');
+    var list = track && track.querySelector('.voices__list');
+    if (!list) return;
+    var toggle = document.querySelector('.voices__toggle');
+    var hint = document.querySelector('.voices__hint');
+
+    var clone = list.cloneNode(true);
+    clone.classList.add('is-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.inert = true;
+    track.appendChild(clone);
+    band.classList.add('is-marquee');
+    if (toggle) toggle.hidden = false;
+    if (hint) hint.hidden = false;
+
+    var BASE = 38;          // px per second at rest
+    var loopW = 0, x = 0, dir = -1, speed = 1;
+    var held = false, paused = false, visible = false;
+    var lastY = scrollPos();
+
+    function measure() {
+      loopW = clone.offsetLeft - list.offsetLeft;
+      if (loopW > 0) x = x % loopW;
+    }
+
+    gsap.ticker.add(function (time, dtMs) {
+      var y = scrollPos();
+      var dy = y - lastY;
+      lastY = y;
+      if (!visible || !loopW) return;
+      var dt = Math.min(dtMs || 16, 64) / 1000;
+      var v = dy / (dt * 60);                         // px per 60fps frame
+      if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
+      var want = (held || paused) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
+      speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
+      x += dir * BASE * speed * dt;
+      x = x % loopW;
+      if (x > 0) x -= loopW;
+      // Only while the scroll is pushing it: the row leans into its own
+      // direction of travel, then straightens as it settles to the drift.
+      var skew = -dir * Math.min(Math.max(speed - 1, 0) * 0.8, 6);
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+      }, { rootMargin: '120px 0px' }).observe(band);
+    } else visible = true;
+
+    if (finePointer) {
+      band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      band.addEventListener('pointerleave', function () { held = false; });
+    }
+
+    if (toggle) {
+      var pauseLbl = toggle.querySelector('.voices__toggle-pause');
+      var playLbl = toggle.querySelector('.voices__toggle-play');
+      toggle.addEventListener('click', function () {
+        paused = !paused;
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        pauseLbl.hidden = paused;
+        playLbl.hidden = !paused;
+      });
+    }
+
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('resize', measure, { passive: true });
+    document.addEventListener('vitnyr:langchange', function () { requestAnimationFrame(measure); });
+  }
+
   function initMagnetic() {
     if (!finePointer) return;
     var RADIUS = 60, PULL = 12;
@@ -1488,50 +1569,6 @@
     else window.addEventListener('resize', sync);
   }
 
-  /* ---------- in their words: the reviews row ----------
-     A still row of quotes the reader moves: a swipe, a trackpad, the arrow
-     keys once it has focus, or the two arrows under it, which step one review
-     at a time and dim at either end. Nothing drifts on its own, so it runs
-     before the reduced-motion return; reduced motion only makes the step
-     instant. */
-  function initVoices() {
-    var row = document.querySelector('.voices__list');
-    var step = document.querySelector('.voices__step');
-    if (!row) return;
-    var prev = step && step.querySelector('[data-step="-1"]');
-    var next = step && step.querySelector('[data-step="1"]');
-
-    function sync() {
-      var over = row.scrollWidth > row.clientWidth + 1;
-      if (over) row.setAttribute('tabindex', '0'); else row.removeAttribute('tabindex');
-      if (!step) return;
-      step.hidden = !over;
-      var max = row.scrollWidth - row.clientWidth;
-      prev.disabled = row.scrollLeft <= 1;
-      next.disabled = row.scrollLeft >= max - 1;
-    }
-    // One review's width, read from the first one showing (the other
-    // language's are display:none).
-    function cardWidth() {
-      var cards = row.children;
-      for (var i = 0; i < cards.length; i++) if (cards[i].offsetWidth) return cards[i].offsetWidth;
-      return row.clientWidth;
-    }
-    if (step) {
-      [prev, next].forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          row.scrollBy({ left: Number(btn.getAttribute('data-step')) * cardWidth(),
-                         behavior: reduce ? 'auto' : 'smooth' });
-        });
-      });
-    }
-    row.addEventListener('scroll', sync, { passive: true });
-    sync();
-    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(row);
-    else window.addEventListener('resize', sync);
-    document.addEventListener('vitnyr:langchange', function () { requestAnimationFrame(sync); });
-  }
-
   /* ---------- last resort ----------
      Anything on screen that is still hidden gets shown outright. A missed
      reveal must never cost someone the content. Read pass first, then write,
@@ -1567,6 +1604,7 @@
   initLockmark();
   initCursor();
   initMagnetic();
+  initVoices();
 
   whenRendering(function () {
     /* Hold the hero until the display face is real, so the lines don't rise in

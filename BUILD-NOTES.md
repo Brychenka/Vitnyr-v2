@@ -8076,11 +8076,8 @@ reduced motion, found no overflow, no console errors and no stuck hero.
   restyling it for `:active-view-transition-type(page)`, so the masthead had
   never actually held still either. `theme.js` now names both by hand on
   `pageswap` and clears them on a bfcache `pageshow`.
-- **The testimonials are a still row.** The marquee (clone, drift, scroll
-  steering, skew, Pause, the hover/scroll hint) is gone. `.voices__list` joins
-  the shared sideways-row rules with the method cards and notes strip: swipe
-  on a phone; trackpad, arrow keys or two arrow buttons on a computer (hidden
-  under `hover: none`, dimmed at the ends). 30vw cards so a fourth peeks in at
-  1280. The RU labels on the arrows («Предыдущие отзывы», «Следующие отзывы»)
-  are drafts.
+- **The testimonials stay a marquee.** A still swipe row with arrow buttons
+  was built here, and Igor preferred the marquee as it was, so it was reverted
+  to main's version (markup, CSS and `initVoices` all as before). Don't
+  re-propose the swipe row.
 - **The theme-switch wipe was not added**: the switch stays instant.
