@@ -7943,3 +7943,5 @@ mark sat above the viewport and never drew. It now scrolls to the mark.
 Checked: home, the three pages, a note and the photo view; EN and RU,
 light and dark, 375 and 1280 (48 loads): no console errors, no sideways
 scroll. Before/after shots at 1280 and 390. Suite: 979 passed.
+
+Committed to main and pushed 2026-12-04 (750db2a); artifact republished as v75.
