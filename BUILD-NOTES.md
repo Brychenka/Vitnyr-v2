@@ -8118,3 +8118,48 @@ thirds of the width empty). Two ideas were built and shown; he chose the loop.
   the old `::after`, now `.tool__now`; and the notes masthead comparison read
   live HTML, where `.is-drawing` lands on its own clock per page. Both now
   test the thing itself.
+
+## Four places that sat apart from the rest (2026-12-06, `feature/out-of-place`)
+
+After the method's loop, Igor asked which other zones looked out of place.
+A section-by-section pass over every page at 1280 and 375 found four. The
+first pitch for three of them would have undone earlier decisions, so each
+fix works inside them. No copy changed.
+
+- **Contact channels, every page.** Three stacked rows of 46px grey names
+  with two thirds of the width empty. They stay grey and arrowless (J3,
+  2026-09-12: the channels are a quieter tier than the CTA, and three tests
+  say so); they are now quiet by size too. The notes' ending already had the
+  answer, so it is now the one layout: names at `--fs-serif-m`, one ruled row
+  of three from 1100px, stacked below that. The notes keep their single 1px
+  top rule; the four pages keep the 2px tier rule.
+- **The mistake rows (English, chess, climbing §01).** The explanation was a
+  small grey block pinned top right; on English "Read the full note" floated
+  ~100px below it, under the pair. Now the rows sit on the section head's own
+  grid (1.05fr / 1fr), so each explanation starts on the lede's edge above;
+  the explanation is body size; the pair spans both grid rows and the link
+  sits right under the explanation. Still top-aligned (C10's test).
+- **Space after the last row.** The one-rule-per-boundary fix (2026-12-04)
+  took the last row's rule but left its padding, so the who rows ended 199px
+  above the next rule and the chess and climbing mistake rows 183px, against
+  117-135 everywhere else. The last row now gives back its padding with its
+  rule (also the notes index's ledger, 158 -> 119). The who list's last row
+  keeps no rule even once a pick fills `.rows__status`, and the section
+  hands back that line's reserved height. Found on the way: a pick on the
+  last row moved the page 13px (the status link's padding outgrew its
+  reserve); its padding now takes no height.
+- **Home §01's name story.** It closed the section, after the photo and
+  notes strips, far from the mark it explains. It now sits right under the
+  doors: on a phone the stone, then the lines, centred; from 900px a compact
+  centred pair, the stone (160-200px) smaller than the Y above. This is where
+  SITE-PLAN D3 puts the About block ("right after the discipline chooser"),
+  so Q4's sentences join it there. §01 now ends on the notes strip, whose row
+  gives up its bottom rule like the specimen groups' does.
+
+Tests: new checks for the channel row (1100/1280, both languages, all pages
+and a note) and its stacking below 1100; the note link under its
+explanation; the explanation on the lede's edge; one gap after a last row
+(390/1280); a pick that doesn't move the page; the name story under the
+doors. The J3 rule test now checks the stacked dividers on a phone and the
+row's own bottom rule at 1280. Sweep: 6 pages x 7 widths x 2 themes/languages
+x motion on/off, 168 loads, no overflow, no console errors.

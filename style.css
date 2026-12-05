@@ -787,7 +787,21 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .pull:last-child > .pull__row:last-child,
 .sec > .ledger:last-child > .ledger__item:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
-.specimens-group:last-child > .nstrip:last-child .nstrip__row { border-bottom: 0; }
+.specimens-group:last-child > .nstrip:last-child .nstrip__row,
+.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home §01 ends on the notes strip */
+/* ...and with the rule it gives back its bottom padding, so the section's
+   own padding is the whole gap after the last line of text, as it is after
+   every other section's last block (2026-12-06: the item's padding stacked
+   on it, 183-199px against 117-135 elsewhere). The who-rows' last row keeps
+   no rule even once a pick fills .rows__status, which then sits under it as
+   the list's last line; the section hands back that line's reserved height,
+   so an empty status costs nothing and a pick still never shifts the page. */
+.specimens-group:last-child > .specs:last-child > .spec:last-child,
+.sec > .rows:last-child > li:last-child,
+.sec > .ledger:last-child > .ledger__item:last-child > .ledger__link,
+.rows:has(+ .rows__status) > li:last-child { padding-bottom: 0; }
+.rows:has(+ .rows__status) > li:last-child { border-bottom: 0; }
+.sec:has(> .rows__status) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 39px); }   /* the status: 20px margin + 1.6em of 12px */
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
@@ -1195,17 +1209,22 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .vig .eng--alt { display: none; }
 }
 
-/* §01: the note on the name, with the stone beside it */
-.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(24px, 4vw, 40px); }
-.origin__coda .origin__note { margin-top: 0; }
-.vig--runestone { height: clamp(150px, 40vw, 190px); justify-self: center; }
+/* §01: the note on the name, with the stone, right under the doors (it
+   used to close the section, after the photo and notes strips, far from the
+   mark it explains). A caption to the mark: on a phone the stone, then the
+   lines, centred like §01's head; from 900px one compact pair, stone then
+   text, centred in the column. The stone stays smaller than the Y above. */
+.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(20px, 3vw, 32px); }
+.origin__coda .origin__note { margin-top: 0; text-align: center; margin-inline: auto; max-width: 46ch; }
+.origin__coda .vig--runestone { order: -1; }
+.vig--runestone { height: clamp(140px, 36vw, 170px); justify-self: center; }
 @media (min-width: 900px) {
   .origin__coda {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    column-gap: clamp(40px, 6vw, 90px);
-    align-items: center;
+    grid-template-columns: auto minmax(0, 46ch); justify-content: center;
+    column-gap: clamp(32px, 4vw, 56px); align-items: center;
   }
-  .vig--runestone { grid-column: 2; grid-row: 1; height: clamp(180px, 18vw, 250px); }
+  .origin__coda .origin__note { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
+  .vig--runestone { grid-column: 1; grid-row: 1; height: clamp(160px, 15vw, 200px); }
 }
 /* §02: a frieze between the lede and the five principles; on phones it is
    cropped (slice) to the middle, where the weak link hangs */
@@ -1260,8 +1279,20 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   display: grid; gap: clamp(18px, 2.4vw, 28px);
   scroll-margin-top: var(--head);   /* the same masthead clearance as .sec's */
 }
+/* From 900px: the pair beside its explanation, top-aligned, on the section
+   head's own grid (.sec__head), so each explanation starts on the lede's
+   edge above it. The pair used to get the narrower share, so the mono
+   sentences wrapped to four lines beside a short paragraph. It spans
+   both rows, so the note link sits right under the explanation however tall
+   the pair runs. */
 @media (min-width: 900px) {
-  .spec { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .spec {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 6vw, 90px); row-gap: 0; align-items: start;
+  }
+  .spec__lines { grid-column: 1; grid-row: 1 / span 2; }
+  .spec__why { grid-column: 2; grid-row: 1; }
+  .spec__more { grid-column: 2; grid-row: 2; }
 }
 
 .spec__lines { min-width: 0; position: relative; }   /* positioning context for .spec__perform */
@@ -1312,7 +1343,8 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .right { border-left-color: var(--ink-target); }
 .wrong .sig { color: var(--ink-specimen); }
 .right .sig { color: var(--ink-target); }
-.spec__why { font-size: var(--fs-aside); color: var(--fg2); max-width: var(--measure); }
+/* body size, like the who-rows' text beside their headings */
+.spec__why { font-size: var(--fs-body); color: var(--fg2); max-width: var(--measure); }
 /* No Inter italic is loaded. These words are English quoted inside prose,
    which is what the mono means here. */
 .spec__why em, .w { font-family: var(--mono); font-style: normal; font-size: .92em; }
@@ -2075,19 +2107,32 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 /* Each handle sits right behind its platform name, as one unit. No arrow
    here (only .contact__cta and .proof__link have one) and a doubled top
    rule, so the three channels read as a quieter tier under the CTA; hover
-   still draws the underline under the platform name. */
+   still draws the underline under the platform name. Quiet by size too
+   (2026-12-06): the names at the pull-line size, and from 1100px the three
+   share one ruled row, the layout the notes' ending had first; narrower,
+   "LinkedIn /in/vitnyrcoach" breaks inside a third, so they stack. */
 .channels { margin-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--rule); }
 .channels li { border-bottom: 1px solid var(--rule); }
 .channels a {
   display: flex; align-items: center;
-  padding-block: clamp(20px, 2.6vw, 32px) 0;
+  padding-block: clamp(16px, 1.8vw, 22px) 0;
+}
+@media (min-width: 1100px) {
+  .channels {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 56px);
+    border-bottom: 1px solid var(--rule);
+  }
+  /* one row: the rules are the list's own, top and bottom, so the items
+     neither bleed nor rule themselves */
+  .channels > li { border-bottom: 0; margin-inline: 0; padding-inline: 0; }
 }
 .ch__text {
   display: flex; align-items: baseline; flex-wrap: wrap;
   gap: clamp(10px, 1.6vw, 18px); min-width: 0;
 }
 .channels .ch__k {
-  font-family: var(--serif); font-size: var(--fs-title);
+  font-family: var(--serif); font-size: var(--fs-serif-m);
   font-weight: 500; letter-spacing: -.02em;
   color: var(--fg2);
   position: relative;
@@ -2113,7 +2158,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2);
   letter-spacing: .01em;
-  padding-block: 6px clamp(20px, 2.6vw, 32px);
+  padding-block: 4px clamp(16px, 1.8vw, 22px);
 }
 /* "Opens Telegram · @vitnyr", tucked under the CTA: the negative margin
    cancels .contact__big's own and hands the same gap on to the lede, so the
@@ -2256,30 +2301,21 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   /* .177em of the CTA's own size drops the photo to its capitals' ink top */
   .sec--contact-note .contact__portrait { margin-top: calc(clamp(27px, 3.6vw, 48px) * .177); width: auto; }
 }
-.sec--contact-note .channels {
-  display: grid; column-gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(40px, 5vw, 64px); border-top-width: 1px;
-}
-/* One row only where each third holds "LinkedIn /in/vitnyrcoach" on one
-   line; narrower, the three stack as on the four pages. */
-@media (min-width: 1100px) {
-  .sec--contact-note .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
-  .sec--contact-note .channels li { border-bottom: 0; }
-}
-.sec--contact-note .channels a { padding-block: clamp(16px, 1.8vw, 22px) 0; }
-.sec--contact-note .channels .ch__k { font-size: var(--fs-serif-m); }
-.sec--contact-note .ch__hint { padding-block: 4px clamp(16px, 1.8vw, 22px); }
+/* The channels row itself is the four pages' (.channels); a note's ending
+   only sits it closer, under a single rule. */
+.sec--contact-note .channels { margin-top: clamp(40px, 5vw, 64px); border-top-width: 1px; }
 
 /* Pick feedback, built by initWhoRows() (no-JS never sees it): silent until
    a row is picked, then it confirms the pick and points at contact.
    min-height reserves its box so a pick never shifts the page. */
 .rows__status {
-  min-height: 1.6em; margin-top: 20px;
+  min-height: 1.6em; line-height: 1.6; margin-top: 20px;
   font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
 }
 .rows__status a {
   display: inline-flex; align-items: center; gap: 8px;
-  padding-block: 6px;
+  padding-block: 6px; margin-block: -6px;   /* a taller tap target that takes no height: the reserve above holds */
+  vertical-align: top; height: 1.6em;
   color: inherit; text-decoration: none; position: relative;
   opacity: 0; transition: opacity var(--t) var(--e);
 }

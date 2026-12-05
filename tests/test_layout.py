@@ -315,14 +315,17 @@ def test_channels_read_quieter_than_the_cta(open_site):
 
 
 def test_channels_top_rule_is_heavier_than_its_own_row_dividers(open_site):
+    # stacked (a phone) the rows rule each other; as one row (from 1100px,
+    # 2026-12-06) the list closes itself with a single 1px rule
+    page, _ = open_site(viewport=NARROW)
+    channels = page.locator("#contact .channels")
+    assert channels.evaluate("el => getComputedStyle(el).borderTopWidth") == "2px"
+    assert page.locator("#contact .channels li").first.evaluate(
+        "el => getComputedStyle(el).borderBottomWidth") == "1px"
     page, _ = open_site(viewport=WIDE)
     channels = page.locator("#contact .channels")
-    top_width = channels.evaluate("el => getComputedStyle(el).borderTopWidth")
-    row_width = page.locator("#contact .channels li").first.evaluate(
-        "el => getComputedStyle(el).borderBottomWidth"
-    )
-    assert top_width == "2px"
-    assert row_width == "1px"
+    assert channels.evaluate("el => getComputedStyle(el).borderTopWidth") == "2px"
+    assert channels.evaluate("el => getComputedStyle(el).borderBottomWidth") == "1px"
 
 
 # --- P9: "See the work" used to rest at --fg2 with its underline drawn in
@@ -554,3 +557,99 @@ def test_home_method_is_rows_below_the_loop(open_site, width):
     for k in range(5):
         assert rows.nth(k).locator(".mech__title").is_visible()
         assert rows.nth(k).locator(".mech__line:visible").count() == 1
+
+
+# --- 2026-12-06: four places that sat apart from the rest of the site. ---
+
+CHANNEL_PAGES = ["index.html", "english/", "chess/", "climbing/", "notes/agree/"]
+
+
+@pytest.mark.parametrize("path", CHANNEL_PAGES)
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_channels_share_one_row_from_1100px(open_site, path, lang):
+    """The contact channels: one ruled row of three from 1100px on every page
+    (the notes' ending had it first), the names at the pull-line size."""
+    for width in (1100, 1280):
+        page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang)
+        items = page.locator("#contact .channels > li")
+        tops = {round(items.nth(k).bounding_box()["y"]) for k in range(3)}
+        assert len(tops) == 1, (width, tops)
+        for k in range(3):
+            box = items.nth(k).locator("a").bounding_box()
+            assert box["x"] + box["width"] <= width, "a channel runs off the screen"
+        size = page.locator("#contact .ch__k").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+        assert 21 <= size <= 29, size
+        assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
+
+
+@pytest.mark.parametrize("width", [375, 1099])
+def test_channels_stack_below_1100px(open_site, width):
+    page, _ = open_site(viewport={"width": width, "height": 900}, path="chess/")
+    items = page.locator("#contact .channels > li")
+    ys = [items.nth(k).bounding_box()["y"] for k in range(3)]
+    assert ys[0] < ys[1] < ys[2]
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_specimen_note_link_sits_under_its_explanation(open_site, lang):
+    """On a wide screen the "Read the full note" link sits in the
+    explanation's column, right under it, however tall the pair beside it."""
+    page, _ = open_site(viewport=WIDE, path="english/", lang=lang)
+    for spec in page.locator(".spec").all():
+        why = spec.locator(".spec__why:visible").bounding_box()
+        more = spec.locator(".spec__more").bounding_box()
+        assert abs(more["x"] - why["x"]) < 2
+        assert 0 <= more["y"] - (why["y"] + why["height"]) <= 30
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+def test_specimen_explanation_starts_on_the_ledes_edge(open_site, path):
+    page, _ = open_site(viewport=WIDE, path=path)
+    lede_x = page.locator("#specimen .sec__lede").bounding_box()["x"]
+    why_x = page.locator("#specimen .spec__why:visible").first.bounding_box()["x"]
+    assert abs(lede_x - why_x) < 2
+
+
+@pytest.mark.parametrize("path,section", [
+    ("english/", "who"), ("chess/", "who"), ("climbing/", "who"),
+    ("chess/", "specimen"), ("climbing/", "specimen"), ("notes/", "notes"),
+])
+@pytest.mark.parametrize("width", [390, 1280])
+def test_a_section_ends_on_one_gap_after_its_last_row(open_site, path, section, width):
+    """A list's last row gives back its padding with its rule, so the space
+    from the last line of text to the next section is the section's own
+    padding, as everywhere else (it was 183-199px at 1280)."""
+    page, _ = open_site(viewport={"width": width, "height": 900}, path=path, reduced_motion=True)
+    gap = page.evaluate("""(id) => {
+        const s = document.getElementById(id); let max = 0;
+        const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue;
+            const el = n.parentElement; if (!el.offsetParent || el.closest('.vh')) continue;
+            const r = document.createRange(); r.selectNodeContents(n);
+            for (const b of r.getClientRects()) if (b.height) max = Math.max(max, b.bottom); }
+        return s.getBoundingClientRect().bottom - max; }""", section)
+    assert gap <= 140, gap
+
+
+def test_picking_the_last_who_row_never_shifts_the_page(open_site):
+    page, _ = open_site(viewport=WIDE, path="english/", reduced_motion=True)
+    nxt = page.locator("#voices")
+    before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
+    page.locator("#who .rows > li").last.locator(".row__pick").click()
+    page.wait_for_timeout(300)
+    assert page.locator("#who .rows__status a").is_visible()
+    assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_name_story_sits_right_under_the_doors(open_site, width):
+    page, _ = open_site(viewport={"width": width, "height": 900}, reduced_motion=True)
+    assert page.evaluate("document.querySelector('#origin .doors').nextElementSibling.classList.contains('origin__coda')")
+    doors = page.locator("#origin .doors").bounding_box()
+    coda = page.locator("#origin .origin__coda").bounding_box()
+    proof = page.locator("#origin .proof").bounding_box()
+    assert doors["y"] + doors["height"] <= coda["y"] < proof["y"]
+    # the stone stays smaller than the mark it echoes
+    stone = page.locator("#origin .vig--runestone").bounding_box()
+    mark = page.locator("#origin .origin__mark").bounding_box()
+    assert stone["height"] < mark["height"] or width < 900
