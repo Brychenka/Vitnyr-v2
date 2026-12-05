@@ -976,11 +976,87 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    cards (below). Unnumbered: the section label carries the numbering. */
 .mechanisms { display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .mechanisms > li { border-bottom: 1px solid var(--rule); }
-.mech__row {
+/* Home: each row is the name in the serif and its principle in one line,
+   stacked on a phone. From 900px the two sit side by side as one centred
+   pair under the centred head (the outer tracks take the slack), while the
+   row's rule still runs edge to edge. */
+.mechanisms--names > li {
+  display: grid; gap: 6px;
+  padding-block: clamp(20px, 2.4vw, 30px);
+}
+.mech__title {
   margin: 0;
-  padding-block: clamp(18px, 2.2vw, 28px);
+  font-family: var(--serif); font-size: var(--fs-serif-m); font-weight: 500;
+  line-height: 1.2; letter-spacing: -.01em; color: var(--fg);
+}
+.mech__line { margin: 0; color: var(--fg2); max-width: 46ch; }
+@media (min-width: 900px) {
+  .mechanisms--names > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px) minmax(0, 480px) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 64px); align-items: baseline;
+  }
+  .mech__title { grid-column: 2; }
+  .mech__line { grid-column: 3; }
+}
+
+/* From 1024px: the loop. The engraving (--S square, its ring of link centres
+   at .35 of --S from the middle, vignettes.py loop) sits in the middle and
+   each name is set beside its face-on link, clockwise from the top. Placed
+   with inset only: each name is a .reveal, so the transform channel is the
+   reveal's. Below 1024px the loop is hidden and the list stays the rows. */
+.vig--loop { display: none; }
+@media (min-width: 1024px) {
+  .mech__loop {
+    --S: clamp(380px, 40vw, 520px);       /* the engraving's square */
+    --W: clamp(200px, 20vw, 270px);       /* a name's column */
+    --Wt: clamp(300px, 30vw, 380px);      /* the top name's, which has the width */
+    --cy: calc(110px + .5 * var(--S));    /* the loop's middle, from the top: room for the top name */
+    position: relative; margin-top: -40px;   /* the top name's reserve, given back */
+    /* the loop's foot, or the lower names' (up to six lines in Russian) */
+    height: max(calc(var(--cy) + .5 * var(--S) + 24px), calc(var(--cy) + .283 * var(--S) + 170px));
+  }
+  .vig--loop {
+    display: block; position: absolute;
+    top: calc(var(--cy) - .5 * var(--S)); left: calc(50% - .5 * var(--S));
+    width: var(--S); height: var(--S);
+  }
+  .vig--loop .vig__svg { width: 100%; height: 100%; }
+  .mech__loop .mechanisms--names { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; display: block; }
+  .mech__loop .mechanisms--names > li {
+    position: absolute; width: var(--W); margin: 0; padding: 0; border: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .mech__loop .mech__title { font-size: var(--fs-serif-m); }
+  .mech__loop .mech__line { font-size: var(--fs-aside); text-wrap: balance; }
+  /* the loop is the chain closed, so the straight chain above it goes */
+  #method:has(.mech__loop) .vig--chain { display: none; }
+  /* top: above its link, centred; the sides hang from their link's middle,
+     so each pair's names share a line */
+  .mech__loop .mechanisms--names > li:nth-child(1) {
+    bottom: calc(100% - var(--cy) + .35 * var(--S) + .07 * var(--S) + 12px);
+    left: calc(50% - .5 * var(--Wt)); width: var(--Wt); text-align: center; align-items: center;
+  }
+  /* upper right and lower right: to the right of the link */
+  .mech__loop .mechanisms--names > li:nth-child(2) {
+    top: calc(var(--cy) - .108 * var(--S) - 22px); left: calc(50% + .333 * var(--S) + .07 * var(--S) + 24px);
+  }
+  .mech__loop .mechanisms--names > li:nth-child(3) {
+    top: calc(var(--cy) + .283 * var(--S) - 22px); left: calc(50% + .206 * var(--S) + .16 * var(--S) + 24px);
+  }
+  /* lower left and upper left: mirrored */
+  .mech__loop .mechanisms--names > li:nth-child(4) {
+    top: calc(var(--cy) + .283 * var(--S) - 22px); right: calc(50% + .206 * var(--S) + .16 * var(--S) + 24px);
+    text-align: right; align-items: flex-end;
+  }
+  .mech__loop .mechanisms--names > li:nth-child(5) {
+    top: calc(var(--cy) - .108 * var(--S) - 22px); right: calc(50% + .333 * var(--S) + .07 * var(--S) + 24px);
+    text-align: right; align-items: flex-end;
+  }
 }
 .mech__more { margin-top: clamp(24px, 3vw, 36px); color: var(--fg2); max-width: var(--measure); }
+@media (min-width: 900px) {
+  .mechanisms--names ~ .mech__more, .mech__loop ~ .mech__more { text-align: center; margin-inline: auto; }
+}
 
 /* A discipline page: five cards in one row, each the principle in a line and
    this discipline's example. Below 1100px the row scrolls sideways (native

@@ -113,7 +113,6 @@ def test_wrong_and_right_lines_have_a_visible_gap(open_site):
 # every hairline on the page is exactly one width. ---
 
 @pytest.mark.parametrize("container,path", [
-    ("#method .mechanisms", "index.html"),
     ('#specimen .specimens-group[data-discipline-group="english"] .specs', "english/"),
     ("#who .rows", "english/"), ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
     ("#method .mechanisms", "chess/"), ("#contact .channels", "climbing/"),
@@ -131,8 +130,14 @@ def test_row_dividers_content_keeps_its_original_inset(open_site):
     with the section label above it, not with the section's raw edge. (Not the
     h2: the §02 head has been centred since 2026-09-18, so its box no longer
     starts at the content edge.) Since 2026-12-05 the row itself bleeds too,
-    so its rule runs edge to edge; the text edge is its box plus its padding."""
-    page, _ = open_site(viewport=WIDE)
+    so its rule runs edge to edge; the text edge is its box plus its padding.
+    Home's five are rows only below 1024px (above it they sit around the
+    loop), so this is measured on a phone, where the list and its rules are
+    still flush with the section."""
+    page, _ = open_site(viewport=NARROW)
+    sec_box = page.locator("#method").bounding_box()
+    list_box = page.locator("#method .mechanisms").bounding_box()
+    assert abs(list_box["x"] - sec_box["x"]) < 1 and abs(list_box["width"] - sec_box["width"]) < 1
     heading_x = page.locator("#method .label").bounding_box()["x"]
     first_row_x = page.locator("#method .mechanisms > li").first.evaluate(
         "el => el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft)"
@@ -512,3 +517,40 @@ def test_proof_band_shows_photos_inside_its_one_link(open_site):
         assert strip.get_attribute("aria-hidden") == "true"
         assert page.locator(".proof .proof__link").get_attribute("href") == "#collage"
         assert page.evaluate("document.documentElement.scrollWidth") <= viewport["width"]
+
+
+# --- 2026-12-05: home's §02 sets the five around the chain closed into a loop
+# from 1024px (vignettes.py loop), one name beside each face-on link; below
+# that the loop is hidden and the five are rows, each name with its line. ---
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [1024, 1280, 1600])
+def test_home_method_loop_names_sit_clear_of_each_other(open_site, lang, width):
+    page, _ = open_site(viewport={"width": width, "height": 900}, lang=lang, reduced_motion=True)
+    assert page.locator("#method .vig--loop").is_visible()
+    assert not page.locator("#method .vig--chain").is_visible()
+    boxes = page.locator("#method .mech__loop .mechanism").evaluate_all(
+        "els => els.map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
+    assert len(boxes) == 5
+    more = page.locator("#method .mech__more:visible").bounding_box()
+    loop = page.locator("#method .mech__loop").bounding_box()
+    def apart(a, b): return a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]
+    for i in range(5):
+        for j in range(i + 1, 5):
+            assert apart(boxes[i], boxes[j]), (i, j, boxes)
+        assert boxes[i][3] <= more["y"], ("a name runs into the line below", i, boxes[i], more)
+        assert boxes[i][3] <= loop["y"] + loop["height"] + 1, ("a name hangs out of the loop's box", i)
+        assert boxes[i][0] >= 0 and boxes[i][2] <= width, ("a name leaves the screen", i)
+    assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
+
+
+@pytest.mark.parametrize("width", [375, 1023])
+def test_home_method_is_rows_below_the_loop(open_site, width):
+    page, _ = open_site(viewport={"width": width, "height": 900}, reduced_motion=True)
+    assert not page.locator("#method .vig--loop").is_visible()
+    assert page.locator("#method .vig--chain").is_visible()
+    rows = page.locator("#method .mechanism")
+    assert rows.count() == 5
+    for k in range(5):
+        assert rows.nth(k).locator(".mech__title").is_visible()
+        assert rows.nth(k).locator(".mech__line:visible").count() == 1

@@ -4,7 +4,7 @@ figure on a --bg halo) at spot size, with no labels. See .vig in style.css.
 
     python3 vignettes.py still-life > still-life.svg
 
-still-life (hero), runestone (§01), chain (§02), mirror (§04),
+still-life (hero), runestone (§01), chain (§02), loop (§02's five on home), mirror (§04),
 empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
 chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place)."""
@@ -309,6 +309,33 @@ def chain():
     return p.svg()
 
 
+def loop():
+    """§02 on home from 900px: the chain closed into a loop. Ten links, the
+    five face-on ones at the points of a pentagon (clockwise from the top:
+    the five names, which style.css sets beside them), joined by five seen
+    edge-on. Same hand and light as chain(): shaded underneath, no accent."""
+    p = Plate(600, 600, 11)
+    cx, cy, R = 300, 300, 205
+    p.ruled(40, 566, p.vignette(cx, cy, 250, 270, .42))
+    for k in range(10):
+        th = math.radians(-90 + 36 * k)
+        x, y = cx + R * math.cos(th), cy + R * math.sin(th)
+        ang = math.degrees(th) + 90
+        if k % 2 == 0:  # face-on: one of the five
+            outer = ellipse(x, y, 84, 30, 0, 360, 64, ang)
+            inner = ellipse(x, y, 52, 11, 0, 360, 48, ang)
+            p.o["paper"].append(poly_d(outer))
+            p.o["hatch"].append(p.hatch(outer, ang + 90, 2.6, keep=lambda a, b, y=y, inner=inner: b > y + 1 and not inside(inner, a, b)))
+            p.o["line"].append(smooth(outer) + smooth(inner))
+            p.o["paper"].append(poly_d(inner))
+        else:  # edge-on: the joining link, mostly in shadow
+            bar = ellipse(x, y, 92, 12, 0, 360, 48, ang)
+            p.o["paper"].append(poly_d(bar))
+            p.o["hatch"].append(p.hatch(bar, ang + 90, 2.2, keep=lambda a, b, y=y: b > y - 2))
+            p.o["line"].append(smooth(bar))
+    return p.svg()
+
+
 # ---------------------------------------------------------------- 4. the mirror
 def mirror():
     p = Plate(440, 380, 23)
@@ -597,7 +624,7 @@ def training_board():
     return p.svg()
 
 
-MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain,
+MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board}
 
