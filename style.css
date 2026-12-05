@@ -2075,19 +2075,32 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
 /* Each handle sits right behind its platform name, as one unit. No arrow
    here (only .contact__cta and .proof__link have one) and a doubled top
    rule, so the three channels read as a quieter tier under the CTA; hover
-   still draws the underline under the platform name. */
+   still draws the underline under the platform name. Quiet by size too
+   (2026-12-06): the names at the pull-line size, and from 1100px the three
+   share one ruled row, the layout the notes' ending had first; narrower,
+   "LinkedIn /in/vitnyrcoach" breaks inside a third, so they stack. */
 .channels { margin-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--rule); }
 .channels li { border-bottom: 1px solid var(--rule); }
 .channels a {
   display: flex; align-items: center;
-  padding-block: clamp(20px, 2.6vw, 32px) 0;
+  padding-block: clamp(16px, 1.8vw, 22px) 0;
+}
+@media (min-width: 1100px) {
+  .channels {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 56px);
+    border-bottom: 1px solid var(--rule);
+  }
+  /* one row: the rules are the list's own, top and bottom, so the items
+     neither bleed nor rule themselves */
+  .channels > li { border-bottom: 0; margin-inline: 0; padding-inline: 0; }
 }
 .ch__text {
   display: flex; align-items: baseline; flex-wrap: wrap;
   gap: clamp(10px, 1.6vw, 18px); min-width: 0;
 }
 .channels .ch__k {
-  font-family: var(--serif); font-size: var(--fs-title);
+  font-family: var(--serif); font-size: var(--fs-serif-m);
   font-weight: 500; letter-spacing: -.02em;
   color: var(--fg2);
   position: relative;
@@ -2113,7 +2126,7 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2);
   letter-spacing: .01em;
-  padding-block: 6px clamp(20px, 2.6vw, 32px);
+  padding-block: 4px clamp(16px, 1.8vw, 22px);
 }
 /* "Opens Telegram · @vitnyr", tucked under the CTA: the negative margin
    cancels .contact__big's own and hands the same gap on to the lede, so the
@@ -2256,19 +2269,9 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
   /* .177em of the CTA's own size drops the photo to its capitals' ink top */
   .sec--contact-note .contact__portrait { margin-top: calc(clamp(27px, 3.6vw, 48px) * .177); width: auto; }
 }
-.sec--contact-note .channels {
-  display: grid; column-gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(40px, 5vw, 64px); border-top-width: 1px;
-}
-/* One row only where each third holds "LinkedIn /in/vitnyrcoach" on one
-   line; narrower, the three stack as on the four pages. */
-@media (min-width: 1100px) {
-  .sec--contact-note .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
-  .sec--contact-note .channels li { border-bottom: 0; }
-}
-.sec--contact-note .channels a { padding-block: clamp(16px, 1.8vw, 22px) 0; }
-.sec--contact-note .channels .ch__k { font-size: var(--fs-serif-m); }
-.sec--contact-note .ch__hint { padding-block: 4px clamp(16px, 1.8vw, 22px); }
+/* The channels row itself is the four pages' (.channels); a note's ending
+   only sits it closer, under a single rule. */
+.sec--contact-note .channels { margin-top: clamp(40px, 5vw, 64px); border-top-width: 1px; }
 
 /* Pick feedback, built by initWhoRows() (no-JS never sees it): silent until
    a row is picked, then it confirms the pick and points at contact.
