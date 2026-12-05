@@ -788,6 +788,19 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .ledger:last-child > .ledger__item:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
 .specimens-group:last-child > .nstrip:last-child .nstrip__row { border-bottom: 0; }
+/* ...and with the rule it gives back its bottom padding, so the section's
+   own padding is the whole gap after the last line of text, as it is after
+   every other section's last block (2026-12-06: the item's padding stacked
+   on it, 183-199px against 117-135 elsewhere). The who-rows' last row keeps
+   no rule even once a pick fills .rows__status, which then sits under it as
+   the list's last line; the section hands back that line's reserved height,
+   so an empty status costs nothing and a pick still never shifts the page. */
+.specimens-group:last-child > .specs:last-child > .spec:last-child,
+.sec > .rows:last-child > li:last-child,
+.sec > .ledger:last-child > .ledger__item:last-child > .ledger__link,
+.rows:has(+ .rows__status) > li:last-child { padding-bottom: 0; }
+.rows:has(+ .rows__status) > li:last-child { border-bottom: 0; }
+.sec:has(> .rows__status) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 39px); }   /* the status: 20px margin + 1.6em of 12px */
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
