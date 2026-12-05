@@ -2309,12 +2309,13 @@ html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
    a row is picked, then it confirms the pick and points at contact.
    min-height reserves its box so a pick never shifts the page. */
 .rows__status {
-  min-height: 1.6em; margin-top: 20px;
+  min-height: 1.6em; line-height: 1.6; margin-top: 20px;
   font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
 }
 .rows__status a {
   display: inline-flex; align-items: center; gap: 8px;
-  padding-block: 6px;
+  padding-block: 6px; margin-block: -6px;   /* a taller tap target that takes no height: the reserve above holds */
+  vertical-align: top; height: 1.6em;
   color: inherit; text-decoration: none; position: relative;
   opacity: 0; transition: opacity var(--t) var(--e);
 }
