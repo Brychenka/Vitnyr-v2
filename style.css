@@ -787,7 +787,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .pull:last-child > .pull__row:last-child,
 .sec > .ledger:last-child > .ledger__item:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
-.specimens-group:last-child > .nstrip:last-child .nstrip__row { border-bottom: 0; }
+.specimens-group:last-child > .nstrip:last-child .nstrip__row,
+.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home §01 ends on the notes strip */
 /* ...and with the rule it gives back its bottom padding, so the section's
    own padding is the whole gap after the last line of text, as it is after
    every other section's last block (2026-12-06: the item's padding stacked
@@ -1208,17 +1209,22 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .vig .eng--alt { display: none; }
 }
 
-/* §01: the note on the name, with the stone beside it */
-.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(24px, 4vw, 40px); }
-.origin__coda .origin__note { margin-top: 0; }
-.vig--runestone { height: clamp(150px, 40vw, 190px); justify-self: center; }
+/* §01: the note on the name, with the stone, right under the doors (it
+   used to close the section, after the photo and notes strips, far from the
+   mark it explains). A caption to the mark: on a phone the stone, then the
+   lines, centred like §01's head; from 900px one compact pair, stone then
+   text, centred in the column. The stone stays smaller than the Y above. */
+.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(20px, 3vw, 32px); }
+.origin__coda .origin__note { margin-top: 0; text-align: center; margin-inline: auto; max-width: 46ch; }
+.origin__coda .vig--runestone { order: -1; }
+.vig--runestone { height: clamp(140px, 36vw, 170px); justify-self: center; }
 @media (min-width: 900px) {
   .origin__coda {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    column-gap: clamp(40px, 6vw, 90px);
-    align-items: center;
+    grid-template-columns: auto minmax(0, 46ch); justify-content: center;
+    column-gap: clamp(32px, 4vw, 56px); align-items: center;
   }
-  .vig--runestone { grid-column: 2; grid-row: 1; height: clamp(180px, 18vw, 250px); }
+  .origin__coda .origin__note { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
+  .vig--runestone { grid-column: 1; grid-row: 1; height: clamp(160px, 15vw, 200px); }
 }
 /* §02: a frieze between the lede and the five principles; on phones it is
    cropped (slice) to the middle, where the weak link hangs */
