@@ -1260,8 +1260,20 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   display: grid; gap: clamp(18px, 2.4vw, 28px);
   scroll-margin-top: var(--head);   /* the same masthead clearance as .sec's */
 }
+/* From 900px: the pair beside its explanation, top-aligned, on the section
+   head's own grid (.sec__head), so each explanation starts on the lede's
+   edge above it. The pair used to get the narrower share, so the mono
+   sentences wrapped to four lines beside a short paragraph. It spans
+   both rows, so the note link sits right under the explanation however tall
+   the pair runs. */
 @media (min-width: 900px) {
-  .spec { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+  .spec {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 6vw, 90px); row-gap: 0; align-items: start;
+  }
+  .spec__lines { grid-column: 1; grid-row: 1 / span 2; }
+  .spec__why { grid-column: 2; grid-row: 1; }
+  .spec__more { grid-column: 2; grid-row: 2; }
 }
 
 .spec__lines { min-width: 0; position: relative; }   /* positioning context for .spec__perform */
@@ -1312,7 +1324,8 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .right { border-left-color: var(--ink-target); }
 .wrong .sig { color: var(--ink-specimen); }
 .right .sig { color: var(--ink-target); }
-.spec__why { font-size: var(--fs-aside); color: var(--fg2); max-width: var(--measure); }
+/* body size, like the who-rows' text beside their headings */
+.spec__why { font-size: var(--fs-body); color: var(--fg2); max-width: var(--measure); }
 /* No Inter italic is loaded. These words are English quoted inside prose,
    which is what the mono means here. */
 .spec__why em, .w { font-family: var(--mono); font-style: normal; font-size: .92em; }
