@@ -976,11 +976,32 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    cards (below). Unnumbered: the section label carries the numbering. */
 .mechanisms { display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .mechanisms > li { border-bottom: 1px solid var(--rule); }
-.mech__row {
+/* Home: each row is the name in the serif and its principle in one line,
+   stacked on a phone. From 900px the two sit side by side as one centred
+   pair under the centred head (the outer tracks take the slack), while the
+   row's rule still runs edge to edge. */
+.mechanisms--names > li {
+  display: grid; gap: 6px;
+  padding-block: clamp(20px, 2.4vw, 30px);
+}
+.mech__title {
   margin: 0;
-  padding-block: clamp(18px, 2.2vw, 28px);
+  font-family: var(--serif); font-size: var(--fs-serif-m); font-weight: 500;
+  line-height: 1.2; letter-spacing: -.01em; color: var(--fg);
+}
+.mech__line { margin: 0; color: var(--fg2); max-width: 46ch; }
+@media (min-width: 900px) {
+  .mechanisms--names > li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px) minmax(0, 480px) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 64px); align-items: baseline;
+  }
+  .mech__title { grid-column: 2; }
+  .mech__line { grid-column: 3; }
 }
 .mech__more { margin-top: clamp(24px, 3vw, 36px); color: var(--fg2); max-width: var(--measure); }
+@media (min-width: 900px) {
+  .mechanisms--names ~ .mech__more { text-align: center; margin-inline: auto; }
+}
 
 /* A discipline page: five cards in one row, each the principle in a line and
    this discipline's example. Below 1100px the row scrolls sideways (native
