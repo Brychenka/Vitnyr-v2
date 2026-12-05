@@ -8081,3 +8081,40 @@ reduced motion, found no overflow, no console errors and no stuck hero.
   to main's version (markup, CSS and `initVoices` all as before). Don't
   re-propose the swipe row.
 - **The theme-switch wipe was not added**: the switch stays instant.
+
+## The method's five on home: the loop (2026-12-05, `feature/method-loop`)
+
+Igor found home's §02 list plain (five bare names in body text under one of
+the biggest headings, rows that looked like buttons and did nothing, two
+thirds of the width empty). Two ideas were built and shown; he chose the loop.
+
+- **Each name has its line.** Every row is now the name in the serif
+  (`--fs-serif-m`) and its principle in one sentence, the same line that opens
+  its card on all three discipline pages (`.mech__title`, `.mech__line`). On a
+  phone they stack; from 900px they are one centred pair under the centred
+  head, the rules still edge to edge. The closing "Each discipline page shows
+  all five" line is centred from 900px too.
+- **From 1024px the five sit around a loop.** A new engraving,
+  `vignettes.py loop`: the chain closed into a ring of ten links, the five
+  face-on ones at a pentagon's points, joined by five seen edge-on, in
+  chain()'s hand and light, no accent. Each name sits beside its face-on link,
+  clockwise from the top, so the lede's "each of the five below is one part of
+  that loop" is drawn. Placement is `inset` maths off two variables (`--S`,
+  the engraving's square; `--cy`, its middle) because each name is a
+  `.reveal` and owns the transform channel. The container's height reserves
+  room for the lower names (six lines in Russian at 1024px).
+- **The straight chain hides beside the loop** (`#method:has(.mech__loop)
+  .vig--chain`, from 1024px): two chains back to back repeated the picture.
+  So the amber weak link shows below 1024px only.
+- Below 1024px the loop is hidden and the rows stand; 900-1023px gets the
+  two-column rows. A Russian `&nbsp;—` keeps "Слишком легко — …" from
+  starting a line with a dash.
+- Tests: the two row checks that measured home's §02 at 1280px now measure
+  it on a phone; new checks that the five names never overlap each other, the
+  line below or the screen edge at 1024/1280/1600 in both languages, and that
+  below 1024px the five are rows with the chain back.
+- The full suite also caught two tests left stale by the motion batch (merged
+  without the suite): the phone Notes link's "you are here" check still read
+  the old `::after`, now `.tool__now`; and the notes masthead comparison read
+  live HTML, where `.is-drawing` lands on its own clock per page. Both now
+  test the thing itself.

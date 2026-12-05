@@ -96,7 +96,10 @@ def test_masthead_and_footer_match_the_english_page(open_site, path):
     English page's masthead and footer, so they must not drift."""
     def parts(p):
         return p.evaluate("""() => ({
-            lockup: document.querySelector('.lockup').outerHTML,
+            /* the markup, not the runtime: main.js adds .is-drawing while
+               the mark draws itself, on its own clock per page */
+            lockup: (() => { const l = document.querySelector('.lockup').cloneNode(true);
+                             l.classList.remove('is-drawing'); return l.outerHTML; })(),
             disciplines: [...document.querySelectorAll('.tools__group--disciplines a')]
                 .map(a => a.getAttribute('href')),
             util: document.querySelector('.tools__group--util').outerHTML,

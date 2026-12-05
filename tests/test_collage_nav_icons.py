@@ -533,4 +533,8 @@ def test_phone_notes_link_is_current_on_the_notes(open_site, path):
     page, _ = open_site(viewport={"width": 375, "height": 780}, has_touch=True, path=path)
     notes = page.locator(".masthead .tools__notes")
     assert notes.get_attribute("aria-current") == "page"
-    assert notes.evaluate("el => getComputedStyle(el, '::after').transform") == "matrix(1, 0, 0, 1, 0, 0)"
+    # since the motion batch (2026-12-05) the "you are here" line is a real
+    # element, .tool__now, so the page transition can carry it between links
+    now = notes.locator(".tool__now")
+    assert now.evaluate("el => getComputedStyle(el).display") == "block"
+    assert now.bounding_box()["width"] > 0
