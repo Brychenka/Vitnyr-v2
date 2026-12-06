@@ -413,9 +413,15 @@
     caption.className = 'lightbox__caption';
     caption.id = 'lightbox-caption';
 
-    var count = document.createElement('p');
+    // The count rides in the caption's row, before it, in the same mono as the
+    // plates' numbers (02 / 15): at the top of the screen it sat on tall photos.
+    var meta = document.createElement('div');
+    meta.className = 'lightbox__meta';
+    var count = document.createElement('span');
     count.className = 'lightbox__count';
     count.setAttribute('aria-hidden', 'true');
+    meta.appendChild(count);
+    meta.appendChild(caption);
 
     // Icon-only controls: plain English aria-label, like the masthead icons.
     function iconButton(cls, label, path) {
@@ -437,20 +443,22 @@
     box.appendChild(prevBtn);
     box.appendChild(media);
     box.appendChild(nextBtn);
-    box.appendChild(caption);
-    box.appendChild(count);
+    box.appendChild(meta);
     view.appendChild(box);
 
     var index = 0;
     var returnFocusTo = null;
     function isRu() { return root.getAttribute('data-lang') === 'ru'; }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
     // Re-run on open and on every prev/next step; theme.js's applyLang() does
     // the language.
     function render() {
       var fig = figures[index];
       var srcImg = fig.querySelector('img');
-      var cap = fig.querySelector('figcaption');
+      // The words live on the caption's [data-en] span; the plate number
+      // beside them is not part of the caption read out or shown here.
+      var cap = fig.querySelector('figcaption [data-en]') || fig.querySelector('figcaption');
       img.src = (srcImg && (srcImg.currentSrc || srcImg.src)) || '';
       img.srcset = (srcImg && srcImg.srcset) || '';
       img.sizes = '100vw';
@@ -460,7 +468,7 @@
       caption.setAttribute('data-en', en);
       caption.setAttribute('data-ru', ru);
       caption.textContent = isRu() ? ru : en;
-      count.textContent = (index + 1) + ' / ' + figures.length;
+      count.textContent = pad2(index + 1) + ' / ' + pad2(figures.length);
     }
 
     // Open/close motion is additive: with GSAP absent or reduced motion, open()
@@ -470,7 +478,50 @@
     var boxTween = null;
     function killBoxTween() { if (boxTween) { boxTween.kill(); boxTween = null; } }
 
+    /* The photo grows out of its tile (2026-12-06): a same-document View
+       Transition with the tile's <img> and the lightbox's sharing one name,
+       the tile's before the call and the lightbox's inside the update, both
+       cleared once it settles. The rest of the screen does the route's own
+       fade-through. Off under reduced motion, without the API and in a hidden
+       tab, where the GSAP entrance below runs instead (or nothing). Only the
+       way in: close stays synchronous (see close()). The update callback is
+       deferred by the API; a 100ms failsafe runs it directly if it never
+       comes, the same pattern as the view's own route. */
+    var PHOTO_NAME = 'lightbox-photo';
+    function canMorph(opener) {
+      return typeof document.startViewTransition === 'function' && !reduce
+        && document.visibilityState === 'visible'
+        && opener && opener.querySelector('img');
+    }
     function open(i, opener) {
+      if (canMorph(opener) && !lightboxOpen) {
+        var tileImg = opener.querySelector('img');
+        var done = false;
+        var update = function () {
+          if (done) return;
+          done = true;
+          tileImg.style.viewTransitionName = '';
+          img.style.viewTransitionName = PHOTO_NAME;
+          openNow(i, opener, true);
+        };
+        lightboxOpen = true;   // a second click before the update lands is a no-op
+        tileImg.style.viewTransitionName = PHOTO_NAME;
+        var t;
+        try { t = document.startViewTransition(update); }
+        catch (err) { tileImg.style.viewTransitionName = ''; update(); return; }
+        // On touch the colour develops once the photo has landed: the tile
+        // is grey, and colour mid-flight read as a jump.
+        var release = function () {
+          img.style.viewTransitionName = ''; tileImg.style.viewTransitionName = '';
+          if (!finePointer && lightboxOpen) box.classList.add('is-colour');
+        };
+        t.finished.then(release, release);
+        setTimeout(update, 100);
+        return;
+      }
+      openNow(i, opener, false);
+    }
+    function openNow(i, opener, morphed) {
       index = i;
       returnFocusTo = opener;
       lightboxOpen = true;
@@ -479,14 +530,14 @@
       root.classList.add('lightbox-open');
       // Touch has no hover, so the colour reveal fires here on open and clears on
       // close.
-      if (!finePointer) box.classList.add('is-colour');
+      if (!finePointer && !morphed) box.classList.add('is-colour');
       if (canInert) {
         if (bar) bar.inert = true;
         if (body) body.inert = true;
       }
       box.focus({ preventScroll: true });
 
-      if (canAnimate()) {
+      if (canAnimate() && !morphed) {
         killBoxTween();
         // The photo grows from where its tile sat, so it reads as the photo
         // answering the click. transform-origin is relative to media's own box, so
@@ -553,6 +604,28 @@
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', function () { step(-1); });
     nextBtn.addEventListener('click', function () { step(1); });
+
+    // Swipe, touch only: sideways for the next or previous photo, down to
+    // close. The photo does not follow the finger; a step uses the same
+    // crossfade as the arrows. A second finger (a pinch) cancels the gesture.
+    // .lightbox has touch-action: pinch-zoom, so a pan never turns into a
+    // pointercancel before the finger lifts.
+    var swipe = null;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      swipe = swipe ? { pinch: true } : { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    box.addEventListener('pointerup', function (e) {
+      if (!swipe || e.pointerType !== 'touch') return;
+      var s = swipe;
+      swipe = null;
+      if (s.pinch || s.id !== e.pointerId) return;
+      var dx = e.clientX - s.x, dy = e.clientY - s.y;
+      var ax = Math.abs(dx), ay = Math.abs(dy);
+      if (ax >= 40 && ax > ay * 1.5) step(dx < 0 ? 1 : -1);
+      else if (dy >= 80 && ay > ax * 1.5) close();
+    });
+    box.addEventListener('pointercancel', function () { swipe = null; });
 
     document.addEventListener('keydown', function (e) {
       if (!lightboxOpen) return;
@@ -1202,6 +1275,38 @@
         jumpToGroup(key);
       });
     });
+
+    /* You are here, in the view's bar: the jump icon of the group under a
+       band ~40% down the view wears .tool__now, the masthead's current-page
+       underline (aria-current="true", not "page": it is a place in this
+       page). Cleared over the opening and the closing doors. A jump marks its
+       group at once and the observer waits out the smooth scroll, so the
+       groups it passes don't flicker on the way. */
+    var spyBtns = Array.prototype.slice.call(view.querySelectorAll('.view__bar [data-collage-jump]'));
+    var spyHold = 0;
+    function markGroup(key) {
+      spyBtns.forEach(function (b) {
+        if (key && b.getAttribute('data-collage-jump') === key) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+    }
+    if (spyBtns.length && 'IntersectionObserver' in window) {
+      var spyIo = new IntersectionObserver(function (entries) {
+        if (Date.now() < spyHold) return;
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var h = en.target.querySelector('h2[id^="collage-"]');
+          markGroup(h ? h.id.replace('collage-', '') : '');
+        });
+      }, { root: view, rootMargin: '-38% 0px -58% 0px', threshold: 0 });
+      view.querySelectorAll('.view__open, .view__group, .view__end').forEach(function (el) { spyIo.observe(el); });
+      spyBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          spyHold = Date.now() + (reduce ? 0 : 900);
+          markGroup(b.getAttribute('data-collage-jump'));
+        });
+      });
+    }
 
     if (backBtn) backBtn.addEventListener('click', leave);
     // The mark always goes to the top of the main page, like the masthead's
