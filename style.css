@@ -461,6 +461,9 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
   height: 1px; background: var(--ink-target); pointer-events: none;
 }
 .tool[aria-current="page"] .tool__now { display: block; }
+/* the photo view's bar marks the group you are in (main.js, initCollageView) */
+.view__bar .tool[aria-current="true"] { color: var(--fg); }
+.view__bar .tool[aria-current="true"] .tool__now { display: block; }
 /* Mouse only: a touch browser keeps :hover on whatever was tapped last, so
    the theme switch would keep this green line, which reads as the masthead's
    "you are here" underline. */
@@ -1616,65 +1619,47 @@ html.js .rows > li.is-picked::before { opacity: 1; }
   max-width: 42ch;
 }
 
-/* two-up once there is room; ragged bottoms are fine — align to the top of
-   each row rather than stretching a 3:2 to a 4:5's height. */
-@media (min-width: 600px) {
-  .collage--group {
-    grid-template-columns: repeat(2, 1fr);
+/* Plate numbers, 01-15 in the order the lightbox counts: mono, quiet, the
+   caption's first word. */
+.fig__no {
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em;
+  font-variant-numeric: tabular-nums; margin-right: .5em;
+}
+
+/* ---------- a group's photos (2026-12-06) ----------
+   One lead photo (3:2), then rows. From 600px each .collage__row is one
+   height, none cropped: each figure's flex-grow is its width:height on a zero
+   basis. Below 600px the rows step aside (display: contents) and the photos
+   form a contact sheet: two across, squares (the lightbox shows each whole),
+   the lead out to the screen edges, a group's odd last photo (--solo) across
+   both columns at its own shape. No transform anywhere: the reveal owns it. */
+.collage__row { display: contents; }
+@media (max-width: 599px) {
+  .view__photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--collage-gap-x);
     row-gap: var(--collage-gap-y);
     align-items: start;
   }
-}
-
-/* three-up on desktop — the count each domain group is sized for. Still a
-   plain grid: no spanning, no margins, no transform. */
-@media (min-width: 900px) {
-  .collage--group { grid-template-columns: repeat(3, 1fr); }
-
-  /* The chess group: one column of two .collage__row lines (below). */
-  .collage--group--rows { grid-template-columns: 1fr; }
-
-  /* The climbing group's first row (4:5 / 9:16 / 1:1): columns sized to each
-     crop's width:height (64 : 45 : 80), so all three share one height. */
-  .collage--group:has(.collage__pair) {
-    grid-template-columns: 64fr 45fr 80fr;
+  .view__photos > .collage__fig--lead,
+  .view__photos .collage__fig--solo { grid-column: 1 / -1; }
+  .view__photos .collage__fig:not(.collage__fig--lead):not(.collage__fig--solo) .collage__slot { aspect-ratio: 1 / 1; }
+  /* a figure can move its square crop with --crop (index.html, inline):
+     the harness frame keeps the belay loop, not just the sleeve */
+  .view__photos .collage__fig img { object-position: var(--crop, 50% 50%); }
+  /* the lead bleeds; its caption keeps the gutter */
+  .view__photos > .collage__fig--lead .collage__slot {
+    margin-inline: calc(-1 * var(--gut));
+    border-inline: 0;
   }
 }
-
-/* ---------- collage proportional rows (chess group) ----------
-   Mixed ratios in one row at one height, none cropped: each figure's
-   flex-grow is its width:height on a zero basis. Below 900px the row box
-   steps aside (display: contents). */
-.collage__row { display: contents; }
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .collage__row { display: flex; align-items: flex-start; gap: var(--collage-gap-x); }
   .collage__row > .collage__fig { min-width: 0; flex: 1 1 0; }
   .collage__row > .collage__fig--32 { flex-grow: 1.5; }
   .collage__row > .collage__fig--45 { flex-grow: .8; }
   .collage__row > .collage__fig--916 { flex-grow: .5625; }
 }
-
-/* ---------- collage paired row (climbing group) ----------
-   The last row: 3:2 photos across the group's full width in equal zones,
-   one column on narrow screens. */
-.collage__pair {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--collage-gap-y) var(--collage-gap-x);
-}
-@media (min-width: 600px) {
-  .collage__pair { grid-template-columns: 1fr 1fr; align-items: start; }
-  /* With three, two-up puts the first on its own line so the other two pair;
-     three-up from 900px. */
-  .collage__pair__fig:first-child:nth-last-child(3) { grid-column: 1 / -1; }
-}
-@media (min-width: 900px) {
-  .collage__pair { grid-template-columns: repeat(3, 1fr); }
-  .collage__pair__fig:first-child:nth-last-child(3) { grid-column: auto; }
-}
-.collage__pair__fig { margin: 0; }
-.collage__pair__fig .collage__slot { aspect-ratio: 3 / 2; }
 
 /* ---------- collage view ----------
    #collage is one section in index.html but behaves like its own page.
@@ -1704,7 +1689,8 @@ html.js.collage-open, html.js.collage-open body { overflow: hidden; }
 /* The route's View Transition uses the one curve and the same .6s as the
    view's opacity fade, not the browser's default timing. */
 ::view-transition-group(root),
-::view-transition-group(collage-door) {
+::view-transition-group(collage-door),
+::view-transition-group(lightbox-photo) {
   animation-duration: var(--t);
   animation-timing-function: var(--e);
 }
@@ -1715,6 +1701,16 @@ html.js.collage-open, html.js.collage-open body { overflow: hidden; }
 ::view-transition { background: var(--bg); }
 ::view-transition-old(root) { animation: vt-out var(--t) var(--e) both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: vt-in var(--t) var(--e) both; mix-blend-mode: normal; }
+/* The photo growing into the lightbox: a cropped tile becomes the whole
+   frame, so both snapshots fill the moving box and crop to it (cover)
+   instead of stretching between the two shapes. No crossfade of their own:
+   the tile hands straight over to the full photo. */
+::view-transition-old(lightbox-photo),
+::view-transition-new(lightbox-photo) {
+  width: 100%; height: 100%; object-fit: cover; overflow: clip;
+  animation: none; mix-blend-mode: normal;
+}
+::view-transition-old(lightbox-photo) { display: none; }
 @keyframes vt-out { 0% { opacity: 1; } 35%, 100% { opacity: 0; } }
 @keyframes vt-in { 0%, 35% { opacity: 0; } 100% { opacity: 1; } }
 /* Inside a route transition the view doesn't run its own fade too (main.js
@@ -1754,21 +1750,29 @@ html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { v
    like the view itself. z-index sits between the view (60) and the pointer
    dot (90). */
 .lightbox {
+  --lb-pad: clamp(20px, 5vw, 60px);
+  /* room the caption row takes under the photo: its margin and two lines */
+  --lb-meta: 64px;
   position: fixed; inset: 0; z-index: 70;
   display: grid;
-  grid-template-rows: 1fr auto;
+  /* photo and caption as one block, centred: the caption sits right under the
+     photo instead of at the foot of the screen */
+  grid-template-rows: auto auto;
+  align-content: center;
   justify-items: center;
-  padding: clamp(20px, 5vw, 60px);
+  padding: var(--lb-pad);
   background: var(--bg);
+  /* main.js reads touch swipes; pans must not turn into a pointercancel */
+  touch-action: pinch-zoom;
 }
 .lightbox[hidden] { display: none; }
 /* Programmatic focus target, not a control — same suppression as
-   .view__body > h1:focus(-visible) above, and for the same reason. */
+   .view__open h1:focus(-visible) above, and for the same reason. */
 .lightbox:focus, .lightbox:focus-visible { outline: none; }
 
 .lightbox__media {
   grid-row: 1;
-  width: 100%; height: 100%; min-height: 0; min-width: 0;
+  width: 100%; min-height: 0; min-width: 0;
   /* Flex, not grid: Chromium resolves a grid item's percentage max-height
      against an indefinite area here, so photos opened at native size, taller
      than the viewport. Flex caps them. */
@@ -1779,7 +1783,9 @@ html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { v
    or once on open for touch); the grid tiles stay grayscale. */
 .lightbox__img {
   display: block;
-  max-width: 100%; max-height: 100%;
+  max-width: 100%;
+  max-height: calc(100vh - 2 * var(--lb-pad) - var(--lb-meta));
+  max-height: calc(100dvh - 2 * var(--lb-pad) - var(--lb-meta));
   width: auto; height: auto;
   filter: var(--collage-filter);
   /* .6s tracks D.state in main.js */
@@ -1794,16 +1800,19 @@ html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { v
 @media (pointer: coarse) {
   .lightbox.is-colour .lightbox__img { filter: none; }
 }
-.lightbox__caption {
+.lightbox__meta {
   grid-row: 2;
-  margin-top: 16px;
+  display: flex; align-items: baseline; justify-content: center; gap: .9em;
+  margin-top: 16px; max-width: 64ch;
+}
+.lightbox__caption {
+  margin: 0;
   font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
-  text-align: center; max-width: 60ch;
 }
 .lightbox__count {
-  position: absolute; top: clamp(20px, 5vw, 60px); left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--sans); font-size: var(--fs-label); letter-spacing: .06em; color: var(--fg2);
+  flex: none;
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
+  font-variant-numeric: tabular-nums;
 }
 .lightbox__close, .lightbox__prev, .lightbox__next {
   -webkit-appearance: none; appearance: none;
@@ -1839,7 +1848,10 @@ html.js .view { border-top: 0; }
   padding: clamp(18px, 2.4vw, 30px) var(--gut);
 }
 html.js .view__bar {
-  position: sticky; top: 0;
+  /* z-index: the footer's curtain gives every <main> z-index 1
+     (html.js main), the view's own included, which painted the photos over
+     this bar as soon as the view scrolled. */
+  position: sticky; top: 0; z-index: 2;
   max-width: none;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
@@ -1877,34 +1889,126 @@ html.js .view__bar {
   max-width: var(--maxw); margin-inline: auto;
   padding: clamp(32px, 5vw, 72px) var(--gut) clamp(80px, 12vh, 160px);
 }
-.view__body > .label { margin-bottom: clamp(20px, 3vw, 32px); }
-.view__body > h1 {
+/* The opening: label, title, count; the still life beside them from 900px
+   (the .sec__head columns), under them on a phone. */
+.view__open { margin-bottom: clamp(40px, 6vw, 88px); }
+.view__open .label { margin-bottom: clamp(20px, 3vw, 32px); }
+.view__open h1 {
   font-size: var(--fs-title); font-weight: 500;
   line-height: 1.12; letter-spacing: -.02em;
-  max-width: 24ch; margin: 0 0 clamp(32px, 5vw, 64px);
+  max-width: 24ch; margin: 0;
+  text-wrap: balance;
 }
-html[data-lang="ru"] .view__body > h1 { letter-spacing: -.01em; }
+html[data-lang="ru"] .view__open h1 { letter-spacing: -.01em; }
 /* Focus lands on the h1 when the view opens, so screen readers start there.
    It is not a control, so no visible ring. */
-.view__body > h1:focus,
-.view__body > h1:focus-visible { outline: none; }
+.view__open h1:focus,
+.view__open h1:focus-visible { outline: none; }
+.view__count {
+  margin: clamp(14px, 2vw, 22px) 0 0;
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
+}
+.vig--still-life { height: clamp(110px, 32vw, 140px); margin-top: clamp(32px, 6vw, 48px); }
+.vig--still-life .vig__svg { margin-inline: auto; }
+@media (min-width: 900px) {
+  .view__open {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 6vw, 90px); align-items: end;
+  }
+  .vig--still-life { height: clamp(150px, 15vw, 210px); margin-top: 0; }
+  .vig--still-life .vig__svg { margin-inline: auto 0; }
+}
 
 /* ---------- collage domain groups ----------
-   English, chess, climbing: each a labelled block with a .sec's top
-   hairline. Unnumbered: the collage is its own view. */
+   English, chess, climbing: each a labelled chapter with a .sec's top
+   hairline. Unnumbered: the collage is its own view. From 1024px the head
+   (label, heading, intro) takes the left third and stays pinned under the
+   sticky bar while the group's photos pass on the right; the bar is
+   2 x its padding + 42px tall. Unpinned on short screens, where the head
+   could outgrow them. */
 .view__group { border-top: 1px solid var(--rule); padding-top: clamp(44px, 6vw, 88px); }
 .view__group + .view__group { margin-top: clamp(44px, 6vw, 88px); }
-.view__group > .label { margin-bottom: clamp(18px, 2.4vw, 28px); }
-.view__group > h2 {
+.view__head > .label { margin-bottom: clamp(18px, 2.4vw, 28px); }
+.view__head > h2 {
   font-size: var(--fs-serif-m); font-weight: 500;
   line-height: 1.15; letter-spacing: -.015em;
   max-width: 24ch; margin: 0 0 clamp(14px, 2vw, 22px);
 }
-html[data-lang="ru"] .view__group > h2 { letter-spacing: -.008em; }
+html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 /* the h2 takes focus when an icon jumps to its group: no mouse outline, the
    keyboard ring stays */
-.view__group > h2:focus { outline: none; }
-.view__group > h2:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 6px; }
+.view__head > h2:focus { outline: none; }
+.view__head > h2:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 6px; }
+@media (min-width: 1024px) {
+  .view__group {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(40px, 5vw, 72px); align-items: start;
+  }
+  .view__head .view__group-lede { margin-bottom: 0; }
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  /* .js only: without JS the view is the page's last section and its bar
+     doesn't stick, so there is nothing to pin under */
+  html.js .view__head { position: sticky; top: calc(2 * clamp(18px, 2.4vw, 30px) + 42px + 28px); }
+}
+
+/* ---------- the view's way on ----------
+   After the photos, the home page's doors as one ruled row: the question,
+   then English, chess, climbing, each with its own line. The same row as the
+   contact channels (three across from 1100px, stacked with hairlines
+   below), but these are the next step, so the names are in full ink. */
+.view__end {
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(44px, 6vw, 88px); padding-top: clamp(44px, 6vw, 88px);
+}
+.view__end-title {
+  font-size: var(--fs-serif-m); font-weight: 500;
+  line-height: 1.15; letter-spacing: -.015em; margin: 0;
+}
+.view__doors {
+  list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.view__doors li { border-bottom: 1px solid var(--rule); }
+.view__doors a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px; row-gap: 6px; align-items: baseline;
+  padding-block: clamp(16px, 1.8vw, 22px);
+  color: var(--fg); text-decoration: none;
+}
+.view__door-name {
+  grid-column: 1;
+  font-family: var(--serif); font-size: var(--fs-serif-m);
+  font-weight: 500; letter-spacing: -.02em; line-height: 1.15;
+  justify-self: start; position: relative;
+}
+.view__door-name::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -.08em;
+  height: 2px; background: var(--ink-target);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t) var(--e);
+}
+.view__doors a:hover .view__door-name::after,
+.view__doors a:focus-visible .view__door-name::after { transform: scaleX(1); }
+.view__door-line {
+  grid-column: 1; grid-row: 2;
+  font-size: var(--fs-aside); color: var(--fg2); max-width: 36ch;
+}
+.view__door-arrow {
+  grid-column: 2; grid-row: 1; align-self: center;
+  width: 26px; height: 8px; color: var(--fg2);
+  transition: color var(--t) var(--e);
+}
+.view__doors a:hover .view__door-arrow,
+.view__doors a:focus-visible .view__door-arrow { color: var(--fg); }
+@media (min-width: 1100px) {
+  .view__doors {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 56px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .view__doors li { border-bottom: 0; }
+}
 
 /* Each group's label carries its discipline glyph (decorative; the word is
    the label): 20px, with a 2.2 stroke (CSS beats the SVG attribute) so the
