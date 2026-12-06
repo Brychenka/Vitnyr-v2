@@ -7,7 +7,8 @@ figure on a --bg halo) at spot size, with no labels. See .vig in style.css.
 still-life (hero), runestone (§01), chain (§02), loop (§02's five on home), mirror (§04),
 empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
 chess-table and training-board (the chess and climbing pages' §04, in the
-empty chair's place)."""
+empty chair's place), notebook (the notes index's opening, written in by
+tools/notes/build.py)."""
 import math, random, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -624,9 +625,125 @@ def training_board():
     return p.svg()
 
 
+# ---------------------------------------------------------------- notebook (the notes index)
+def notebook():
+    """An open exercise book on the table with a pencil. On the right page
+    one written word is struck through in the specimen ink, with a caret and
+    the correction above it in the target ink: the notes in one picture. The
+    writing is strokes, not letters."""
+    p = Plate(600, 250, 11)
+    GY = 226
+    p.ruled(6, GY - 4, p.vignette(300, 140, 330, 120, .55))
+    p.ground(GY, 40, 580)
+    SX = 300                                  # the spine
+
+    def near(x):                              # the page's near edge
+        t = abs(x - SX) / 230
+        return GY - 12 + 6 * t - 16 * math.sin(math.pi * min(t, 1) * .5) ** .6 * (1 - t)
+    def far(x):                               # the far edge, foreshortened
+        t = abs(x - SX) / 190
+        return 72 + 8 * t - 10 * (1 - t) ** 2
+    def page(side):
+        x0 = SX + side * 230; x1 = SX + side * 190
+        n = 40
+        nearpts = [(SX + side * 230 * k / n, near(SX + side * 230 * k / n)) for k in range(n + 1)]
+        farpts = [(SX + side * 190 * k / n, far(SX + side * 190 * k / n)) for k in range(n + 1)]
+        return nearpts, farpts
+    def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    def on_page(nearpts, farpts, u, t):
+        """u across the page from the spine (0..1), t from near (0) to far (1)."""
+        k = u * (len(nearpts) - 1); i = min(int(k), len(nearpts) - 2); fr = k - i
+        a = lerp(nearpts[i], nearpts[i + 1], fr); b = lerp(farpts[i], farpts[i + 1], fr)
+        return lerp(a, b, t)
+
+    # the page block under the pages and its shadow to the left
+    block = [(SX - 236, GY - 2), (SX, GY + 8), (SX + 236, GY - 2), (SX + 232, GY - 12), (SX, GY - 2), (SX - 232, GY - 12)]
+    p.o["shadow"].append(p.hatch([(SX - 250, GY + 2), (SX + 200, GY + 12), (SX + 160, GY + 18), (SX - 270, GY + 6)], 0, 2.4))
+    p.solid(block, 0, 1.6)
+    p.o["line"].append(line_d((SX, near(SX)), (SX, far(SX))))   # the gutter
+    for side in (-1, 1):
+        nearpts, farpts = page(side)
+        outline = nearpts + farpts[::-1]
+        p.o["paper"].append(poly_d(outline))
+        # the page curls down into the gutter: hatch only near the spine
+        p.o["hatch"].append(p.hatch(outline, 90 + side * 10, 3.2,
+                            keep=lambda x, y: abs(x - SX) < 16 + p.rng.uniform(0, 8)))
+        # the ruled lines of the exercise book
+        rules = []
+        for j in range(1, 9):
+            t = j / 9
+            rules.append("M" + "L".join(f"{f(x)} {f(y)}" for x, y in
+                         (on_page(nearpts, farpts, u / 20, t) for u in range(2, 20))))
+        p.o["faint"].append("".join(rules))
+        p.o["line"].append(smooth(nearpts) + smooth(farpts) + line_d(nearpts[-1], farpts[-1]))
+        # writing: words as small loops along a ruled line, gaps between them
+        # the right page is written only in its top half; the pencil lies
+        # on the blank lines below
+        lines = [2, 3, 4, 5, 6, 7] if side < 0 else [5, 7, 8]
+        for j in lines:
+            t = j / 9 + .012
+            u = .12 + p.rng.uniform(0, .05)
+            end = .9 - p.rng.uniform(0, .25) * (j == lines[-1])
+            while u < end:
+                w = p.rng.uniform(.08, .2)
+                if side > 0 and j == 5 and u < .45 <= u + w + .06:
+                    u = .45                   # the struck word's place, drawn below
+                    w = .2
+                    struck = (u, w)
+                else:
+                    struck = None
+                pts = []
+                for q in range(int(w * 70) + 2):
+                    uu = u + w * q / (int(w * 70) + 1)
+                    x, y = on_page(nearpts, farpts, uu, t)
+                    pts.append((x, y - 2.2 - 2.2 * math.sin(q * 1.9 + p.rng.uniform(-.4, .4))))
+                d = smooth(pts)
+                if struck:
+                    p.extra.append(f'<path class="eng eng--2" d="{d}"/>')
+                    a = on_page(nearpts, farpts, u - .015, t); b = on_page(nearpts, farpts, u + w + .015, t)
+                    p.o["weakline"].append(p.ink([(a[0], a[1] - 3), (b[0], b[1] - 2)], .4, 6, 20))
+                    # the caret under the line and the correction above it, in the target ink
+                    c = on_page(nearpts, farpts, u + w / 2, t)
+                    cu = on_page(nearpts, farpts, u + w / 2, t + .085)
+                    caret = f"M{f(c[0] - 5)} {f(c[1] + 4)}L{f(c[0])} {f(c[1] - 3)}L{f(c[0] + 5)} {f(c[1] + 4)}"
+                    corr = []
+                    for q in range(16):
+                        uu = u + .02 + (w - .04) * q / 15
+                        x, y = on_page(nearpts, farpts, uu, t + .085)
+                        corr.append((x, y - 2.4 - 2.4 * math.sin(q * 1.7)))
+                    p.extra.append(f'<path class="vig__handink--s" d="{caret}{smooth(corr)}"/>')
+                else:
+                    p.extra.append(f'<path class="eng eng--2" d="{d}"/>')
+                u += w + p.rng.uniform(.03, .05)
+    # the pencil, lying across the right page toward the viewer
+    a, b = (352, 210), (545, 172)             # eraser end, point
+    ang = math.atan2(b[1] - a[1], b[0] - a[0]); nx, ny = -math.sin(ang), math.cos(ang)
+    def at(t, off): return (a[0] + (b[0] - a[0]) * t + nx * off, a[1] + (b[1] - a[1]) * t + ny * off)
+    r = 5
+    body = [at(.1, -r), at(.84, -r), at(.84, r), at(.1, r)]
+    cone = [at(.84, -r), at(1, 0), at(.84, r)]
+    tip = [at(.955, -1.4), at(1, 0), at(.955, 1.4)]
+    band = [at(.04, -r), at(.1, -r), at(.1, r), at(.04, r)]
+    eraser = [at(0, -r + .6), at(.04, -r), at(.04, r), at(0, r - .6)]
+    p.o["shadow"].append(p.hatch([at(.05, r + 1), at(1, 2), at(1, 6), at(.05, r + 6)], math.degrees(ang), 1.8))
+    for poly, spacing, keep in [(body, 2.2, lambda x, y: True), (band, 1.1, lambda x, y: True),
+                                (eraser, 3.0, lambda x, y: True)]:
+        p.o["paper"].append(poly_d(poly))
+        p.o["hatch"].append(p.hatch(poly, math.degrees(ang), spacing,
+                            keep=(lambda x, y: (x - a[0]) * nx + (y - a[1]) * ny > -1.2) if poly is body else keep))
+        p.o["line"].append(poly_d(poly))
+    p.o["paper"].append(poly_d(cone))
+    p.o["hatch"].append(p.hatch(cone, math.degrees(ang) + 70, 2.6))
+    p.o["line"].append(poly_d(cone))
+    p.o["dot"].append(poly_d(tip))
+    # the facet line along the pencil's body
+    p.o["eng1"].append(line_d(at(.1, 1), at(.84, 1)))
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
-          "chess-table": chess_table, "training-board": training_board}
+          "chess-table": chess_table, "training-board": training_board, "notebook": notebook}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

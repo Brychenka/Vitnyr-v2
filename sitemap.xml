@@ -138,20 +138,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/drunk/"/>
   </url>
   <url>
-    <loc>https://vitnyrcoach.com/notes/cook/</loc>
-    <lastmod>2026-09-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cook/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cook/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cook/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/cook/?lang=ru</loc>
-    <lastmod>2026-09-09</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cook/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cook/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cook/"/>
-  </url>
-  <url>
     <loc>https://vitnyrcoach.com/notes/angry/</loc>
     <lastmod>2026-08-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/angry/"/>
@@ -164,6 +150,62 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/angry/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/angry/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/angry/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/hear/</loc>
+    <lastmod>2026-09-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/hear/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/hear/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/hear/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/hear/?lang=ru</loc>
+    <lastmod>2026-09-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/hear/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/hear/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/hear/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/weigh/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/weigh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/weigh/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/weigh/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/weigh/?lang=ru</loc>
+    <lastmod>2026-10-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/weigh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/weigh/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/weigh/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/feel/</loc>
+    <lastmod>2026-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/feel/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/feel/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/feel/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/feel/?lang=ru</loc>
+    <lastmod>2026-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/feel/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/feel/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/feel/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/cook/</loc>
+    <lastmod>2026-09-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cook/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cook/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cook/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/cook/?lang=ru</loc>
+    <lastmod>2026-09-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cook/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cook/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cook/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/recipe/</loc>
@@ -250,34 +292,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/theme-topic/"/>
   </url>
   <url>
-    <loc>https://vitnyrcoach.com/notes/used-to/</loc>
-    <lastmod>2026-09-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/used-to/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/used-to/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/used-to/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/used-to/?lang=ru</loc>
-    <lastmod>2026-09-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/used-to/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/used-to/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/used-to/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/hear/</loc>
-    <lastmod>2026-09-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/hear/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/hear/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/hear/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/hear/?lang=ru</loc>
-    <lastmod>2026-09-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/hear/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/hear/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/hear/"/>
-  </url>
-  <url>
     <loc>https://vitnyrcoach.com/notes/normal/</loc>
     <lastmod>2026-09-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/normal/"/>
@@ -320,34 +334,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/variant/"/>
   </url>
   <url>
-    <loc>https://vitnyrcoach.com/notes/cafe/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cafe/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cafe/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cafe/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/cafe/?lang=ru</loc>
-    <lastmod>2026-10-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cafe/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cafe/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cafe/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/dev-deaf/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/dev-deaf/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/dev-deaf/?lang=ru</loc>
-    <lastmod>2026-11-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/dev-deaf/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
-  </url>
-  <url>
     <loc>https://vitnyrcoach.com/notes/manage/</loc>
     <lastmod>2026-10-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/manage/"/>
@@ -360,34 +346,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/manage/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/manage/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/manage/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/weigh/</loc>
-    <lastmod>2026-10-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/weigh/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/weigh/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/weigh/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/weigh/?lang=ru</loc>
-    <lastmod>2026-10-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/weigh/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/weigh/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/weigh/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/api-key/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/api-key/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/api-key/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/api-key/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/api-key/?lang=ru</loc>
-    <lastmod>2026-11-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/api-key/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/api-key/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/api-key/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/serial/</loc>
@@ -418,20 +376,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/actual/"/>
   </url>
   <url>
-    <loc>https://vitnyrcoach.com/notes/feel/</loc>
-    <lastmod>2026-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/feel/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/feel/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/feel/"/>
-  </url>
-  <url>
-    <loc>https://vitnyrcoach.com/notes/feel/?lang=ru</loc>
-    <lastmod>2026-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/feel/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/feel/?lang=ru"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/feel/"/>
-  </url>
-  <url>
     <loc>https://vitnyrcoach.com/notes/could-you/</loc>
     <lastmod>2026-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/could-you/"/>
@@ -444,6 +388,62 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/could-you/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/could-you/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/could-you/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/used-to/</loc>
+    <lastmod>2026-09-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/used-to/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/used-to/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/used-to/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/used-to/?lang=ru</loc>
+    <lastmod>2026-09-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/used-to/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/used-to/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/used-to/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/cafe/</loc>
+    <lastmod>2026-10-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cafe/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cafe/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cafe/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/cafe/?lang=ru</loc>
+    <lastmod>2026-10-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/cafe/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/cafe/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/cafe/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/dev-deaf/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/dev-deaf/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/dev-deaf/?lang=ru</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/dev-deaf/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/dev-deaf/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/api-key/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/api-key/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/api-key/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/api-key/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/api-key/?lang=ru</loc>
+    <lastmod>2026-11-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/api-key/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/api-key/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/api-key/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/au/</loc>
