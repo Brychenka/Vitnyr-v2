@@ -788,7 +788,6 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .rows:last-child > li:last-child,
 .rows:has(+ .rows__status:empty) > li:last-child,
 .sec > .pull:last-child > .pull__row:last-child,
-.sec > .ledger:last-child > .ledger__item:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
 .specimens-group:last-child > .nstrip:last-child .nstrip__row,
 .sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home §01 ends on the notes strip */
@@ -801,7 +800,6 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    so an empty status costs nothing and a pick still never shifts the page. */
 .specimens-group:last-child > .specs:last-child > .spec:last-child,
 .sec > .rows:last-child > li:last-child,
-.sec > .ledger:last-child > .ledger__item:last-child > .ledger__link,
 .rows:has(+ .rows__status) > li:last-child { padding-bottom: 0; }
 .rows:has(+ .rows__status) > li:last-child { border-bottom: 0; }
 .sec:has(> .rows__status) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 39px); }   /* the status: 20px margin + 1.6em of 12px */
@@ -3272,25 +3270,46 @@ html.js .collage .reveal.is-in .collage__slot {
 /* The list follows the hero closely: only the label and one hairline
    between them, so the first rows are on the first screen. */
 .hero.hero--notes { padding-bottom: clamp(28px, 4vh, 48px); }
-.sec--ledger { padding-top: clamp(28px, 4.5vh, 56px); }
-.sec--ledger > .label { margin-bottom: clamp(18px, 2.4vw, 30px); }
+.sec.sec--ledger { padding-top: 0; border-top: 0; }
+/* The opening's engraving (tools/engraving/vignettes.py notebook): the
+   exercise book with one word struck in the specimen ink and corrected in
+   the target ink. From 900px it fills the hero's empty right side, beside
+   the title and the intro, so it adds no height; on a phone there is no
+   room beside the title and the first note has to stay on the first
+   screen, so it isn't shown. */
+.vig--notebook { display: none; }
+@media (min-width: 900px) {
+  .hero.hero--notes {
+    display: grid; align-items: end;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: "eyebrow eyebrow" "title fig" "foot fig";
+    column-gap: clamp(40px, 5vw, 72px);
+  }
+  .hero--notes > .eyebrow { grid-area: eyebrow; }
+  .hero--notes > .hero__title { grid-area: title; }
+  .hero--notes > .hero__foot { grid-area: foot; }
+  .hero--notes .hero__foot.page-hero__foot { grid-template-columns: minmax(0, 1fr); }
+  .vig--notebook { display: block; grid-area: fig; align-self: end; height: clamp(150px, 15vw, 210px); }
+  .vig--notebook .vig__svg { margin-inline: auto 0; }
+}
 .ledger { border-top: 1px solid var(--rule); margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
 .ledger__item { border-bottom: 1px solid var(--rule); }
+/* One row shape: the mistake with the arrow on its line, the title under
+   it, then the count line ("agree · 6 forms"), with the kind in front only
+   where it isn't the chapter's main kind. */
 .ledger__link {
-  display: grid; gap: 14px 24px; align-items: baseline;
+  display: grid; gap: 10px 24px; align-items: baseline;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "meta arrow" "main main";
-  padding: clamp(24px, 3.2vw, 40px) 0; color: var(--fg);
+  grid-template-areas: "main arrow" "meta meta";
+  padding: clamp(22px, 3vw, 36px) 0; color: var(--fg);
 }
-@media (min-width: 900px) {
-  .ledger__link {
-    grid-template-columns: minmax(0, .75fr) minmax(0, 2.25fr) auto;
-    grid-template-areas: "meta main arrow";
-    align-items: baseline; column-gap: clamp(24px, 4vw, 56px);
-  }
+/* On a phone the mistake needs the whole width ("the task solves the team
+   →" otherwise strands its arrow on a line of its own), so the row's arrow
+   drops to the count line. */
+@media (max-width: 599px) {
+  .ledger__link { grid-template-areas: "main main" "meta arrow"; }
 }
 .ledger__meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
-@media (min-width: 900px) { .ledger__meta { display: grid; } }
 .ledger__kind { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 .ledger__count { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); }
 .ledger__main { grid-area: main; display: grid; gap: 10px; min-width: 0; }
@@ -3314,6 +3333,63 @@ html.js .collage .reveal.is-in .collage__slot {
 .ledger__link:hover .ledger__title, .ledger__link:focus-visible .ledger__title { color: var(--fg); text-decoration-color: currentColor; }
 .ledger__link:hover .ledger__arrow, .ledger__link:focus-visible .ledger__arrow { color: var(--fg); }
 .ledger__link:hover .ledger__arrow svg, .ledger__link:focus-visible .ledger__arrow svg { transform: translateX(6px); }
+
+/* The index in chapters (2026-12-06): Grammar, Words, Sound, written by
+   tools/notes/build.py. The contents line ("29 notes: Grammar 9 ...") sits
+   in the opening under the intro, as the photo view's count does, and the
+   old "01 Notes" label is gone; the first chapter's rule is the line
+   between the opening and the list, so the section draws none of its own
+   and adds no padding (the first note stays on a phone's first screen).
+   Each chapter owns the rule at its top, so its last row gives its own
+   rule back (one rule per boundary). From 1024px a chapter
+   is the photo view's two columns: the head pinned on the left under the
+   fixed masthead while the rows pass on the right. The masthead only hides
+   below 603px, so the pin never opens a gap. */
+.toc {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
+  font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
+}
+.toc__list { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
+/* 24px+ tap targets (WCAG 2.2 target size) without a taller line */
+.toc__list a {
+  display: inline-block; padding-block: 7px; margin-block: -7px; color: var(--fg);
+  text-decoration: underline; text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px; text-underline-offset: .35em;
+  transition: text-decoration-color var(--t) var(--e);
+}
+.toc__list a:hover, .toc__list a:focus-visible { text-decoration-color: currentColor; }
+.toc__n { color: var(--fg2); font-variant-numeric: tabular-nums; }
+.ledger-ch {
+  border-top: 1px solid var(--rule);
+  margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut);
+  scroll-margin-top: var(--head);
+}
+.ledger-ch:focus { outline: none; }
+.ledger-ch__head { padding-block: clamp(20px, 3vw, 36px) clamp(16px, 2.4vw, 28px); }
+/* the heading and its count share one baseline, the count in label mono */
+.ledger-ch__head h3 {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px;
+  font-size: var(--fs-serif-m); font-weight: 500;
+  line-height: 1.15; letter-spacing: -.015em; margin: 0 0 8px;
+}
+html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
+.ledger-ch__lede { max-width: 34ch; color: var(--fg2); margin: 0; }
+.ledger-ch__count { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; letter-spacing: 0; color: var(--fg2); }
+.ledger-ch > .ledger > .ledger__item:last-child { border-bottom: 0; }
+.sec > .ledger-ch:last-child > .ledger > .ledger__item:last-child > .ledger__link { padding-bottom: 0; }
+@media (min-width: 1024px) {
+  .ledger-ch {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(40px, 5vw, 72px); align-items: start;
+  }
+  /* the chapter's rule is the rows' top rule; the rows bleed right only */
+  .ledger-ch > .ledger { border-top: 0; margin-inline: 0 calc(var(--gut) * -1); padding-inline: 0 var(--gut); }
+  .ledger-ch > .ledger > .ledger__item { margin-inline: 0 calc(var(--gut) * -1); padding-inline: 0 var(--gut); }
+  .ledger-ch__head { padding-bottom: clamp(22px, 3vw, 36px); }
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  html.js .ledger-ch__head { position: sticky; top: calc(var(--head) + 12px); }
+}
 
 /* ---------- the notes strip ----------
    The newest notes as cards on the home and English pages (written by

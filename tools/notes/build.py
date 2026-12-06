@@ -1,7 +1,7 @@
 """Build the notes: python3 tools/notes/build.py
 
 Writes, all committed like hand-written files (no build step at deploy):
-  notes/index.html             the ledger, newest first
+  notes/index.html             the ledger, in chapters (CHAPTERS), newest first in each
   notes/<slug>/index.html      one page per note, in ORDER below
   sitemap.xml                  the notes block (both languages, lastmod)
   assets/share/share-card.html the notes block of the card source
@@ -13,13 +13,17 @@ english/index.html on every run (lib.py), so change them there, then re-run
 this. Share-card PNGs are a separate step: tools/notes/export_cards.py.
 
 To add a note: copy a note module, fill it in, add it to ORDER (newest
-first), run this, then export_cards.py, then the tests. The checklist is in SITE-PLAN.md, under H4.
+first); its kind picks its chapter (CHAPTERS); run this, then export_cards.py, then the tests. The checklist is in SITE-PLAN.md, under H4.
 """
 import importlib
 import re
 import sys
 
-from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero, label,
+from lib import ROOT as _ROOT
+sys.path.insert(0, str(_ROOT / "tools" / "engraving"))
+import vignettes  # noqa: E402  (the notebook in the index's opening)
+
+from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero,
                  page, pager)
 
 ORDER = ["agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
@@ -64,22 +68,80 @@ def ledger_spec(n):
             f'{RIGHT_VH}<span lang="en">{right.strip()}</span>')
 
 
+# The index in chapters (2026-12-06, feature/notes-chapters): one chapter
+# per family of mistake, in this order. Grammar comes first so the newest
+# note stays the page's first row. A note's own kind shows on its row only
+# where it isn't its chapter's main (first) kind: Register in Words, Stress
+# in Sound. A kind that no chapter claims stops the build.
+CHAPTERS = [
+    {"id": "grammar", "en": "Grammar", "ru": "Грамматика", "kinds": ["Grammar"],
+     "lede_en": "Where Russian grammar shows through the English sentence.",
+     "lede_ru": "Где русская грамматика просвечивает сквозь английскую фразу."},
+    {"id": "words", "en": "Words", "ru": "Слова", "kinds": ["Vocabulary", "Register"],
+     "lede_en": "Words that look right and mean something else.",
+     "lede_ru": "Слова, которые кажутся верными, а значат другое."},
+    {"id": "sound", "en": "Sound", "ru": "Звук", "kinds": ["Pronunciation", "Stress"],
+     "lede_en": "What Russian does to English sounds and stress.",
+     "lede_ru": "Что русский делает с английскими звуками и ударением."},
+]
+
+
+def chapters(notes):
+    """[(chapter, [notes newest first])], every note in exactly one."""
+    claimed = {k: c["id"] for c in CHAPTERS for k in c["kinds"]}
+    stray = sorted({n["kind_en"] for n in notes} - set(claimed))
+    if stray:
+        raise SystemExit(f"notes build: no chapter for kind {stray}; add it to CHAPTERS in build.py")
+    return [(c, [n for n in notes if claimed[n["kind_en"]] == c["id"]]) for c in CHAPTERS]
+
+
+def count_words(total):
+    return (f"{total} note" + ("" if total == 1 else "s"),
+            ru_count(total, "заметка", "заметки", "заметок"))
+
+
+def ledger_row(n, chapter):
+    kind = ""
+    if n["kind_en"] != chapter["kinds"][0]:
+        kind = f"""<span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span>"""
+    return f"""      <li class="ledger__item reveal">
+        <a class="ledger__link" href="/notes/{n['slug']}/">
+          <span class="ledger__main">
+            <span class="ledger__spec">{ledger_spec(n)}</span>
+            <span class="ledger__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
+          </span>
+          <span class="ledger__meta">{kind}<span class="ledger__count" data-en="{n['count_en']}" data-ru="{n['count_ru']}">{n['count_en']}</span></span>
+          <span class="ledger__arrow" aria-hidden="true">{ARROW}</span>
+        </a>
+      </li>"""
+
+
 def build_index(notes):
     # Mistake first, the note's title under it as the punchline. No date:
     # every note shows its own, and the JSON-LD carries datePublished.
-    ledger = "\n".join(f"""    <li class="ledger__item reveal">
-      <a class="ledger__link" href="/notes/{n['slug']}/">
-        <span class="ledger__meta"><span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span><span class="ledger__count" data-en="{n['count_en']}" data-ru="{n['count_ru']}">{n['count_en']}</span></span>
-        <span class="ledger__main">
-          <span class="ledger__spec">{ledger_spec(n)}</span>
-          <span class="ledger__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
-        </span>
-        <span class="ledger__arrow" aria-hidden="true">{ARROW}</span>
-      </a>
-    </li>""" for n in notes)
+    groups = chapters(notes)
+    order = [n for _, ns in groups for n in ns]
+    total_en, total_ru = count_words(len(notes))
+    toc_items = "".join(
+        f'<li><a href="#{c["id"]}"><span data-en="{c["en"]}" data-ru="{c["ru"]}">{c["en"]}</span> <span class="toc__n">{len(ns)}</span></a></li>'
+        for c, ns in groups)
+    toc = f"""      <nav class="toc" aria-labelledby="toc-title">
+        <h2 class="vh" id="toc-title" data-en="Chapters" data-ru="Разделы">Chapters</h2>
+        <p class="toc__total"><span data-en="{total_en}:" data-ru="{total_ru}:">{total_en}:</span></p>
+        <ul class="toc__list">{toc_items}</ul>
+      </nav>"""
+    chapter_html = "\n".join(f"""  <section class="ledger-ch" id="{c['id']}" aria-labelledby="ch-{c['id']}">
+    <div class="ledger-ch__head">
+      <h3 class="reveal" id="ch-{c['id']}"><span data-en="{c['en']}" data-ru="{c['ru']}">{c['en']}</span> <span class="ledger-ch__count" data-en="{count_words(len(ns))[0]}" data-ru="{count_words(len(ns))[1]}">{count_words(len(ns))[0]}</span></h3>
+      <p class="ledger-ch__lede reveal" data-en="{c['lede_en']}" data-ru="{c['lede_ru']}">{c['lede_en']}</p>
+    </div>
+    <ol class="ledger">
+{chr(10).join(ledger_row(n, c) for n in ns)}
+    </ol>
+  </section>""" for c, ns in groups)
     items_ld = ",\n".join(
         f'        {{ "@type": "ListItem", "position": {i + 1}, "url": "{SITE}/notes/{n["slug"]}/", "name": "{n["short_en"]}" }}'
-        for i, n in enumerate(notes))
+        for i, n in enumerate(order))
     jsonld = f"""{{
   "@context": "https://schema.org",
   "@graph": [
@@ -98,7 +160,6 @@ def build_index(notes):
     {{
       "@type": "ItemList",
       "@id": "{SITE}/notes/#list",
-      "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
 {items_ld}
       ]
@@ -133,19 +194,18 @@ def build_index(notes):
     <div class="page-hero__text">
       <p class="stand" data-l="en">The mistakes I hear from Russian-speaking professionals, taken apart one at a time: what goes wrong, why, and what to say instead.{origin_en}</p>
       <p class="stand" data-l="ru">Ошибки, которые я слышу у русскоязычных специалистов. Каждая разобрана отдельно: в чём ошибка, откуда берётся и как правильно.{origin_ru}</p>
+{toc}
     </div>
   </div>
+  <figure class="vig vig--notebook reveal" aria-hidden="true">{vignettes.notebook()}</figure>
 </section>
 
 <!-- The library is the page: no booking ask above it (the masthead, the
      phone bar and the contact section below carry that) and no second
      heading restating the hero. -->
 <section class="sec sec--ledger" id="notes" aria-labelledby="notes-title">
-{label("01", "Notes", "Заметки")}
   <h2 class="vh" id="notes-title" data-en="All notes" data-ru="Все заметки">All notes</h2>
-  <ol class="ledger" reversed>
-{ledger}
-  </ol>
+{chapter_html}
   <!-- No "follow me on LinkedIn" line here (removed 2026-11-27): the
        contact section's channels row, right below, says it ("I write about
        English here"). -->
@@ -263,7 +323,7 @@ def main():
         nxt = notes[(i + 1) % len(notes)] if len(notes) > 1 else None
         build_note(note, nxt, wrapped)
     build_index(notes)
-    build_sitemap(notes)
+    build_sitemap([n for _, ns in chapters(notes) for n in ns])   # in the index's order
     build_cards(notes)
     build_strips(notes)
     print("built", len(notes), "notes:", ", ".join(n["slug"] for n in notes))

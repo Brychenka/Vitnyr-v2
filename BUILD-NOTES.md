@@ -8237,3 +8237,67 @@ lead edge to edge, the solo across), the phone view under 5,000px, no
 overflow at 375, the whole photo in the lightbox, the caption row under the
 photo, swipe (and a mouse drag that isn't one), the transition names
 released, the bar above the photos, the bar's group mark.
+
+## The notes index as chapters (2026-12-06, `feature/notes-chapters`)
+
+`/notes/` was one flat list of 29 notes, 6,700px on desktop and 7,000 on a
+phone, with no way in by kind, a half-empty opening and a lone "01 · Notes"
+label that repeated the title. The plan, the review that changed it before
+building, and what was dropped are in
+`reference/notes-index-plan-2026-12-06.md`. Same pattern as the photo view
+the same day, so the two libraries read as one family.
+
+All of it is written by `tools/notes/build.py` (`CHAPTERS`, `chapters()`):
+
+- **Three chapters:** Grammar (9), Words (Vocabulary and Register, 14),
+  Sound (Pronunciation and Stress, 6), newest first inside each. Grammar
+  leads so the newest note is still the first row. A row names its kind
+  only where it isn't its chapter's main one (Register, Stress); a kind no
+  chapter claims stops the build. The headings are h3s (the hidden h2 "All
+  notes" stays), each with its count on the same baseline and a one-line
+  lede. The ledes and the Russian names are drafts for Igor.
+- **A contents line in the opening**, under the intro: "29 notes: Grammar 9
+  · Words 14 · Sound 6", the names linking to the chapters, with 24px+ tap
+  targets at label size. It replaced the "01 · Notes" label, and the
+  section lost its own top rule and padding: the first chapter's rule is the
+  line between the opening and the list.
+- **One row shape:** the mistake with the arrow on its line, the title, then
+  the count line under it, at every width (the old left meta column is
+  gone).
+- **From 1024px** a chapter is the photo view's two columns, the head
+  pinned under the fixed masthead (`--head`; the masthead only hides below
+  603px) while the rows pass. `html.js` and `min-height: 640px` only.
+- **The opening's engraving:** a new `notebook` maker in
+  `tools/engraving/vignettes.py`. An open exercise book and a pencil; one
+  written word struck in the specimen ink, the caret and the correction
+  above it in the target ink. From 900px it fills the hero's empty right
+  side (the hero becomes a grid there), so it adds no height. Not on a
+  phone: there's no room beside the title.
+
+**The first-screen rule decided the layout.** On a 375×780 phone the first
+note's mistake line had about 90px to spare. With the contents line where
+the label was and a full chapter head before the first row, it ended 56px
+under the message bar. Putting the count on the heading's line got 38px
+back; moving the contents line into the opening (where the photo view keeps
+its count too) and dropping the section's own rule and padding got the
+rest: the line now ends 12px above the bar. At 1280×800 the first note sits
+30px higher than before.
+
+Sitemap: the notes are listed in the index's order (`test_pages` compares
+the two), and the JSON-LD `ItemList` follows the page and no longer claims
+"newest first".
+
+Tests: `test_every_note_is_in_the_ledger_newest_first` became "...once"
+(the order moved to the new file); the generator test copies
+`tools/engraving` too, which the index now needs. New,
+`tests/test_notes_chapters.py`: chapter order and newest first inside each,
+the contents counts against the rows in both languages, a contents link
+landing under the masthead, tap targets, the kind rule, an unknown kind
+stopping the build, head beside rows at 1024/1280/1600 in both languages,
+the pinned head, nothing pinned without JS, stacked heads at 768 and 375,
+no sideways scroll at 320 and 375, the engraving's two inks and its place
+beside the title, no engraving on a phone, one rule between chapters.
+Baseline on main before the change: 1043 passed.
+
+Not in the artifact: it holds the four main pages only.
+

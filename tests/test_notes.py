@@ -57,10 +57,13 @@ def test_titles_differ_across_every_page(open_site):
     assert len(titles) == len(paths)
 
 
-def test_every_note_is_in_the_ledger_newest_first(open_site):
+def test_every_note_is_in_the_ledger_once(open_site):
+    """Every note once, and the JSON-LD list in the page's order. Since
+    2026-12-06 the order is by chapter, newest first inside each
+    (tests/test_notes_chapters.py)."""
     page, _ = open_site(path="notes/")
     hrefs = [a.get_attribute("href") for a in page.locator(".ledger__link").all()]
-    assert sorted(hrefs) == sorted(PATHS[1:])
+    assert sorted(hrefs) == sorted(PATHS[1:]) and len(set(hrefs)) == len(hrefs)
     graph = json.loads(page.locator('script[type="application/ld+json"]').text_content())["@graph"]
     items = next(n for n in graph if n["@type"] == "ItemList")["itemListElement"]
     assert [i["url"] for i in items] == [SITE + h for h in hrefs]
@@ -212,8 +215,10 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     for rel in ("index.html", "english/index.html", "sitemap.xml", "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
-    shutil.copytree(REPO_ROOT / "tools" / "notes", tmp_path / "tools" / "notes",
-                    ignore=shutil.ignore_patterns("__pycache__"))
+    # the index's opening engraving comes from the engraving generator (2026-12-06)
+    for tool in ("notes", "engraving"):
+        shutil.copytree(REPO_ROOT / "tools" / tool, tmp_path / "tools" / tool,
+                        ignore=shutil.ignore_patterns("__pycache__"))
     subprocess.run([sys.executable, "build.py"], cwd=tmp_path / "tools" / "notes", check=True,
                    capture_output=True)
     built = sorted(p.relative_to(tmp_path) for p in (tmp_path / "notes").rglob("index.html"))
@@ -432,8 +437,10 @@ def test_the_generator_fails_loudly_when_the_contact_changes_shape(tmp_path):
     for rel in ("english/index.html", "sitemap.xml", "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
-    shutil.copytree(REPO_ROOT / "tools" / "notes", tmp_path / "tools" / "notes",
-                    ignore=shutil.ignore_patterns("__pycache__"))
+    # the index's opening engraving comes from the engraving generator (2026-12-06)
+    for tool in ("notes", "engraving"):
+        shutil.copytree(REPO_ROOT / "tools" / tool, tmp_path / "tools" / tool,
+                        ignore=shutil.ignore_patterns("__pycache__"))
     en = tmp_path / "english" / "index.html"
     en.write_text(en.read_text().replace("vig--empty-chair", "vig--elsewhere"))
     run = subprocess.run([sys.executable, "build.py"], cwd=tmp_path / "tools" / "notes", capture_output=True, text=True)
