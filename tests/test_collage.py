@@ -331,13 +331,6 @@ def test_collage_tile_ratio_box_is_unaffected_by_the_wipe(open_site):
 # ship as data-src/data-srcset, inert to the browser's loader, and main.js
 # promotes them to real attributes on first open.
 
-def _fetched_collage_jpegs(page):
-    return page.evaluate(
-        "() => performance.getEntriesByType('resource')"
-        ".filter(r => r.name.includes('/assets/collage/') && r.name.endsWith('.jpg')).length"
-    )
-
-
 def _fetched_gallery_only_jpegs(page):
     """Collage JPEGs fetched that the page itself doesn't show. SITE-PLAN C2
     put five of the same files in the "See me at work" strip (and D2 moved it
@@ -370,7 +363,16 @@ def test_collage_images_promote_and_fetch_on_first_open(open_site):
     assert page.evaluate(
         "() => document.querySelectorAll('#collage img[data-src]').length"
     ) == 0
-    assert _fetched_collage_jpegs(page) == COLLAGE_IMAGES
+    # Every gallery photo has loaded, counted once per photo: since
+    # 2026-12-06 the climbing lead is wide enough to want its @2x file while
+    # the home strip already holds its small one, so files can outnumber
+    # photos.
+    photos = page.evaluate(
+        "() => new Set(performance.getEntriesByType('resource')"
+        ".map(r => r.name).filter(n => n.includes('/assets/collage/') && n.endsWith('.jpg'))"
+        ".map(n => n.split('/').pop().replace('@2x', ''))).size"
+    )
+    assert photos == COLLAGE_IMAGES
 
 
 def test_collage_images_have_noscript_fallback_in_markup(open_site):
@@ -465,7 +467,7 @@ def test_door_morph_clears_its_view_transition_name_after_opening(open_site):
     # cleared only once the transition's own `finished` promise settles,
     # which takes the full route duration (--t, .6s)
     page.wait_for_timeout(900)
-    door_label = page.locator("#collage .view__body > .label").first
+    door_label = page.locator("#collage .view__open .label").first
     assert door_label.evaluate("el => el.style.viewTransitionName") in ("", None)
 
 

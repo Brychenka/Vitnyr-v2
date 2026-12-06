@@ -23,6 +23,28 @@ def _open_collage(page):
     page.wait_for_timeout(700)
 
 
+def _open_photo(page, nth=0, key=None):
+    """Open the lightbox on a tile and wait for it to settle. Since
+    2026-12-06 the photo grows out of its tile in a same-document View
+    Transition, whose update callback the API defers by a frame or two, so
+    the dialog is not open in the same instant as the click (it still is
+    under reduced motion and without the API). Settled = open, focused, and
+    the transition's names released (main.js clears them when it finishes;
+    without a transition they are never set)."""
+    trigger = page.locator(".collage__trigger").nth(nth)
+    if key:
+        trigger.focus()
+        page.keyboard.press(key)
+    else:
+        trigger.click()
+    page.wait_for_function(
+        "() => { const b = document.querySelector('.lightbox');"
+        " return b && !b.hidden && document.activeElement === b"
+        " && !document.querySelector('.lightbox__img').style.viewTransitionName; }",
+        timeout=3000,
+    )
+
+
 def _is_lightbox_open(page):
     return page.evaluate(
         "() => !document.querySelector('.lightbox').hidden"
@@ -45,7 +67,7 @@ def test_lightbox_opens_on_click(open_site):
     page, _ = open_site()
     _open_collage(page)
 
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     assert _is_lightbox_open(page)
     assert page.evaluate("document.activeElement.classList.contains('lightbox')")
 
@@ -54,8 +76,7 @@ def test_lightbox_opens_on_keyboard_activation(open_site):
     page, _ = open_site()
     _open_collage(page)
 
-    page.locator(".collage__trigger").first.focus()
-    page.keyboard.press("Enter")
+    _open_photo(page, key="Enter")
     assert _is_lightbox_open(page)
 
 
@@ -65,18 +86,19 @@ def test_lightbox_matches_the_tile_that_opened_it(open_site):
 
     third = page.locator(".collage__trigger").nth(2)
     caption_id = third.get_attribute("aria-labelledby")
-    expected = page.locator("#" + caption_id).inner_text()
-    third.click()
+    # the caption's words, without the plate number in front of them
+    expected = page.locator("#" + caption_id + " [data-en]").inner_text()
+    _open_photo(page, 2)
 
     assert page.locator(".lightbox__caption").inner_text() == expected
-    assert page.locator(".lightbox__count").inner_text() == "3 / " + str(COLLAGE_IMAGES)
+    assert page.locator(".lightbox__count").inner_text() == "03 / " + str(COLLAGE_IMAGES)
 
 
 def test_content_behind_the_lightbox_goes_inert(open_site):
     page, _ = open_site()
     _open_collage(page)
 
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     assert page.evaluate("document.querySelector('.view__bar').inert") is True
     assert page.evaluate("document.querySelector('.view__body').inert") is True
 
@@ -85,8 +107,7 @@ def test_escape_closes_only_the_lightbox_and_restores_focus_to_its_tile(open_sit
     page, _ = open_site()
     _open_collage(page)
 
-    first = page.locator(".collage__trigger").first
-    first.click()
+    _open_photo(page)
     assert _is_lightbox_open(page)
 
     page.keyboard.press("Escape")
@@ -104,36 +125,37 @@ def test_arrows_move_and_wrap(open_site):
     page, _ = open_site()
     _open_collage(page)
 
-    page.locator(".collage__trigger").first.click()
-    assert page.locator(".lightbox__count").inner_text() == "1 / " + str(COLLAGE_IMAGES)
+    _open_photo(page)
+    assert page.locator(".lightbox__count").inner_text() == "01 / " + str(COLLAGE_IMAGES)
 
     page.locator(".lightbox__prev").click()
     assert page.locator(".lightbox__count").inner_text() == str(COLLAGE_IMAGES) + " / " + str(COLLAGE_IMAGES)
 
     page.locator(".lightbox__next").click()
-    assert page.locator(".lightbox__count").inner_text() == "1 / " + str(COLLAGE_IMAGES)
+    assert page.locator(".lightbox__count").inner_text() == "01 / " + str(COLLAGE_IMAGES)
 
     page.keyboard.press("ArrowRight")
-    assert page.locator(".lightbox__count").inner_text() == "2 / " + str(COLLAGE_IMAGES)
+    assert page.locator(".lightbox__count").inner_text() == "02 / " + str(COLLAGE_IMAGES)
     page.keyboard.press("ArrowLeft")
-    assert page.locator(".lightbox__count").inner_text() == "1 / " + str(COLLAGE_IMAGES)
+    assert page.locator(".lightbox__count").inner_text() == "01 / " + str(COLLAGE_IMAGES)
 
 
-def test_paired_row_figures_are_in_the_sequence(open_site):
-    """The climbing group's last row (.collage__pair, two .collage__pair__fig)
-    has to be reachable by the same prev/next sequence as every other tile —
-    the flat `.collage figure` query the lightbox is built from already
-    includes them (see main.js's comment on that selector)."""
+def test_every_figure_is_in_the_sequence_in_page_order(open_site):
+    """Every figure, the leads and the rows alike, is a tile, and the tiles
+    run in the page's order: the lightbox counts them in the same order as
+    the plate numbers printed under them (01-15). Replaces the old
+    .collage__pair test (2026-12-06: one construct for all three groups)."""
     page, _ = open_site()
     _open_collage(page)
-
-    assert page.locator(".collage__pair__fig .collage__trigger").count() == 3   # 2026-09-24: coaching frame joined the row
-
+    assert page.locator(".collage__pair").count() == 0
+    nos = page.locator("#collage figure .fig__no").all_inner_texts()
+    assert nos == [f"{i:02d}" for i in range(1, COLLAGE_IMAGES + 1)]
+    assert page.locator("#collage figure .collage__trigger").count() == COLLAGE_IMAGES
 
 def test_grayscale_still_applied_inside_the_lightbox(open_site):
     page, _ = open_site()
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
     filt = page.evaluate(
         "() => getComputedStyle(document.querySelector('.lightbox__img')).filter"
@@ -161,7 +183,7 @@ def test_lightbox_opens_immediately_under_reduced_motion(open_site):
         timeout=3000,
     )
 
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     assert _is_lightbox_open(page)
 
 
@@ -176,12 +198,12 @@ def test_caption_reflects_the_language_active_when_it_opens(open_site):
 
     expected_ru = page.evaluate(
         "() => document.querySelectorAll('.collage figure')[0]"
-        ".querySelector('figcaption').getAttribute('data-ru')"
+        ".querySelector('figcaption [data-ru]').getAttribute('data-ru')"
     )
     page.locator("#collage .view__tools .langswitch").click()
     page.wait_for_timeout(150)
 
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     assert page.locator(".lightbox__caption").inner_text() == expected_ru
 
 
@@ -191,7 +213,7 @@ def test_language_switch_is_unreachable_while_the_lightbox_traps_focus(open_site
     so neither language switch is reachable while a photo is enlarged."""
     page, _ = open_site()
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
     assert page.evaluate(
         "() => document.querySelector('#collage .view__tools .langswitch').closest('[inert]') !== null"
@@ -202,7 +224,7 @@ def test_no_console_errors_opening_the_lightbox(open_site, console_guard):
     page, _ = open_site()
     console_guard.watch(page)
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     page.locator(".lightbox__next").click()
     page.keyboard.press("Escape")
     console_guard.assert_clean()
@@ -211,7 +233,7 @@ def test_no_console_errors_opening_the_lightbox(open_site, console_guard):
 def test_no_horizontal_overflow_at_375(open_site):
     page, _ = open_site(viewport={"width": 375, "height": 780})
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     assert not horizontal_overflow(page)
 
 
@@ -229,7 +251,7 @@ def test_prev_button_is_not_covered_by_the_photo_at_375(open_site):
     viewport never lets these small images reach the edge buttons."""
     page, _ = open_site(viewport={"width": 375, "height": 780})
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
     hit = page.evaluate(
         "() => {"
@@ -346,25 +368,31 @@ def test_tile_still_grayscale_on_hover(open_site):
 def test_lightbox_photo_reveals_colour_on_hover(open_site):
     page, _ = open_site()
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
     img = page.locator(".lightbox__img")
     before = img.evaluate("el => getComputedStyle(el).filter")
     assert before != "none"
 
     img.hover()
-    after = img.evaluate("el => getComputedStyle(el).filter")
-    assert after == "none"
+    # the filter eases over .6s (D.state); wait for it to arrive
+    page.wait_for_function(
+        "getComputedStyle(document.querySelector('.lightbox__img')).filter === 'none'",
+        timeout=3000,
+    )
 
 
 def test_lightbox_photo_reverts_to_grayscale_on_unhover(open_site):
     page, _ = open_site()
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
     img = page.locator(".lightbox__img")
     img.hover()
-    assert img.evaluate("el => getComputedStyle(el).filter") == "none"
+    page.wait_for_function(
+        "getComputedStyle(document.querySelector('.lightbox__img')).filter === 'none'",
+        timeout=3000,
+    )
 
     page.locator(".lightbox__caption").hover()
     after = img.evaluate("el => getComputedStyle(el).filter")
@@ -373,16 +401,19 @@ def test_lightbox_photo_reverts_to_grayscale_on_unhover(open_site):
 
 def test_lightbox_photo_opens_already_colour_on_touch(open_site):
     """No hover on touch, so main.js fires the reveal itself as the photo
-    opens (box.classList.add('is-colour') in open()), gated on the same
-    finePointer check every other fine-pointer-only flourish in main.js
-    uses."""
+    opens (box.classList.add('is-colour')), gated on the same finePointer
+    check every other fine-pointer-only flourish in main.js uses. Since
+    2026-12-06 it fires once the photo has landed from its tile, and the
+    filter then eases over .6s, so this waits for it to arrive."""
     page, _ = open_site(has_touch=True)
     assert page.evaluate("matchMedia('(pointer: coarse)').matches")
     _open_collage(page)
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
 
-    img = page.locator(".lightbox__img")
-    assert img.evaluate("el => getComputedStyle(el).filter") == "none"
+    page.wait_for_function(
+        "getComputedStyle(document.querySelector('.lightbox__img')).filter === 'none'",
+        timeout=3000,
+    )
 
 
 def test_lightbox_colour_reveal_still_fires_under_reduced_motion(open_site):
@@ -396,7 +427,7 @@ def test_lightbox_colour_reveal_still_fires_under_reduced_motion(open_site):
         timeout=3000,
     )
 
-    page.locator(".collage__trigger").first.click()
+    _open_photo(page)
     img = page.locator(".lightbox__img")
     img.hover()
     assert img.evaluate("el => getComputedStyle(el).filter") == "none"
