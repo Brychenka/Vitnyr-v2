@@ -8163,3 +8163,77 @@ explanation; the explanation on the lede's edge; one gap after a last row
 doors. The J3 rule test now checks the stacked dividers on a phone and the
 row's own bottom rule at 1280. Sweep: 6 pages x 7 widths x 2 themes/languages
 x motion on/off, 168 loads, no overflow, no console errors.
+
+## The photo view as chapters (2026-12-06, `feature/photos-view`)
+
+The photo view (`#collage`) was still the September build: label, heading,
+line and three photos in a row, three times, then nothing. The rest of the
+site had moved on (engravings, the section-head grid, endings with a next
+step). The plan and the ideas that were dropped are in
+`reference/photos-view-plan-2026-12-06.md`. Igor said yes to retiring the
+6 Sep one-shape-per-group decision (mixed shapes stay, in rows of one
+height) and to square crops on phones.
+
+- **The opening** carries the hero's old still life (books with a knight, a
+  coil of rope, climbing shoes: all three disciplines in one plate). It left
+  the hero on 2026-11-20 only to make room for the portrait. Title left,
+  plate right from 900px; under the title on a phone. A mono count, "15
+  photographs", in the notes strip's "29 notes" style, not in the numbered
+  label's slot, which means "section" everywhere else.
+- **Chapters.** Each group is `.view__head` (label, heading, intro) and
+  `.view__photos` (one 3:2 lead, then `.collage__row`s). From 1024px the head
+  takes the left third and stays pinned under the bar while the photos pass
+  on the right (unpinned under 640px of height). The leads show coaching
+  where a photo of it exists: the bench call, over the board, coaching at
+  the wall. The photos are 900px files (the three 3:2 climbing ones 1200px)
+  and the originals aren't on disk, so the lead stops at the column's ~730px;
+  wider would go soft on a retina screen. Climbing's `.collage__pair` is
+  gone: one construct for all three groups.
+- **Phone contact sheet.** Under 600px the photos after the lead are two
+  across, square (`object-fit: cover`; `--crop` inline moves a crop, used
+  once, for the harness frame), and open whole in the lightbox. The lead
+  bleeds to the screen edges; a group's odd last photo (`--solo`) spans both
+  columns at its own shape. The phone view went from 7,271px to 4,729px with
+  nothing hidden and the captions kept.
+- **Plate numbers.** Every caption starts with a mono `01`-`15`, the
+  lightbox's order. `figcaption` used to carry `data-en`/`data-ru` itself,
+  which `applyLang()` would flatten over a number span, so the words now sit
+  on an inner span and the lightbox reads `figcaption [data-en]`.
+- **The way on.** The view ends on the home page's three doors, word for
+  word, as one ruled row (three across from 1100px), linking to the pages.
+- **The view's bar** marks the group in view: its jump icon wears the
+  masthead's `.tool__now` underline (`aria-current="true"`), set by an
+  observer on the view's own scroll; a jump marks its target at once and
+  the observer waits out the smooth scroll.
+- **Lightbox.** The count sat at the top of the screen, on top of tall
+  photos; it is now `02 / 15` in mono at the start of the caption row, and
+  the row sits right under the photo instead of at the foot of the screen.
+  Touch swipe: sideways for next/previous, down to close (pointer events,
+  touch only, pinch ignored, `touch-action: pinch-zoom` so a pan never
+  becomes a pointercancel). The photo now grows out of its tile: a
+  same-document View Transition with the tile's and the lightbox's `<img>`
+  sharing `lightbox-photo`, both snapshots `object-fit: cover` so a square
+  crop opens into the whole frame without stretching. On touch the colour
+  develops once it has landed (mid-flight it read as a jump). Close stays
+  synchronous, as before. Off under reduced motion, without the API and in a
+  hidden tab, where the old GSAP entrance runs. Checked in Chromium; WebKit
+  isn't installed here, so Safari still needs a look on a real device.
+
+**Bug found on the way:** the view's sticky bar disappeared as soon as the
+view scrolled. The footer curtain's `html.js main { position: relative;
+z-index: 1 }` (2026-09-26) catches the view's own `<main>` too, so the photos
+painted over the bar. The bar now has `z-index: 2`, with a regression test.
+
+Tests: the lightbox tests now wait for the grow-in (the API defers its update
+by a frame or two, as the view's own route always has); the count strings
+are `01 / 15`; the `.collage__pair` test became "every figure is in the
+sequence, in page order"; the fetch test counts photos, not files (the
+climbing lead now wants its @2x while the home strip holds the small one).
+New, in `test_photos_view.py`: the opening's plate and count, the ending's
+three doors in both languages, the lightbox count against the plate numbers,
+head and photos side by side at 1024/1280/1600 in both languages, the pinned
+head, the stacked heads below 1024, the phone sheet (squares two across, the
+lead edge to edge, the solo across), the phone view under 5,000px, no
+overflow at 375, the whole photo in the lightbox, the caption row under the
+photo, swipe (and a mouse drag that isn't one), the transition names
+released, the bar above the photos, the bar's group mark.
