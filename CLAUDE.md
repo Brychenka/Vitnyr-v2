@@ -123,8 +123,10 @@ Shared files, each with one job, plus one HTML file per page:
   duration.
 - **`assets/collage/`**: the photo view's photographs, two widths each,
   grayscaled at display time by `--collage-filter`. **Every image is a real
-  photo of Igor**; never add stock. The deferred `<picture>`/WebP half of
-  `reference/collage-plan.md` is still undone.
+  photo of Igor**; never add stock. Each JPEG has a WebP beside it where
+  that is clearly smaller, served through a `<picture>`: after adding or
+  replacing a photo, run `python3 tools/images/webp.py` (then the notes
+  generator), never hand-write the `<source>`.
 - **`assets/share/`**: the share cards, exported from `share-card.html`
   (`?page=`, `?lang=ru`) at 1200x630; the edge function serves the `-ru`
   twin for `?lang=ru`. **`tools/engraving/`** generates the engraved

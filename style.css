@@ -336,6 +336,12 @@ body {
   font-synthesis: none;      /* nothing may be synthesised from a loaded weight */
 }
 img, svg { max-width: 100%; }
+/* A photo's <picture> (WebP with the JPEG as fallback, tools/images/webp.py)
+   lays out as if it weren't there: every rule sizes the <img> against its
+   slot, as before. Its <source> gets no box either: Chrome gives it one,
+   which took a cell in the home strip's grid. */
+picture { display: contents; }
+picture > source { display: none; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -2074,10 +2080,11 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 }
 /* climb-07 is landscape: keep Igor, not the wall, in the 4:5 window */
 .proof__strip .proof__img--left { object-position: 25% 50%; }
-.proof__strip img:nth-child(n+4) { display: none; }
+/* The strip's children are <picture>s (or a bare <img> with no WebP) */
+.proof__strip > :nth-child(n+4) img, .proof__strip > img:nth-child(n+4) { display: none; }
 @media (min-width: 900px) {
   .proof__strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .proof__strip img:nth-child(n+4) { display: block; }
+  .proof__strip > :nth-child(n+4) img, .proof__strip > img:nth-child(n+4) { display: block; }
 }
 
 /* ---------- in their words (testimonials marquee) ----------

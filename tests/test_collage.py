@@ -2,6 +2,7 @@
 browser back works, focus moves to the heading, the page behind goes inert and
 stops scrolling, theme/language persist, scroll resets on the way back."""
 
+import re
 import pytest
 
 # Photographs currently in the view. Real frames land in batches (commit 5970eae
@@ -369,8 +370,8 @@ def test_collage_images_promote_and_fetch_on_first_open(open_site):
     # photos.
     photos = page.evaluate(
         "() => new Set(performance.getEntriesByType('resource')"
-        ".map(r => r.name).filter(n => n.includes('/assets/collage/') && n.endsWith('.jpg'))"
-        ".map(n => n.split('/').pop().replace('@2x', ''))).size"
+        ".map(r => r.name).filter(n => n.includes('/assets/collage/') && /\\.(jpg|webp)$/.test(n))"
+        ".map(n => n.split('/').pop().replace('@2x', '').replace(/\\.\\w+$/, ''))).size"
     )
     assert photos == COLLAGE_IMAGES
 
@@ -378,7 +379,8 @@ def test_collage_images_promote_and_fetch_on_first_open(open_site):
 def test_collage_images_have_noscript_fallback_in_markup(open_site):
     page, _ = open_site()
     html = page.content()
-    assert html.count('<noscript><img src="assets/collage/') == COLLAGE_IMAGES
+    # since 2026-12-08 most fallbacks are a <picture> (WebP, JPEG img)
+    assert len(re.findall(r'<noscript>(?:<picture><source [^>]*>)?<img src="assets/collage/', html)) == COLLAGE_IMAGES
 
 
 # --- S7 move 04, extended at Stage 2: the route now takes a View Transition

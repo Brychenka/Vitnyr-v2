@@ -8301,3 +8301,63 @@ Baseline on main before the change: 1043 passed.
 
 Not in the artifact: it holds the four main pages only.
 
+
+## Lighthouse pass: WebP photos, honest sizes, deferred scripts (2026-12-08, `feature/lighthouse`)
+
+G5. Lighthouse 12.8 (mobile: simulated slow 4G, 4x CPU), run on the deploy
+build (`build.sh`, minified) served gzipped like Cloudflare, three runs per
+page, medians. Main before, branch after:
+
+| page | perf | LCP | page weight | images |
+|---|---|---|---|---|
+| home | 92 → 93 | 2.9 → 2.7 s | 325 → 303 KB | 38 → 16 KB |
+| english | 88 → 91 | 3.3 → 3.0 s | 352 → 310 KB | 80 → 38 KB |
+| chess | 90 → 91 | 3.2 → 3.0 s | 339 → 314 KB | 79 → 54 KB |
+| climbing | 89 → 91 | 3.3 → 3.0 s | 378 → 319 KB | 115 → 56 KB |
+| notes | 95 → 96 | 2.4 → 2.4 s | 229 KB | 0 |
+
+Accessibility, best practices and SEO were 100 on every page before and
+after. First paint stays at 2.4 s (2.6 s on /english/): it is the HTML and
+the one stylesheet, and the font preloads that might help it were tried
+and dropped on 2026-12-04 (above).
+
+- **Photos as WebP.** `tools/images/webp.py` encodes each JPEG in
+  `assets/collage/` and `assets/portrait/` at quality 75, in colour (the
+  lightbox shows colour), and keeps a WebP only when it is at most 85% of
+  the JPEG: 27 of 32 are, on average about half the size. The grainy
+  frames (chess-05-pieces, climb-04-crimp, chess-02-clock's small one)
+  come out larger as WebP and stay JPEG. The same script wraps every photo
+  `<img>` in `<picture>` with a WebP `<source>` (same widths and sizes; a
+  width without a WebP keeps its JPEG). `picture { display: contents }`,
+  so every rule still sizes the img against its slot. Two code changes:
+  the photo view promotes the source's `data-srcset` too, and the lightbox
+  takes the WebP widths when the tile is showing a WebP. The home strip's
+  "three below 900px" rule counted img siblings, so it now counts the
+  strip's children.
+- **`sizes` that match the layout.** Measured at twelve widths: the
+  discipline hero photo is about 26vw from 900px (it said 40vw, so a 1x
+  desktop fetched the 900px file for a 330px slot), the pair photos 44vw
+  capped at 560px, and the contact portrait about 27vw up to 140px on a
+  phone (it said 216px, so a 3x iPhone fetched the 960px portrait for a
+  100px slot).
+- **Scripts `defer`.** They already sat at the end of the body, so in a
+  browser nothing changes: deferred scripts still run before
+  `DOMContentLoaded`, after theme.js's listener. Lighthouse counted them
+  as blocking first paint on the short notes index; with `defer`, first
+  paint there went 2.4 → 2.1 s in its model.
+- **The language button's name starts with its letters**: "RU,
+  переключить на русский" / "EN, switch to English" (WCAG 2.5.3, label in
+  name), so "click RU" works with speech input.
+
+Flagged and left alone:
+- The wordmark link's name "Vitnyr — home" fails label-in-name because the
+  visible word is six separate SVG letters. The name does contain Vitnyr,
+  and the wordmark is not to be redrawn. (Unscored check.)
+- Cache lifetimes: a local-server artefact. Live sends a year on
+  `/assets/*`, 5 minutes on pages, 4 hours on the CSS and JS (`_headers`).
+- Render-blocking style.css and theme.js: both on purpose (theme.js stamps
+  the theme before first paint).
+- Unused CSS (~12 KB of the 17 KB stylesheet per page): one stylesheet for
+  every page; splitting it isn't worth a second request.
+- The home DOM (857 elements): mostly the inline engravings.
+- AVIF: no encoder here and WebP already halves the photos.

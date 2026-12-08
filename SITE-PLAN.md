@@ -144,13 +144,13 @@ one step per click or key. SVG in the engraved style, no chess library.
 Static fallback without JS, reduced-motion support. Sits beside the current
 sentence; doesn't replace the specimen until Igor sees both.
 
-### G5. Lighthouse pass [FT5.1] · M
+### G5. Lighthouse pass [FT5.1] · M · done 2026-12-08
 
-Run Lighthouse (mobile) on all four pages; record the numbers in
-`BUILD-NOTES.md`; fix what it flags. Likely: WebP/AVIF `<picture>` for the
-photos (the undone half of the collage plan). Only if it flags HTML size:
-try serving one engraving as a shared file (`<svg><use href="…#id">`) and
-stop if any of its animation or theming breaks.
+Done on `feature/lighthouse`: WebP photos through `<picture>`
+(`tools/images/webp.py`), `sizes` matched to the layout, scripts `defer`,
+the language button's name. Numbers and what was left alone are in
+`BUILD-NOTES.md`. It never flagged HTML size, so the shared-engraving idea
+stays unbuilt. Rerun it against the live site after big changes.
 
 ### H1. Business profiles on maps [new] · Igor, off the site
 
