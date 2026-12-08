@@ -351,6 +351,12 @@
   function promoteCollageImages(view) {
     if (collageImagesPromoted) return;
     collageImagesPromoted = true;
+    // the WebP <source> first, so the browser picks from it when the img's
+    // src lands
+    view.querySelectorAll('source[data-srcset]').forEach(function (s) {
+      s.srcset = s.dataset.srcset;
+      s.removeAttribute('data-srcset');
+    });
     view.querySelectorAll('img[data-src]').forEach(function (img) {
       if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
@@ -459,8 +465,13 @@
       // The words live on the caption's [data-en] span; the plate number
       // beside them is not part of the caption read out or shown here.
       var cap = fig.querySelector('figcaption [data-en]') || fig.querySelector('figcaption');
-      img.src = (srcImg && (srcImg.currentSrc || srcImg.src)) || '';
-      img.srcset = (srcImg && srcImg.srcset) || '';
+      // The lightbox is a plain <img>: it takes the WebP widths when the
+      // tile is showing a WebP (so the browser has it), else the JPEG ones.
+      var srcSource = fig.querySelector('source');
+      var shown = (srcImg && (srcImg.currentSrc || srcImg.src)) || '';
+      img.src = shown;
+      img.srcset = (srcSource && /\.webp$/.test(shown)) ? srcSource.srcset
+        : ((srcImg && srcImg.srcset) || '');
       img.sizes = '100vw';
       img.alt = (srcImg && srcImg.alt) || '';
       var en = cap ? (cap.getAttribute('data-en') || '') : '';

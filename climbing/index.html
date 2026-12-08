@@ -85,8 +85,8 @@
 <link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="/style.css?v=20261206c">
-<script src="/theme.js?v=20261205a"></script>
+<link rel="stylesheet" href="/style.css?v=20261208a">
+<script src="/theme.js?v=20261208a"></script>
 </head>
 <body>
 
@@ -223,11 +223,11 @@
     </div>
     <figure class="page-hero__photo">
       <div class="collage__slot">
-        <img src="/assets/collage/climb-07-coaching@2x.jpg"
+        <picture><source type="image/webp" srcset="/assets/collage/climb-07-coaching.webp 600w, /assets/collage/climb-07-coaching@2x.webp 1200w" sizes="(min-width: 900px) min(26vw, 332px), 90vw"><img src="/assets/collage/climb-07-coaching@2x.jpg"
              srcset="/assets/collage/climb-07-coaching.jpg 600w, /assets/collage/climb-07-coaching@2x.jpg 1200w"
-             sizes="(min-width: 900px) 40vw, 100vw"
+             sizes="(min-width: 900px) min(26vw, 332px), 90vw"
              width="1200" height="800" decoding="async" fetchpriority="high"
-             alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera.">
+             alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera."></picture>
       </div>
       <figcaption data-en="Coaching at the wall, reading the route." data-ru="Тренировка у стены: читаем трассу.">Coaching at the wall, reading the route.</figcaption>
     </figure>
@@ -380,7 +380,7 @@
       <div class="collage__slot">
         <img src="/assets/collage/climb-04-crimp@2x.jpg"
              srcset="/assets/collage/climb-04-crimp.jpg 600w, /assets/collage/climb-04-crimp@2x.jpg 1200w"
-             sizes="(min-width: 600px) 46vw, 100vw"
+             sizes="(min-width: 600px) min(44vw, 560px), 90vw"
              width="1200" height="800" loading="lazy" decoding="async"
              alt="Igor Shatsev climbing an outdoor rock face on a top rope, reaching for a hold.">
       </div>
@@ -388,11 +388,11 @@
     </figure>
     <figure class="collage__fig collage__fig--32 reveal">
       <div class="collage__slot">
-        <img src="/assets/collage/climb-06-wide@2x.jpg"
+        <picture><source type="image/webp" srcset="/assets/collage/climb-06-wide.webp 600w, /assets/collage/climb-06-wide@2x.webp 1200w" sizes="(min-width: 600px) min(44vw, 560px), 90vw"><img src="/assets/collage/climb-06-wide@2x.jpg"
              srcset="/assets/collage/climb-06-wide.jpg 600w, /assets/collage/climb-06-wide@2x.jpg 1200w"
-             sizes="(min-width: 600px) 46vw, 100vw"
+             sizes="(min-width: 600px) min(44vw, 560px), 90vw"
              width="1200" height="800" loading="lazy" decoding="async"
-             alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor.">
+             alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor."></picture>
       </div>
       <figcaption data-en="The board, from the floor." data-ru="Борд, вид снизу.">The board, from the floor.</figcaption>
     </figure>
@@ -477,16 +477,16 @@
   </div>
   </div>
   <figure class="contact__portrait reveal">
-    <img data-l="en" src="/assets/portrait/igor@2x.jpg"
+    <picture><source type="image/webp" srcset="/assets/portrait/igor.webp 480w, /assets/portrait/igor@2x.webp 960w" sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), min(27vw, 140px)"><img data-l="en" src="/assets/portrait/igor@2x.jpg"
          srcset="/assets/portrait/igor.jpg 480w, /assets/portrait/igor@2x.jpg 960w"
-         sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), 216px"
+         sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), min(27vw, 140px)"
          width="960" height="1200" loading="lazy" decoding="async"
-         alt="Igor Shatsev, English, chess and climbing coach, in Yerevan">
-    <img data-l="ru" src="/assets/portrait/igor@2x.jpg"
+         alt="Igor Shatsev, English, chess and climbing coach, in Yerevan"></picture>
+    <picture><source type="image/webp" srcset="/assets/portrait/igor.webp 480w, /assets/portrait/igor@2x.webp 960w" sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), min(27vw, 140px)"><img data-l="ru" src="/assets/portrait/igor@2x.jpg"
          srcset="/assets/portrait/igor.jpg 480w, /assets/portrait/igor@2x.jpg 960w"
-         sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), 216px"
+         sizes="(min-width: 900px) clamp(220px, 22.5vw, 320px), min(27vw, 140px)"
          width="960" height="1200" loading="lazy" decoding="async"
-         alt="Igor Shatsev, тренер по английскому, шахматам и скалолазанию, в Ереване">
+         alt="Igor Shatsev, тренер по английскому, шахматам и скалолазанию, в Ереване"></picture>
   </figure>
   <figure class="vig vig--empty-chair vig--training-board reveal" aria-hidden="true">
 <svg class="vig__svg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -600,9 +600,9 @@
 </a>
 </div>
 
-<script src="/assets/vendor/gsap-3.12.5.min.js"></script>
-<script src="/assets/vendor/CustomEase-3.12.5.min.js"></script>
-<script src="/assets/vendor/lenis-1.1.14.min.js"></script>
-<script src="/main.js?v=20261206b"></script>
+<script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
+<script src="/assets/vendor/CustomEase-3.12.5.min.js" defer></script>
+<script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
+<script src="/main.js?v=20261208a" defer></script>
 </body>
 </html>

@@ -106,7 +106,9 @@
     var sws = document.querySelectorAll('.langswitch');
     for (var j = 0; j < sws.length; j++) {
       sws[j].textContent = (l === 'ru') ? 'EN' : 'RU';
-      sws[j].setAttribute('aria-label', (l === 'ru') ? 'Switch to English' : 'Переключить на русский');
+      // The name starts with the visible letters, so "click RU" works for
+      // speech input (WCAG 2.5.3, label in name).
+      sws[j].setAttribute('aria-label', (l === 'ru') ? 'EN, switch to English' : 'RU, переключить на русский');
     }
     labelTheme();
     applyHead(l);
