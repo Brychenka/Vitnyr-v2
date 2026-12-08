@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Template for sheet.html (build.py fills in the cards). Ten engraved
+     treatments of the mark, each large, then at 64 and 32 px on cream and
+     64 px on charcoal. Tokens as style.css; not part of the site. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vitnyr mark, engraved: ten options</title>
+<style>
+  @font-face { font-family: Lora; font-weight: 400 700; src: url(../../assets/fonts/lora-latin-v37.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../assets/fonts/inter-latin-v20.woff2) format("woff2"); }
+  :root { --bg: #EFEBE3; --fg: #1D2224; --fg2: #5A5F60; --rule: rgba(29,34,36,0.33); --amber: #B07C24; --green: #3D6543; }
+  .dark { --bg: #171310; --fg: #F2EFE8; --fg2: #A8ABA9; --green: #4C7A52; background: var(--bg); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; background: var(--bg); color: var(--fg); font-family: Inter, sans-serif; padding: 64px 64px 72px; }
+  h1 { font-family: Lora, serif; font-weight: 500; font-size: 40px; letter-spacing: -0.01em; }
+  .lede { color: var(--fg2); font-size: 16px; margin: 10px 0 44px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 48px 40px; }
+  .card { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .big svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .small { display: flex; align-items: center; gap: 18px; margin: 14px 0 16px; }
+  .small svg { display: block; }
+  .s64 svg { width: 64px; height: 64px; }
+  .s32 svg { width: 32px; height: 32px; }
+  .small .dark { padding: 8px; }
+  figcaption { font-size: 14px; line-height: 1.45; }
+  figcaption b { font-family: Lora, serif; font-weight: 600; margin-right: 6px; }
+  figcaption span { display: block; color: var(--fg2); margin-top: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>The mark, engraved</h1>
+  <p class="lede">Ten treatments of the same geometry. Each large, then at 64 and 32 px, then on charcoal.</p>
+  <div class="grid"><!--CARDS-->
+  </div>
+</body>
+</html>
