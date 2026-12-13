@@ -148,6 +148,29 @@ def test_the_opening_engraving_is_left_out_on_a_phone(open_site):
     assert not page.locator("#hero .vig--notebook").is_visible()
 
 
+def test_the_climbing_shelf_has_its_own_notebook(open_site):
+    """The route notebook: the same slot and the same grammar, one struck move
+    in the specimen ink and one better line in the target ink, a climber on
+    the left page, and none of the English notebook's handwriting fix."""
+    page, _ = open_site(path="notes/climbing/", viewport=WIDE, reduced_motion=True)
+    fig = page.locator("#hero .vig--route")
+    assert fig.get_attribute("aria-hidden") == "true" and fig.is_visible()
+    assert fig.locator(".vig__weakline").count() == 1
+    assert fig.locator(".plate__rope").count() == 1
+    assert fig.locator(".vig__climb").count() == 1
+    assert fig.locator(".vig__handink--s").count() == 0
+    fig_box, title_box = fig.bounding_box(), page.locator("#hero .hero__title").bounding_box()
+    assert fig_box["x"] >= title_box["x"] + title_box["width"]
+    # only the climbing shelf carries it
+    page, _ = open_site(path="notes/", viewport=WIDE, reduced_motion=True)
+    assert page.locator(".vig--route").count() == 0
+
+
+def test_the_climbing_notebook_is_left_out_on_a_phone(open_site):
+    page, _ = open_site(path="notes/climbing/", viewport=NARROW, has_touch=True, reduced_motion=True)
+    assert not page.locator("#hero .vig--route").is_visible()
+
+
 def test_one_rule_between_chapters(open_site):
     """The chapter owns the rule at its top; its last row gives its own back."""
     page, _ = open_site(path="notes/", reduced_motion=True)

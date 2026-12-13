@@ -8381,3 +8381,19 @@ below 600px they scroll sideways so their handwriting stays legible.
 The inks keep their meaning in the prose: amber (`.mark--specimen`) on the
 habit and its cost, green (`.mark--target`) on the fix and on FDP, the
 plate's green tendon. The climbing page has its own notes strip.
+
+## The climbing shelf's notebook (2026-12-13, `feature/climbing-notes-plate`)
+
+The climbing shelf now has its own opening engraving in the English
+notebook's slot (`vignettes.py route-notebook`, written in by
+`tools/notes/build.py`; layout is `.vig--notebook`'s, so it shows from
+900px beside the title and not on a phone). Same open book, same grammar:
+the right page is a route sketch with one move struck once in amber and the better
+line once in green; the left page draws the route from the side, a wall
+going up into a roof with a climber hanging under it, in lighter ink
+(`.vig__climb*`) so the correction leads. A chalk brush lies on the page
+where the pencil lies on the English one. Picked by Igor from five
+sketches and three hangboard variations; the side page, the climber's
+anatomy (about 7.5 heads, arms straight, knees bent up toward the wall,
+both feet on) and a design critique (one focal point, one gesture per ink,
+nothing crowding the edge) came in three rounds of review.

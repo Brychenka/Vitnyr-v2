@@ -3299,6 +3299,14 @@ html.js .collage .reveal.is-in .collage__slot {
   .vig--notebook { display: block; grid-area: fig; align-self: end; height: clamp(150px, 15vw, 210px); }
   .vig--notebook .vig__svg { margin-inline: auto 0; }
 }
+/* The climbing shelf's notebook (vignettes.py route-notebook): its left page
+   draws the route from the side with a climber on it, held back in lighter
+   ink so the struck move and its fix on the right page lead. */
+.vig__climb .plate__dot { fill-opacity: .62; }
+.vig__climb-halo { stroke-width: 5; }
+.vig__climb-torso, .vig__climb-limb { fill: none; stroke: currentColor; stroke-opacity: .62; stroke-linecap: round; stroke-linejoin: round; }
+.vig__climb-torso { stroke-width: 3.4; }
+.vig__climb-limb { stroke-width: 1.7; }
 .ledger { border-top: 1px solid var(--rule); margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
 .ledger__item { border-bottom: 1px solid var(--rule); }
 /* One row shape: the mistake with the arrow on its line, the title under

@@ -21,7 +21,7 @@ import sys
 
 from lib import ROOT as _ROOT
 sys.path.insert(0, str(_ROOT / "tools" / "engraving"))
-import vignettes  # noqa: E402  (the notebook in the index's opening)
+import vignettes  # noqa: E402  (the notebooks in the index's and the climbing shelf's openings)
 
 from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero,
                  page, pager, strong)
@@ -538,6 +538,9 @@ def build_shelf(every, sid):
 {PERSON}
   ]
 }}"""
+    # the shelf's own engraving, in the notebook's slot (its layout is .vig--notebook's)
+    plate = ('  <figure class="vig vig--notebook vig--route reveal" aria-hidden="true">'
+             f'{vignettes.route_notebook()}</figure>') if sid == "climbing" else ""
     body = f"""<section class="hero hero--page hero--notes hero--shelf" id="hero">
   <p class="eyebrow">
     <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
@@ -564,6 +567,7 @@ def build_shelf(every, sid):
       <p class="stand" data-l="ru">То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.</p>
     </div>
   </div>
+{plate}
 </section>
 
 <section class="sec sec--ledger sec--shelf" id="notes" aria-labelledby="notes-title">
