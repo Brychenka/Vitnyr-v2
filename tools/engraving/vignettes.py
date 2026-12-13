@@ -8,7 +8,8 @@ still-life (hero), runestone (§01), chain (§02), loop (§02's five on home), m
 empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
 chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place), notebook (the notes index's opening, written in by
-tools/notes/build.py)."""
+tools/notes/build.py), route-notebook (the climbing shelf's opening, the
+same)."""
 import math, random, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -741,9 +742,152 @@ def notebook():
     return p.svg()
 
 
+# ---------------------------------------------------------------- route notebook (the climbing shelf)
+def route_notebook():
+    """The climbing shelf's twin of the notebook: the same open book, the
+    climbing coach's. The left page, in lighter ink, draws a route from the
+    side: the wall going up into a roof, a climber hanging under it to human
+    proportions (arms straight from one hold, hips swung in, knees bent up
+    toward the wall, both feet on). The right page is the topo: holds and a
+    dotted line, one move struck in the specimen ink and the better line in
+    the target ink, one gesture each as on the English plate. A chalk brush
+    lies across the page where the pencil lies on the other."""
+    p = Plate(600, 250, 21)
+    GY, SX = 226, 300
+    p.ruled(6, GY - 4, p.vignette(300, 140, 330, 120, .55))
+    p.ground(GY, 40, 580)
+    def near(x):
+        t = abs(x - SX) / 220
+        return GY - 12 + 6 * t - 16 * math.sin(math.pi * min(t, 1) * .5) ** .6 * (1 - t)
+    def far(x):
+        t = abs(x - SX) / 180
+        return 72 + 8 * t - 10 * (1 - t) ** 2
+    def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    def page(side):
+        n = 40
+        return ([(SX + side * 220 * k / n, near(SX + side * 220 * k / n)) for k in range(n + 1)],
+                [(SX + side * 180 * k / n, far(SX + side * 180 * k / n)) for k in range(n + 1)])
+    def on(np_, fp, u, t):
+        """u across the page from the spine (0..1), t from near (0) to far (1)."""
+        k = u * (len(np_) - 1); i = min(int(k), len(np_) - 2); fr = k - i
+        return lerp(lerp(np_[i], np_[i + 1], fr), lerp(fp[i], fp[i + 1], fr), t)
+    def pl(pts): return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts)
+    def writing(P, j, u0, u1):
+        u = u0
+        while u < u1:
+            w = p.rng.uniform(.08, .18); q_n = int(w * 70) + 2; pts = []
+            for q in range(q_n):
+                x, y = P(u + w * q / (q_n - 1), j / 9 + .012)
+                pts.append((x, y - 2.2 - 2.2 * math.sin(q * 1.9 + p.rng.uniform(-.4, .4))))
+            p.extra.append(f'<path class="eng eng--2" d="{smooth(pts)}"/>')
+            u += w + p.rng.uniform(.03, .05)
+
+    block = [(SX - 226, GY - 2), (SX, GY + 8), (SX + 226, GY - 2), (SX + 222, GY - 12), (SX, GY - 2), (SX - 222, GY - 12)]
+    p.o["shadow"].append(p.hatch([(SX - 240, GY + 2), (SX + 190, GY + 12), (SX + 150, GY + 18), (SX - 260, GY + 6)], 0, 2.4))
+    p.solid(block, 0, 1.6)
+    p.o["line"].append(line_d((SX, near(SX)), (SX, far(SX))))
+    for side in (-1, 1):
+        np_, fp = page(side)
+        outline = np_ + fp[::-1]
+        p.o["paper"].append(poly_d(outline))
+        p.o["hatch"].append(p.hatch(outline, 90 + side * 10, 3.2, keep=lambda x, y: abs(x - SX) < 16 + p.rng.uniform(0, 8)))
+        p.o["line"].append(smooth(np_) + smooth(fp) + line_d(np_[-1], fp[-1]))
+        P = lambda u, t, np_=np_, fp=fp: on(np_, fp, u, t)
+        if side < 0:
+            # the left page: ruled, the route from the side, one line of notes
+            p.o["faint"].append("".join(pl([P(u / 20, j / 9) for u in range(2, 20)]) for j in range(1, 9)))
+            G, LIP, END = (.76, .2), (.76, .52), (.3, .88)
+            p.extra.append(f'<path class="eng eng--2" d="{smooth([P(.86, .2), P(.5, .2), P(.14, .2)])}{pl([P(*G), P(*LIP), P(*END)])}"/>')
+            W = lambda s: (LIP[0] + (END[0] - LIP[0]) * s, LIP[1] + (END[1] - LIP[1]) * s)
+            ticks = ""
+            for k in range(1, 16):                       # the wall's back, hatched
+                u, t = W(k / 16); ticks += line_d(P(u, t), P(u + .045, t + .025))
+            for k in range(8):
+                t = .23 + k * .04; ticks += line_d(P(.76, t), P(.805, t + .025))
+            for k in range(13):                          # the ground, cut
+                u = .18 + k * .05; ticks += line_d(P(u, .2), P(u + .025, .165))
+            p.extra.append(f'<path class="eng eng--1" d="{ticks}"/>')
+            def lump(c, up):                             # a hold: a small bump on the wall
+                e = ellipse(c[0], c[1] + (1.2 if up else -1.2), 3.2, 2.2, 0 if up else 180, 180 if up else 360, 10)
+                return poly_d(e)
+            # the climber, about 7.5 heads tall. Faces the wall, so the knees
+            # point at it and the head sits behind the raised arms.
+            K = 1.3
+            HEAD_R, ARM, TORSO, THIGH = 3.3 * K, 20 * K, 15.5 * K, 12.5 * K
+            hand = P(*W(.2))
+            r = math.radians
+            sh = (hand[0] + ARM * math.sin(r(8)), hand[1] + ARM * math.cos(r(8)))
+            hip = (sh[0] - TORSO * math.sin(r(32)), sh[1] + TORSO * math.cos(r(32)))
+            def on_wall(dist, below):                    # the foothold at that reach
+                best = None
+                for k in range(200):
+                    q = P(.76, .21 + .31 * k / 199)
+                    if (q[1] > hip[1]) != below: continue
+                    e = abs(math.hypot(q[0] - hip[0], q[1] - hip[1]) - dist)
+                    if best is None or e < best[0]: best = (e, q)
+                return best[1]
+            def knee_of(a, b):                           # two equal bones; the knee rides up
+                dx, dy = b[0] - a[0], b[1] - a[1]; d = math.hypot(dx, dy)
+                m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                h = math.sqrt(max(THIGH ** 2 - (d / 2) ** 2, 0))
+                return min((m[0] - dy / d * h, m[1] + dx / d * h), (m[0] + dy / d * h, m[1] - dx / d * h), key=lambda k: k[1])
+            f1, f2 = on_wall(21.5 * K, False), on_wall(23 * K, True)
+            ank1, ank2 = (f1[0] + 2.2, f1[1]), (f2[0] + 2.2, f2[1])
+            k1, k2 = knee_of(hip, ank1), knee_of(hip, ank2)
+            up = ((sh[0] - hip[0]) / TORSO, (sh[1] - hip[1]) / TORSO)
+            away = (-up[1], up[0]) if -up[1] > 0 else (up[1], -up[0])
+            head = (sh[0] + (up[0] * 4.6 + away[0] * 1.4) * K, sh[1] + (up[1] * 4.6 + away[1] * 1.4) * K)
+            arms = pl([sh, (hand[0] - .6, hand[1] + 1)]) + pl([(sh[0] + 1.2, sh[1] + .4), (hand[0] + .8, hand[1] + 1)])
+            body = pl([sh, hip])
+            legs = pl([hip, k1, ank1, (f1[0] + .3, f1[1] - .6)]) + pl([hip, k2, ank2, (f2[0] + .3, f2[1] - .6)])
+            holds = lump(hand, True) + lump(P(*W(.66)), True) + lump(f1, False) + lump(f2, False)
+            p.extra.append(
+                f'<g class="vig__climb"><path class="plate__dot" d="{holds}"/>'
+                f'<path class="plate__halo vig__climb-halo" d="{arms}{body}{legs}"/>'
+                f'<circle class="plate__paper" cx="{head[0]:.1f}" cy="{head[1]:.1f}" r="{HEAD_R + 1.2:.1f}"/>'
+                f'<circle class="plate__dot" cx="{head[0]:.1f}" cy="{head[1]:.1f}" r="{HEAD_R:.1f}"/>'
+                f'<path class="vig__climb-torso" d="{body}"/><path class="vig__climb-limb" d="{arms}{legs}"/></g>')
+            writing(P, 1, .14, .84)
+        else:
+            # the right page: the topo. Holds, the line dotted, start and top bars
+            route = [(.2, .12), (.34, .3), (.28, .48), (.44, .62), (.62, .7), (.7, .88)]
+            pts = [P(u, t) for u, t in route]
+            alt = P(.56, .44)                            # the hold the better line uses
+            for (x, y) in pts + [alt]:
+                rr = p.rng.uniform(3.5, 5); e = ellipse(x, y, rr, rr * .6, 0, 360, 10)
+                p.o["paper"].append(poly_d(e))
+                p.o["hatch"].append(p.hatch(e, 45, 1.1, minlen=1))
+                p.o["line"].append(poly_d(e))
+            def dotted(a, b):
+                n = int(math.hypot(b[0] - a[0], b[1] - a[1]) / 6)
+                return "".join(line_d(lerp(a, b, (k + .15) / n), lerp(a, b, (k + .55) / n)) for k in range(1, n - 1))
+            d = "".join(dotted(pts[i], pts[i + 1]) for i in range(5))
+            p.extra.append(f'<path class="eng eng--3" d="{d}"/>')
+            # the move that goes wrong, struck once in the specimen ink
+            p.o["weakline"].append(p.ink([pts[2], lerp(pts[2], pts[3], .5), pts[3]], .3, 5, 10) + p.ink([pts[3], pts[4]], .3, 5, 10))
+            # the better line, once in the target ink
+            p.o["rope"].append(smooth([pts[1], lerp(pts[1], alt, .5), alt]) + smooth([alt, lerp(alt, pts[4], .5), pts[4]]))
+            p.extra.append(f'<path class="eng eng--3" d="{line_d((pts[0][0] - 8, pts[0][1] + 7), (pts[0][0] + 8, pts[0][1] + 7))}'
+                           f'{line_d((pts[5][0] - 6, pts[5][1] - 8), (pts[5][0] + 6, pts[5][1] - 8))}"/>')
+    # the chalk brush, lying across the right page
+    a, b, w = (372, 200), (474, 181), 3.6
+    ang = math.atan2(b[1] - a[1], b[0] - a[0]); nx, ny = -math.sin(ang), math.cos(ang)
+    def at(t, o): return (a[0] + (b[0] - a[0]) * t + nx * o, a[1] + (b[1] - a[1]) * t + ny * o)
+    handle = [at(0, -w * .7), at(.68, -w), at(.68, w), at(0, w * .7)]
+    head = [at(.68, -w - 3), at(1, -w - 3), at(1, w + 2), at(.68, w + 2)]
+    bristle = [at(.7, w + 2), at(.98, w + 2), at(.98, w + 8), at(.7, w + 8)]
+    p.o["shadow"].append(p.hatch([at(0, w + 1), at(1, w + 9), at(1, w + 13), at(0, w + 5)], math.degrees(ang), 1.8))
+    p.solid(handle, math.degrees(ang), 2.4, keep=lambda x, y: (x - a[0]) * nx + (y - a[1]) * ny > 0)
+    p.solid(head, math.degrees(ang) + 90, 2.0)
+    p.o["paper"].append(poly_d(bristle))
+    p.o["hatch"].append(p.hatch(bristle, math.degrees(ang) + 90, 1.1))
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
-          "chess-table": chess_table, "training-board": training_board, "notebook": notebook}
+          "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
+          "route-notebook": route_notebook}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
