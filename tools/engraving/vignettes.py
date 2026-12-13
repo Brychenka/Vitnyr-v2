@@ -10,8 +10,9 @@ chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place), notebook (the notes index's opening, written in by
 tools/notes/build.py), route-notebook (the climbing shelf's opening, the
 same), grip-trace, traverse and crimp-open (spot figures in
-/notes/overgrip/, written in by tools/notes/overgrip.py)."""
-import math, random, sys, os
+/notes/overgrip/, written in by tools/notes/overgrip.py; the only
+vignettes with words, hand-written in both languages: see label())."""
+import math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
 def f(v): return str(int(round(v)))
@@ -886,54 +887,97 @@ def route_notebook():
 
 
 # ---------------------------------------------------------------- the overgrip note's spot engravings
-# Unlabelled, so one drawing serves both languages; the figcaption carries
-# the words. One gesture in each ink: amber the habit, green the fix.
+# Labelled in the plates' hand (Marck Script, like the forearm and pulley
+# plates' notes), both languages in the drawing: label() writes an EN and a
+# RU <text>, and the page's [data-l] rule shows one. One gesture in each ink:
+# amber the habit, green the fix; the labels take the text-safe shades.
+def label(p, x, y, en, ru, tone="", anchor="start", lead=None):
+    """A hand-written note at (x, y), lines split on '|', with an optional
+    leader (a list of points) drawn as a hairline under it."""
+    from html import escape
+    cls = "vig__hand" + (f" vig__hand--{tone}" if tone else "")
+    def T(lang, txt):
+        spans = "".join(f'<tspan x="{f(x)}" dy="{0 if k == 0 else 22}">{escape(t)}</tspan>'
+                        for k, t in enumerate(txt.split("|")))
+        return f'<text class="{cls}" data-l="{lang}" x="{f(x)}" y="{f(y)}" text-anchor="{anchor}">{spans}</text>'
+    if lead:
+        p.extra.append(f'<path class="vig__lead" d="M' + "L".join(f"{f(a)} {f(b)}" for a, b in lead) + '"/>')
+    p.extra.append(T("en", en) + T("ru", ru))
+    # clear the ruled ground behind the note (the longer language's width,
+    # at Marck Script's ~9.2 units a letter at 20), so no rule runs between words
+    rows = max(len(en.split("|")), len(ru.split("|")))
+    w = max(len(t) for t in en.split("|") + ru.split("|")) * 9.2 + 8
+    x0 = {"start": x - 6, "middle": x - w / 2, "end": x - w}[anchor]
+    bx0, bx1, by0, by1 = x0, x0 + w, y - 17, y + 6 + 22 * (rows - 1)
+    for k in ("sky", "alt"):
+        out = []
+        for d in p.o[k]:
+            m = re.fullmatch(r"M(\d+) (\d+)H(\d+)", d)
+            if not m: out.append(d); continue
+            a, yy, b = map(int, m.groups())
+            if not (by0 <= yy <= by1) or b <= bx0 or a >= bx1: out.append(d); continue
+            if a < bx0 - 4: out.append(f"M{a} {yy}H{int(bx0 - 4)}")
+            if b > bx1 + 4: out.append(f"M{int(bx1 + 4)} {yy}H{b}")
+        p.o[k] = out
+
+
 def grip_trace():
     """The pump: grip force over a minute on the wall, as an engraved trace.
     The amber line goes up and never lets go; the green squeezes just past
     the dashed slip line (what the hold needs) and opens between moves, each
-    opening hatched lightly: the window when blood gets back in."""
+    opening hatched lightly: the window when blood gets back in. The plot
+    stops short of the right edge, and the notes stand at the line ends."""
     p = Plate(600, 190, 5)
     p.ruled(6, 184, p.vignette(300, 95, 330, 110, .45))
-    X0, X1, BASE, SLIP, HIGH = 70, 540, 170, 96, 38
-    p.o["line"].append(line_d((X0, BASE), (X1 + 20, BASE)) + line_d((X0, BASE), (X0, 10)))
+    X0, X1, BASE, SLIP, HIGH = 46, 395, 170, 96, 38
+    p.o["line"].append(line_d((X0, BASE), (X1 + 10, BASE)) + line_d((X0, BASE), (X0, 10)))
     p.o["eng1"].append("".join(line_d((x, BASE), (x, BASE + (7 if k % 5 == 0 else 4)))
-                               for k, x in enumerate(range(X0, X1 + 20, 10))))
-    p.o["eng1"].append("".join(line_d((x, SLIP), (x + 6, SLIP)) for x in range(X0 + 4, X1 + 10, 11)))
-    amber, x = [(X0, BASE), (X0 + 14, HIGH + 6)], X0 + 14
+                               for k, x in enumerate(range(X0, X1 + 10, 10))))
+    p.o["eng1"].append("".join(line_d((x, SLIP), (x + 6, SLIP)) for x in range(X0 + 4, X1 + 4, 11)))
+    amber, x = [(X0, BASE), (X0 + 12, HIGH + 6)], X0 + 12
     while x < X1:
-        x += 9; amber.append((x, HIGH + p.rng.uniform(-3, 4)))
+        x += 9; amber.append((min(x, X1), HIGH + p.rng.uniform(-3, 4)))
     p.o["weakline"].append(smooth(amber))
     green, x, rests = [(X0, BASE)], X0, []
     for k in range(6):
-        on = 52 + p.rng.uniform(-6, 8)
+        on = 40 + p.rng.uniform(-4, 5)
         top = SLIP - 14 + p.rng.uniform(-3, 3)
-        green += [(x + 8, top + 4), (x + on * .5, top), (x + on - 8, top + 3)]
+        green += [(x + 7, top + 4), (x + on * .5, top), (x + on - 7, top + 3)]
         x += on
         g0 = x
-        green += [(x + 6, BASE - 8), (x + 14, BASE - 8)]
-        x += 22
+        green += [(x + 5, BASE - 8), (x + 12, BASE - 8)]
+        x += 18
         rests.append((g0 + 2, x - 2))
     p.o["rope"].append(smooth(green[:-1] + [(min(x, X1), BASE - 8)]))
     for a, b in rests:
         if b > X1: break
         p.o["faint"].append(p.hatch(rect(a, BASE - 46, b, BASE - 2), 60, 2.6, minlen=2))
+    a, b = rests[-1] if rests[-1][1] <= X1 else rests[-2]
+    L = X1 + 18
+    label(p, L, HIGH + 8, "overgrip", "пережим", "specimen")
+    label(p, L, SLIP - 22, "a lighter grip", "лёгкий хват", "target")
+    label(p, L, SLIP + 6, "what the hold needs", "что нужно зацепке",
+          lead=[(L - 4, SLIP), (X1 + 6, SLIP)])
+    label(p, L, BASE - 24, "blood gets back in", "кровь возвращается",
+          lead=[(L - 4, BASE - 29), ((a + b) / 2 + 4, BASE - 24)])
     return p.svg()
 
 
 def traverse():
     """Fear: the Dutch study's setup as a diptych. One wall, one traverse,
-    the same holds. Left it runs just above the mats and the line is calm,
-    four holds; right the same holds high on the wall, empty wall below, and
-    the line wanders and prods: every hold touched, reaches into nothing."""
-    p = Plate(600, 250, 13)
-    p.ruled(6, 244, p.vignette(300, 125, 330, 130, .4))
+    the same eight holds. Left it runs just above the mats and the line is
+    calm through four of them (the other four drawn faint, unused); right
+    the same holds high on a tall wall, empty wall below, and the line
+    wanders and prods: every hold touched, reaches into nothing."""
+    p = Plate(600, 300, 13)
+    p.ruled(6, 294, p.vignette(300, 150, 330, 155, .4))
     holds_rel = [(0, 6), (34, -4), (62, 8), (96, -2), (122, 10), (150, 0), (178, 9), (206, -3)]
+    USED = (0, 2, 4, 7)
+    W, top, mat = 224, 14, 272
     def panel(x0, band_y, key, wander):
-        W, top, mat = 224, 14, 222
         wall = rect(x0, top, x0 + W, mat)
         p.o["paper"].append(poly_d(wall))
-        p.o["hatch"].append(p.hatch(wall, 90, 8.0, minlen=8, keep=lambda x, y: p.rng.random() < .22))
+        p.o["faint"].append(p.hatch(wall, 90, 9.0, minlen=10, keep=lambda x, y: p.rng.random() < .13))
         p.o["line"].append(poly_d(wall))
         p.solid([(x0 - 8, mat + 12), (x0 + W + 8, mat + 12), (x0 + W + 14, mat), (x0 - 2, mat)], 0, 2.6, minlen=4)
         hs = []
@@ -941,10 +985,13 @@ def traverse():
             cx, cy = x0 + 10 + dx, band_y + dy
             r = 4 + (k % 3)
             e = ellipse(cx, cy, r, r * .75, 0, 360, 12)
-            p.o["paper"].append(poly_d(e)); p.o["hatch"].append(p.hatch(e, 40, 1.2, minlen=1)); p.o["line"].append(poly_d(e))
+            if wander or k in USED:
+                p.o["paper"].append(poly_d(e)); p.o["hatch"].append(p.hatch(e, 40, 1.2, minlen=1)); p.o["line"].append(poly_d(e))
+            else:
+                p.o["faint"].append(poly_d(e))
             hs.append((cx, cy))
         if not wander:
-            u = [hs[0], hs[2], hs[4], hs[7]]
+            u = [hs[k] for k in USED]
             pts = [u[0]]
             for a, b in zip(u, u[1:]):
                 pts += [((a[0] + b[0]) / 2, min(a[1], b[1]) - 12), b]
@@ -957,8 +1004,10 @@ def traverse():
                 if k in (2, 4, 6):            # a prod: out to nothing and back
                     pts += [(b[0] + p.rng.uniform(-6, 6), b[1] - 18), (b[0] + 1, b[1] - 2)]
             p.o[key].append(p.ink(pts, .5, 4, 10))
-    panel(46, 196, "rope", False)
+    panel(46, mat - 26, "rope", False)
     panel(330, 44, "weakline", True)
+    label(p, 46 + W / 2, mat - 72, "near the mats:|four holds", "у матов:|четыре зацепки", "target", "middle")
+    label(p, 330 + W / 2, 100, "high up: every hold,|and reaches into nothing", "высоко: каждая зацепка|и движения в пустоту", "specimen", "middle")
     return p.svg()
 
 
@@ -982,36 +1031,46 @@ def _bone(p, a, b, r, spacing):
 
 
 def crimp_open():
-    """The cost: two fingers side-on on the same small edge, the forearm
-    hanging under each. Left the full crimp: the middle joint folded up into
-    a tent, the last joint bent back flat on the edge, the thumb locked over
-    the nail, the base of the finger (where A2 sits) ringed in amber. Right
-    the open hand draped over the edge, the same place ringed in green."""
-    p = Plate(600, 180, 17)
-    p.ruled(6, 174, p.vignette(300, 90, 330, 100, .45))
-    DY = 76                                    # drawn on a 250 frame, shown from y 76
-    for side, wx in ((-1, 268), (1, 332)):
-        p.solid(rect(wx - 5, 0, wx + 5, 180), 90, 1.6)
-        e0, s = (wx - 5, -1) if side < 0 else (wx + 5, 1)
-        cr = [(e0, 130), (e0 + s * 20, 130), (e0 + s * 23, 133), (e0 + s * 21, 138), (e0 + s * 8, 146), (e0, 152)]
-        p.solid([(x, y - DY) for x, y in cr], 30, 1.3, minlen=2)
-        M = (lambda q: (q[0] - 268 + wx, q[1] - DY)) if side < 0 else (lambda q: (wx - (q[0] - 268), q[1] - DY))
-        if side < 0:
+    """The cost: a crimp and an open hand on the same small edge, side by
+    side and facing the same way, each finger side-on on an edge that juts
+    from a wall face, the forearm hanging below. Left the full crimp: the
+    middle joint folded up into a tent, the last joint bent back flat on the
+    edge, the thumb locked over the nail, the base of the finger (where A2
+    sits) ringed in amber. Right the open hand draped over the edge, the same
+    place ringed in green. The hands are the 2026-12-13 drawing (the angles
+    Igor approved), scaled by S about the edge; the notes stand above."""
+    S, Y0 = 1.3, 112
+    p = Plate(600, 290, 17)
+    p.ruled(6, 284, p.vignette(300, 160, 330, 140, .45))
+    def panel(wx, crimp):
+        # local frame: the 250-high drawing the hands were made in, wall face at x 268, edge at y 130
+        M = lambda q: (wx + S * (q[0] - 268), Y0 + S * (q[1] - 130))
+        face = [M((263, 130 - Y0 / S)), M((281, 130 - Y0 / S)), M((281, 130 + 250 / S)), M((263, 130 + 250 / S))]
+        p.solid(face, 90, 2.2)
+        cr = [(263, 130), (243, 130), (240, 133), (242, 138), (255, 146), (263, 152)]
+        p.solid([M(q) for q in cr], 30, 1.4, minlen=2)
+        if crimp:
             wrist, mcp, pip, dip, tip = (206, 192), (214, 144), (226, 109), (243, 119), (258, 124)
         else:
             wrist, mcp, pip, dip, tip = (206, 196), (214, 148), (227, 121), (244, 115), (258, 126)
-        _bone(p, M((194, 290)), M(wrist), 15, 3.2)
-        _bone(p, M(wrist), M(mcp), 11, 2.8)
-        _bone(p, M(mcp), M(pip), 6.2, 2.0)
-        _bone(p, M(pip), M(dip), 5.6, 2.0)
-        _bone(p, M(dip), M(tip), 5.0, 2.0)
+        _bone(p, M((194, 300)), M(wrist), 15 * S, 3.4)
+        _bone(p, M(wrist), M(mcp), 11 * S, 3.0)
+        _bone(p, M(mcp), M(pip), 6.2 * S, 2.2)
+        _bone(p, M(pip), M(dip), 5.6 * S, 2.2)
+        _bone(p, M(dip), M(tip), 5.0 * S, 2.2)
         a2 = M(((mcp[0] + pip[0]) / 2, (mcp[1] + pip[1]) / 2))
-        if side < 0:                           # the thumb, nearest the eye, drawn last
-            _bone(p, M((212, 178)), M((228, 148)), 7, 2.4)
-            _bone(p, M((228, 148)), M((247, 119)), 6, 2.4)
-            p.extra.append(f'<path class="vig__weakline" d="{smooth(ellipse(*a2, 11, 11, 0, 360, 22))}"/>')
-        else:
-            p.extra.append(f'<path class="plate__rope" d="{smooth(ellipse(*a2, 11, 11, 0, 360, 22))}"/>')
+        if crimp:                              # the thumb, nearest the eye, drawn last
+            _bone(p, M((212, 178)), M((228, 148)), 7 * S, 2.6)
+            _bone(p, M((228, 148)), M((247, 119)), 6 * S, 2.6)
+        ring = smooth(ellipse(*a2, 15, 15, 0, 360, 24))
+        p.extra.append(f'<path class="{"vig__weakline" if crimp else "plate__rope"}" d="{ring}"/>')
+        return a2
+    r1 = panel(250, True)
+    r2 = panel(520, False)
+    label(p, r1[0] - 34, 24, "crimp:|A2 takes the load", "закрытый хват:|A2 под нагрузкой", "specimen", "middle",
+          lead=[(r1[0] - 12, 56), (r1[0], r1[1] - 17)])
+    label(p, r2[0] - 34, 24, "open hand:|less on A2", "открытый хват:|A2 легче", "target", "middle",
+          lead=[(r2[0] - 12, 56), (r2[0], r2[1] - 17)])
     return p.svg()
 
 
