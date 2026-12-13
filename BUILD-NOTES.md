@@ -8397,3 +8397,15 @@ sketches and three hangboard variations; the side page, the climber's
 anatomy (about 7.5 heads, arms straight, knees bent up toward the wall,
 both feet on) and a design critique (one focal point, one gesture per ink,
 nothing crowding the edge) came in three rounds of review.
+
+## The overgrip note's spot figures (2026-12-13, `feature/overgrip-figures`)
+
+Three inline engravings between the two bitmap plates of `/notes/overgrip/`
+(`vignettes.py grip-trace`, `traverse`, `crimp-open`, written in by
+`tools/notes/overgrip.py`'s `VIG`): the grip over a minute (the pump), the
+same traverse low and high (fear, the Dutch study's setup), and a crimp
+beside an open hand on one edge (the cost, before the pulleys plate). No
+words inside them, so one drawing serves both languages and both themes
+without the plates' invert filter; the caption carries the words. Figures
+renumbered: the pulleys plate is now Fig. 5. Igor picked these from five
+sketches; the crimp's forearm was straightened to hang under the hold.

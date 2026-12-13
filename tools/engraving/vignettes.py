@@ -9,7 +9,8 @@ empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
 chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place), notebook (the notes index's opening, written in by
 tools/notes/build.py), route-notebook (the climbing shelf's opening, the
-same)."""
+same), grip-trace, traverse and crimp-open (spot figures in
+/notes/overgrip/, written in by tools/notes/overgrip.py)."""
 import math, random, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -884,10 +885,141 @@ def route_notebook():
     return p.svg()
 
 
+# ---------------------------------------------------------------- the overgrip note's spot engravings
+# Unlabelled, so one drawing serves both languages; the figcaption carries
+# the words. One gesture in each ink: amber the habit, green the fix.
+def grip_trace():
+    """The pump: grip force over a minute on the wall, as an engraved trace.
+    The amber line goes up and never lets go; the green squeezes just past
+    the dashed slip line (what the hold needs) and opens between moves, each
+    opening hatched lightly: the window when blood gets back in."""
+    p = Plate(600, 190, 5)
+    p.ruled(6, 184, p.vignette(300, 95, 330, 110, .45))
+    X0, X1, BASE, SLIP, HIGH = 70, 540, 170, 96, 38
+    p.o["line"].append(line_d((X0, BASE), (X1 + 20, BASE)) + line_d((X0, BASE), (X0, 10)))
+    p.o["eng1"].append("".join(line_d((x, BASE), (x, BASE + (7 if k % 5 == 0 else 4)))
+                               for k, x in enumerate(range(X0, X1 + 20, 10))))
+    p.o["eng1"].append("".join(line_d((x, SLIP), (x + 6, SLIP)) for x in range(X0 + 4, X1 + 10, 11)))
+    amber, x = [(X0, BASE), (X0 + 14, HIGH + 6)], X0 + 14
+    while x < X1:
+        x += 9; amber.append((x, HIGH + p.rng.uniform(-3, 4)))
+    p.o["weakline"].append(smooth(amber))
+    green, x, rests = [(X0, BASE)], X0, []
+    for k in range(6):
+        on = 52 + p.rng.uniform(-6, 8)
+        top = SLIP - 14 + p.rng.uniform(-3, 3)
+        green += [(x + 8, top + 4), (x + on * .5, top), (x + on - 8, top + 3)]
+        x += on
+        g0 = x
+        green += [(x + 6, BASE - 8), (x + 14, BASE - 8)]
+        x += 22
+        rests.append((g0 + 2, x - 2))
+    p.o["rope"].append(smooth(green[:-1] + [(min(x, X1), BASE - 8)]))
+    for a, b in rests:
+        if b > X1: break
+        p.o["faint"].append(p.hatch(rect(a, BASE - 46, b, BASE - 2), 60, 2.6, minlen=2))
+    return p.svg()
+
+
+def traverse():
+    """Fear: the Dutch study's setup as a diptych. One wall, one traverse,
+    the same holds. Left it runs just above the mats and the line is calm,
+    four holds; right the same holds high on the wall, empty wall below, and
+    the line wanders and prods: every hold touched, reaches into nothing."""
+    p = Plate(600, 250, 13)
+    p.ruled(6, 244, p.vignette(300, 125, 330, 130, .4))
+    holds_rel = [(0, 6), (34, -4), (62, 8), (96, -2), (122, 10), (150, 0), (178, 9), (206, -3)]
+    def panel(x0, band_y, key, wander):
+        W, top, mat = 224, 14, 222
+        wall = rect(x0, top, x0 + W, mat)
+        p.o["paper"].append(poly_d(wall))
+        p.o["hatch"].append(p.hatch(wall, 90, 8.0, minlen=8, keep=lambda x, y: p.rng.random() < .22))
+        p.o["line"].append(poly_d(wall))
+        p.solid([(x0 - 8, mat + 12), (x0 + W + 8, mat + 12), (x0 + W + 14, mat), (x0 - 2, mat)], 0, 2.6, minlen=4)
+        hs = []
+        for k, (dx, dy) in enumerate(holds_rel):
+            cx, cy = x0 + 10 + dx, band_y + dy
+            r = 4 + (k % 3)
+            e = ellipse(cx, cy, r, r * .75, 0, 360, 12)
+            p.o["paper"].append(poly_d(e)); p.o["hatch"].append(p.hatch(e, 40, 1.2, minlen=1)); p.o["line"].append(poly_d(e))
+            hs.append((cx, cy))
+        if not wander:
+            u = [hs[0], hs[2], hs[4], hs[7]]
+            pts = [u[0]]
+            for a, b in zip(u, u[1:]):
+                pts += [((a[0] + b[0]) / 2, min(a[1], b[1]) - 12), b]
+            p.o[key].append(smooth(pts))
+        else:
+            pts = [hs[0]]
+            for k in range(1, 8):
+                a, b = hs[k - 1], hs[k]
+                pts += [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 10), b]
+                if k in (2, 4, 6):            # a prod: out to nothing and back
+                    pts += [(b[0] + p.rng.uniform(-6, 6), b[1] - 18), (b[0] + 1, b[1] - 2)]
+            p.o[key].append(p.ink(pts, .5, 4, 10))
+    panel(46, 196, "rope", False)
+    panel(330, 44, "weakline", True)
+    return p.svg()
+
+
+def _capsule(a, b, r, n=10):
+    ang = math.atan2(b[1] - a[1], b[0] - a[0])
+    pts = [(a[0] + r * math.cos(ang + math.pi / 2 + math.pi * k / n), a[1] + r * math.sin(ang + math.pi / 2 + math.pi * k / n)) for k in range(n + 1)]
+    pts += [(b[0] + r * math.cos(ang - math.pi / 2 + math.pi * k / n), b[1] + r * math.sin(ang - math.pi / 2 + math.pi * k / n)) for k in range(n + 1)]
+    return pts
+
+
+def _bone(p, a, b, r, spacing):
+    """One part of the hand as an outlined capsule, hatched on its lower
+    side, painted over whatever was drawn before it (so the parts nearer
+    the eye cover the ones behind)."""
+    c = _capsule(a, b, r)
+    nx, ny = -(b[1] - a[1]), (b[0] - a[0]); L = math.hypot(nx, ny); nx, ny = nx / L, ny / L
+    if ny < 0: nx, ny = -nx, -ny
+    h = p.hatch(c, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) + 90, spacing, minlen=2,
+                keep=lambda x, y: (x - a[0]) * nx + (y - a[1]) * ny > -r * .1)
+    p.extra.append(f'<path class="plate__paper" d="{poly_d(c)}"/><path class="eng eng--2" d="{h}"/><path class="eng eng--3" d="{poly_d(c)}"/>')
+
+
+def crimp_open():
+    """The cost: two fingers side-on on the same small edge, the forearm
+    hanging under each. Left the full crimp: the middle joint folded up into
+    a tent, the last joint bent back flat on the edge, the thumb locked over
+    the nail, the base of the finger (where A2 sits) ringed in amber. Right
+    the open hand draped over the edge, the same place ringed in green."""
+    p = Plate(600, 180, 17)
+    p.ruled(6, 174, p.vignette(300, 90, 330, 100, .45))
+    DY = 76                                    # drawn on a 250 frame, shown from y 76
+    for side, wx in ((-1, 268), (1, 332)):
+        p.solid(rect(wx - 5, 0, wx + 5, 180), 90, 1.6)
+        e0, s = (wx - 5, -1) if side < 0 else (wx + 5, 1)
+        cr = [(e0, 130), (e0 + s * 20, 130), (e0 + s * 23, 133), (e0 + s * 21, 138), (e0 + s * 8, 146), (e0, 152)]
+        p.solid([(x, y - DY) for x, y in cr], 30, 1.3, minlen=2)
+        M = (lambda q: (q[0] - 268 + wx, q[1] - DY)) if side < 0 else (lambda q: (wx - (q[0] - 268), q[1] - DY))
+        if side < 0:
+            wrist, mcp, pip, dip, tip = (206, 192), (214, 144), (226, 109), (243, 119), (258, 124)
+        else:
+            wrist, mcp, pip, dip, tip = (206, 196), (214, 148), (227, 121), (244, 115), (258, 126)
+        _bone(p, M((194, 290)), M(wrist), 15, 3.2)
+        _bone(p, M(wrist), M(mcp), 11, 2.8)
+        _bone(p, M(mcp), M(pip), 6.2, 2.0)
+        _bone(p, M(pip), M(dip), 5.6, 2.0)
+        _bone(p, M(dip), M(tip), 5.0, 2.0)
+        a2 = M(((mcp[0] + pip[0]) / 2, (mcp[1] + pip[1]) / 2))
+        if side < 0:                           # the thumb, nearest the eye, drawn last
+            _bone(p, M((212, 178)), M((228, 148)), 7, 2.4)
+            _bone(p, M((228, 148)), M((247, 119)), 6, 2.4)
+            p.extra.append(f'<path class="vig__weakline" d="{smooth(ellipse(*a2, 11, 11, 0, 360, 22))}"/>')
+        else:
+            p.extra.append(f'<path class="plate__rope" d="{smooth(ellipse(*a2, 11, 11, 0, 360, 22))}"/>')
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
-          "route-notebook": route_notebook}
+          "route-notebook": route_notebook, "grip-trace": grip_trace, "traverse": traverse,
+          "crimp-open": crimp_open}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
