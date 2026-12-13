@@ -59,7 +59,7 @@ def body(note):
             (f"каф{D('э')}", hit("café", "é"), ipa("/eɪ/")),
         ]),
         # DRAFT for Igor: not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">Russian stresses the end, кафЕ; British English stresses the first syllable. '
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Russian stresses the end, кафЕ; British English stresses the first syllable. '
         'Americans usually stress the end and keep the same ' + EI_IPA + '. The word is often written cafe, '
         'without the mark, and sounds no different.</span><span data-l="ru">По-русски ударение на конце, кафЕ; в британском английском — на первом слоге. '
         'Американцы обычно ставят ударение на последний слог, а ' + EI_IPA + ' остаётся тем же. По-английски слово часто пишут cafe, без значка; '
@@ -76,7 +76,7 @@ def body(note):
                  [[RU(ru), ("register__w", f"<b>{en}</b>"), ("register__ipa", ipa(tr.format(EI)))]
                   for ru, en, tr in WORDS]),
         # Cold review: learners over-apply the rule to the first é of résumé.
-        '  <p class="note-cite reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed.</span>'
         '<span data-l="ru">В résumé ' + EI_IPA + ' — только последнее é; первое короткое, как в bed.</span></p>',
     ]))
     say = section("practice", "\n".join([

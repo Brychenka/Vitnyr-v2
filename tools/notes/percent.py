@@ -68,7 +68,7 @@ def body(note):
                  [("Percent: with a number", "Percent: с числом"), ("Percentage: no number", "Percentage: без числа")],
                  [[a, ("register__w", b)] for a, b in PAIRS], cls=" register--pairs"),
         # DRAFT for Igor (NQ28): what the slides leave out.
-        '  <p class="note-cite reveal"><span data-l="en">' + strong(
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">' + strong(
             "What the rule leaves out. In American English you’ll also hear {{a high percent}} and {{what percent}}; many style guides still treat the first as a mistake, and {{percentage}} is safe everywhere. "
             "Percentage does take a number in {{percentage points}}: from 5% to 7% is a rise of two percentage points (a 40 percent rise in relative terms). "
             "And British writing often spells percent as {{per cent}}.")

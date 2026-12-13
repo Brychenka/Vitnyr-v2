@@ -70,7 +70,7 @@ def body(note):
                  [("Higher: a comparison", "Higher: сравнение"), ("Upper: the top part", "Upper: верхняя часть")],
                  [[a, ("register__w", b)] for a, b in PAIRS], cls=" register--pairs"),
         # DRAFT for Igor (NQ29): the fixed phrases (cold review).
-        '  <p class="note-cite reveal"><span data-l="en">' + strong(
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">' + strong(
             "A few fixed phrases are learned whole: {{higher education}} is simply university level, and {{to have the upper hand}} means to have the advantage.")
         + '</span><span data-l="ru">' + strong(
             "Несколько устойчивых выражений учат целиком: {{higher education}} — это просто высшее образование, а {{to have the upper hand}} — «иметь преимущество».")

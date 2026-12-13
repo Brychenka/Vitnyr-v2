@@ -68,7 +68,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ33): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">Cooker for the stove is British. Americans say stove or range, but rice cooker, pressure cooker and slow cooker are used everywhere.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Cooker for the stove is British. Americans say stove or range, but rice cooker, pressure cooker and slow cooker are used everywhere.</span>'
         '<span data-l="ru">Cooker в значении «плита» — британское слово. Американцы говорят stove или range, а rice cooker, pressure cooker и slow cooker так называют везде.</span></p>',
     ]))
     why = section("why", "\n".join([

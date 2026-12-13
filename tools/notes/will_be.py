@@ -71,7 +71,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ37): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">Will be is right before an -ing verb, for something in progress at a moment in the future (I’ll be working at ten; rows 02 and 04 could also be will be discussing and will be working), and in the passive (It will be discussed). The mistake is will be with the bare verb.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Will be is right before an -ing verb, for something in progress at a moment in the future (I’ll be working at ten; rows 02 and 04 could also be will be discussing and will be working), and in the passive (It will be discussed). The mistake is will be with the bare verb.</span>'
         '<span data-l="ru">Will be верно перед глаголом на -ing, когда действие будет идти в какой-то момент в будущем (I’ll be working at ten; во 2-й и 4-й строках можно и will be discussing, will be working), и в страдательном залоге (It will be discussed). Ошибка — will be с глаголом в начальной форме.</span></p>',
     ]))
     why = section("why", "\n".join([

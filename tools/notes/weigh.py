@@ -67,7 +67,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor: the weighted row's footnote.
-        '  <p class="note-cite reveal"><span data-l="en">No slip in the last row: weight is a verb too, but it means to add '
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">No slip in the last row: weight is a verb too, but it means to add '
         'weight (a weighted blanket) or to give extra importance (a weighted average). It never means to measure.</span>'
         '<span data-l="ru">В последней строке ошибки нет: weight — тоже глагол, но значит «утяжелить» (weighted blanket — '
         'утяжелённое одеяло) или «придать вес» (weighted average — средневзвешенное). «Взвешивать» оно не значит.</span></p>',

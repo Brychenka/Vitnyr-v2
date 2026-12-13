@@ -69,7 +69,7 @@ def body(note):
                  [("Written", "Пишется"), ("Say", "Звучит")],
                  [[word, ("register__w", say)] for word, say, tr in WORDS], cls=" register--pairs"),
         # DRAFT for Igor: the posts' rule is "2-3 letters: spell it"; this keeps it honest.
-        '  <p class="note-cite reveal"><span data-l="en">The rule isn’t strict: a few short ones are read as words, '
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">The rule isn’t strict: a few short ones are read as words, '
         'like RAM and PIN. If you’re not sure, spell it.</span><span data-l="ru">Правило не железное: некоторые '
         'короткие аббревиатуры читают словом, например RAM и PIN. Не уверены — читайте по буквам.</span></p>',
     ]))

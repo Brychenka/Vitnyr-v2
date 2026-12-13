@@ -244,17 +244,27 @@ def count_words(total):
             ru_count(total, "заметка", "заметки", "заметок"))
 
 
+def keyword(count):
+    """The row's meta is the note's keyword only ("agree", "theme · topic"):
+    the count line's items before the first number. The counts and "a test"
+    were on nearly every row, so they said nothing (2026-12-14 review)."""
+    head = []
+    for part in count.split(" · "):
+        if any(ch.isdigit() for ch in part):
+            break
+        head.append(part)
+    return " · ".join(head) or count
+
+
 def ledger_row(n, chapter):
-    kind = ""
-    if n["kind_en"] != chapter["kinds"][0]:
-        kind = f"""<span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span>"""
+    kw_en, kw_ru = keyword(n["count_en"]), keyword(n["count_ru"])
     return f"""      <li class="ledger__item reveal">
         <a class="ledger__link" href="/notes/{n['slug']}/">
           <span class="ledger__main">
             <span class="ledger__spec">{ledger_spec(n)}</span>
             <span class="ledger__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
           </span>
-          <span class="ledger__meta">{kind}<span class="ledger__count" data-en="{n['count_en']}" data-ru="{n['count_ru']}">{n['count_en']}</span></span>
+          <span class="ledger__meta"><span class="ledger__count" data-en="{kw_en}" data-ru="{kw_ru}">{kw_en}</span></span>
           <span class="ledger__arrow" aria-hidden="true">{ARROW}</span>
         </a>
       </li>"""
@@ -273,7 +283,6 @@ def build_index(notes, every):
         for c, ns in groups)
     toc = f"""      <nav class="toc" aria-labelledby="toc-title">
         <h2 class="vh" id="toc-title" data-en="Chapters" data-ru="Разделы">Chapters</h2>
-        <p class="toc__total"><span data-en="{total_en}:" data-ru="{total_ru}:">{total_en}:</span></p>
         <ul class="toc__list">{toc_items}</ul>
       </nav>"""
     chapter_html = "\n".join(f"""  <section class="ledger-ch" id="{c['id']}" aria-labelledby="ch-{c['id']}">

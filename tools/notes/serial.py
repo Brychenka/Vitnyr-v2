@@ -75,7 +75,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ14): British English keeps serial for a story in parts.
-        '  <p class="note-cite reveal"><span data-l="en">serial does exist, for a story told in parts (a BBC serial, '
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">serial does exist, for a story told in parts (a BBC serial, '
         'the podcast Serial), but for Netflix shows people say series or show.</span><span data-l="ru">serial в '
         'английском есть: так называют историю с продолжением (a BBC serial, подкаст Serial). Но про сериалы на '
         'Netflix говорят series или show.</span></p>',
