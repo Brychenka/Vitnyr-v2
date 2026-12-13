@@ -15,9 +15,33 @@ import pytest
 from conftest import NARROW, REPO_ROOT, horizontal_overflow
 
 SITE = "https://vitnyrcoach.com"
-NOTES = sorted(p.parent.name for p in (REPO_ROOT / "notes").glob("*/index.html"))
-PATHS = ["/notes/"] + [f"/notes/{slug}/" for slug in NOTES]
-CARD = {"/notes/": "og-notes", **{f"/notes/{s}/": f"og-note-{s}" for s in NOTES}}
+# Since 2026-12-13 the library has a shelf per discipline: /notes/ is
+# English, /notes/climbing/ climbing (tools/notes/build.py's SHELVES). The
+# English notes are the mistake notes most of these tests are about; a
+# shelf's own folder is a page, not a note.
+import importlib
+import sys as _sys
+_sys.path.insert(0, str(REPO_ROOT / "tools" / "notes"))
+_build = importlib.import_module("build")
+_ALL = _build.load()
+SHELF_OF = {n["slug"]: n["shelf"] for n in _ALL}
+SHELF_PATHS = [sh["path"] for sh in _build.SHELVES if sh["path"] != "/notes/"
+               and _build.shelf_notes(_ALL, sh["id"])]
+NOTES = sorted(SHELF_OF)
+EN_NOTES = sorted(s for s in NOTES if SHELF_OF[s] == "english")
+PATHS = ["/notes/"] + SHELF_PATHS + [f"/notes/{slug}/" for slug in NOTES]
+# a climbing note and its shelf share the climbing page's card for now
+# (SITE-PLAN NQ14)
+CARD = {"/notes/": "og-notes", **{p: "og-climbing" for p in SHELF_PATHS},
+        **{f"/notes/{s}/": (f"og-note-{s}" if SHELF_OF[s] == "english" else f"og-{SHELF_OF[s]}")
+           for s in NOTES}}
+# what a page's Telegram prefill names, by shelf
+TG_WORDS = {"english": ("English", "английскому"), "climbing": ("climbing", "скалолазанию")}
+
+
+def _shelf_of_path(path):
+    slug = path.strip("/").split("/")[-1]
+    return SHELF_OF.get(slug, slug if slug in TG_WORDS else "english")
 
 
 def test_there_are_notes():
@@ -63,7 +87,7 @@ def test_every_note_is_in_the_ledger_once(open_site):
     (tests/test_notes_chapters.py)."""
     page, _ = open_site(path="notes/")
     hrefs = [a.get_attribute("href") for a in page.locator(".ledger__link").all()]
-    assert sorted(hrefs) == sorted(PATHS[1:]) and len(set(hrefs)) == len(hrefs)
+    assert sorted(hrefs) == sorted(f"/notes/{s}/" for s in EN_NOTES) and len(set(hrefs)) == len(hrefs)
     graph = json.loads(page.locator('script[type="application/ld+json"]').text_content())["@graph"]
     items = next(n for n in graph if n["@type"] == "ItemList")["itemListElement"]
     assert [i["url"] for i in items] == [SITE + h for h in hrefs]
@@ -89,8 +113,9 @@ def test_note_json_ld_is_an_article_by_igor(open_site, slug):
     assert types["Article"]["author"] == {"@id": f"{SITE}/#igor"}
     assert types["Article"]["url"] == f"{SITE}/notes/{slug}/"
     assert types["Person"]["name"] == "Igor Shatsev"
+    shelf = [] if SHELF_OF[slug] == "english" else [f"{SITE}/notes/{SHELF_OF[slug]}/"]
     assert [i["item"] for i in types["BreadcrumbList"]["itemListElement"]] == \
-        [f"{SITE}/", f"{SITE}/notes/", f"{SITE}/notes/{slug}/"]
+        [f"{SITE}/", f"{SITE}/notes/"] + shelf + [f"{SITE}/notes/{slug}/"]
 
 
 @pytest.mark.parametrize("path", PATHS)
@@ -127,7 +152,8 @@ def test_every_section_link_has_a_target(open_site, path):
 
 
 @pytest.mark.parametrize("path", PATHS)
-def test_every_telegram_link_names_english(open_site, path):
+def test_every_telegram_link_names_its_discipline(open_site, path):
+    en_word, ru_word = TG_WORDS[_shelf_of_path(path)]
     page, _ = open_site(path=path.lstrip("/"))
     links = page.locator('a[href^="https://t.me/vitnyr?text="]').all()
     assert links
@@ -135,13 +161,13 @@ def test_every_telegram_link_names_english(open_site, path):
         for attr in ("href", "data-href-en"):
             v = a.get_attribute(attr)
             if v:
-                assert "English" in unquote(v), v
+                assert en_word in unquote(v), v
         ru = a.get_attribute("data-href-ru")
         if ru:
-            assert "английскому" in unquote(ru), ru
+            assert ru_word in unquote(ru), ru
 
 
-@pytest.mark.parametrize("slug", NOTES)
+@pytest.mark.parametrize("slug", EN_NOTES)
 def test_note_shows_the_mistake_and_the_fix(open_site, slug):
     """On a note the mistake is the subject, so the specimen reveal (which
     hides the wrong line on /english/) must leave both lines showing."""
@@ -196,7 +222,8 @@ def test_note_links_in_the_pagers_resolve(open_site):
     for slug in NOTES:
         page, _ = open_site(path=f"notes/{slug}/")
         for href in [a.get_attribute("href") for a in page.locator(".note-pager a").all()]:
-            assert href == "/notes/" or href.strip("/").split("/")[-1] in NOTES, (slug, href)
+            # back to the note's own shelf, or on to a note
+            assert href in ["/notes/"] + SHELF_PATHS or href.strip("/").split("/")[-1] in NOTES, (slug, href)
 
 
 def test_english_page_links_to_the_notes(open_site):
@@ -212,7 +239,8 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     import shutil
     import subprocess
     import sys
-    for rel in ("index.html", "english/index.html", "sitemap.xml", "assets/share/share-card.html"):
+    for rel in ("index.html", "english/index.html", "climbing/index.html", "sitemap.xml",
+                "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
     # the index's opening engraving comes from the engraving generator (2026-12-06)
@@ -225,7 +253,7 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     committed = sorted(p.relative_to(REPO_ROOT) for p in (REPO_ROOT / "notes").rglob("index.html"))
     assert built == committed, "a note page exists without its module, or the other way round"
     for rel in built + [Path("sitemap.xml"), Path("assets/share/share-card.html"),
-                        Path("index.html"), Path("english/index.html")]:
+                        Path("index.html"), Path("english/index.html"), Path("climbing/index.html")]:
         assert (tmp_path / rel).read_text() == (REPO_ROOT / rel).read_text(), \
             f"{rel} is stale: run python3 tools/notes/build.py"
 
@@ -357,7 +385,7 @@ def test_the_index_says_linkedin_once():
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
-@pytest.mark.parametrize("slug", NOTES)
+@pytest.mark.parametrize("slug", EN_NOTES)
 def test_a_notes_figure_starts_on_the_first_phone_screen(open_site, slug, lang):
     """Phone order: standfirst, figure, then who wrote it. The figure used
     to start under the message bar, after two lines of by-line."""
@@ -371,7 +399,7 @@ def test_a_notes_figure_starts_on_the_first_phone_screen(open_site, slug, lang):
     assert top + 40 <= limit, (top, limit)
 
 
-@pytest.mark.parametrize("slug", NOTES)
+@pytest.mark.parametrize("slug", EN_NOTES)
 def test_a_notes_text_starts_level_with_its_figure(open_site, slug):
     """From 900px the standfirst sits at the top of its column, level with
     the figure; bottom alignment left a hole under the title whenever the
@@ -383,7 +411,7 @@ def test_a_notes_text_starts_level_with_its_figure(open_site, slug):
     assert abs(stand - fig) <= 12, (stand, fig)
 
 
-@pytest.mark.parametrize("slug", NOTES)
+@pytest.mark.parametrize("slug", EN_NOTES)
 def test_section_labels_are_wayfinding_and_never_repeat_their_heading(open_site, slug):
     page, _ = open_site(path=f"notes/{slug}/")
     labels, heads = [], []
@@ -434,7 +462,8 @@ def test_the_generator_fails_loudly_when_the_contact_changes_shape(tmp_path):
     import shutil
     import subprocess
     import sys
-    for rel in ("english/index.html", "sitemap.xml", "assets/share/share-card.html"):
+    for rel in ("index.html", "english/index.html", "climbing/index.html", "sitemap.xml",
+                "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
     # the index's opening engraving comes from the engraving generator (2026-12-06)
@@ -477,11 +506,13 @@ def _order():
 
 @pytest.mark.parametrize("path", ["index.html", "english/"])
 def test_the_strip_shows_the_three_newest_notes(open_site, path):
+    """Home shows every shelf; the English page its own shelf only."""
     page, _ = open_site(path=path, reduced_motion=True)
+    order = _order() if path == "index.html" else [s for s in _order() if SHELF_OF[s] == "english"]
     hrefs = page.locator(".nstrip__card").evaluate_all("els => els.map(e => e.getAttribute('href'))")
-    assert hrefs == [f"/notes/{slug}/" for slug in _order()[:3]]
+    assert hrefs == [f"/notes/{slug}/" for slug in order[:3]]
     assert page.locator(".nstrip__head").get_attribute("href") == "/notes/"
-    count = len(_order())
+    count = len(order)
     assert page.locator(".nstrip__count").inner_text().strip() == f"{count} notes"
 
 
@@ -534,7 +565,8 @@ def test_the_strip_is_three_across_on_desktop(open_site):
 
 def test_the_strip_marks_wrong_and_right_for_screen_readers(open_site):
     page, _ = open_site(reduced_motion=True)
-    card = page.locator(".nstrip__card").first
+    # a mistake note's card (a long-form note's card has no pair)
+    card = page.locator(".nstrip__card:has(.vh)").first
     assert card.locator(".vh").first.inner_text().strip().startswith("Incorrect")
     assert card.locator("del.mark--specimen").count() == 1
     assert card.locator("ins.mark--target").count() == 1

@@ -3439,6 +3439,134 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   .nstrip__row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
 }
 
+/* ---------- the shelves (2026-12-13) ----------
+   One library, a shelf per discipline, each at its own URL (/notes/,
+   /notes/climbing/), written by tools/notes/build.py. The switcher is the
+   masthead's own discipline icons over one hairline; the current shelf
+   carries the target ink underneath, the others stay grey. A shelf with no
+   notes isn't listed. */
+.shelves__list {
+  display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 36px);
+  list-style: none; margin: 0; padding: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.shelf {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding-bottom: 10px; margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--serif); font-size: var(--fs-serif-s); font-weight: 500; color: var(--fg2);
+  transition: color var(--t) var(--e), border-color var(--t) var(--e);
+}
+.shelf svg { width: 22px; height: 22px; flex: none; }
+.shelf[aria-current="page"] { color: var(--fg); border-bottom-color: var(--ink-target); }
+.shelf:hover, .shelf:focus-visible { color: var(--fg); }
+/* On a phone the switcher already says where the reader is, so a shelf's
+   breadcrumb goes, and the first note stays on the first screen above the
+   message bar (tests/test_notes.py). */
+@media (max-width: 599px) {
+  .hero--notes .eyebrow { display: none; }
+  .hero--notes .page-hero__text { row-gap: 14px; }
+  /* one row in Russian too ("Английский 29  Скалолазание 1") */
+  .shelves__list { gap: 0 18px; }
+  .shelf { font-size: 17px; gap: 8px; }
+  .shelf svg { width: 18px; height: 18px; }
+}
+.shelf__n { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--fg2); font-variant-numeric: tabular-nums; }
+
+/* A shelf of one: the note as a feature, its plate beside the title (one
+   card reads as chosen; a list of one reads as unfinished). From two notes
+   the shelf is ruled rows like English. */
+.sec.sec--shelf { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(56px, 8vh, 110px); }
+.feature {
+  display: grid; gap: clamp(20px, 3vw, 32px); align-items: center; color: var(--fg);
+  border-top: 1px solid var(--rule); padding-top: clamp(24px, 3vw, 40px);
+}
+.feature__plate img { display: block; width: 100%; height: auto; }
+.feature__text { display: grid; gap: 12px; justify-items: start; }
+.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; }
+.feature__sub { color: var(--fg2); max-width: 34ch; }
+.feature__more {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em;
+  transition: text-decoration-color var(--t) var(--e);
+}
+.feature__more svg { width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
+.feature:hover .feature__more, .feature:focus-visible .feature__more { text-decoration-color: currentColor; }
+.feature:hover .feature__more svg, .feature:focus-visible .feature__more svg { transform: translateX(6px); }
+@media (min-width: 900px) {
+  .feature { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); }
+}
+/* a long-form note's title in a row or card: the serif, upright, as a heading */
+.nstrip__essay { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); line-height: 1.15; color: var(--fg); }
+
+/* ---------- the long-form note (overgrip, 2026-12-13) ----------
+   An essay in numbered parts: each a label, a heading and prose held to
+   the reading measure, the plates wider than the text. Tighter than a
+   page section (these are parts of one read, not chapters of a page). The
+   hero's right column holds the contents, numbered like the labels. */
+.sec.sec--essay { padding-block: clamp(56px, 8vh, 110px); }
+.sec--essay .sec__head { margin-bottom: clamp(24px, 3vw, 40px); }
+.sec--essay-lead { border-top: 0; padding-top: clamp(24px, 4vh, 48px); }
+.essay { display: grid; gap: 1.1em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; }
+.essay > :not(.essay__plate) { max-width: var(--measure); }
+.essay .mark { font-weight: 500; }
+.essay__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.essay__list li { padding: 12px 0 12px 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
+.essay__list li::before { content: "—"; position: absolute; left: 0; color: var(--fg2); }
+.essay__list b { font-family: var(--mono); font-weight: 500; font-size: .92em; }
+.essay__list--steps { counter-reset: step; }
+.essay__list--steps li { padding-left: 2.6em; }
+.essay__list--steps li::before {
+  counter-increment: step; content: counter(step, lower-roman) ".";
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  color: var(--green-text);   /* the steps are the fix */
+}
+/* In a long-form note the inks keep their meaning in the prose: amber
+   (.mark--specimen) on the habit and what it costs (overgripping, 120%,
+   A2 and A4, as on the plate), green (.mark--target) on the fix and on
+   FDP, the plate's green tendon. Text-safe shades, as everywhere. */
+.essay__plate { margin: clamp(16px, 2vw, 28px) 0; }
+.essay__plate img { display: block; width: 100%; height: auto; }
+.essay__plate figcaption { margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; }
+/* The plates are bitmaps drawn on cream. On charcoal they are inverted and
+   turned back round the colour wheel, so the paper goes dark, the ink
+   light, and the amber and green keep their hue. */
+:root[data-theme="dark"] .essay__plate img,
+:root[data-theme="dark"] .feature__plate img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+/* On a phone a plate keeps a readable size and scrolls sideways. */
+@media (max-width: 599px) {
+  .essay__plate { margin-inline: calc(var(--gut) * -1); overflow-x: auto; }
+  .essay__plate picture { display: block; width: 640px; }
+  .essay__plate figcaption { padding-inline: var(--gut); }
+}
+/* From 1024px a part is the notes index's chapter shape: its label and
+   heading pinned in the left third under the masthead, the prose and the
+   plates passing on the right. The lead sits in the same right column, so
+   the text keeps one left edge from top to bottom. */
+.hero--essay { padding-bottom: clamp(24px, 4vh, 48px); }
+@media (min-width: 1024px) {
+  .sec--essay {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    column-gap: clamp(40px, 5vw, 72px); align-items: start;
+  }
+  .sec--essay > .essay { grid-column: 2; }
+  .sec--essay .essay__head .sec__head { margin-bottom: 0; }
+  .sec--essay .sec__head h2 { font-size: clamp(26px, 2.3vw, 32px); }
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  html.js .essay__head { position: sticky; top: calc(var(--head) + 12px); }
+}
+.essay-toc { align-self: start; }
+.essay-toc__h { font-family: var(--sans); font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); margin: 0 0 10px; }
+.essay-toc__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.essay-toc__list a {
+  display: flex; align-items: baseline; gap: 14px; padding: 10px 0; min-height: 44px; box-sizing: border-box;
+  border-bottom: 1px solid var(--rule); color: var(--fg);
+  font-family: var(--serif); font-size: clamp(17px, 1.4vw, 19px);
+}
+.essay-toc__list .num { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); }
+.essay-toc__list a:hover span:last-child, .essay-toc__list a:focus-visible span:last-child { text-decoration: underline; text-underline-offset: .2em; }
+
 @media (prefers-reduced-motion: reduce) {
   .note-pager__all svg, .note-pager__t svg, .ledger__arrow svg, .ledger__title,
   .note-source__link { transition: none; }

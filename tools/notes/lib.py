@@ -26,22 +26,30 @@ def between(text, start, end, include_end=True):
 
 
 # ---------------------------------------------------------------- the frame
-MAST = between(SRC, '<a class="skip"', "</header>")
-CONTACT = between(SRC, '<section class="sec sec--contact" id="contact">', "</section>")
-TAIL = SRC[SRC.index("</main>"):]
-# favicons and the stylesheet, with the English page's own cache key
-HEAD_SHARED = between(SRC, '<link rel="icon" href="/favicon.ico"', '<script src="/theme.js', include_end=False)
-THEME_TAG = re.search(r'<script src="/theme\.js\?v=[^"]+"></script>', SRC).group(0)
+class Frame:
+    """The shared parts of one discipline page, cut out on every run: a
+    note is framed by its shelf's page (English notes by english/index.html,
+    climbing notes by climbing/index.html, 2026-12-13), so its contact
+    section, Telegram prefills and phone bar are that discipline's."""
+    def __init__(self, rel):
+        src = (ROOT / rel).read_text(encoding="utf-8")
+        mast = between(src, '<a class="skip"', "</header>")
+        # no discipline is "current" on a notes page; the Notes link is
+        assert mast.count(' aria-current="page"') == 1, f"{rel}: expected one aria-current"
+        mast = mast.replace(' aria-current="page"', "")
+        assert 'class="tool tools__notes" href="/notes/"' in mast, "masthead has no Notes link"
+        self.mast = mast.replace('class="tool tools__notes" href="/notes/"', 'class="tool tools__notes" href="/notes/" aria-current="page"')
+        self.contact = between(src, '<section class="sec sec--contact" id="contact">', "</section>")
+        self.tail = src[src.index("</main>"):]
+        # favicons and the stylesheet, with the page's own cache key
+        self.head_shared = between(src, '<link rel="icon" href="/favicon.ico"', '<script src="/theme.js', include_end=False)
+        self.theme_tag = re.search(r'<script src="/theme\.js\?v=[^"]+"></script>', src).group(0)
+        # the page's default prefills, swapped for each note's own
+        self.en_tg = re.search(r'class="contact__cta"[^>]*?data-href-en="([^"]+)"', src, re.S).group(1)
+        self.ru_tg = re.search(r'class="contact__cta"[^>]*?data-href-ru="([^"]+)"', src, re.S).group(1)
 
-# the English page's default prefills, swapped for each note's own
-EN_TG = re.search(r'class="contact__cta"[^>]*?data-href-en="([^"]+)"', SRC, re.S).group(1)
-RU_TG = re.search(r'class="contact__cta"[^>]*?data-href-ru="([^"]+)"', SRC, re.S).group(1)
 
-# no discipline is "current" on a notes page; the Notes link is
-assert MAST.count(' aria-current="page"') == 1, "english/index.html: expected one aria-current"
-MAST = MAST.replace(' aria-current="page"', "")
-assert 'class="tool tools__notes" href="/notes/"' in MAST, "masthead has no Notes link"
-MAST = MAST.replace('class="tool tools__notes" href="/notes/"', 'class="tool tools__notes" href="/notes/" aria-current="page"')
+FRAMES = {"english": Frame("english/index.html"), "climbing": Frame("climbing/index.html")}
 
 # Inter, fetched with the HTML instead of after the CSS, on the note pages
 # only: a late swap rewrapped the standfirst (now holding mono words) and
@@ -118,21 +126,24 @@ def note_contact(html):
 
 
 def page(*, path, comment, title_en, title_ru, desc_en, desc_ru, og_title, og_desc, og_image, og_alt,
-         og_type, jsonld, body, contact_lede_en, contact_lede_ru, tg_en, tg_ru, preload=False):
-    """Write <path>/index.html: the note's own head and body inside the
-    English page's frame. Returns the HTML."""
+         og_type, jsonld, body, contact_lede_en, contact_lede_ru, tg_en, tg_ru, preload=False,
+         frame="english"):
+    """Write <path>/index.html: the note's own head and body inside its
+    shelf's page frame (FRAMES). Returns the HTML."""
+    fr = FRAMES[frame]
     url = SITE + path
-    contact = note_contact(CONTACT)
-    # the note's own lede replaces the English one; no smaller first step on
+    contact = note_contact(fr.contact)
+    # the note's own lede replaces the page's; no smaller first step on
     # a note (Igor, 2026-11-20: no voice-message step on the notes)
     lede_old = between(contact, '<div class="sec__lede">', "</div>")
-    contact = contact.replace(lede_old, (
+    if contact_lede_en is not None:
+        contact = contact.replace(lede_old, (
         '<div class="sec__lede">\n'
         f'    <p class="reveal" data-l="en">{strong(contact_lede_en)}</p>\n'
         f'    <p class="reveal" data-l="ru">{strong(contact_lede_ru)}</p>\n'
         '  </div>'))
-    tail = TAIL
-    for old, new in ((EN_TG, tg(tg_en)), (RU_TG, tg(tg_ru))):
+    tail = fr.tail
+    for old, new in ((fr.en_tg, tg(tg_en)), (fr.ru_tg, tg(tg_ru))):
         contact = contact.replace(old, new)
         tail = tail.replace(old, new)
     head = f"""<!doctype html>
@@ -171,12 +182,12 @@ def page(*, path, comment, title_en, title_ru, desc_en, desc_ru, og_title, og_de
 {jsonld.strip()}
 </script>
 
-{PRELOAD + chr(10) if preload else ""}{HEAD_SHARED}{THEME_TAG}
+{PRELOAD + chr(10) if preload else ""}{fr.head_shared}{fr.theme_tag}
 </head>
 <body>
 
 """
-    html = (head + MAST + '\n\n<div id="app">\n<main id="main">\n<span id="top"></span>\n\n'
+    html = (head + fr.mast + '\n\n<div id="app">\n<main id="main">\n<span id="top"></span>\n\n'
             + body.strip() + "\n\n" + contact + "\n\n" + tail)
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +218,10 @@ PERSON = f"""    {{
     }}"""
 
 
-def article_ld(path, headline, desc, crumb, iso, card):
+def article_ld(path, headline, desc, crumb, iso, card, service="english", shelf=None):
+    """shelf: (name, path) of a shelf between Notes and the note, as on a
+    climbing note (Notes / Climbing / the note)."""
+    crumbs = [("Igor Shatsev", "/"), ("Notes", "/notes/")] + ([shelf] if shelf else []) + [(crumb, path)]
     return f"""{{
   "@context": "https://schema.org",
   "@graph": [
@@ -223,11 +237,11 @@ def article_ld(path, headline, desc, crumb, iso, card):
       "author": {{ "@id": "{SITE}/#igor" }},
       "publisher": {{ "@id": "{SITE}/#igor" }},
       "isPartOf": {{ "@id": "{SITE}/notes/#page" }},
-      "about": {{ "@id": "{SITE}/english/#service" }},
+      "about": {{ "@id": "{SITE}/{service}/#service" }},
       "image": "{SITE}/assets/share/{card}.png",
       "breadcrumb": {{ "@id": "{SITE}{path}#breadcrumb" }}
     }},
-{breadcrumb(path, [("Igor Shatsev", "/"), ("Notes", "/notes/"), (crumb, path)])},
+{breadcrumb(path, crumbs)},
 {PERSON}
   ]
 }}"""
@@ -261,16 +275,17 @@ def source_line(note):
       </p>"""
 
 
-def pager(nxt, kind_en, kind_ru):
-    """'All notes', and the next note down the ledger (the oldest wraps to
-    the newest)."""
-    return f"""<nav class="note-pager" aria-labelledby="pager-title">
-  <h2 class="vh" id="pager-title" data-en="More notes" data-ru="Ещё заметки">More notes</h2>
-  <a class="note-pager__all" href="/notes/" data-magnetic><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M26 4H3M7 1L3 4l4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><span data-en="All notes" data-ru="Все заметки">All notes</span></a>
+def pager(nxt, kind_en, kind_ru, all_href="/notes/", all_en="All notes", all_ru="Все заметки"):
+    """'All notes' (or the shelf's), and the next note down the shelf (the
+    oldest wraps to the newest); a shelf of one has only the way back."""
+    nxt_html = "" if not nxt else f"""
   <a class="note-pager__next" href="/notes/{nxt['slug']}/" data-magnetic>
     <span class="note-pager__k" data-en="{kind_en}" data-ru="{kind_ru}">{kind_en}</span>
     <span class="note-pager__t"><span data-en="{nxt['short_en']}" data-ru="{nxt['short_ru']}">{nxt['short_en']}</span>{ARROW}</span>
-  </a>
+  </a>"""
+    return f"""<nav class="note-pager" aria-labelledby="pager-title">
+  <h2 class="vh" id="pager-title" data-en="More notes" data-ru="Ещё заметки">More notes</h2>
+  <a class="note-pager__all" href="{all_href}" data-magnetic><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M26 4H3M7 1L3 4l4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><span data-en="{all_en}" data-ru="{all_ru}">{all_en}</span></a>{nxt_html}
 </nav>"""
 
 

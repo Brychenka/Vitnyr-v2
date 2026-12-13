@@ -24,14 +24,56 @@ sys.path.insert(0, str(_ROOT / "tools" / "engraving"))
 import vignettes  # noqa: E402  (the notebook in the index's opening)
 
 from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero,
-                 page, pager)
+                 page, pager, strong)
 
-ORDER = ["agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
+ORDER = ["overgrip", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
 # agree.py ("I am agree") is parked on feature/notes-agree until Igor decides (2026-11-20).
+
+
+# The shelves (2026-12-13): one library, a shelf per discipline, each at
+# its own URL. A note's "shelf" (default english) picks its shelf, its frame
+# (lib.FRAMES: masthead, contact, prefills) and its pager. A shelf with no
+# notes isn't shown (chess, until its first note). English is /notes/
+# itself, so no existing link moved.
+SRC_EN = (ROOT / "english" / "index.html").read_text(encoding="utf-8")
+
+
+def icon(href):
+    """The masthead's own discipline icon, so the shelves match it."""
+    m = re.search(r'<a class="tool tool--icon" href="' + re.escape(href) + r'"[^>]*>\s*(<svg.*?</svg>)', SRC_EN, re.S)
+    return re.sub(r"\s+", " ", m.group(1))
+
+
+SHELVES = [
+    {"id": "english", "path": "/notes/", "en": "English", "ru": "Английский", "icon": icon("/english/")},
+    {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/")},
+]
+SHELF = {sh["id"]: sh for sh in SHELVES}
+
+
+def shelf_notes(notes, sid):
+    return [n for n in notes if n["shelf"] == sid]
+
+
+def shelves_nav(notes, current):
+    items = []
+    for sh in SHELVES:
+        n = len(shelf_notes(notes, sh["id"]))
+        if not n:
+            continue
+        cur = ' aria-current="page"' if sh["id"] == current else ""
+        items.append(f'<li><a class="shelf" href="{sh["path"]}"{cur}>{sh["icon"]}'
+                     f'<span data-en="{sh["en"]}" data-ru="{sh["ru"]}">{sh["en"]}</span> <span class="shelf__n">{n}</span></a></li>')
+    return f"""      <nav class="shelves" aria-labelledby="shelves-title">
+        <h2 class="vh" id="shelves-title" data-en="Notes by discipline" data-ru="Заметки по направлениям">Notes by discipline</h2>
+        <ul class="shelves__list">{"".join(items)}</ul>
+      </nav>"""
 
 
 def load():
     notes = [importlib.import_module(m).NOTE for m in ORDER]
+    for n in notes:
+        n.setdefault("shelf", "english")
     slugs = [n["slug"] for n in notes]
     assert len(set(slugs)) == len(slugs), "two notes share a slug"
     return notes
@@ -51,6 +93,108 @@ def build_note(note, nxt, wrapped):
          body=body,
          contact_lede_en=note["contact_lede_en"], contact_lede_ru=note["contact_lede_ru"],
          tg_en=note["tg_en"], tg_ru=note["tg_ru"], preload=True)
+
+
+def minutes(n):
+    return (f"{n['minutes']} min read", f"{n['minutes']} мин чтения")
+
+
+PLATE_W = {"forearm": 1600, "pulleys": 1560}
+
+
+def plate_pic(slug, name, sizes="(min-width: 900px) 50vw, 100vw"):
+    """A plate in both languages (each has its own lettering); theme.js
+    shows the reader's."""
+    out = []
+    for lang in ("en", "ru"):
+        base = f"/assets/notes/{slug}/{name}-{lang}"
+        w = PLATE_W[name]
+        out.append(f'<picture><source type="image/webp" srcset="{base}.webp {w}w" sizes="{sizes}"><img data-l="{lang}" src="{base}.png" srcset="{base}.png {w}w" sizes="{sizes}" alt="" loading="lazy" decoding="async"></picture>')
+    return "".join(out)
+
+
+def build_longform(note, nxt):
+    """A long-form note (overgrip.py): the hero with its contents, an
+    unlabelled lead, then numbered parts, each a label and a heading over
+    prose and plates; the pager stays on the note's shelf."""
+    sh = SHELF[note["shelf"]]
+    path = f"/notes/{note['slug']}/"
+    secs = note["sections"]
+    m_en, m_ru = minutes(note)
+    toc = "\n".join(f'          <li><a href="#{sid}"><span class="num">{i + 1:02d}</span><span data-en="{h_en}" data-ru="{h_ru}">{h_en}</span></a></li>'
+                    for i, (sid, _, _, h_en, h_ru, _) in enumerate(secs))
+    lines = lambda ls: "\n".join(f'      <span class="line"><span class="line__inner">{"<em>" + l + "</em>" if i == len(ls) - 1 else l}</span></span>' for i, l in enumerate(ls))
+    date = f'<time datetime="{note["iso"]}" data-en="{note["date_long_en"]}" data-ru="{note["date_long_ru"]}">{note["date_long_en"]}</time>'
+    hero_html = f"""<section class="hero hero--page hero--note hero--essay" id="hero">
+  <p class="eyebrow">
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <span class="sep">/</span>
+    <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
+    <span class="sep">/</span>
+    <a class="eyebrow__home" href="{sh['path']}" data-en="{sh['en']}" data-ru="{sh['ru']}">{sh['en']}</a>
+  </p>
+  <h1 class="hero__title">
+    <span data-l="en">
+{lines(note['h1_en'])}
+    </span>
+    <span data-l="ru">
+{lines(note['h1_ru'])}
+    </span>
+  </h1>
+  <div class="hero__foot page-hero__foot">
+    <div class="page-hero__text">
+      <p class="stand" data-l="en">{strong(note['stand_en'])}</p>
+      <p class="stand" data-l="ru">{strong(note['stand_ru'])}</p>
+    </div>
+    <nav class="note-fig essay-toc" aria-labelledby="toc-title">
+      <h2 class="essay-toc__h" id="toc-title" data-en="Contents" data-ru="Содержание">Contents</h2>
+      <ol class="essay-toc__list">
+{toc}
+      </ol>
+    </nav>
+    <div class="note-meta">
+      <p class="note-byline">
+        <span data-en="Igor Shatsev, climbing coach" data-ru="Igor Shatsev, тренер по скалолазанию">Igor Shatsev, climbing coach</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>7c redpoint · 7C Kilter</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-en="13 climbers to 7a in a year" data-ru="13 скалолазов до 7a за год">13 climbers to 7a in a year</span>
+      </p>
+      <p class="note-source">{date}<span class="sep" aria-hidden="true">·</span><span data-en="{m_en}" data-ru="{m_ru}">{m_en}</span></p>
+    </div>
+  </div>
+</section>"""
+    parts = [f"""<section class="sec sec--essay sec--essay-lead" id="lead">
+  <div class="essay">
+{note['intro']}
+  </div>
+</section>"""]
+    for i, (sid, l_en, l_ru, h_en, h_ru, html) in enumerate(secs):
+        parts.append(f"""<section class="sec sec--essay" id="{sid}">
+  <div class="essay__head">
+    <p class="label reveal"><span class="num">{i + 1:02d}</span><span data-en="{l_en}" data-ru="{l_ru}">{l_en}</span></p>
+    <div class="sec__head">
+      <h2 class="reveal" data-l="en">{h_en}</h2>
+      <h2 class="reveal" data-l="ru">{h_ru}</h2>
+    </div>
+  </div>
+  <div class="essay">
+{html}
+  </div>
+</section>""")
+    all_en, all_ru = f"All {sh['en'].lower()} notes", {"climbing": "Все заметки о скалолазании"}.get(sh["id"], "Все заметки")
+    parts.append(pager(nxt, "Next note", "Следующая заметка", sh["path"], all_en, all_ru))
+    card = "og-climbing"   # PLACEHOLDER: the note's own share card (export_cards.py) is still to make
+    page(path=path, comment=note["comment"],
+         title_en=note["title"], title_ru=note["title_ru_head"],
+         desc_en=note["desc_en"], desc_ru=note["desc_ru"],
+         og_title=note["og_title"], og_desc=note["og_desc"], og_image=card, og_alt=note["og_alt"],
+         og_type="article",
+         jsonld=article_ld(path, note["ld_headline"], note["og_desc"], note["short_en"], note["iso"], card,
+                           service=sh["id"], shelf=(sh["en"], sh["path"])),
+         body="\n\n".join([hero_html] + parts),
+         contact_lede_en=note["contact_lede_en"], contact_lede_ru=note["contact_lede_ru"],
+         tg_en=note["tg_en"], tg_ru=note["tg_ru"], preload=True, frame=sh["id"])
 
 
 INDEX_TG_EN = "Hi! I came from your notes. I'd like to book a free trial English lesson."
@@ -116,7 +260,9 @@ def ledger_row(n, chapter):
       </li>"""
 
 
-def build_index(notes):
+def build_index(notes, every):
+    """The English shelf, /notes/ itself: notes are this shelf's, every is
+    the whole library (for the shelves' counts)."""
     # Mistake first, the note's title under it as the punchline. No date:
     # every note shows its own, and the JSON-LD carries datePublished.
     groups = chapters(notes)
@@ -192,6 +338,7 @@ def build_index(notes):
   </h1>
   <div class="hero__foot page-hero__foot">
     <div class="page-hero__text">
+{shelves_nav(every, "english")}
       <p class="stand" data-l="en">The mistakes I hear from Russian-speaking professionals, taken apart one at a time: what goes wrong, why, and what to say instead.{origin_en}</p>
       <p class="stand" data-l="ru">Ошибки, которые я слышу у русскоязычных специалистов. Каждая разобрана отдельно: в чём ошибка, откуда берётся и как правильно.{origin_ru}</p>
 {toc}
@@ -236,13 +383,13 @@ def url_entry(path, lastmod):
   </url>""" for q in ("", "?lang=ru"))
 
 
-def build_sitemap(notes):
+def build_sitemap(entries):
+    """entries: (path, lastmod), in the library's order."""
     p = ROOT / "sitemap.xml"
     xml = p.read_text(encoding="utf-8")
     # drop every notes entry, then write the block again before </urlset>
     xml = re.sub(r"  <url>\s*<loc>https://vitnyrcoach\.com/notes/.*?</url>\n", "", xml, flags=re.S)
-    newest = max(n["iso"] for n in notes)
-    block = "\n".join([url_entry("/notes/", newest)] + [url_entry(f"/notes/{n['slug']}/", n["iso"]) for n in notes])
+    block = "\n".join(url_entry(path, iso) for path, iso in entries)
     xml = xml.replace("</urlset>", block + "\n</urlset>")
     p.write_text(xml, encoding="utf-8")
 
@@ -264,9 +411,10 @@ def build_cards(notes):
 # and English pages (2026-11-30), between these markers, so a new note shows
 # there on the next run. Each page keeps its own heading.
 STRIP_START, STRIP_END = "<!-- notes:strip (tools/notes/build.py) -->", "<!-- /notes:strip -->"
-STRIP_PAGES = {
-    "index.html": ("Notes from the lessons", "Заметки с занятий"),
-    "english/index.html": ("More mistakes: notes from the lessons", "Ещё ошибки: заметки с занятий"),
+STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, heading en, ru)
+    "index.html": (None, "/notes/", "Notes from the lessons", "Заметки с занятий"),
+    "english/index.html": ("english", "/notes/", "More mistakes: notes from the lessons", "Ещё ошибки: заметки с занятий"),
+    "climbing/index.html": ("climbing", "/notes/climbing/", "Notes from the wall", "Заметки с тренировок"),
 }
 STRIP_COUNT = 3
 
@@ -280,20 +428,34 @@ def ru_count(n, one, few, many):
     return f"{n} {many}"
 
 
-def strip_block(notes, head_en, head_ru):
-    total = len(notes)
-    count_en = f"{total} note" + ("" if total == 1 else "s")
-    count_ru = ru_count(total, "заметка", "заметки", "заметок")
-    echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
-    cards = "\n".join(f"""    <li>
+def strip_card(n):
+    if n.get("longform"):
+        m_en, m_ru = minutes(n)
+        return f"""    <li>
+      <a class="nstrip__card nstrip__card--essay" href="/notes/{n['slug']}/">
+        <span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span>
+        <span class="nstrip__essay" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
+        <span class="ledger__title" data-en="{n['sub_en']}" data-ru="{n['sub_ru']}">{n['sub_en']}</span>
+        <span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span>
+      </a>
+    </li>"""
+    return f"""    <li>
       <a class="nstrip__card" href="/notes/{n['slug']}/">
         <span class="ledger__kind" data-en="{n['kind_en']}" data-ru="{n['kind_ru']}">{n['kind_en']}</span>
         <span class="ledger__spec">{ledger_spec(n)}</span>
         <span class="ledger__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
       </a>
-    </li>""" for n in notes[:STRIP_COUNT])
+    </li>"""
+
+
+def strip_block(notes, head_en, head_ru, href="/notes/"):
+    total = len(notes)
+    count_en = f"{total} note" + ("" if total == 1 else "s")
+    count_ru = ru_count(total, "заметка", "заметки", "заметок")
+    echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
+    cards = "\n".join(strip_card(n) for n in notes[:STRIP_COUNT])
     return f"""<div class="nstrip reveal">
-  <a class="proof__link nstrip__head" href="/notes/">
+  <a class="proof__link nstrip__head" href="{href}">
     <span class="nstrip__text">
       <span class="proof__text" data-en="{head_en}" data-ru="{head_ru}">{head_en}</span>
       <span class="nstrip__count" data-en="{count_en}" data-ru="{count_ru}">{count_en}</span>
@@ -307,24 +469,141 @@ def strip_block(notes, head_en, head_ru):
 
 
 def build_strips(notes):
-    for rel, (head_en, head_ru) in STRIP_PAGES.items():
+    for rel, (sid, href, head_en, head_ru) in STRIP_PAGES.items():
         p = ROOT / rel
         html = p.read_text(encoding="utf-8")
         i, j = html.index(STRIP_START) + len(STRIP_START), html.index(STRIP_END)
         block = "\n".join("  " + line if line else line
-                          for line in strip_block(notes, head_en, head_ru).split("\n"))
+                          for line in strip_block(notes if sid is None else shelf_notes(notes, sid),
+                                                  head_en, head_ru, href).split("\n"))
         p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
+
+
+CLIMB_TG_EN = "Hi! I came from your climbing notes. I’d like to book a free trial climbing session."
+CLIMB_TG_RU = "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию."
+
+
+def essay_row(n):
+    m_en, m_ru = minutes(n)
+    return f"""      <li class="ledger__item reveal">
+        <a class="ledger__link" href="/notes/{n['slug']}/">
+          <span class="ledger__main">
+            <span class="nstrip__essay" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
+            <span class="ledger__title" data-en="{n['sub_en']}" data-ru="{n['sub_ru']}">{n['sub_en']}</span>
+          </span>
+          <span class="ledger__meta"><span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span></span>
+          <span class="ledger__arrow" aria-hidden="true">{ARROW}</span>
+        </a>
+      </li>"""
+
+
+def build_shelf(every, sid):
+    """A shelf other than English: /notes/<shelf>/. One note shows as a
+    feature (the plate, the title, a way in); from two on, the same ruled
+    rows as the English shelf, without chapters."""
+    sh = SHELF[sid]
+    notes = shelf_notes(every, sid)
+    if not notes:
+        return []
+    if len(notes) == 1:
+        n = notes[0]
+        m_en, m_ru = minutes(n)
+        listing = f"""  <a class="feature reveal" href="/notes/{n['slug']}/">
+    <span class="feature__plate">{plate_pic(n['slug'], n['thumb'])}</span>
+    <span class="feature__text">
+      <span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span>
+      <span class="feature__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
+      <span class="feature__sub" data-en="{n['sub_en']}" data-ru="{n['sub_ru']}">{n['sub_en']}</span>
+      <span class="feature__more"><span data-en="Read the note" data-ru="Читать заметку">Read the note</span>{ARROW}</span>
+    </span>
+  </a>"""
+    else:
+        listing = '  <ol class="ledger">\n' + "\n".join(essay_row(n) for n in notes) + "\n  </ol>"
+    path = sh["path"]
+    jsonld = f"""{{
+  "@context": "https://schema.org",
+  "@graph": [
+    {{
+      "@type": "CollectionPage",
+      "@id": "{SITE}{path}#page",
+      "url": "{SITE}{path}",
+      "name": "Notes from the wall — Igor Shatsev",
+      "inLanguage": ["en", "ru"],
+      "isPartOf": {{ "@id": "{SITE}/#website" }},
+      "about": {{ "@id": "{SITE}/{sid}/#service" }},
+      "author": {{ "@id": "{SITE}/#igor" }},
+      "breadcrumb": {{ "@id": "{SITE}{path}#breadcrumb" }}
+    }},
+{breadcrumb(path, [("Igor Shatsev", "/"), ("Notes", "/notes/"), (sh["en"], path)])},
+{PERSON}
+  ]
+}}"""
+    body = f"""<section class="hero hero--page hero--notes hero--shelf" id="hero">
+  <p class="eyebrow">
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <span class="sep">/</span>
+    <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
+    <span class="sep">/</span>
+    <span data-en="{sh['en']}" data-ru="{sh['ru']}">{sh['en']}</span>
+  </p>
+  <h1 class="hero__title">
+    <span data-l="en">
+      <span class="line"><span class="line__inner">Notes</span></span>
+      <span class="line"><span class="line__inner"><em>from the wall.</em></span></span>
+    </span>
+    <span data-l="ru">
+      <span class="line"><span class="line__inner">Заметки</span></span>
+      <span class="line"><span class="line__inner"><em>с тренировок.</em></span></span>
+    </span>
+  </h1>
+  <div class="hero__foot page-hero__foot">
+    <div class="page-hero__text">
+{shelves_nav(every, sid)}
+      <!-- DRAFT for Igor: the climbing shelf's intro -->
+      <p class="stand" data-l="en">What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.</p>
+      <p class="stand" data-l="ru">То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ledger sec--shelf" id="notes" aria-labelledby="notes-title">
+  <h2 class="vh" id="notes-title" data-en="All climbing notes" data-ru="Все заметки о скалолазании">All climbing notes</h2>
+{listing}
+</section>"""
+    page(path=path,
+         comment=f"{path}: the {sid} shelf of the notes library.",
+         title_en="Climbing notes: technique, grip and fear — Igor Shatsev",
+         title_ru="Заметки о скалолазании: техника, хват и страх — Igor Shatsev",
+         desc_en="Notes from a climbing coach in Yerevan: the habits that hold climbers at one grade, taken apart one at a time. By Igor Shatsev.",
+         desc_ru="Заметки тренера по скалолазанию из Еревана: привычки, которые держат на одной категории, разобранные по одной. Igor Shatsev.",
+         og_title="Notes from the wall — Igor Shatsev",
+         og_desc="The habits that hold climbers at one grade, taken apart one at a time.",
+         og_image="og-climbing", og_alt="Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
+         og_type="website", jsonld=jsonld, body=body,
+         contact_lede_en=None, contact_lede_ru=None,
+         tg_en=CLIMB_TG_EN, tg_ru=CLIMB_TG_RU, frame=sid)
+    return [(path, max(n["iso"] for n in notes))] + [(f"/notes/{n['slug']}/", n["iso"]) for n in notes]
 
 
 def main():
     notes = load()
-    for i, note in enumerate(notes):
-        wrapped = i == len(notes) - 1 and len(notes) > 1
-        nxt = notes[(i + 1) % len(notes)] if len(notes) > 1 else None
-        build_note(note, nxt, wrapped)
-    build_index(notes)
-    build_sitemap([n for _, ns in chapters(notes) for n in ns])   # in the index's order
-    build_cards(notes)
+    for sh in SHELVES:
+        group = shelf_notes(notes, sh["id"])
+        for i, note in enumerate(group):
+            wrapped = i == len(group) - 1 and len(group) > 1
+            nxt = group[(i + 1) % len(group)] if len(group) > 1 else None
+            if note.get("longform"):
+                build_longform(note, nxt)
+            else:
+                build_note(note, nxt, wrapped)
+    english = shelf_notes(notes, "english")
+    build_index(english, notes)
+    entries = [("/notes/", max(n["iso"] for n in english))] + [
+        (f"/notes/{n['slug']}/", n["iso"]) for _, ns in chapters(english) for n in ns]   # in the index's order
+    for sh in SHELVES[1:]:
+        entries += build_shelf(notes, sh["id"])
+    build_sitemap(entries)
+    build_cards(english)
     build_strips(notes)
     print("built", len(notes), "notes:", ", ".join(n["slug"] for n in notes))
 

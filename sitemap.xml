@@ -473,4 +473,32 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/noun-verb-stress/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/noun-verb-stress/"/>
   </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/climbing/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/climbing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/climbing/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/climbing/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/climbing/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/climbing/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/climbing/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/climbing/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/overgrip/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/overgrip/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/overgrip/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/overgrip/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/overgrip/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/overgrip/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/overgrip/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/overgrip/"/>
+  </url>
 </urlset>
