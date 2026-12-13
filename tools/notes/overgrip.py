@@ -11,6 +11,11 @@ WebP beside each. PLACEHOLDER: the studies are named in the text only; a
 numbered source list waits on the exact references (Danion 2007, the 2020
 Frontiers in Psychology paper, the Dutch traverse study, the elite-climber
 reoxygenation test)."""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "engraving"))
+import vignettes  # noqa: E402  (the spot figures between the plates)
+
 SECTIONS = []   # (id, label_en, label_ru, h_en, h_ru, html)
 
 
@@ -34,6 +39,16 @@ def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
     return f"""  <figure class="essay__plate reveal">
     {pic("en", alt_en)}
     {pic("ru", alt_ru)}
+    <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
+  </figure>"""
+
+
+def VIG(svg, cap_en, cap_ru):
+    """A spot engraving from tools/engraving/vignettes.py: drawn inline, so one
+    drawing serves both languages and both themes; no words inside it, the
+    caption carries them."""
+    return f"""  <figure class="essay__vig vig reveal">
+    {svg}
     <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
   </figure>"""
 
@@ -72,6 +87,9 @@ SECTIONS += [
           "Сильные скалолазы тоже забиваются. Исследования показывают другое: важно, что происходит в короткие моменты, когда хват ослабевает. В тесте, где скалолазы сжимали и отпускали хват снова и снова, у сильных кровь, судя по всему, возвращалась быстрее, и они быстрее восстанавливались в паузах."),
         P("Now think about what overgripping does. If you squeeze at full power all the time, there are no releases. Your forearm never gets that window. <strong class=\"mark mark--target\">That’s why shaking out and relaxing between moves often matters more than finger strength.</strong>",
           "Теперь посмотри, что делает пережим. Если давишь в полную силу всё время, пауз нет. Предплечью просто некогда восстановиться. <strong class=\"mark mark--target\">Поэтому умение стряхнуть руки и отпустить хват между движениями часто важнее силы пальцев.</strong>"),
+        VIG(vignettes.grip_trace(),
+            "Fig. 2. One minute on the wall. The overgrip goes up and never lets go; a lighter grip rides just above what the hold needs and opens between moves, when blood gets back in.",
+            "Рис. 2. Минута на стене. Пережим поднимается и не отпускает; лёгкий хват идёт чуть выше того, что нужно зацепке, и раскрывается между движениями, когда возвращается кровь."),
     ])),
     ("skill", "The skill", "Навык", "Holding light is a skill", "Держать легко: это навык", "\n".join([
         P("How much force does a hold actually need? Your body is bad at guessing, and it guesses high.",
@@ -88,16 +106,22 @@ SECTIONS += [
           "Последний ингредиент: страх. Когда страшно, тело переходит в режим «бей или беги». Ты уже думаешь не про движение, а про то, как бы не сорваться."),
         P("Researchers in the Netherlands had people climb the same easy traverse twice: once low on the wall, once high. Up high, anxious, they climbed slower, made more exploring movements, used more holds, and noticed less around them. Same route, same people. The only thing that changed was fear.",
           "Исследователи из Нидерландов дали людям пролезть один и тот же простой траверс дважды: низко у пола и высоко на стене. Наверху, на нервах, они лезли медленнее, больше щупали зацепки, использовали больше зацепок и хуже замечали, что происходит вокруг. Та же трасса, те же люди. Поменялся только страх."),
+        VIG(vignettes.traverse(),
+            "Fig. 3. The same traverse, low and high. Near the mats: four holds and one easy line. High up: every hold touched, and reaches into nothing.",
+            "Рис. 3. Один и тот же траверс низко и высоко. У матов: четыре зацепки и одна спокойная линия. Наверху: ощупана каждая зацепка, лишние движения в пустоту."),
         P("Those studies didn’t measure grip force. But from the wall, it’s easy to see. A scared climber gives the hold <strong class=\"mark mark--specimen\">120%</strong>. <strong class=\"mark mark--specimen\">That extra 20% doesn’t keep you on.</strong> It just pumps you out faster, or gets you injured.",
           "Силу хвата в этих исследованиях не мерили. Но со стены это видно и так. Напуганный скалолаз отдаёт зацепке <strong class=\"mark mark--specimen\">120%</strong>. <strong class=\"mark mark--specimen\">Лишние 20% не удерживают тебя на стене.</strong> Они просто быстрее забивают руки или приводят к травме."),
     ])),
     ("cost", "The cost", "Цена", "What it costs your fingers", "Чем платят пальцы", "\n".join([
         P("Here’s the part that worries me most as a coach. When climbers are scared, I see them crimp more: fingers bent sharply into a tent, thumb often locked over the top. It feels secure. It’s also the grip that puts the most load on your pulleys.",
           "Вот что меня как тренера беспокоит больше всего. Когда человеку страшно, я вижу, что он чаще берёт зацепки закрытым хватом: пальцы согнуты домиком, большой палец часто сверху. Ощущается надёжно. Но именно этот хват сильнее всего грузит кольцевые связки."),
+        VIG(vignettes.crimp_open(),
+            "Fig. 4. A crimp and an open hand on the same edge. The finger folded into a tent loads its base, where A2 sits.",
+            "Рис. 4. Закрытый и открытый хват на одной зацепке. Палец, согнутый домиком, грузит своё основание, где проходит A2."),
         PLATE("pulleys", 1560, 600,
               "Engraving of a finger from the side: the FDP and FDS tendons held to the bone by the pulleys A1 to A5, with A2 and A4 marked as taking the most load, and the thin cruciate pulleys C1 to C3 between them.",
               "Гравюра пальца сбоку: сухожилия FDP и FDS прижаты к кости кольцевыми связками A1–A5; A2 и A4 выделены как самые нагруженные, между ними тонкие крестообразные связки C1–C3.",
-              "Fig. 2. The pulleys of one finger. A2 and A4 take the most load.", "Рис. 2. Кольцевые связки пальца. Больше всего нагрузки на A2 и A4."),
+              "Fig. 5. The pulleys of one finger. A2 and A4 take the most load.", "Рис. 5. Кольцевые связки пальца. Больше всего нагрузки на A2 и A4."),
         P("The <strong class=\"mark mark--specimen\">A2</strong> pulley, at the base of your finger, is the one climbers injure most, with the <strong class=\"mark mark--specimen\">A4</strong> next. Crimping, and especially sudden loads like a foot slipping while you hold a crimp, is when those injuries tend to happen.",
           "Чаще всего скалолазы травмируют связку <strong class=\"mark mark--specimen\">A2</strong> у основания пальца, на втором месте <strong class=\"mark mark--specimen\">A4</strong>. И случается это обычно на закрытом хвате, особенно при резкой нагрузке, например когда на мизере вдруг соскальзывает нога."),
         P("And it doesn’t stop at the fingers. The shallow flexor and several of its neighbours start at a bony point on the inner side of your elbow. Squeeze everything at 120% for months and that’s where the bill arrives. I learned that one the hard way: rehabbing my own elbows, plus a trigger finger and a bone spur on top of the usual finger pulley trouble.",

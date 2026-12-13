@@ -3541,6 +3541,12 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    light, and the amber and green keep their hue. */
 :root[data-theme="dark"] .essay__plate img,
 :root[data-theme="dark"] .feature__plate img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+/* The spot figures between the plates (vignettes.py grip-trace, traverse,
+   crimp-open): inline engravings, unlabelled, so one drawing serves both
+   languages, and they follow the theme on their own: no filter. */
+.essay__vig { margin: clamp(16px, 2vw, 28px) 0; }
+.essay__vig .vig__svg { width: 100%; height: auto; overflow: hidden; }
+.essay__vig figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; }
 /* On a phone a plate keeps a readable size and scrolls sideways. */
 @media (max-width: 599px) {
   .essay__plate { margin-inline: calc(var(--gut) * -1); overflow-x: auto; }
