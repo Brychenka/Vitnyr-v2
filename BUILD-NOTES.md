@@ -8448,3 +8448,34 @@ From a cold design review of /notes/overgrip/ (Igor picked points 1, 2, 4, 7):
   1024px). Fig. 1's colours (amber elbow note, green FDP) and its small
   labels are in Igor's bitmap, so they stay until he redraws it; the
   prose's green `FDP` matches the bitmap on purpose.
+
+## The English notes, polished (2026-12-14, `feature/english-notes-polish`)
+
+From a cold design review of /notes/ and the English notes (Igor: build
+all six):
+
+1. **The caveat lines are labelled rows.** 20 of 29 notes ended a part
+   with a `.note-cite` at 14px grey, often carrying a real rule (third-s's
+   "In questions and negatives…", which its own test asks about). Now
+   `.note-cite--but` (exceptions: 14 notes) and `.note-cite--also` (sound
+   and usage asides: 7) are set at reading size in the text ink, under the
+   English column from 900px, with an italic "But" / "Also" ("Но" / "Ещё")
+   label drawn by CSS per `data-lang`. On a phone the label stacks above.
+   Left as plain `.note-cite`: cook's closing line, word-order's second
+   (it continues the why) and the stress note's citation.
+2. **Note ledes in the text ink**:
+   `.hero--note ~ .sec:not(.sec--contact) .sec__lede`. In a note the lede
+   is the explanation, not a gloss. The hero intro, the contact block and
+   the discipline pages keep `--fg2`.
+3. **Index rows show only the keyword.** `build.keyword()` keeps the count
+   line's items before the first number. The counts, "a test" and the kind
+   tag (Register, Stress) are gone, and so is the "29 notes:" total (the
+   shelf tab already counts them). The note files keep `count_en`
+   unchanged. The tests changed with the design:
+   `test_a_row_shows_only_its_keyword`, and the contents-line test now
+   asserts there is no total.
+4. **Tighter rows from 1024px**: about 137px, down from about 175.
+5. **"-ies" no longer breaks** at its hyphen: `lib._nbh()` swaps a leading
+   suffix hyphen in the pull rules for U+2011.
+6. **The hero card on a phone**: every "you mean / you say / say" label
+   sits under its sentence (`.ladder__row` as a column below 600px).

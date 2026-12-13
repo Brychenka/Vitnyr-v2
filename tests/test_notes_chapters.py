@@ -41,9 +41,8 @@ def test_chapters_come_in_order_and_newest_first_inside_each(open_site):
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_contents_line_counts_match_the_rows(open_site, lang):
     page, _ = open_site(path="notes/", lang=lang)
-    total = page.locator("#hero .toc__total").inner_text().strip()
-    word = "notes" if lang == "en" else "заметок"
-    assert total == f"{len(NOTES)} {word}:", total
+    # no total in the line (2026-12-14): the shelf's tab above already counts them
+    assert page.locator("#hero .toc__total").count() == 0
     for c, ns in GROUPS:
         link = page.locator(f'#hero .toc a[href="#{c["id"]}"]')
         assert link.locator(".toc__n").inner_text().strip() == str(len(ns))
@@ -69,13 +68,16 @@ def test_the_contents_links_are_big_enough_to_tap(open_site):
         assert box >= 24, box
 
 
-def test_a_row_names_its_kind_only_off_its_chapters_main_kind(open_site):
+def test_a_row_shows_only_its_keyword(open_site):
+    # the kind tag and the counts are gone (2026-12-14): the chapter says the
+    # kind, and "8 phrases · a test" was on nearly every row
     page, _ = open_site(path="notes/")
     for c, ns in GROUPS:
         for n in ns:
             row = page.locator(f'#{c["id"]} .ledger__link[href="/notes/{n["slug"]}/"]')
-            kinds = row.locator(".ledger__kind").count()
-            assert kinds == (0 if n["kind_en"] == c["kinds"][0] else 1), (c["id"], n["slug"])
+            assert row.locator(".ledger__kind").count() == 0, n["slug"]
+            meta = row.locator(".ledger__count").inner_text().strip()
+            assert meta == build.keyword(n["count_en"]) and not any(ch.isdigit() for ch in meta), (n["slug"], meta)
 
 
 def test_a_kind_no_chapter_claims_stops_the_build():

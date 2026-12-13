@@ -68,7 +68,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ24): not on the slides.
-        '  <p class="note-cite reveal"><span data-l="en">Outside a mic check, I hear you usually means I get your point, often before a but.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Outside a mic check, I hear you usually means I get your point, often before a but.</span>'
         '<span data-l="ru">Вне проверки микрофона I hear you обычно значит «я понимаю, о чём вы», и часто за ним следует but.</span></p>',
     ]))
     why = section("why", "\n".join([

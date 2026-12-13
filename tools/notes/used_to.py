@@ -83,7 +83,7 @@ def body(note):
             ("использовал", "used", ipa("/juːzd/")),
         ]),
         # DRAFT for Igor (NQ25): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">One trap: in the passive, was used to plus a verb means “was used in order to”, and the z stays voiced. The key was used to open the safe, /juːzd/.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">One trap: in the passive, was used to plus a verb means “was used in order to”, and the z stays voiced. The key was used to open the safe, /juːzd/.</span>'
         '<span data-l="ru">Одна ловушка: в пассиве was used to + глагол значит «был использован, чтобы», и z остаётся звонким. The key was used to open the safe — /juːzd/.</span></p>',
     ]))
     say = section("practice", "\n".join([

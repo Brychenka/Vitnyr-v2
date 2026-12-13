@@ -71,7 +71,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ32): not on the slides.
-        '  <p class="note-cite reveal"><span data-l="en">Angry at a person is common too, especially in American English (Are you angry at me?), where mad at is the everyday word. '
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Angry at a person is common too, especially in American English (Are you angry at me?), where mad at is the everyday word. '
         'On never introduces who or what you’re angry with: angry on someone’s behalf means angry for them.</span>'
         '<span data-l="ru">Angry at о человеке тоже встречается, особенно в американском английском (Are you angry at me?), где в разговоре говорят mad at. '
         'On никогда не вводит того, на кого злятся: angry on someone’s behalf — «злиться за кого-то, переживая за него».</span></p>',

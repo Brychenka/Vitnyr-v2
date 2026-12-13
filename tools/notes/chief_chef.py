@@ -86,7 +86,7 @@ def body(note):
             ("повар", "chef", ipa("/ʃef/")),
         ]),
         # DRAFT for Igor (NQ22): not on the slides.
-        '  <p class="note-cite reveal"><span data-l="en">They sound different too: chief rhymes with beef, chef with Jeff.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">They sound different too: chief rhymes with beef, chef with Jeff.</span>'
         '<span data-l="ru">И звучат они по-разному: chief рифмуется с beef, chef — с Jeff.</span></p>',
     ]))
     test = section("practice", "\n".join([

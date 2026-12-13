@@ -68,7 +68,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ34): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">After did and didn’t, the verb goes back to drink: Did you drink it? I didn’t drink it.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">After did and didn’t, the verb goes back to drink: Did you drink it? I didn’t drink it.</span>'
         '<span data-l="ru">После did и didn’t глагол возвращается в начальную форму: Did you drink it? I didn’t drink it.</span></p>',
     ]))
     why = section("why", "\n".join([
@@ -82,7 +82,7 @@ def body(note):
             ("петь", "sing · sang · sung", both("the same i → a → u", "та же схема i → a → u")),
             ("плавать", "swim · swam · swum", both("the same i → a → u", "та же схема i → a → u")),
         ]),
-        '  <p class="note-cite reveal"><span data-l="en">Say the middle forms in a row, drank, began, sang, swam, and drop your jaw on every a. The brain will pick drank more reliably.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Say the middle forms in a row, drank, began, sang, swam, and drop your jaw on every a. The brain will pick drank more reliably.</span>'
         '<span data-l="ru">Проговаривайте вторые формы подряд: drank, began, sang, swam, опуская челюсть на каждом a. Так мозг будет надёжнее выбирать drank.</span></p>',
     ]))
     test = section("practice", "\n".join([

@@ -51,7 +51,7 @@ def body(note):
                  [("What comes out", "Привычка"), ("What English says", "Правильно")],
                  [[w, ("register__w", r)] for w, r in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (copy review 2026-11-28): where feel myself is right.
-        '  <p class="note-cite reveal"><span data-l="en">feel myself does exist, just not before an adjective: I’m not feeling myself today '
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">feel myself does exist, just not before an adjective: I’m not feeling myself today '
         'means I’m not my usual self.</span><span data-l="ru">feel myself всё же бывает, но не перед прилагательным: '
         'I’m not feeling myself today — «я сегодня сам не свой».</span></p>',
     ]))

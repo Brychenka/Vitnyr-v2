@@ -446,8 +446,15 @@ def register(caption_en, caption_ru, heads, rows, cls=""):
   </table>"""
 
 
+def _nbh(html):
+    """A suffix like -ies or -es keeps its hyphen: U+2011, which never breaks
+    (2026-12-14: "consonant + y → -ies" wrapped as "-" / "ies" at 375px)."""
+    return re.sub(r"(?<=[\s>(])-(?=\w)", "\u2011", html)
+
+
 def pull(rows):
     """The Russian look-alikes: (ru_html, en_html, aside_html)."""
+    rows = [(ru, en, _nbh(aside)) for ru, en, aside in rows]
     items = "\n".join(
         f'    <li class="pull__row reveal"><span class="pull__from"><span class="pull__ru" lang="ru">{ru}</span>'
         f'<span class="pull__arrow" aria-hidden="true">{ARROW}</span></span>'

@@ -85,7 +85,7 @@ def body(note):
         ]),
         # DRAFT for Igor (NQ26): the post says people mispronounce it; the
         # slides don't say how.
-        f'  <p class="note-cite reveal"><span data-l="en">Theme is said {ipa("/θiːm/")}: th as in think, a long ee, and the final e is silent.</span>'
+        f'  <p class="note-cite note-cite--also reveal"><span data-l="en">Theme is said {ipa("/θiːm/")}: th as in think, a long ee, and the final e is silent.</span>'
         f'<span data-l="ru">Theme произносится {ipa("/θiːm/")}: th как в think, долгое «и», e на конце не читается.</span></p>',
     ]))
     test = section("practice", "\n".join([

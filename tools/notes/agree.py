@@ -52,7 +52,7 @@ def body(note):
                  [("What comes out", "Как говорят"), ("What English says", "Как правильно")],
                  [[w, ("register__w", r)] for w, r in FORMS], cls=" register--pairs"),
         # DRAFT for Igor (NQ38): where be + agreed is right.
-        '  <p class="note-cite reveal"><span data-l="en">Agreed does turn up after be: We’re agreed (formal), It was agreed that we’d wait. But am before plain agree never works.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Agreed does turn up after be: We’re agreed (formal), It was agreed that we’d wait. But am before plain agree never works.</span>'
         '<span data-l="ru">Agreed после be бывает: We’re agreed (в официальной речи), It was agreed that we’d wait. А вот am перед agree в начальной форме не ставят никогда.</span></p>',
     ]))
     why = section("why", "\n".join([

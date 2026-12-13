@@ -67,7 +67,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ35): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work.</span>'
         '<span data-l="ru">В вопросах и отрицаниях -s переходит в does и doesn’t, а глагол её теряет: Does she work? She doesn’t work.</span></p>',
     ]))
     why = section("why", "\n".join([

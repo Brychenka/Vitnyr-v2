@@ -53,7 +53,7 @@ def body(note):
                  [("Word", "Слово"), ("Sound", "Звучание")],
                  [[hit(word, "au"), ("register__ipa", ipa(tr.format(OO)))] for word, tr in WORDS]),
         # the accent footnote. DRAFT for Igor (not in the post).
-        f'  <p class="note-cite reveal"><span data-l="en">That is British {IPA_OO}; many Americans say {ipa("/ɑː/")}. '
+        f'  <p class="note-cite note-cite--but reveal"><span data-l="en">That is British {IPA_OO}; many Americans say {ipa("/ɑː/")}. '
         f'Either way it’s a single vowel. And not every au follows the rule: because, laugh and aunt don’t.</span><span data-l="ru">Это британское {IPA_OO}; многие американцы '
         f'говорят {ipa("/ɑː/")}. В любом случае это один гласный. И не каждое au подчиняется правилу: because, laugh и aunt — исключения.</span></p>',
     ]))

@@ -73,7 +73,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ36): not in the post.
-        '  <p class="note-cite reveal"><span data-l="en">English can move a word to the front for emphasis (That I didn’t expect), but it’s a deliberate effect. In everyday speech, keep who, then what, then whom.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">English can move a word to the front for emphasis (That I didn’t expect), but it’s a deliberate effect. In everyday speech, keep who, then what, then whom.</span>'
         '<span data-l="ru">В английском слово можно вынести вперёд ради акцента (That I didn’t expect), но это звучит нарочито. В обычной речи держитесь порядка «кто — что делает — кого».</span></p>',
     ]))
     why = section("why", "\n".join([
