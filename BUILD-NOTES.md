@@ -8511,3 +8511,33 @@ from what they named on long leaders.
   corner button doesn't scroll away; `min-width: 0` on the figures keeps the
   wrapper from widening the page (it did: 640px).
 - Cache keys: style.css 20261214c, main.js 20261214c.
+
+## Overgrip Fig. 5 redrawn (2026-12-14, `feature/overgrip-fig5`)
+
+The pulleys plate gets the same treatment as Fig. 1: `vignettes.py pulleys`,
+an inline engraving of one finger from the side (fingertip right, palm side
+down) with real two-language notes. A1-A5 are named under their rings in
+mono, A2 and A4 in amber; C1-C3 are the thin crossed bands between. FDS
+(ink) splits at the end of A2 and ends on the middle bone; FDP (green) passes
+through and runs on to the last bone. The tendon notes sit at the left end,
+where the tendons run clear of the bone, so no leader crosses a bone. Igor's
+two notes "FDS splits, FDP passes through" and "FDS ends here" became the
+tendon notes' second lines. `note()` now also sets A1-A5 and C1-C3 in mono.
+The pulleys PNGs are no longer used on the page (left in assets/).
+style.css 20261214d.
+
+Same branch, Fig. 4: Igor found the open hand unrealistic. It bent the
+middle joint into a hump with the hand tight to the wall. Redrawn after the
+2024 motion-capture study (Bioengineering 11(4):370: PIP flexion about 87°
+crimp, 70° half-crimp, 39° open hand): a long, nearly straight finger
+reaching up from a hand that hangs back off the wall, PIP about 35°, the
+last joint curled just enough to press the pad onto the edge. The crimp is
+unchanged.
+
+Same branch, Fig. 3: Igor said the low traverse looked like a strip by the
+floor. The left band is now a body height off the mats (mat - 80), and the
+same small climber hangs on each wall (`traverse()`'s `climber()`: hands on
+two holds, feet on two footholds), so the wall reads as about four people
+tall. Their strokes are thinned for the size (`.essay__vig .person--*`).
+The notes moved to the empty wall: the left one above the traverse, the
+right one under the climber. style.css 20261214e.

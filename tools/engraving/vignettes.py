@@ -1004,10 +1004,29 @@ def traverse():
                 if k in (2, 4, 6):            # a prod: out to nothing and back
                     pts += [(b[0] + p.rng.uniform(-6, 6), b[1] - 18), (b[0] + 1, b[1] - 2)]
             p.o[key].append(p.ink(pts, .5, 4, 10))
-    panel(46, mat - 26, "rope", False)
-    panel(330, 44, "weakline", True)
-    label(p, 46 + W / 2, mat - 72, "near the mats:|four holds", "у матов:|четыре зацепки", "target", "middle")
-    label(p, 330 + W / 2, 100, "high up: every hold,|and reaches into nothing", "высоко: каждая зацепка|и движения в пустоту", "specimen", "middle")
+        return hs
+    def climber(hl, hr):
+        """The same small climber on each wall, for scale (2026-12-14, Igor:
+        the low traverse read as a strip by the floor; a person one body
+        off the mats shows it's a big wall). Hands on two holds, feet on two
+        small footholds about a body length below."""
+        cx, top = (hl[0] + hr[0]) / 2, min(hl[1], hr[1])
+        sy = top + 16; hy = sy + 26
+        sl, sr = (cx - 5, sy + 1), (cx + 5, sy + 1)
+        arms = [(sl, ((sl[0] + hl[0]) / 2 - 4, (sl[1] + hl[1]) / 2), hl),
+                (sr, ((sr[0] + hr[0]) / 2 + 4, (sr[1] + hr[1]) / 2), hr)]
+        feet = [(cx - 9, hy + 24), (cx + 10, hy + 23)]
+        legs = [((cx - 3, hy), (cx - 11, hy + 12), feet[0]), ((cx + 3, hy), (cx + 12, hy + 11), feet[1])]
+        for fx, fy in feet:
+            e = ellipse(fx, fy + 3, 3.5, 2.6, 0, 360, 10)
+            p.o["paper"].append(poly_d(e)); p.o["line"].append(poly_d(e))
+        p.person((cx, top + 9), [(cx, sy - 1), (cx + 1, sy + 13), (cx, hy)], arms, legs, r=4.5)
+    lo = panel(46, mat - 80, "rope", False)
+    hi = panel(330, 44, "weakline", True)
+    climber(lo[2], lo[4])
+    climber(hi[3], hi[5])
+    label(p, 46 + W / 2, 112, "near the mats:|four holds", "у матов:|четыре зацепки", "target", "middle")
+    label(p, 330 + W / 2, 168, "high up: every hold,|and reaches into nothing", "высоко: каждая зацепка|и движения в пустоту", "specimen", "middle")
     return p.svg()
 
 
@@ -1052,7 +1071,11 @@ def crimp_open():
         if crimp:
             wrist, mcp, pip, dip, tip = (206, 192), (214, 144), (226, 109), (243, 119), (258, 124)
         else:
-            wrist, mcp, pip, dip, tip = (206, 196), (214, 148), (227, 121), (244, 115), (258, 126)
+            # open hand (2026-12-14, after the motion-capture numbers: PIP
+            # bent ~40 degrees, not a hump): a long, nearly straight finger
+            # reaching up and out from a hand that hangs back off the wall,
+            # the last joint curled just enough to lay the pad on the edge
+            wrist, mcp, pip, dip, tip = (193, 196), (205, 152), (222, 127), (240, 122), (255, 127)
         _bone(p, M((194, 300)), M(wrist), 15 * S, 3.4)
         _bone(p, M(wrist), M(mcp), 11 * S, 3.0)
         _bone(p, M(mcp), M(pip), 6.2 * S, 2.2)
@@ -1097,7 +1120,7 @@ def note(p, x, y, rows, anchor="start", leads=()):
     for lead in leads:
         p.extra.append('<path class="vig__lead" d="M' + "L".join(f"{f(a)} {f(b)}" for a, b in lead) + '"/>')
     def spans(txt):
-        return re.sub(r"\b(FD[SP])\b", r'<tspan class="vig__abbr">\1</tspan>', escape(txt))
+        return re.sub(r"\b(FD[SP]|A\d|C\d–C\d)\b", r'<tspan class="vig__abbr">\1</tspan>', escape(txt))
     gap = {"name": 33, "says": 28}
     for lang in ("en", "ru"):
         out, yy = [], y
@@ -1215,11 +1238,82 @@ def forearm():
     return p.svg()
 
 
+def pulleys():
+    """Fig. 5 of /notes/overgrip/, the pulleys of one finger: Igor's pulley
+    plate (a PNG with its notes drawn in) redrawn as an inline engraving, as
+    the forearm was. A finger from the side, fingertip right, palm side down:
+    the bones above, the two tendons along the palm side, held to the bone by
+    the rings A1-A5 (A2 and A4, the ones that take the most load, in amber)
+    with the thin crossed bands C1-C3 between them. FDS (ink) splits under
+    the end of A2 and lets FDP (green) through, then ends on the middle bone;
+    FDP runs on to the last bone. The tendon notes sit at the left end, where
+    the tendons run clear of the bone; the ring names sit under their rings."""
+    p = Plate(1000, 450, 31)
+    p.ruled(6, 444, p.vignette(500, 215, 560, 240, .4))
+    def bone(x0, x1, t0, t1, bot, tip=False):
+        m0, m1 = (t0 + bot) / 2, (t1 + bot) / 2
+        top = [(x0 + 10, t0 - 3), ((x0 + x1) / 2, (t0 + t1) / 2 + 3), (x1 - 10, t1 - 2)]
+        if tip:
+            right = [(x1 - 6, t1 - 1), (x1, m1 - 6), (x1 + 2, m1), (x1, m1 + 8), (x1 - 8, bot)]
+        else:
+            right = [(x1 - 4, t1), (x1 + 2, m1 - 4), (x1 + 3, m1 + 4), (x1 - 4, bot + 1)]
+        poly = [(x0 + 4, t0), *top, *right, ((x0 + x1) / 2, bot - 4), (x0 + 6, bot + 1), (x0 - 2, m0 + 6), (x0 - 3, m0 - 6)]
+        p.solid(poly, 78, 4.4, hatch="faint", minlen=3, keep=lambda x, y: y > (t0 + bot) / 2 + 4)
+    bone(90, 205, 126, 132, 212)                    # the metacarpal's head
+    bone(220, 515, 130, 146, 212)                   # the first phalanx
+    bone(530, 728, 148, 158, 210)                   # the middle one
+    bone(742, 858, 160, 170, 206, tip=True)         # the last
+    for x0, x1, y0, y1 in ((205, 220, 150, 205), (515, 530, 160, 205), (728, 742, 165, 202)):   # joint lines
+        p.o["eng1"].append(line_d(((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)))
+
+    # the tendons: FDP next to the bone, FDS outside it; FDS splits at the end
+    # of A2, FDP passes through and runs on to the last bone
+    SPLIT = 478
+    fdp = [(-4, 221), (200, 221), (SPLIT - 30, 222), (SPLIT + 30, 229), (560, 232), (700, 226), (760, 214), (792, 207)]
+    p.extra.append(f'<path class="vig__tgtline vig__tgtline--tendon" d="{smooth(fdp)}"/>')
+    fds = [(-4, 234), (200, 234), (SPLIT, 234)]
+    slip_a = [(SPLIT, 234), (SPLIT + 26, 226), (530, 217), (560, 212), (586, 211)]
+    slip_b = [(SPLIT, 234), (SPLIT + 24, 238), (530, 236), (560, 222), (586, 214)]
+    p.extra.append(f'<path class="vig__tendon vig__tendon--thick" d="{smooth(fds)}"/>'
+                   f'<path class="vig__tendon" d="{smooth(slip_a)}{smooth(slip_b)}"/>')
+    p.extra.append(f'<circle class="vig__tendot" cx="586" cy="212" r="3"/><circle class="vig__tgtdot" cx="792" cy="207" r="3.2"/>')
+
+    # the rings and the crossed bands, over the tendons
+    def ring(x0, x1, hot):
+        r = rect(x0, 206, x1, 244)
+        if hot:
+            p.extra.append(f'<path class="vig__sleeve" d="{poly_d(r)}"/><path class="vig__weak" d="{p.hatch(r, 90, 3.0, minlen=4)}"/><path class="vig__weakline" d="{poly_d(r)}"/>')
+        else:
+            p.extra.append(f'<path class="vig__sleeve" d="{poly_d(r)}"/><path class="eng eng--1" d="{p.hatch(r, 90, 3.6, minlen=4)}"/><path class="eng eng--3" d="{poly_d(r)}"/>')
+    RINGS = [("A1", 190, 232, False), ("A2", 262, 470, True), ("A3", 512, 540, False), ("A4", 596, 690, True), ("A5", 724, 748, False)]
+    for _, x0, x1, hot in RINGS:
+        ring(x0, x1, hot)
+    cross = "".join(line_d((a + 3, 210), (b - 3, 240)) + line_d((a + 3, 240), (b - 3, 210)) for a, b in ((472, 510), (542, 594), (692, 722)))
+    p.extra.append(f'<path class="eng eng--2" d="{cross}"/>')
+
+    # the notes
+    for name, x0, x1, hot in RINGS:
+        cx = (x0 + x1) / 2
+        note(p, cx, 296, [("name", "specimen" if hot else "", name, name)], anchor="middle",
+             leads=[[(cx, 250), (cx, 270)]])
+    note(p, 20, 70, [("name", "target", "FDP tendon", "сухожилие FDP"),
+                     ("says", "target", "passes through FDS, on to the fingertip", "проходит сквозь FDS до кончика")],
+         leads=[[(52, 106), (52, 216)]])
+    note(p, 20, 330, [("name", "", "FDS tendon", "сухожилие FDS"),
+                      ("says", "", "splits, and ends on the middle bone", "раздваивается, крепится к средней фаланге")],
+         leads=[[(52, 302), (52, 240)]])
+    note(p, 260, 410, [("says", "specimen", "A2 and A4 take the most load", "A2 и A4 нагружены сильнее всех")])
+    note(p, 690, 400, [("says", "", "thin cross bands:", "тонкие крестообразные"),
+                       ("says", "", "cruciate pulleys C1–C3", "связки C1–C3")],
+         leads=[[(707, 244), (707, 376)]])
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
           "route-notebook": route_notebook, "grip-trace": grip_trace, "traverse": traverse,
-          "crimp-open": crimp_open, "forearm": forearm}
+          "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
