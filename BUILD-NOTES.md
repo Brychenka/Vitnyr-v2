@@ -8409,3 +8409,42 @@ words inside them, so one drawing serves both languages and both themes
 without the plates' invert filter; the caption carries the words. Figures
 renumbered: the pulleys plate is now Fig. 5. Igor picked these from five
 sketches; the crimp's forearm was straightened to hang under the hold.
+
+## The overgrip figures get notes (2026-12-14, `feature/overgrip-polish`)
+
+From a cold design review of /notes/overgrip/ (Igor picked points 1, 2, 4, 7):
+
+- **Figs. 2–4 carry hand-written notes**, like the forearm and pulley
+  plates. `vignettes.label()` writes an EN and a RU `<text>` (Marck
+  Script, `.vig__hand`, 20 units) and the page's `[data-l]` rule shows one.
+  Each note sits on a `--bg` halo (`paint-order: stroke`), and `label()`
+  also cuts the ruled ground out behind it: without that, a rule showed
+  between words like an underscore, worst on charcoal. Amber and green
+  notes use `--amber-text` / `--green-text` (they are under 24px).
+- **Fig. 2** stops the plot at x 395 so the notes stand at the line ends:
+  overgrip, a lighter grip, what the hold needs, blood gets back in.
+- **Fig. 3** matches its caption now: the low line runs through four solid
+  holds, and the four unused ones are drawn faint. The walls are taller
+  (frame 300), so "high" reads as height. The wall grain is sparser and
+  faint.
+- **Fig. 4, redrawn** (the rest of the review, same day): it used to show
+  two mirrored hands on two walls, which read as two poles. Now both hands
+  face the same way, each on an edge jutting from its own hatched wall
+  face. The hands are the approved 2026-12-13 geometry scaled by 1.3 about
+  the edge (frame 600x290), the A2 rings are r 15, and the notes stand
+  above with leaders down to the rings: "crimp: A2 takes the load" and
+  "open hand: less on A2".
+- **One right edge**: the spot figures now take the column's full width,
+  like the plates (`.essay > :not(.essay__plate):not(.essay__vig)` keeps
+  the measure for prose only).
+- **§05 order**: the A2 paragraph now sits between Fig. 4 and the pulley
+  plate, so two figures no longer stand back to back.
+- **Captions**: `text-wrap: pretty` on `.essay figcaption` (Fig. 4 had left
+  "sits." alone on a line).
+- **Phone**: a spot figure runs edge to edge, not in a sideways scroll like
+  the plates. Its notes are at the right end, which a scroll would hide;
+  at 375px they come out at about 12.5px.
+- Not done: the sticky section label already existed (`.essay__head` from
+  1024px). Fig. 1's colours (amber elbow note, green FDP) and its small
+  labels are in Igor's bitmap, so they stay until he redraws it; the
+  prose's green `FDP` matches the bitmap on purpose.

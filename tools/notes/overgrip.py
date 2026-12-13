@@ -44,9 +44,9 @@ def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
 
 
 def VIG(svg, cap_en, cap_ru):
-    """A spot engraving from tools/engraving/vignettes.py: drawn inline, so one
-    drawing serves both languages and both themes; no words inside it, the
-    caption carries them."""
+    """A spot engraving from tools/engraving/vignettes.py: drawn inline, so it
+    follows the theme; its hand-written notes carry both languages and the
+    page's [data-l] rule shows one."""
     return f"""  <figure class="essay__vig vig reveal">
     {svg}
     <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
@@ -118,12 +118,12 @@ SECTIONS += [
         VIG(vignettes.crimp_open(),
             "Fig. 4. A crimp and an open hand on the same edge. The finger folded into a tent loads its base, where A2 sits.",
             "Рис. 4. Закрытый и открытый хват на одной зацепке. Палец, согнутый домиком, грузит своё основание, где проходит A2."),
+        P("The <strong class=\"mark mark--specimen\">A2</strong> pulley, at the base of your finger, is the one climbers injure most, with the <strong class=\"mark mark--specimen\">A4</strong> next. Crimping, and especially sudden loads like a foot slipping while you hold a crimp, is when those injuries tend to happen.",
+          "Чаще всего скалолазы травмируют связку <strong class=\"mark mark--specimen\">A2</strong> у основания пальца, на втором месте <strong class=\"mark mark--specimen\">A4</strong>. И случается это обычно на закрытом хвате, особенно при резкой нагрузке, например когда на мизере вдруг соскальзывает нога."),
         PLATE("pulleys", 1560, 600,
               "Engraving of a finger from the side: the FDP and FDS tendons held to the bone by the pulleys A1 to A5, with A2 and A4 marked as taking the most load, and the thin cruciate pulleys C1 to C3 between them.",
               "Гравюра пальца сбоку: сухожилия FDP и FDS прижаты к кости кольцевыми связками A1–A5; A2 и A4 выделены как самые нагруженные, между ними тонкие крестообразные связки C1–C3.",
               "Fig. 5. The pulleys of one finger. A2 and A4 take the most load.", "Рис. 5. Кольцевые связки пальца. Больше всего нагрузки на A2 и A4."),
-        P("The <strong class=\"mark mark--specimen\">A2</strong> pulley, at the base of your finger, is the one climbers injure most, with the <strong class=\"mark mark--specimen\">A4</strong> next. Crimping, and especially sudden loads like a foot slipping while you hold a crimp, is when those injuries tend to happen.",
-          "Чаще всего скалолазы травмируют связку <strong class=\"mark mark--specimen\">A2</strong> у основания пальца, на втором месте <strong class=\"mark mark--specimen\">A4</strong>. И случается это обычно на закрытом хвате, особенно при резкой нагрузке, например когда на мизере вдруг соскальзывает нога."),
         P("And it doesn’t stop at the fingers. The shallow flexor and several of its neighbours start at a bony point on the inner side of your elbow. Squeeze everything at 120% for months and that’s where the bill arrives. I learned that one the hard way: rehabbing my own elbows, plus a trigger finger and a bone spur on top of the usual finger pulley trouble.",
           "И всё не заканчивается на пальцах. Поверхностный сгибатель и несколько соседних мышц начинаются от костного выступа на внутренней стороне локтя. Пережимай всё на 120% несколько месяцев, и счёт придёт именно туда. Я это проверил на себе: щёлкающий палец и костный шип, помимо обычных проблем со связками пальцев."),
     ])),

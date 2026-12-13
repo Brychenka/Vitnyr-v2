@@ -3516,7 +3516,9 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .sec--essay .sec__head { margin-bottom: clamp(24px, 3vw, 40px); }
 .sec--essay-lead { border-top: 0; padding-top: clamp(24px, 4vh, 48px); }
 .essay { display: grid; gap: 1.1em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; }
-.essay > :not(.essay__plate) { max-width: var(--measure); }
+/* the plates and the spot figures take the column's full width, past the
+   measure, so every figure shares one right edge */
+.essay > :not(.essay__plate):not(.essay__vig) { max-width: var(--measure); }
 .essay .mark { font-weight: 500; }
 .essay__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .essay__list li { padding: 12px 0 12px 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
@@ -3542,16 +3544,29 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 :root[data-theme="dark"] .essay__plate img,
 :root[data-theme="dark"] .feature__plate img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
 /* The spot figures between the plates (vignettes.py grip-trace, traverse,
-   crimp-open): inline engravings, unlabelled, so one drawing serves both
-   languages, and they follow the theme on their own: no filter. */
+   crimp-open): inline engravings that follow the theme on their own (no
+   filter), with the plates' hand-written notes in both languages (the
+   [data-l] rule shows one). The notes sit on a --bg halo over the ruling;
+   amber and green notes take the text-safe shades. */
 .essay__vig { margin: clamp(16px, 2vw, 28px) 0; }
-.essay__vig .vig__svg { width: 100%; height: auto; overflow: hidden; }
+.essay__vig .vig__svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .essay__vig figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; }
-/* On a phone a plate keeps a readable size and scrolls sideways. */
+.vig__hand {
+  font-family: var(--hand); font-size: 20px; fill: var(--fg2);
+  stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
+}
+.vig__hand--specimen { fill: var(--amber-text); }
+.vig__hand--target { fill: var(--green-text); }
+.vig__lead { fill: none; stroke: var(--fg2); stroke-width: .8; stroke-opacity: .7; }
+.essay figcaption { text-wrap: pretty; }
+/* On a phone a plate keeps a readable size and scrolls sideways; a spot
+   figure runs edge to edge instead (its notes are at the line ends, which
+   a sideways scroll would hide), its notes at about 12.5px. */
 @media (max-width: 599px) {
   .essay__plate { margin-inline: calc(var(--gut) * -1); overflow-x: auto; }
+  .essay__vig { margin-inline: calc(var(--gut) * -1); }
   .essay__plate picture { display: block; width: 640px; }
-  .essay__plate figcaption { padding-inline: var(--gut); }
+  .essay__plate figcaption, .essay__vig figcaption { padding-inline: var(--gut); }
 }
 /* From 1024px a part is the notes index's chapter shape: its label and
    heading pinned in the left third under the masthead, the prose and the
