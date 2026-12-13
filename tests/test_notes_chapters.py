@@ -15,7 +15,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools" / "notes"))
 build = importlib.import_module("build")
 
 WIDE = {"width": 1280, "height": 800}
-NOTES = build.load()
+NOTES = build.shelf_notes(build.load(), "english")   # the English shelf, /notes/ itself
 GROUPS = build.chapters(NOTES)
 IDS = [c["id"] for c in build.CHAPTERS]
 

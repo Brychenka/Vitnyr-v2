@@ -40,7 +40,7 @@ def test_photos_with_a_webp_are_wrapped_in_a_picture(page):
         if not m:
             continue
         has_webp = any(_file(e[0]).with_suffix(".webp").exists()
-                       for e in _entries(m.group(1)) if e[0].endswith(".jpg"))
+                       for e in _entries(m.group(1)) if e[0].endswith((".jpg", ".png")))
         assert (img in wrapped) == has_webp, img[:120]
     for source, img in pictures:
         attr = "data-srcset" if "data-srcset=" in img else "srcset"

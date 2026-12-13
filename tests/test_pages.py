@@ -86,8 +86,11 @@ def test_sitemap_lists_every_page_in_two_languages(site_url, open_site):
     # the notes in the ledger's own order (tools/notes/build.py writes both)
     ledger = re.findall(r'class="ledger__link" href="([^"]+)"', (REPO_ROOT / "notes" / "index.html").read_text())
     assert ledger, "notes/index.html has no ledger"
+    # then each other shelf, its own page and its notes (2026-12-13)
+    climbing = ["/notes/climbing/"] + re.findall(
+        r'class="(?:feature|ledger__link)[^"]*" href="([^"]+)"', (REPO_ROOT / "notes" / "climbing" / "index.html").read_text())
     expected = []
-    for p in ["/", "/english/", "/chess/", "/climbing/", "/notes/"] + ledger:
+    for p in ["/", "/english/", "/chess/", "/climbing/", "/notes/"] + ledger + climbing:
         expected += [SITE + p, SITE + p + "?lang=ru"]
     assert locs == expected
     for u in root.findall("s:url", ns):
