@@ -1074,11 +1074,152 @@ def crimp_open():
     return p.svg()
 
 
+def _clear(p, bx0, bx1, by0, by1):
+    """Cut the ruled ground out of a box, so no rule runs between a note's words."""
+    for k in ("sky", "alt"):
+        out = []
+        for d in p.o[k]:
+            m = re.fullmatch(r"M(\d+) (\d+)H(\d+)", d)
+            if not m: out.append(d); continue
+            a, yy, b = map(int, m.groups())
+            if not (by0 <= yy <= by1) or b <= bx0 or a >= bx1: out.append(d); continue
+            if a < bx0 - 4: out.append(f"M{a} {yy}H{int(bx0 - 4)}")
+            if b > bx1 + 4: out.append(f"M{int(bx1 + 4)} {yy}H{b}")
+        p.o[k] = out
+
+
+def note(p, x, y, rows, anchor="start", leads=()):
+    """A two-level note for the forearm plate: rows of (size, tone, en, ru),
+    each line a name (large) or what it does (small), in the plates' hand,
+    with any `FDS`/`FDP` set in the page's mono so it can't read as JDS.
+    leads: hairlines (lists of points) from the note to what it names."""
+    from html import escape
+    for lead in leads:
+        p.extra.append('<path class="vig__lead" d="M' + "L".join(f"{f(a)} {f(b)}" for a, b in lead) + '"/>')
+    def spans(txt):
+        return re.sub(r"\b(FD[SP])\b", r'<tspan class="vig__abbr">\1</tspan>', escape(txt))
+    gap = {"name": 33, "says": 28}
+    for lang in ("en", "ru"):
+        out, yy = [], y
+        for k, (size, tone, en, ru) in enumerate(rows):
+            if k: yy += gap[size]
+            cls = f"vig__hand vig__hand--{size}" + (f" vig__hand--{tone}" if tone else "")
+            out.append(f'<text class="{cls}" data-l="{lang}" x="{f(x)}" y="{f(yy)}" text-anchor="{anchor}">{spans(en if lang == "en" else ru)}</text>')
+        p.extra.append("".join(out))
+    per = {"name": 13.2, "says": 10.6}
+    w = max(len(r[2 if i == 0 else 3]) * per[r[0]] for r in rows for i in (0, 1)) + 10
+    x0 = {"start": x - 8, "middle": x - w / 2, "end": x - w}[anchor]
+    _clear(p, x0, x0 + w, y - 26, y + 9 + sum(gap[r[0]] for r in rows[1:]))
+
+
+def forearm():
+    """Fig. 1 of /notes/overgrip/, the two finger flexors: Igor's forearm
+    plate (a PNG with its notes drawn in) redrawn as an inline engraving, so
+    the notes are real text: sharp at any size, in the page's language and
+    theme, and readable in the full-screen view. Same composition: the elbow
+    on the left, the hand on the right, palm side to us. FDS on top, hatched
+    in ink; FDP under it in green, from belly to fingertip; both bundles
+    through the carpal tunnel; at each finger FDS forks and stops at the
+    middle joint while FDP runs on to the tip. The inner elbow, where FDS
+    starts and where the note's elbow trouble begins, is the one amber mark.
+    The notes run in the order the force travels, elbow to fingertip, each
+    beside what it names: plain name large, what it does small, the Latin
+    initials in mono."""
+    p = Plate(930, 460, 29)
+    p.ruled(6, 454, p.vignette(465, 230, 520, 250, .4))
+    rng = p.rng
+    E = (78, 336)                                   # the inner elbow
+    # the arm: forearm into the palm, the thumb up and out
+    top = [(-4, 122), (150, 134), (330, 158), (520, 184), (560, 186)]
+    thumb = [(560, 186), (612, 150), (652, 108), (672, 100), (684, 112), (676, 130), (632, 178), (690, 184)]
+    bot = [(690, 268), (640, 280), (580, 278), (520, 264), (330, 294), (150, 328), E, (40, 330), (-4, 322)]
+    arm = top + thumb + bot
+    p.o["paper"].append(poly_d(arm))
+    p.o["line"].append(p.ink(top + thumb, .5, 10, 40) + p.ink(bot, .5, 10, 40))
+    p.o["faint"].append(p.ink([(586, 184), (640, 140), (664, 116)], .4, 8, 30))   # the thumb's crease
+
+    # four fingers, palm side to us, stacked as in Igor's plate
+    FY, FR = (195, 215, 235, 255), 9.2
+    TIP = (862, 884, 872, 838)
+    joints = []
+    for fy, tx in zip(FY, TIP):
+        L = tx - 700
+        cap = _capsule((700, fy), (tx, fy), FR)
+        p.o["paper"].append(poly_d(cap))
+        # open at the palm end, so the fingers grow out of the hand
+        edge = [(690, fy - FR), (tx, fy - FR)] + [(tx + FR * math.sin(math.pi * k / 10), fy - FR * math.cos(math.pi * k / 10)) for k in range(1, 10)] + [(tx, fy + FR), (690, fy + FR)]
+        p.o["line"].append("M" + "L".join(f"{f(x)} {f(y)}" for x, y in edge))
+        pip, dip = 700 + L * .46, 700 + L * .76
+        p.o["eng1"].append(line_d((pip, fy - FR + 2), (pip, fy + FR - 2)) + line_d((dip, fy - FR + 3), (dip, fy + FR - 3)))
+        joints.append((fy, pip, dip, tx))
+
+    # FDP: the deep flexor, under FDS, green from belly to tip
+    fdp = [(128, 328), (220, 300), (330, 268), (430, 248), (430, 238), (330, 244), (220, 268), (150, 306)]
+    p.extra.append(f'<path class="plate__paper" d="{poly_d(fdp)}"/>'
+                   f'<path class="vig__tgthatch" d="{p.hatch(fdp, -12, 3.2, minlen=4)}"/>'
+                   f'<path class="vig__tgtline" d="{p.ink(fdp + [fdp[0]], .3, 8, 30)}"/>')
+    # FDS: the shallow flexor, on top, from the inner elbow
+    fds = [E, (120, 270), (190, 214), (270, 190), (360, 194), (430, 212), (430, 226), (330, 246), (220, 278), (130, 318)]
+    p.extra.append(f'<path class="plate__paper" d="{poly_d(fds)}"/>'
+                   f'<path class="eng eng--2" d="{p.hatch(fds, -14, 3.0, minlen=4)}"/>'
+                   f'<path class="eng eng--3" d="{p.ink(fds + [fds[0]], .3, 8, 30)}"/>')
+    # the origin at the inner elbow: one amber mark
+    o = ellipse(E[0] + 2, E[1] - 4, 15, 11, 0, 360, 10, -20)
+    p.extra.append(f'<path class="plate__paper" d="{poly_d(o)}"/>'
+                   f'<path class="vig__weak" d="{p.hatch(o, 50, 2.4, minlen=2)}"/>'
+                   f'<path class="vig__weakline" d="{poly_d(o)}"/>')
+
+    # the tendons: out of the bellies, through the tunnel, along the fingers
+    TX0, TX1 = 532, 560                              # the carpal tunnel
+    ink_d, grn_d, dots_k, dots_g = [], [], [], []
+    for k, (fy, pip, dip, tx) in enumerate(joints):
+        s = (k - 1.5) * 4
+        # FDS: ink, to the middle joint, forking round FDP
+        ty = 203 + k * 12                         # each finger's pair, side by side in the tunnel
+        a = [(430, 216 + s * .5), (490, 210 + k * 7), (TX0, ty), (TX1, ty), (640, fy + 3), (700, fy + 3), (pip - 22, fy + 3)]
+        ink_d.append(smooth(a))
+        ink_d.append(f"M{f(pip - 22)} {f(fy + 3)}Q{f(pip - 10)} {f(fy - 5)} {f(pip + 8)} {f(fy - 5)}")
+        ink_d.append(f"M{f(pip - 22)} {f(fy + 3)}Q{f(pip - 10)} {f(fy + 5)} {f(pip + 8)} {f(fy + 5)}")
+        dots_k += [(pip + 8, fy - 5), (pip + 8, fy + 5)]
+        # FDP: green, all the way to the last bone
+        g = [(430, 243 + s * .5), (490, 232 + k * 5), (TX0, ty + 5), (TX1, ty + 5), (640, fy + 1), (700, fy), (tx - 10, fy)]
+        grn_d.append(smooth(g))
+        dots_g.append((tx - 10, fy))
+    p.extra.append(f'<path class="vig__tendon" d="{"".join(ink_d)}"/>')
+    p.extra.append(f'<path class="vig__tgtline vig__tgtline--tendon" d="{"".join(grn_d)}"/>')
+    p.extra.append("".join(f'<circle class="vig__tendot" cx="{f(x)}" cy="{f(y)}" r="2.4"/>' for x, y in dots_k))
+    p.extra.append("".join(f'<circle class="vig__tgtdot" cx="{f(x)}" cy="{f(y)}" r="2.8"/>' for x, y in dots_g))
+    # the tunnel: a sleeve the tendons pass through (hatched over them)
+    tun = rect(TX0, 196, TX1, 252)
+    p.extra.append(f'<path class="vig__sleeve" d="{poly_d(tun)}"/>'
+                   f'<path class="eng eng--1" d="{p.hatch(tun, 90, 4.2, minlen=4)}"/>'
+                   f'<path class="eng eng--3" d="{poly_d(tun)}"/>')
+
+    # the notes, in the order the force travels
+    note(p, 30, 418, [("name", "specimen", "inner elbow", "локоть"),
+                      ("says", "specimen", "FDS starts here", "здесь начинается FDS")],
+         leads=[[(E[0], E[1] + 14), (E[0] - 14, 392)]])
+    note(p, 118, 52, [("name", "", "shallow flexor · FDS", "поверхностный сгибатель · FDS"),
+                      ("says", "", "on top: bends the middle joints", "сверху: сгибает средние фаланги")],
+         leads=[[(250, 94), (262, 204)]])
+    note(p, 300, 352, [("name", "target", "deep flexor · FDP", "глубокий сгибатель · FDP"),
+                       ("says", "target", "underneath: bends the fingertips", "под FDS: сгибает кончики пальцев")],
+         leads=[[(318, 324), (312, 266)]])
+    note(p, 548, 116, [("name", "", "carpal tunnel", "запястный канал"),
+                       ("says", "", "both tendons pass through", "тут проходят оба сухожилия")],
+         anchor="end", leads=[[(536, 152), (542, 196)]])
+    fy, pip, dip, tx = joints[-1]
+    note(p, 912, 322, [("says", "", "FDS stops at the middle joint", "FDS — до средней фаланги"),
+                       ("says", "target", "FDP runs on to the fingertip", "FDP — до самого кончика")],
+         anchor="end", leads=[[(pip + 8, fy + 14), (pip + 4, 300)]])
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
           "route-notebook": route_notebook, "grip-trace": grip_trace, "traverse": traverse,
-          "crimp-open": crimp_open}
+          "crimp-open": crimp_open, "forearm": forearm}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

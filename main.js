@@ -154,6 +154,7 @@
   initDock();
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
+  initFigureZoom();       // a note's figures, full screen
   initMethodCards();      // same: no motion, only keyboard reach for the sideways row
   initEarTest();          // an affordance, not motion
 
@@ -984,6 +985,97 @@
     // A short beat, not frame 0, so it reads as deliberate. failsafe() is the
     // backstop if this never fires.
     setTimeout(startLockmark, LOCKMARK_INTRO);
+  }
+
+  /* ---------- a note's figures, full screen ----------
+     The long-form notes' plates and engravings open full screen on a click
+     (or the corner button, for the keyboard): a native modal <dialog>, so
+     Escape, the focus trap and the top layer come from the browser. The
+     engravings are cloned as vectors and the plates as their full-width
+     bitmaps, so the notes on them are sharp at screen size; both languages
+     come along and the page's [data-l] rule shows one. Focus returns to the
+     figure's button on close. Not motion: works under reduced motion. */
+  function initFigureZoom() {
+    var figs = document.querySelectorAll('.essay .essay__plate, .essay .essay__vig');
+    if (!figs.length || typeof HTMLDialogElement !== 'function') return;
+    function isRu() { return root.getAttribute('data-lang') === 'ru'; }
+    function label(en, ru) {
+      var s = document.createElement('span');
+      s.className = 'vh';
+      s.setAttribute('data-en', en);
+      s.setAttribute('data-ru', ru);
+      s.textContent = isRu() ? ru : en;
+      return s;
+    }
+    var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    var box = document.createElement('dialog');
+    box.className = 'figzoom';
+    box.setAttribute('aria-labelledby', 'figzoom-cap');
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'figzoom__close';
+    close.innerHTML = ICON_CLOSE;
+    close.appendChild(label('Close', 'Закрыть'));
+    var media = document.createElement('div');
+    var cap = document.createElement('p');
+    cap.className = 'figzoom__cap';
+    cap.id = 'figzoom-cap';
+    box.appendChild(close);
+    box.appendChild(media);
+    box.appendChild(cap);
+    document.body.appendChild(box);
+
+    var opener = null;
+    function open(fig, btn) {
+      opener = btn;
+      media.innerHTML = '';
+      var svg = fig.querySelector('svg.vig__svg');
+      media.className = 'figzoom__media' + (svg ? ' vig' : '');
+      if (svg) {
+        media.appendChild(svg.cloneNode(true));
+      } else {
+        fig.querySelectorAll('picture').forEach(function (pic) {
+          var c = pic.cloneNode(true);
+          var lang = pic.querySelector('img[data-l]');
+          if (lang) c.setAttribute('data-l', lang.getAttribute('data-l'));   // so the other language's takes no room
+          c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; im.removeAttribute('sizes'); });
+          c.querySelectorAll('source').forEach(function (so) { so.setAttribute('sizes', '100vw'); });
+          media.appendChild(c);
+        });
+      }
+      var fc = fig.querySelector('figcaption');
+      cap.innerHTML = fc ? fc.innerHTML : '';
+      root.classList.add('figzoom-open');
+      if (lenis) lenis.stop();
+      box.showModal();
+      media.scrollLeft = 0;
+    }
+    box.addEventListener('close', function () {
+      if (box.open) return;   // reopened before this event landed
+      root.classList.remove('figzoom-open');
+      if (lenis) lenis.start();
+      media.innerHTML = '';
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    // Any click closes it: on the figure, the margin or the button.
+    box.addEventListener('click', function () { box.close(); });
+
+    figs.forEach(function (fig) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'figzoom__open';
+      btn.innerHTML = ICON_OPEN;
+      btn.appendChild(label('Open the figure full screen', 'Открыть рисунок на весь экран'));
+      fig.appendChild(btn);
+      fig.classList.add('is-zoomable');
+      btn.addEventListener('click', function (e) { e.stopPropagation(); open(fig, btn); });
+      fig.addEventListener('click', function (e) {
+        if (e.target.closest('figcaption a')) return;
+        open(fig, btn);
+      });
+    });
   }
 
   /* ---------- specimen permalinks ----------

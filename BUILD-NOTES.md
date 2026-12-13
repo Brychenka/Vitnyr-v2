@@ -8479,3 +8479,35 @@ all six):
    suffix hyphen in the pull rules for U+2011.
 6. **The hero card on a phone**: every "you mean / you say / say" label
    sits under its sentence (`.ladder__row` as a column below 600px).
+
+## Overgrip Fig. 1 redrawn, and figures open full screen (2026-12-14, `feature/overgrip-fig1`)
+
+Igor: Fig. 1 (the forearm) was hard to read. It was a 1600px PNG with its
+notes drawn into the bitmap in Marck Script, shown at about 560-700px, so the
+notes came out at about 10-12px, "FDS" read as "JDS", and the notes sat far
+from what they named on long leaders.
+
+- **Redrawn as an inline engraving**, `vignettes.py forearm`, in the
+  vignettes' vocabulary, same composition as Igor's plate. The notes are real
+  `<text>` in both languages (the `[data-l]` rule shows one), so they're sharp
+  at any size and follow the theme without the plates' invert filter.
+- **Two levels of note**: the plain name large (`.vig__hand--name`, 28 units,
+  --fg) and what it does small (`.vig__hand--says`, 22), with FDS/FDP in the
+  page's mono (`.vig__abbr`). In the 560px column that's about 17px and 13px.
+- **One reading order**, elbow to fingertip, the way the force travels; every
+  note sits beside what it names, on short leaders that cross nothing.
+- **Colour carries the story**: FDP green from belly to tip (its note green
+  too), FDS and its tendons in ink, the inner elbow the one amber mark.
+  Tendons run in per-finger pairs through the tunnel, so none cross in the
+  palm; FDS forks and stops at the middle joint, FDP ends at the tip.
+- The forearm PNGs stay: they're still the note's thumbnail on the shelf and
+  the strips.
+- **Full screen** (`main.js initFigureZoom`): a click on any figure in a
+  long-form note, or its corner button, opens a native modal `<dialog>`
+  (Escape, focus trap, focus back to the button). Engravings are cloned as
+  vectors, plates as their full bitmaps (Fig. 5 is still a 1560px PNG); the
+  caption comes along. On an upright phone the figure is 900px wide and pans
+  sideways. Figures sit in an `.essay__scroll` wrapper on phones, so the
+  corner button doesn't scroll away; `min-width: 0` on the figures keeps the
+  wrapper from widening the page (it did: 640px).
+- Cache keys: style.css 20261214c, main.js 20261214c.
