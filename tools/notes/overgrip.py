@@ -37,18 +37,21 @@ def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
         return (f'<picture><source type="image/webp" srcset="{base}.webp {w}w" sizes="{sz}">'
                 f'<img data-l="{lang}" src="{base}.png" srcset="{base}.png {w}w" sizes="{sz}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></picture>')
     return f"""  <figure class="essay__plate reveal">
-    {pic("en", alt_en)}
-    {pic("ru", alt_ru)}
+    <div class="essay__scroll">{pic("en", alt_en)}{pic("ru", alt_ru)}</div>
     <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
   </figure>"""
 
 
-def VIG(svg, cap_en, cap_ru):
+def VIG(svg, cap_en, cap_ru, cls="", alt=None):
     """A spot engraving from tools/engraving/vignettes.py: drawn inline, so it
     follows the theme; its hand-written notes carry both languages and the
     page's [data-l] rule shows one."""
-    return f"""  <figure class="essay__vig vig reveal">
-    {svg}
+    c = f" {cls}" if cls else ""
+    vh = (f'<span class="vh" data-l="en">{alt[0]}</span><span class="vh" data-l="ru">{alt[1]}</span>\n    ') if alt else ""
+    if cls == "essay__vig--wide":
+        svg = f'<div class="essay__scroll">{svg}</div>'
+    return f"""  <figure class="essay__vig vig reveal{c}">
+    {vh}{svg}
     <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
   </figure>"""
 
@@ -73,10 +76,11 @@ SECTIONS += [
             ("<b>FDS</b>, the shallow finger flexor. It bends the middle joints of your fingers.", "<b>FDS</b>, поверхностный сгибатель. Сгибает пальцы в средних суставах.")]),
         P("They sit in your forearm and pull on long tendons, like strings, that run past your wrist and all the way along your fingers. Small rings of tissue called pulleys hold those tendons close to the bone, so the string doesn’t lift off when you pull.",
           "Обе лежат в предплечье и тянут за длинные сухожилия, как за тросы. Тросы идут через запястье и дальше вдоль пальцев. Прижимают их к кости маленькие кольца из плотной ткани, кольцевые связки. Без них трос отходил бы от кости при каждом усилии."),
-        PLATE("forearm", 1600, 720,
-              "Engraving of the forearm: FDS on top bends the middle joints, FDP underneath bends the fingertips; their tendons pass the carpal tunnel to the fingers; FDS starts at the inner elbow.",
-              "Гравюра предплечья: FDS сверху сгибает средние фаланги, FDP под ним сгибает кончики пальцев; сухожилия идут через запястный канал к пальцам; FDS начинается у локтя.",
-              "Fig. 1. The two finger flexors, and where they start.", "Рис. 1. Два сгибателя пальцев и откуда они начинаются."),
+        VIG(vignettes.forearm(),
+            "Fig. 1. The two finger flexors, and where they start.", "Рис. 1. Два сгибателя пальцев и откуда они начинаются.",
+            cls="essay__vig--wide",
+            alt=("Engraving of the forearm: FDS on top bends the middle joints, FDP underneath bends the fingertips; their tendons pass the carpal tunnel to the fingers, where FDS stops at the middle joint and FDP runs on to the tip; FDS starts at the inner elbow.",
+                 "Гравюра предплечья: FDS сверху сгибает средние фаланги, FDP под ним сгибает кончики пальцев; сухожилия идут через запястный канал к пальцам, где FDS заканчивается у средней фаланги, а FDP идёт до кончика; FDS начинается у локтя.")),
         P("So when you grip harder, your fingers don’t work harder. <strong class=\"mark mark--specimen\">Your forearm muscles and your pulleys take the hit.</strong>",
           "Так что, когда ты давишь сильнее, пальцы сильнее не работают. <strong class=\"mark mark--specimen\">Удар принимают мышцы предплечья и кольцевые связки.</strong>"),
     ])),
@@ -91,7 +95,7 @@ SECTIONS += [
             "Fig. 2. One minute on the wall. The overgrip goes up and never lets go; a lighter grip rides just above what the hold needs and opens between moves, when blood gets back in.",
             "Рис. 2. Минута на стене. Пережим поднимается и не отпускает; лёгкий хват идёт чуть выше того, что нужно зацепке, и раскрывается между движениями, когда возвращается кровь."),
     ])),
-    ("skill", "The skill", "Навык", "Holding light is a skill", "Держать легко: это навык", "\n".join([
+    ("skill", "The skill", "Навык", "Holding light is a skill", "Разница в опыте", "\n".join([
         P("How much force does a hold actually need? Your body is bad at guessing, and it guesses high.",
           "Сколько силы на самом деле нужно зацепке? Тело угадывает плохо и всегда с запасом."),
         P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. Climbers and non-climbers alike used about one and a half times more than needed when the load was heavy. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
@@ -101,7 +105,7 @@ SECTIONS += [
         P("So the climber at your gym who looks relaxed on everything is often not stronger than you on that hold. <strong class=\"mark mark--target\">They have just learned to give it less.</strong>",
           "Так что тот, кто в твоём зале висит на всём расслабленно, часто не сильнее тебя на этой зацепке. <strong class=\"mark mark--target\">Он просто научился отдавать ей меньше.</strong>"),
     ])),
-    ("fear", "Fear", "Страх", "Fear squeezes harder", "Страх давит сильнее", "\n".join([
+    ("fear", "Fear", "Страх", "Fear squeezes harder", "Страх как фактор", "\n".join([
         P("The last ingredient is fear. When you’re scared, your body goes into fight or flight. You stop thinking about the move and start thinking about not falling.",
           "Последний ингредиент: страх. Когда страшно, тело переходит в режим «бей или беги». Ты уже думаешь не про движение, а про то, как бы не сорваться."),
         P("Researchers in the Netherlands had people climb the same easy traverse twice: once low on the wall, once high. Up high, anxious, they climbed slower, made more exploring movements, used more holds, and noticed less around them. Same route, same people. The only thing that changed was fear.",
@@ -112,7 +116,7 @@ SECTIONS += [
         P("Those studies didn’t measure grip force. But from the wall, it’s easy to see. A scared climber gives the hold <strong class=\"mark mark--specimen\">120%</strong>. <strong class=\"mark mark--specimen\">That extra 20% doesn’t keep you on.</strong> It just pumps you out faster, or gets you injured.",
           "Силу хвата в этих исследованиях не мерили. Но со стены это видно и так. Напуганный скалолаз отдаёт зацепке <strong class=\"mark mark--specimen\">120%</strong>. <strong class=\"mark mark--specimen\">Лишние 20% не удерживают тебя на стене.</strong> Они просто быстрее забивают руки или приводят к травме."),
     ])),
-    ("cost", "The cost", "Цена", "What it costs your fingers", "Чем платят пальцы", "\n".join([
+    ("cost", "The cost", "Цена", "What it costs your fingers", "Проблема для пальцев", "\n".join([
         P("Here’s the part that worries me most as a coach. When climbers are scared, I see them crimp more: fingers bent sharply into a tent, thumb often locked over the top. It feels secure. It’s also the grip that puts the most load on your pulleys.",
           "Вот что меня как тренера беспокоит больше всего. Когда человеку страшно, я вижу, что он чаще берёт зацепки закрытым хватом: пальцы согнуты домиком, большой палец часто сверху. Ощущается надёжно. Но именно этот хват сильнее всего грузит кольцевые связки."),
         VIG(vignettes.crimp_open(),
@@ -127,7 +131,7 @@ SECTIONS += [
         P("And it doesn’t stop at the fingers. The shallow flexor and several of its neighbours start at a bony point on the inner side of your elbow. Squeeze everything at 120% for months and that’s where the bill arrives. I learned that one the hard way: rehabbing my own elbows, plus a trigger finger and a bone spur on top of the usual finger pulley trouble.",
           "И всё не заканчивается на пальцах. Поверхностный сгибатель и несколько соседних мышц начинаются от костного выступа на внутренней стороне локтя. Пережимай всё на 120% несколько месяцев, и счёт придёт именно туда. Я это проверил на себе: щёлкающий палец и костный шип, помимо обычных проблем со связками пальцев."),
     ])),
-    ("habit", "The fix", "Что делать", "How to break the habit", "Как отучиться", "\n".join([
+    ("habit", "The fix", "Что делать", "How to break the habit", "Как избавиться от пережима", "\n".join([
         UL([("Go a few grades easier and hold everything as lightly as you can. Try to find the point where you almost slip. That’s the real amount of force the hold needs.",
              "Возьми трассы на пару категорий легче и держи каждую зацепку как можно слабее. Найди момент, когда почти соскальзываешь. Вот столько силы зацепке и нужно."),
             ("Read the route from the ground. When you know the next move, there’s less fear, and less fear means a softer grip.",

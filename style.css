@@ -3592,6 +3592,20 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   font-family: var(--hand); font-size: 20px; fill: var(--fg2);
   stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
+/* Fig. 1, the forearm (vignettes.py forearm): two levels of note, the name
+   large in --fg and what it does small in --fg2, the Latin initials in the
+   page's mono so FDS can't read as JDS in the hand. FDP is green from belly
+   to fingertip; FDS and its tendons are ink. */
+.vig__hand--name { font-size: 28px; fill: var(--fg); }
+.vig__hand--says { font-size: 22px; }
+.vig__abbr { font-family: var(--mono); font-size: .74em; letter-spacing: .04em; }
+.vig__tgthatch { fill: none; stroke: var(--ink-target); stroke-width: .8; stroke-opacity: .75; stroke-linecap: round; }
+.vig__tgtline { fill: none; stroke: var(--ink-target); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.vig__tgtline--tendon { stroke-width: 2.1; }
+.vig__tendon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-opacity: .85; stroke-linecap: round; }
+.vig__tendot { fill: currentColor; }
+.vig__tgtdot { fill: var(--ink-target); }
+.vig__sleeve { fill: var(--bg); fill-opacity: .55; stroke: none; }
 .vig__hand--specimen { fill: var(--amber-text); }
 .vig__hand--target { fill: var(--green-text); }
 .vig__lead { fill: none; stroke: var(--fg2); stroke-width: .8; stroke-opacity: .7; }
@@ -3600,10 +3614,57 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    figure runs edge to edge instead (its notes are at the line ends, which
    a sideways scroll would hide), its notes at about 12.5px. */
 @media (max-width: 599px) {
-  .essay__plate { margin-inline: calc(var(--gut) * -1); overflow-x: auto; }
+  .essay__plate { margin-inline: calc(var(--gut) * -1); }
   .essay__vig { margin-inline: calc(var(--gut) * -1); }
+  /* Fig. 1 has notes all over it: it keeps the plates' readable width and
+     scrolls sideways, and the full-screen view is a tap away. */
+  .essay__scroll { overflow-x: auto; }
+  .essay__plate, .essay__vig { min-width: 0; }   /* grid items: the scroll is inside, not the page */
+  .essay__vig--wide .vig__svg { width: 640px; max-width: none; }
   .essay__plate picture { display: block; width: 640px; }
   .essay__plate figcaption, .essay__vig figcaption { padding-inline: var(--gut); }
+}
+/* A note's figures, full screen (main.js initFigureZoom): a click on a plate
+   or an engraving, or its corner button, opens a modal <dialog> on --bg with
+   the figure as large as the screen allows and its caption under it. On a
+   phone held upright the figure keeps a readable width and pans sideways;
+   turned on its side it fits. */
+.essay .is-zoomable { position: relative; cursor: zoom-in; pointer-events: auto; }
+.figzoom__open, .figzoom__close {
+  -webkit-appearance: none; appearance: none; background: none; border: 0;
+  padding: 10px; color: var(--fg2); cursor: pointer;
+  transition: color var(--t) var(--e);
+}
+.figzoom__open:hover, .figzoom__close:hover,
+.figzoom__open:focus-visible, .figzoom__close:focus-visible { color: var(--fg); }
+.figzoom__open svg, .figzoom__close svg { display: block; width: 20px; height: 20px; }
+.figzoom__open { position: absolute; top: 0; right: 0; }
+@media (pointer: coarse) { .figzoom__open, .figzoom__close { padding: 12px; } }
+html.figzoom-open { overflow: hidden; }
+.figzoom {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; box-sizing: border-box;
+  padding: clamp(52px, 6vw, 72px) clamp(16px, 4vw, 56px) clamp(16px, 3vw, 32px);
+  background: var(--bg); color: var(--fg); cursor: zoom-out;
+}
+.figzoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+.figzoom::backdrop { background: var(--bg); }
+.figzoom__close { position: absolute; top: clamp(8px, 2vw, 20px); right: clamp(8px, 2vw, 20px); }
+.figzoom__media {
+  min-height: 0; min-width: 0; overflow: auto; pointer-events: auto;
+  display: flex; align-items: safe center; justify-content: safe center;
+}
+.figzoom__media .vig__svg, .figzoom__media picture, .figzoom__media img {
+  display: block; width: 100%; height: 100%; max-width: none; object-fit: contain;
+}
+.figzoom__cap {
+  margin: 0 auto; max-width: 70ch; text-align: center;
+  font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; text-wrap: pretty;
+}
+:root[data-theme="dark"] .figzoom__media img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
+@media (max-width: 699px) and (orientation: portrait) {
+  .figzoom__media { justify-content: flex-start; }
+  .figzoom__media .vig__svg, .figzoom__media picture, .figzoom__media img { width: 900px; height: auto; flex: none; }
 }
 /* From 1024px a part is the notes index's chapter shape: its label and
    heading pinned in the left third under the masthead, the prose and the
