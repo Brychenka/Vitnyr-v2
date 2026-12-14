@@ -405,6 +405,8 @@ F-22  /notes/ share description says "The English mistakes…", but the notes no
       one climbing note. S.
 ```
 
+**Test suite:** 1137 passed (6m18s) on this branch before any change.
+
 **Checked and fine** (no finding): console errors and warnings (none on 416
 loads), failed requests (none), horizontal overflow (none; the engraving
 plates bleed past the edge by design and are clipped), JavaScript off (every
@@ -454,10 +456,90 @@ worth Igor's eye:
 
 ### Lab hand-off (step 0)
 
-The Lab report (`~/Downloads/Vitnyr/vitnyr-lab/REPORT.md`) **did not exist
-yet** when this report was written (the Lab session was still building its
-prototypes). Placeholder: once it lands, read its top five tame versions,
-check each one like a finding here, and add them as `L-01`… in this section.
+The Lab report (`~/Downloads/Vitnyr/vitnyr-lab/REPORT.md`, Brief B) landed
+while this report was being finished. Its verdict: "put the Red Pen on the
+English page". Each of its five tame versions was checked here against
+section 4's rules, SITE-PLAN's "Not doing" list and the live code. They're
+ideas, not defects, so they carry no evidence screenshot. The Lab's
+prototypes are the evidence (its gallery, `localhost:8020`).
+
+```
+ID          L-01
+Title       "Check your own sentence" on /english/
+Where       /english/, under "Test yourself" (#ear)
+Observed    The page has a fixed eight-sentence test. A visitor can't try the
+            method on their own sentence.
+Proposal    A box that marks the visitor's own sentence: amber strike, fix in
+            --green-text, a margin note linking the matching note (agree,
+            feel, will-be), one tap to send the marked sentence on Telegram.
+Impact      enquiries (hypothesis: the visitor's own words, already marked,
+            make the best first message on the site)
+Severity    costs enquiries (idea)
+Confidence  low–medium. The checker is rule-based, so it catches only the
+            habits it knows; the copy must say so, or a clean result
+            oversells. Not an AI assistant (that's on "Not doing"), but close
+            enough in feel that Igor should see it first.
+Effort      M (rules, the RU twins, tests)
+Rules       fits: two inks, Marck Script already ships, no new motion.
+            Needs Igor's yes on the "Not doing: AI chat" line.
+```
+
+```
+ID          L-02
+Title       Who-rows become "tick what's true" (multi-select)
+Where       /english/, /chess/, /climbing/ #who
+Observed    Rows are single-choice today, and hidden (F-05).
+Proposal    Ticks; every ticked row's clause goes into the Telegram message.
+Impact      enquiries (pairs with F-05: the hint says what to do, multi-select
+            lets a reader say everything that's true)
+Severity    costs enquiries (idea)
+Confidence  medium
+Effort      S (initWhoRows; test_picking_a_second_row_replaces_the_first
+            changes on purpose)
+Rules       fits. Recommend building it together with F-05.
+```
+
+```
+ID          L-03
+Title       Plateau finder on /climbing/
+Proposal    Four questions name the habit to look at first (linking the
+            overgrip note), with a prefilled message; "send me a clip" with
+            two fields.
+Rules       CONFLICTS: SITE-PLAN "Not doing" lists "A climbing self-quiz.
+            Self-reported answers say little; a clip (E3) says more." Not to
+            be built unless Igor reverses that. The clip half already exists
+            as the "Send me a clip of your project" link.
+Severity    your call
+```
+
+```
+ID          L-04
+Title       "Is it mate?" drill on /chess/
+Proposal    Three positions on an engraved board; "send Igor your score".
+Rules       fits the colours and motion rules, but SITE-PLAN F3 already plans
+            chess positions you step through, built from Igor's own games
+            (waits on Q8). The Lab's three back-rank positions are textbook
+            and, as the Lab notes, easy for an 1800 player. Recommend F3 with
+            Igor's positions, not these.
+Severity    costs enquiries (idea), waits (Q8)
+Effort      M–L (tools/engraving board)
+```
+
+```
+ID          L-05
+Title       "Which is right for you?" table on the home page
+Where       / under the three doors
+Proposal    Per discipline: who it's for, where, format, the free trial, and
+            the before-a-lesson offer (voice message / lost game / clip). All
+            real, all already on the discipline pages.
+Impact      enquiries, low: it answers "online or in person? groups?"
+            without a click; it also makes the home page longer.
+Severity    polish (idea)
+Confidence  low; passes the beauty check only if it replaces something
+            (e.g. the doors' fact lines), not if it's added under them.
+Effort      S
+Rules       fits
+```
 
 ---
 
@@ -469,11 +551,12 @@ and is listed in recommended order.
 | Batch | Contains | Size | Why first |
 |---|---|---|---|
 | **1. Fixes** | F-01 (Notes on tablets), F-03 (grade wording), F-02 (home share card) | S–M | A real bug, a facts-rule breach, and the first impression of every shared link. |
-| **2. The path to a message** | F-04 (home hero offer), F-05 (who-row hint), F-06 (photo view offer), F-08 (neutral RU prefills) | S–M | The enquiry hypotheses H1–H3; Russian lines as drafts for Igor. |
+| **2. The path to a message** | F-04 (home hero offer), F-05 + L-02 (who-row hint, tick what's true), F-06 (photo view offer), F-08 (neutral RU prefills) | S–M | The enquiry hypotheses H1–H3; Russian lines as drafts for Igor. |
+| **2b. Red Pen** (the Lab's verdict) | L-01 "Check your own sentence" | M | After batch 2, once Igor has seen the Lab prototype and said yes. |
 | **3. Typesetting** | F-10 (widows), F-11 (RU hero), F-17, F-18, F-19 | S | Cheap polish across every page. |
 | **4. Layout** | F-12 (tablet hero), F-13 (discipline hero top-right), F-14 (strip dedupe) | M | Needs side-by-side review with Igor. |
 | **5. Edges** | F-15 (404), F-16 (tap targets), F-21 (portrait 720w) | S | Access and the rare paths. |
-| **Waits** | F-07 (interview / IELTS row): needs Igor's yes on who he wants; F-09 (§01 lede) and F-20/F-22: his copy | S | |
+| **Waits** | F-07 (interview / IELTS row): needs Igor's yes on who he wants; F-09 (§01 lede) and F-20/F-22: his copy; L-04 → SITE-PLAN F3 (Q8); L-05 (only as a replacement); L-03 (blocked by "Not doing") | S–M | |
 
 ---
 
@@ -525,4 +608,5 @@ from 320 to 1100 (F-01). Full pages at 900, 1100 and 1680 were not shot.
   offer in the first screen (F-04), the face in the share card (section 4).
 - **Collage keyboard path and the lightbox:** covered by the suite
   (`test_collage_lightbox.py`), not walked by hand here.
-- **Lab hand-off:** the Lab report didn't exist yet (section 4).
+- **Lab hand-off:** done (section 4, L-01 to L-05). The Lab's prototypes were
+  read from its report, not re-tested here.
