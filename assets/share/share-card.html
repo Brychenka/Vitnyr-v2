@@ -26,6 +26,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
+  @font-face { font-family: 'Marck Script'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/marck-script-cyrillic-v22.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: 'Marck Script'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/marck-script-latin-v22.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
     width: 1200px; height: 630px; overflow: hidden;
@@ -49,7 +51,7 @@
      The figure's inks are style.css's, charcoal pair. */
   .withfig .headline { max-width: 600px; }
   .card:has(.withfig.on) .tag { display: none !important; }   /* the board says it, and needs the corner */
-  .withfig .spec { font-family: Lora, Georgia, serif; font-size: 28px; }
+  .withfig .spec { font-family: Lora, Georgia, serif; font-size: 28px; line-height: 1.3; max-width: 560px; text-wrap: balance; }
   .fig { position: absolute; top: 69px; right: 76px; width: 424px; color: #F2EFE8; }
   .fig svg { display: block; width: 100%; height: auto; }
   .fig .eng { fill: none; stroke: currentColor; }
@@ -58,6 +60,16 @@
   .fig .plate__paper { fill: #171310; }
   .fig .plate__dot { fill: none; }
   .fig .vig__coord { display: none; }
+  /* the finger note's two lines, named in the site's hand */
+  .fig .eng--sky { stroke-width: .6; stroke-opacity: .3; }
+  .fig .eng--faint { stroke-width: .9; stroke-opacity: .5; }
+  .fig .plate__rope, .fig .vig__weakline { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .fig .plate__rope { stroke: #578C5E; }
+  .fig .vig__weakline { stroke: #B07C24; }
+  .fig .vig__way-dot--specimen { fill: #B07C24; stroke: none; }
+  .fig .vig__hand { font-family: "Marck Script", cursive; font-size: 40px; stroke: #171310; stroke-width: 8px; stroke-linejoin: round; paint-order: stroke; }
+  .fig .vig__hand--target { fill: #578C5E; }
+  .fig .vig__hand--specimen { fill: #B07C24; }
   .fig .piece__body { stroke: none; }
   .fig .piece--w .piece__body { fill: #F2EFE8; }
   .fig .piece--b .piece__body { fill: #171310; }
@@ -165,6 +177,36 @@
       <p class="headline" data-l="ru">Заметки с занятий. <em>Ошибки в английском, по одной.</em></p>
     </div>
     <!-- notes:cards (tools/notes/build.py) -->
+    <div class="withfig" data-page="note-finger-injury" data-shelf="climbing">
+      <div>
+        <p class="headline" data-l="en">Rest alone won’t <em>fix your finger.</em></p>
+        <p class="headline" data-l="ru">Одним отдыхом <em>палец не вылечишь.</em></p>
+        <p class="spec" data-l="en">Pain leaves before strength comes back.</p>
+        <p class="spec" data-l="ru">Боль уходит раньше, чем возвращается сила.</p>
+      </div>
+      <div class="fig vig"><svg class="vig__svg" viewBox="0 0 440 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<g class="plate__ink">
+<path class="eng eng--sky" d="M1 36H128M179 56H373M6 66H175M188 66H316M219 86H337M22 106H230M131 136H234M27 146H242M263 146H336M24 156H112M118 156H284M201 166H221M216 196H387M416 206H440M127 216H329M22 226H199M190 246H218M239 246H392M5 256H120M190 256H198M208 256H370M378 256H440M190 266H352M371 266H440M1 276H167M6 296H134M141 296H292M302 296H424"/>
+<path class="eng eng--sky eng--alt" d="M150 41H240M170 61H345M211 81H345M20 91H127M149 91H314M9 101H91M171 131H250M17 141H221M220 181H368M13 191H78M267 221H440M3 231H73M232 241H394M7 251H120M103 261H120M190 261H278M290 261H440M2 271H102M23 291H119M100 301H277M136 331H346M29 341H118M125 341H295M227 351H344"/>
+
+
+<path class="plate__paper" stroke="none" d=""/>
+<path class="eng eng--faint" d="M384 56Q385 57 385 59M380 57Q381 58 381 59M374 57Q375 58 376 60M371 57Q373 59 373 62M366 57Q367 61 369 64M362 57Q364 61 366 66M357 57Q360 62 363 68M353 57Q356 64 360 71M348 57Q352 64 356 73M343 56Q347 66 352 75M339 57Q343 67 349 76M334 56Q339 67 345 77M329 57Q335 70 342 82M324 57Q331 69 337 83M319 56Q327 72 335 87M315 57Q324 73 332 90M310 56Q320 75 329 93M306 57Q310 67 316 77M317 78Q322 86 326 95M301 56Q312 77 323 98M296 57Q303 72 311 86M313 89Q316 95 319 100M291 57Q303 80 316 104M286 56Q297 77 308 97M308 98Q311 102 313 107M282 57Q291 76 302 94M302 95Q305 102 309 109M277 56Q290 81 304 107M304 108Q306 110 306 112M272 57Q279 72 287 86M288 87Q296 101 303 115M267 57Q274 71 282 85M283 86Q291 102 299 117M262 56Q275 80 287 103M287 105Q291 113 296 121M258 57Q265 70 271 83M272 84Q281 103 292 121M253 56Q268 85 283 113M283 115Q286 120 289 124M247 56Q253 68 260 80M260 81Q265 89 269 97M270 98Q277 113 285 128M242 57Q258 88 275 118M275 119Q278 125 281 130M237 57Q254 87 269 117M270 120Q274 127 278 133M232 56Q247 85 263 114M263 116Q269 125 274 135M228 57Q238 76 248 95M249 96Q260 117 271 137M223 56Q229 69 236 81M237 82Q249 105 261 128M262 129Q265 134 267 139M219 57Q228 73 237 90M237 92Q246 107 254 122M254 124Q259 132 264 141M214 56Q222 73 231 90M232 91Q246 115 258 139M258 141Q260 141 260 143M209 57Q228 92 246 126M247 128Q251 136 256 144M204 57Q223 92 242 127M243 128Q247 136 251 144M199 56Q217 88 233 121M234 122Q240 131 245 142M195 57Q204 74 213 92M214 93Q224 112 234 131M235 132Q238 139 242 146M190 57Q207 87 222 118M223 120Q230 133 238 147M184 56Q194 74 203 92M204 93Q215 114 226 134M226 135Q230 141 232 147M180 57Q185 66 189 74M190 76Q205 105 221 134M221 135Q224 141 227 146M175 56Q188 83 203 108M203 110Q210 121 216 133M217 136Q221 141 223 147M171 57Q182 78 193 99M194 100Q205 123 218 146M166 57Q182 87 198 117M199 118Q205 132 213 146M161 56Q165 66 171 75M171 76Q183 97 194 118M194 119Q202 132 208 145M157 57Q172 88 190 118M190 120Q197 132 203 144M152 56Q166 83 180 109M181 110Q190 127 199 144M147 57Q151 65 156 73M157 74Q169 98 182 121M182 122Q188 133 194 143M142 57Q146 65 151 74M152 75Q158 87 164 99M165 100Q170 108 174 117M177 122Q182 133 188 143M138 57Q152 87 169 115M169 117Q176 130 183 143M132 57Q148 86 163 115M164 116Q168 125 173 134M174 135Q176 138 178 142M127 57Q142 84 157 112M157 113Q165 128 172 142M123 57Q139 85 153 114M155 116Q162 129 168 141M118 57Q135 88 152 120M152 121Q157 131 163 141M113 56Q130 89 148 122M149 123Q154 132 158 141M109 57Q123 84 138 111M138 112Q142 121 147 128M148 130Q151 135 153 141M104 56Q111 69 118 82M118 83Q133 110 147 138M100 57Q110 77 121 96M122 98Q133 118 144 140M95 56Q115 93 134 129M134 130Q136 135 139 139M91 57Q109 92 128 127M129 129Q132 133 134 138M86 56Q97 78 109 100M109 101Q119 120 129 138M81 57Q95 82 108 108M109 109Q117 123 124 137M77 56Q91 83 105 110M106 112Q112 125 119 137M72 57Q77 68 83 78M84 79Q99 108 114 136M68 56Q84 87 100 118M103 123Q107 129 110 136M64 58Q81 90 98 123M99 124Q102 129 105 135M65 69Q70 78 75 86M75 87Q88 112 101 135M66 78Q78 103 92 128M93 129Q94 131 95 134M67 89Q72 97 76 106M77 107Q82 117 87 127M88 128Q89 130 90 133M68 101Q76 117 85 133M68 110Q74 121 80 132M69 121Q72 126 75 132"/>
+
+<path class="eng eng--3" d="M66 56L72 56M78 56L84 56M90 56L96 56M102 56L108 56M114 56L120 56M126 56L132 56M138 56L144 56M150 56L156 56M162 56L168 56M174 56L180 56M186 56L192 56M198 56L204 56M210 56L216 56M222 56L228 56M234 56L240 56M246 56L252 56M258 56L264 56M270 56L276 56M282 56L288 56M294 56L300 56M306 56L312 56M318 56L324 56M330 56L336 56M342 56L348 56M354 56L360 56M366 56L372 56M378 56L384 56M390 56L396 56M402 56L408 56M414 56L420 56M426 56L432 56M14 346L428 346M428 346L421 342M428 346L421 350M62 346L62 353"/>
+
+<path class="vig__weakline" d="M14 344L58 344L67 236M67 236C68.7 238.2 73.3 244.3 77.3 249.2C81.2 254 85.5 259.4 90.9 265.3C96.4 271.3 102.3 278 109.8 285C117.2 291.9 126.9 300.6 135.4 307.1C144 313.5 152.5 319.1 161.1 323.8C169.6 328.5 178.1 332.4 186.7 335.4C195.2 338.4 203.8 340.6 212.3 342C220.9 343.4 233.7 343.7 238 344M238 344L414 344"/>
+<path class="plate__dot" stroke="none" d=""/>
+</g>
+<g class="plate__figure">
+
+<g class="person"></g>
+<path class="plate__rope" d="M14 56L62 56M62 56L70 132M70 132C81.9 133.3 113.2 137.3 141.2 140C169.2 142.7 221.9 146.7 238 148"/>
+
+<path class="plate__rope" stroke-dasharray="7 6" d="M238 148C241.2 147.4 250.7 146.7 257.4 144.3C264.2 141.9 270.9 138.4 278.5 133.6C286.1 128.8 294.7 122 302.8 115.6C310.9 109.2 319 101.7 327.1 95.1C335.2 88.5 343.3 81.5 351.4 75.9C359.5 70.3 367.6 64.9 375.7 61.6C383.8 58.3 395.9 56.9 400 56"/><path class="vig__weakline" d="M238 56L238 353"/><circle class="vig__way-dot--specimen" cx="238" cy="148" r="5"/><text class="vig__hand vig__hand--name vig__hand--target" data-l="en" x="90" y="190" text-anchor="start">strength</text><text class="vig__hand vig__hand--name vig__hand--target" data-l="ru" x="90" y="190" text-anchor="start">сила</text><text class="vig__hand vig__hand--name vig__hand--specimen" data-l="en" x="132" y="262" text-anchor="start">pain</text><text class="vig__hand vig__hand--name vig__hand--specimen" data-l="ru" x="132" y="262" text-anchor="start">боль</text>
+</g>
+</svg></div>
+    </div>
     <div class="withfig" data-page="note-calculation" data-shelf="chess">
       <div>
         <p class="headline" data-l="en">White to play. <em>Find the mate.</em></p>

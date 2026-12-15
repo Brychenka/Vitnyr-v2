@@ -26,7 +26,7 @@ import vignettes  # noqa: E402  (the notebooks in the index's and the climbing s
 from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero, hero_lines,
                  page, pager, strong)
 
-ORDER = ["calculation", "overgrip", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
+ORDER = ["finger_injury", "calculation", "overgrip", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
 # agree.py ("I am agree") is parked on feature/notes-agree until Igor decides (2026-11-20).
 
 
@@ -515,6 +515,20 @@ def strip_card(n):
     </li>"""
 
 
+def strip_pick(notes, sid):
+    """A shelf's strip shows its newest notes. Home's shows the newest of
+    each shelf (2026-12-16): three climbing and chess notes in a row had
+    pushed English, which leads the site, off the home page."""
+    if sid is None:
+        heads = {}
+        for n in notes:
+            heads.setdefault(n["shelf"], n)
+        first = [n for n in notes if heads[n["shelf"]] is n]
+        rest = [n for n in notes if heads[n["shelf"]] is not n]
+        notes = (first + rest)[:STRIP_COUNT]
+    return notes[:STRIP_COUNT]
+
+
 def strip_block(notes, head_en, head_ru, href="/notes/", skip=(), sid=None):
     total = len(notes)
     count_en = f"{total} note" + ("" if total == 1 else "s")
@@ -522,7 +536,7 @@ def strip_block(notes, head_en, head_ru, href="/notes/", skip=(), sid=None):
     if sid in STRIP_COUNTS and total > 1:
         count_en, count_ru = f"{total} {STRIP_COUNTS[sid][0]}", f"{count_ru} {STRIP_COUNTS[sid][1]}"
     echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
-    cards = "\n".join(strip_card(n) for n in [n for n in notes if n["slug"] not in skip][:STRIP_COUNT])
+    cards = "\n".join(strip_card(n) for n in strip_pick([n for n in notes if n["slug"] not in skip], sid))
     return f"""<div class="nstrip reveal">
   <a class="proof__link nstrip__head" href="{href}">
     <span class="nstrip__text">

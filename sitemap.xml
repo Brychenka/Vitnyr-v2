@@ -516,6 +516,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/climbing/"/>
   </url>
   <url>
+    <loc>https://vitnyrcoach.com/notes/finger-injury/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/finger-injury/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/finger-injury/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/finger-injury/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/finger-injury/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/finger-injury/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/finger-injury/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/finger-injury/"/>
+  </url>
+  <url>
     <loc>https://vitnyrcoach.com/notes/overgrip/</loc>
     <lastmod>2026-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/overgrip/"/>

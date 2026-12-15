@@ -3688,6 +3688,17 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .essay__vig .person--thick { stroke-width: 3.4; }
 .essay__vig .person--leg { stroke-width: 4.2; }
 .essay__vig .person--thin { stroke-width: 2.6; }
+/* The finger note's Fig. 3: one person in front at the hero figure's own
+   weight, the friends behind thinner and fainter. */
+.essay__vig--figure .person--torso { stroke-width: 10; }
+.essay__vig--figure .person--thick { stroke-width: 5.4; }
+.essay__vig--figure .person--leg { stroke-width: 6.6; }
+.essay__vig--figure .person--thin { stroke-width: 4.6; }
+.vig .vig__far { stroke-opacity: .5; }
+.vig .vig__far .person__head { fill-opacity: .5; }
+.vig .vig__far .person--torso { stroke-width: 5; }
+.vig .vig__far .person--thick { stroke-width: 2.6; }
+.vig .vig__far .person--leg { stroke-width: 3.2; }
 .vig__tendot { fill: currentColor; }
 .vig__tgtdot { fill: var(--ink-target); }
 .vig__sleeve { fill: var(--bg); fill-opacity: .55; stroke: none; }
@@ -3746,6 +3757,22 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .puzzle__check a, .essay__src a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; transition: text-decoration-color var(--t) var(--e); }
 .puzzle__check a { display: inline-block; padding-block: 12px; }
 .puzzle__check a:hover, .essay__src a:hover { text-decoration-color: currentColor; }
+/* The finger note's three pieces (2026-12-16): a subheading inside a long
+   part; who the plan is for, a ruled row above it that can't be read past;
+   and the plan's two timelines as a small table. */
+.essay__sub { font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -.005em; margin: 1.1em 0 0; text-wrap: balance; }
+.essay__gate { border-block: 1px solid var(--fg); padding-block: 18px; margin-block: .6em; }
+.essay__gate strong { font-weight: 500; }   /* not on the row: ch would widen it past the prose */
+.essay__spec { width: 100%; border-collapse: collapse; margin: .5em 0 .9em; table-layout: fixed; }
+.essay__spec th, .essay__spec td { text-align: left; vertical-align: baseline; padding: 12px 6px 12px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.essay__spec tr > :first-child { width: 27%; }
+.essay__spec tr:first-child > * { padding-top: 0; border-bottom-color: var(--fg); }
+.essay__spec th { font-size: var(--fs-small); line-height: 1.35; color: var(--fg2); }
+.essay__spec td { font-size: var(--fs-small); color: var(--fg2); white-space: nowrap; }
+.essay__spec b { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; color: var(--fg); font-variant-numeric: lining-nums; white-space: nowrap; margin-right: .1em; }
+.essay p:not(.puzzle__check) > a, .essay__gate a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; transition: text-decoration-color var(--t) var(--e); }
+.essay .essay__gate a { text-decoration-color: currentColor; }
+.essay p > a:hover { text-decoration-color: currentColor; }
 /* the studies a note names, after its last line */
 .essay__src { margin-top: clamp(24px, 3vw, 40px); font-size: var(--fs-small); color: var(--fg2); line-height: 1.6; }
 .essay__src .label { margin: 0; }

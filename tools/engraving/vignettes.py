@@ -13,7 +13,9 @@ same), grip-trace, traverse and crimp-open (spot figures in
 /notes/overgrip/, written in by tools/notes/overgrip.py, with forearm and
 pulleys: hand-written notes in both languages, see label()), scorebook (the
 chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
-(the figures of /notes/calculation/; trap-corner is its plate on the shelf)."""
+(the figures of /notes/calculation/; trap-corner is its plate on the shelf), gap,
+two-starts and floor-pull (the figures of /notes/finger-injury/; gap-card is
+the first one on the share card)."""
 import math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -1588,13 +1590,186 @@ def scorebook():
     return p.svg()
 
 
+# ---------------------------------------------------------------- the finger-injury note's figures
+def _gap(p, X, TOP, BOT):
+    """Two small plots on one time line. Above, the finger's strength: down
+    at the injury, lower still on the sofa, back to the dashed "before" line
+    only much later, and dashed, since nothing promises it. Below, the pain: up, then gone. The upright in amber is
+    the day the pain is gone; the hatching over the strength line is what's
+    missing that day. X: start, injury, return, recovered, end."""
+    x0, xi, xr, xf, x1 = X
+    lvl, low = TOP
+    peak, base = BOT
+    back = low + 12
+    down = [(xi + 8, low - 4), (xi + (xr - xi) * .45, low + 4), (xr, back)]
+    # an S back up: slow at first, level with "before" only at xf
+    up = [(xr + (xf - xr) * t, back - (back - lvl) * (t * t * (3 - 2 * t))) for t in (0, .12, .25, .4, .55, .7, .85, 1)]
+    up[-1] = (xf, lvl)
+    region = [(xi + 2, lvl)] + list(densify(down + up[1:], 4)) + [(xf, lvl)]
+    p.o["faint"].append(p.hatch(region, 62, 4.2, minlen=4))
+    p.o["line"].append("".join(line_d((x, lvl), (x + 6, lvl)) for x in range(int(xi) + 4, int(x1), 12)))
+    p.o["rope"].append(line_d((x0, lvl), (xi, lvl)) + line_d((xi, lvl), down[0]) + smooth(down))
+    p.extra.append(f'<path class="plate__rope" stroke-dasharray="7 6" d="{smooth(up)}"/>')
+    pain = [(x0, base - 2), (xi - 4, base - 2), (xi + 5, peak)]
+    pain += [(xi + 5 + (xr - xi - 5) * t, base - 2 - (base - 2 - peak) * (1 - t) ** 2.1) for t in (.06, .14, .25, .4, .55, .7, .85, 1)]
+    p.o["line"].append(line_d((x0, base), (x1, base)) + line_d((x1, base), (x1 - 7, base - 4)) + line_d((x1, base), (x1 - 7, base + 4)))
+    p.o["line"].append(line_d((xi, base), (xi, base + 7)))
+    p.o["weakline"].append("M" + "L".join(f"{f(x)} {f(y)}" for x, y in pain[:3]) + smooth(pain[2:]) + line_d(pain[-1], (x1 - 14, base - 2)))
+    p.extra.append(f'<path class="vig__weakline" d="{line_d((xr, lvl), (xr, base + 7))}"/>'
+                   f'<circle class="vig__way-dot--specimen" cx="{f(xr)}" cy="{f(back)}" r="5"/>')
+
+
+def gap():
+    """Finger note, Fig. 1. A sketch, so no numbers on it."""
+    p = Plate(600, 300, 23)
+    p.ruled(6, 294, p.vignette(300, 150, 340, 160, .4))
+    _gap(p, (30, 92, 318, 540, 580), (50, 104), (176, 250))
+    label(p, 500, 36, "as strong as before", "как до травмы", anchor="end")   # clear of the full-screen button
+    note(p, 150, 152, [("name", "target", "strength", "сила")])
+    note(p, 184, 196, [("name", "specimen", "pain", "боль")])
+    label(p, 334, 188, "the pain is gone.|you come back here", "боль ушла.|ты снова на стене", "specimen")
+    label(p, 92, 278, "injury", "травма", anchor="middle")
+    label(p, 580, 278, "weeks", "недели", anchor="end")
+    return p.svg()
+
+
+def gap_card():
+    """Fig. 1 for the share card: squarer, and its two names set large."""
+    p = Plate(440, 400, 23)
+    p.ruled(6, 394, p.vignette(220, 200, 260, 220, .4))
+    _gap(p, (14, 62, 238, 400, 428), (56, 136), (236, 346))
+    note(p, 90, 190, [("name", "target", "strength", "сила")])
+    note(p, 132, 262, [("name", "specimen", "pain", "боль")])
+    return p.svg()
+
+
+EARLY, LATE = (2, 62.5), (9, 83)         # Bayer 2017: rehab from day, back at day (medians)
+
+
+def two_starts():
+    """Finger note, Fig. 2: the Danish trial to scale, 5.8 units a day."""
+    p = Plate(600, 282, 29)
+    X0, DAY = 24, 5.8
+    X = lambda d: X0 + DAY * d
+    p.ruled(6, 276, p.vignette(300, 140, 340, 150, .34))
+    for (a, b), y in ((EARLY, 52), (LATE, 138)):
+        wait, work = rect(X0, y, X(a), y + 26), rect(X(a), y, X(b), y + 26)
+        p.o["paper"].append(poly_d(wait) + poly_d(work))
+        p.extra.append(f'<path class="vig__weak" d="{p.hatch(wait, 45, 2.4, minlen=2, bow=.2)}"/><path class="vig__weakline" d="{poly_d(wait)}"/>'
+                       f'<path class="vig__tgthatch" d="{p.hatch(work, 90, 3.6, bow=.3)}"/><path class="vig__tgtline" d="{poly_d(work)}"/>')
+    label(p, X0, 40, "rehab from day 2", "реабилитация со 2-го дня", "target")
+    note(p, X(EARLY[1]) + 12, 74, [("name", "", "62 days", "62 дня")])
+    label(p, X0, 126, "rehab from day 9", "реабилитация с 9-го дня", "target")
+    note(p, X(LATE[1]) - 2, 188, [("name", "", "83 days", "83 дня")], "end")
+    # the three weeks between the two returns
+    a, b, y = X(EARLY[1]), X(LATE[1]), 126
+    p.extra.append(f'<path class="vig__weakline" d="M{a:.1f} {y - 6}V{y + 6}M{a:.1f} {y}H{b:.1f}M{b:.1f} {y - 6}V{y + 6}"/>')
+    note(p, b, y - 12, [("name", "specimen", "3 weeks later", "на 3 недели позже")], "end")
+    ay = 212
+    p.o["line"].append(line_d((X0, ay), (X(90), ay)) + "".join(line_d((X(d), ay), (X(d), ay + (10 if d % 30 == 0 else 5))) for d in range(0, 91, 10)))
+    _clear(p, 0, 600, ay + 2, 270)
+    for d in (0, 30, 60, 90):
+        p.extra.append(f'<text class="vig__coord" x="{f(X(d))}" y="{ay + 28}" text-anchor="middle">{d}</text>')
+    label(p, X(45), ay + 53, "days since the injury", "дни после травмы", anchor="middle")
+    return p.svg()
+
+
+def _far(p, head, spine, arms, legs, r):
+    """A stroke figure in the distance: thinner, under the foreground."""
+    P = lambda q: "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in q)
+    out = f'<path class="person--torso" d="{smooth(spine)}"/>'
+    for s, e, h in arms: out += f'<path class="person--thick" d="{P((s, e, h))}"/>'
+    for s, k, t in legs: out += f'<path class="person--leg" d="{P((s, k, t))}"/>'
+    p.mid.append(f'<g class="person vig__far">{out}<circle class="person__head" cx="{f(head[0])}" cy="{f(head[1])}" r="{r}"/></g>')
+
+
+def floor_pull():
+    """Finger note, Fig. 3: the boring part. In front, side-on, someone
+    stands with both feet on the floor and leans back off an edge; behind,
+    small and faint, the friends on a Kilter board (a steep wall seen from
+    the front, its holds in a grid, the problem's holds ringed)."""
+    p = Plate(600, 330, 37)
+    GY, FAR = 302, 272
+    p.ruled(8, GY - 4, p.vignette(300, 165, 350, 190, .5))
+    p.ground(GY, 24, 590)
+    # the board, leaning out towards us: wider at the top
+    TL, TR, BL, BR, T, B = 358, 550, 376, 532, 58, 246
+    face = [(TL, T), (TR, T), (BR, B), (BL, B)]
+    p.o["paper"].append(poly_d(face))
+    p.o["faint"].append(poly_d(face) * 2 + poly_d([(BL, B), (BR, B), (BR, FAR - 8), (BL, FAR - 8)]))
+    p.o["faint"].append(p.hatch([(BL, B), (BR, B), (BR, FAR - 8), (BL, FAR - 8)], 90, 5))
+    mat = [(BL - 30, FAR + 6), (BR + 24, FAR + 6), (BR + 12, FAR - 8), (BL - 18, FAR - 8)]
+    p.o["paper"].append(poly_d(mat)); p.o["faint"].append(poly_d(mat) * 2)
+    p.o["faint"].append(p.hatch(mat, 0, 3.4, minlen=6))
+    def at(u, v):                              # u across, v up, both 0..1
+        l, r = BL + (TL - BL) * v, BR + (TR - BR) * v
+        return l + (r - l) * u, B + (T - B) * v
+    N, M = 11, 13
+    grid = {(i, j): at((i + .5) / N, (j + .5) / M) for i in range(N) for j in range(M)}
+    for (i, j), (x, y) in grid.items():
+        if (i + j) % 2: continue
+        e = ellipse(x, y, 2.6, 2, 0, 360, 8, rot=p.rng.uniform(0, 90))
+        p.o["hatch"].append(poly_d(e))
+    LH, RH, LF, RF = grid[(4, 10)], grid[(7, 9)], grid[(3, 4)], grid[(6, 4)]
+    for q in (LH, RH, LF, RF, grid[(5, 12)]):
+        p.o["hatch"].append(poly_d(ellipse(q[0], q[1], 6.5, 6.5, 0, 360, 18)))
+    c = (LH[0] + RH[0]) / 2 - 4
+    sh, hp = LH[1] + 34, LH[1] + 68
+    _far(p, (c + 3, sh - 12), [(c, sh - 2), (c - 1, sh + 16), (c - 3, hp)],
+         [((c - 7, sh), (c - 19, sh - 12), LH), ((c + 7, sh), (c + 22, sh + 1), RH)],
+         [((c - 6, hp), (c - 24, hp + 8), LF), ((c + 1, hp), (c + 17, hp + 12), RF)], 6)
+    # a friend to the right, clear of the notes, pointing at the next hold
+    fx, fy = 578, FAR + 10
+    _far(p, (fx - 3, fy - 98), [(fx, fy - 86), (fx - 1, fy - 70), (fx, fy - 50)],
+         [((fx - 3, fy - 83), (fx - 16, fy - 92), (fx - 28, fy - 106)), ((fx + 4, fy - 83), (fx + 10, fy - 66), (fx + 5, fy - 52))],
+         [((fx - 1, fy - 50), (fx - 5, fy - 25), (fx - 6, fy)), ((fx + 2, fy - 50), (fx + 6, fy - 25), (fx + 8, fy))], 6)
+    # the near wall, side-on, the hangboard on it and its edge
+    p.solid(rect(34, 14, 50, GY), 90, 2.0)
+    p.solid(rect(50, 66, 62, 116), 60, 1.8, minlen=2)
+    edge = [(62, 89), (86, 89), (86, 96), (80, 99), (62, 101)]
+    p.solid(edge, 30, 1.5, minlen=2)
+    p.extra.append(f'<path class="vig__tgtline vig__tgtline--tendon" d="M62 89H86"/>')
+    # the reader: feet flat, hips a little back, arms long, nothing strained
+    neck, hip = (150, 141), (158, 212)
+    hand = (80, 87)
+    p.person((145, 118), [neck, (154, 165), (158, 190), hip],
+             [((148, 146), (118, 117), (hand[0] + 5, hand[1] - 1)), ((151, 147), (121, 123), hand)],
+             [(hip, (146, 256), (150, 298)), (hip, (164, 256), (176, 298))], r=11)
+    for x in (150, 176):
+        d = f"M{x} 298L{x - 15} 300"
+        p.o["thin"].append(d); p.o["halo"].append(d)
+    label(p, 96, 34, "comfortable|edge, 20–35 mm", "удобная планка,|20–35 мм",
+          lead=[(92, 52), (82, 82)])
+    # the grip, close up: overgrip's open hand, mirrored to this wall
+    cx, cy, R, S = 290, 96, 50, .98
+    M = lambda q: (cx - S * (q[0] - 234), cy + S * (q[1] - 140))
+    k0 = len(p.extra)
+    circ = poly_d(ellipse(cx, cy, R, R, 0, 360, 72))
+    p.extra.append(f'<path class="plate__paper" d="{circ}"/>')
+    for q, a in (([(263, 60), (300, 60), (300, 230), (263, 230)], 90), ([(263, 130), (241, 130), (238, 133), (240, 138), (254, 146), (263, 152)], 30)):
+        q = [M(v) for v in q]
+        p.extra.append(f'<path class="plate__paper" d="{poly_d(q)}"/><path class="eng eng--2" d="{p.hatch(q, a, 2.2, minlen=2)}"/><path class="eng eng--3" d="{poly_d(q)}"/>')
+    wrist, mcp, pip, dip, tip = [M(v) for v in ((193, 196), (205, 152), (222, 127), (240, 122), (255, 127))]
+    for a, b, r, sp in ((M((194, 300)), wrist, 15, 3.4), (wrist, mcp, 11, 3.0), (mcp, pip, 6.2, 2.2), (pip, dip, 5.6, 2.2), (dip, tip, 5.0, 2.2)):
+        _bone(p, a, b, r * S, sp)
+    lens = "".join(p.extra[k0:]); del p.extra[k0:]
+    p.extra.append(f'<clipPath id="lens"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath><g clip-path="url(#lens)">{lens}</g>'
+                   f'<path class="plate__rope" d="{circ}"/><path class="vig__lead" d="M92 87L{cx - R} {cy - 4}"/>')
+    label(p, cx, cy + R + 22, "open hand", "открытый хват", "target", "middle")
+    label(p, 200, 198, "pull gently:|30 seconds on,|30 off", "легонько:|30 с тянешь,|30 отдых")
+    label(p, 204, 278, "feet on the floor", "ноги на полу", "target",
+          lead=[(200, 276), (182, 292)])
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
           "route-notebook": route_notebook, "grip-trace": grip_trace, "traverse": traverse,
           "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys,
           "trap": trap, "trap-five": trap_five, "trap-three": trap_three, "trap-corner": trap_corner,
-          "tree": tree, "think-time": think_time, "scorebook": scorebook}
+          "tree": tree, "think-time": think_time, "scorebook": scorebook,
+          "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

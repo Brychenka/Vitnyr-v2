@@ -8668,3 +8668,43 @@ Worth remembering:
   window**, so where scrollbars take room the bar stops short of it
   (`--view-sb`). Scrollbars follow the theme now; they were white on
   charcoal.
+
+## The finger note (2026-12-16, `feature/note-finger-injury`)
+
+`/notes/finger-injury/`, the second climbing note, long-form. Igor's article
+in both languages, word for word but for the fixes he approved: four Russian
+typos, the elbow's pain limit (EN said "below", RU "up to"; now both "up
+to"), and the safety line, which names the partial tear the plan covers and
+says he is a coach, not a doctor.
+
+- **Fig. 1** (`gap`) is a sketch and its caption says so: no numbers, and
+  the way back up is dashed, because nothing promises it. Two small plots on
+  one time line beat one plot with crossing lines.
+- **Fig. 2** (`two_starts`) is to scale and tested (`EARLY`, `LATE`). The
+  medians are 62.5 and 83.0 days from the injury; the text says "about 62".
+- **Fig. 3** (`floor_pull`): someone in front at the hero figure's weight
+  (`.essay__vig--figure`), the friends on the Kilter thin and faint behind
+  (`.vig__far`).
+- **Three new pieces of a long-form note**: `.essay__sub` (a subheading
+  inside a part), `.essay__gate` (who the plan is for, ruled in --fg, linked
+  to part 4), `.essay__spec` (Hooper's two timelines side by side, only
+  numbers the prose already gives).
+  The gate's weight sits on a `<strong>` inside: on the row itself it changes
+  `ch`, and the rules ran past the prose.
+- **No hand note in a figure's top right corner**: the full-screen button is
+  there, and on a phone it covers about 70 units of the drawing. Tested here.
+- **The climbing shelf is a list now**: from two notes on, `build_shelf`
+  drops the feature card.
+- **Sources.** Read: Hooper's A2 guide, his "bad advice" page, the BJSM blog;
+  all match. The NEJM letter's figures were read as quoted in a search
+  result. Not readable: the Ehiogu paper's full text, MacLeod's video,
+  McVittie's article (SITE-PLAN NQ40).
+- **Home's notes row is the newest note of each shelf** (`strip_pick`), not
+  the three newest of all: with this note, two climbing notes and a chess one
+  had pushed English off the home page. `test_the_strip_marks_wrong_and_right`
+  caught it.
+- **Revised the same day**, after what the overgrip and chess notes' second
+  rounds changed: the closing question cut (Igor), so the note ends on when
+  to stop; a close-up of the open hand in Fig. 3 (overgrip Fig. 4's hand,
+  mirrored); what matters set large in the drawings; the table.
+- style.css 20261216a.
