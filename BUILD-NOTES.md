@@ -8541,3 +8541,37 @@ two holds, feet on two footholds), so the wall reads as about four people
 tall. Their strokes are thinned for the size (`.essay__vig .person--*`).
 The notes moved to the empty wall: the left one above the traverse, the
 right one under the climber. style.css 20261214e.
+
+## The chess shelf and the calculation note (2026-12-15, `feature/notes-chess`)
+
+`/notes/chess/` is the third shelf, between English and Climbing, and
+`/notes/calculation/` its first note, long-form like overgrip. Igor's
+article in both languages, after a claims pass he asked for (his edited file
+is `calculation-ru-en-v2.txt`; nothing else in the prose was changed).
+
+- **One table per shelf.** Everything a shelf says about itself (title,
+  intro, heads, prefills, byline, engraving) is in `build.py` `SHELVES`; it
+  used to be climbing's, hard-coded. A fourth shelf is a row there, a frame
+  in `lib.FRAMES` and an opening engraving. The chess page has its own notes
+  strip.
+- **Fig. 1 asks before the text tells.** A position to solve opens part 1;
+  the answer is a plain `<details>`, so it needs no script. It is our own
+  position, not the study's (the paper's couldn't be read, so the caption
+  says "like the one in the study"): `TRAP` in `vignettes.py`.
+- **The chess is proved.** `tools/notes/mate.py` is a small rules engine and
+  mate search with no dependencies; `tests/test_chess_notes.py` checks that
+  the position is legal, has no mate in two and exactly one first move that
+  mates in three, that both printed lines are legal and end in mate, and
+  that the printed moves are the drawn ones. The search threw out an earlier
+  position where 3. Nxd8+ beat the smothered mate: here the black queen on
+  b5 guards e8. Run the tests after touching `TRAP`.
+- **Boards** (`flat_board`, `flat_piece`) are drawn here, no chess font:
+  flat Staunton figures in a 44-unit square. White is the lighter side in
+  both themes. The full-screen button sits by a board's caption, because
+  every corner of a board is a square.
+- **Fig. 3 is to scale**: 180 s over 40 moves against 20 minutes
+  (`BLITZ_S`, `HARD_S`).
+- **Three tabs on a phone**: under 480px the switcher drops its icons and
+  counts, or Russian wraps to two rows.
+- A note's section id must not be one of the site's (`method`): it picks up
+  that section's layout. Part 2 is `#calculate`.

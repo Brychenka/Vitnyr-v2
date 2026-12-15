@@ -474,6 +474,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/noun-verb-stress/"/>
   </url>
   <url>
+    <loc>https://vitnyrcoach.com/notes/chess/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/chess/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/chess/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/chess/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/chess/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/chess/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/chess/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/chess/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/calculation/</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/calculation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/calculation/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/calculation/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/calculation/?lang=ru</loc>
+    <lastmod>2026-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/calculation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/calculation/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/calculation/"/>
+  </url>
+  <url>
     <loc>https://vitnyrcoach.com/notes/climbing/</loc>
     <lastmod>2026-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/climbing/"/>

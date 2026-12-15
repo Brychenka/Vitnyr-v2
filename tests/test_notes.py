@@ -30,13 +30,14 @@ SHELF_PATHS = [sh["path"] for sh in _build.SHELVES if sh["path"] != "/notes/"
 NOTES = sorted(SHELF_OF)
 EN_NOTES = sorted(s for s in NOTES if SHELF_OF[s] == "english")
 PATHS = ["/notes/"] + SHELF_PATHS + [f"/notes/{slug}/" for slug in NOTES]
-# a climbing note and its shelf share the climbing page's card for now
+# a climbing or chess note and its shelf share that discipline page's card for now
 # (SITE-PLAN NQ14)
-CARD = {"/notes/": "og-notes", **{p: "og-climbing" for p in SHELF_PATHS},
+CARD = {"/notes/": "og-notes", **{p: f"og-{p.strip('/').split('/')[-1]}" for p in SHELF_PATHS},
         **{f"/notes/{s}/": (f"og-note-{s}" if SHELF_OF[s] == "english" else f"og-{SHELF_OF[s]}")
            for s in NOTES}}
 # what a page's Telegram prefill names, by shelf
-TG_WORDS = {"english": ("English", "английскому"), "climbing": ("climbing", "скалолазанию")}
+TG_WORDS = {"english": ("English", "английскому"), "climbing": ("climbing", "скалолазанию"),
+            "chess": ("chess", "шахматам")}
 
 
 def _shelf_of_path(path):
@@ -239,7 +240,7 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     import shutil
     import subprocess
     import sys
-    for rel in ("index.html", "english/index.html", "climbing/index.html", "sitemap.xml",
+    for rel in ("index.html", "english/index.html", "chess/index.html", "climbing/index.html", "sitemap.xml",
                 "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
@@ -253,7 +254,7 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
     committed = sorted(p.relative_to(REPO_ROOT) for p in (REPO_ROOT / "notes").rglob("index.html"))
     assert built == committed, "a note page exists without its module, or the other way round"
     for rel in built + [Path("sitemap.xml"), Path("assets/share/share-card.html"),
-                        Path("index.html"), Path("english/index.html"), Path("climbing/index.html")]:
+                        Path("index.html"), Path("english/index.html"), Path("chess/index.html"), Path("climbing/index.html")]:
         assert (tmp_path / rel).read_text() == (REPO_ROOT / rel).read_text(), \
             f"{rel} is stale: run python3 tools/notes/build.py"
 
@@ -462,7 +463,7 @@ def test_the_generator_fails_loudly_when_the_contact_changes_shape(tmp_path):
     import shutil
     import subprocess
     import sys
-    for rel in ("index.html", "english/index.html", "climbing/index.html", "sitemap.xml",
+    for rel in ("index.html", "english/index.html", "chess/index.html", "climbing/index.html", "sitemap.xml",
                 "assets/share/share-card.html"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(REPO_ROOT / rel, tmp_path / rel)
