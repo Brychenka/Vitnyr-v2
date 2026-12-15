@@ -470,7 +470,10 @@ def build_cards(notes):
 
 # The notes strip: the newest notes as a sideways row of cards on the home
 # and English pages (2026-11-30), between these markers, so a new note shows
-# there on the next run. Each page keeps its own heading.
+# there on the next run. Each page keeps its own heading. A note the page
+# already links to from a specimen is skipped (2026-12-15: the English strip
+# opened on "I am agree", straight under the "I am agree" specimen and its
+# "Read the full note").
 STRIP_START, STRIP_END = "<!-- notes:strip (tools/notes/build.py) -->", "<!-- /notes:strip -->"
 STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, heading en, ru)
     "index.html": (None, "/notes/", "Notes from the lessons", "Заметки с занятий"),
@@ -479,6 +482,8 @@ STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, headi
     "climbing/index.html": ("climbing", "/notes/climbing/", "Notes from the wall", "Заметки с тренировок"),
 }
 STRIP_COUNT = 3
+# the English page's count says which notes it counts: home's is every shelf's
+STRIP_COUNTS = {"english": ("English notes", "об английском")}
 
 
 def ru_count(n, one, few, many):
@@ -510,12 +515,14 @@ def strip_card(n):
     </li>"""
 
 
-def strip_block(notes, head_en, head_ru, href="/notes/"):
+def strip_block(notes, head_en, head_ru, href="/notes/", skip=(), sid=None):
     total = len(notes)
     count_en = f"{total} note" + ("" if total == 1 else "s")
     count_ru = ru_count(total, "заметка", "заметки", "заметок")
+    if sid in STRIP_COUNTS and total > 1:
+        count_en, count_ru = f"{total} {STRIP_COUNTS[sid][0]}", f"{count_ru} {STRIP_COUNTS[sid][1]}"
     echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
-    cards = "\n".join(strip_card(n) for n in notes[:STRIP_COUNT])
+    cards = "\n".join(strip_card(n) for n in [n for n in notes if n["slug"] not in skip][:STRIP_COUNT])
     return f"""<div class="nstrip reveal">
   <a class="proof__link nstrip__head" href="{href}">
     <span class="nstrip__text">
@@ -535,9 +542,12 @@ def build_strips(notes):
         p = ROOT / rel
         html = p.read_text(encoding="utf-8")
         i, j = html.index(STRIP_START) + len(STRIP_START), html.index(STRIP_END)
+        own = notes if sid is None else shelf_notes(notes, sid)
+        linked = set(re.findall(r'href="/notes/([a-z0-9-]+)/"', html[:i] + html[j:]))
+        # never down to fewer cards than the row holds
+        skip = linked if len([n for n in own if n["slug"] not in linked]) >= STRIP_COUNT else ()
         block = "\n".join("  " + line if line else line
-                          for line in strip_block(notes if sid is None else shelf_notes(notes, sid),
-                                                  head_en, head_ru, href).split("\n"))
+                          for line in strip_block(own, head_en, head_ru, href, skip, sid).split("\n"))
         p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
 
 

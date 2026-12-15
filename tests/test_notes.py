@@ -508,14 +508,17 @@ def _order():
 
 @pytest.mark.parametrize("path", ["index.html", "english/"])
 def test_the_strip_shows_the_three_newest_notes(open_site, path):
-    """Home shows every shelf; the English page its own shelf only."""
+    """Home shows every shelf; the English page its own shelf only, and not
+    the notes its specimens already link to (2026-12-15)."""
     page, _ = open_site(path=path, reduced_motion=True)
     order = _order() if path == "index.html" else [s for s in _order() if SHELF_OF[s] == "english"]
     hrefs = page.locator(".nstrip__card").evaluate_all("els => els.map(e => e.getAttribute('href'))")
-    assert hrefs == [f"/notes/{slug}/" for slug in order[:3]]
+    linked = page.locator("#specimen a.more-link").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    assert hrefs == [h for h in (f"/notes/{slug}/" for slug in order) if h not in linked][:3]
     assert page.locator(".nstrip__head").get_attribute("href") == "/notes/"
     count = len(order)
-    assert page.locator(".nstrip__count").inner_text().strip() == f"{count} notes"
+    what = "notes" if path == "index.html" else "English notes"
+    assert page.locator(".nstrip__count").inner_text().strip() == f"{count} {what}"
 
 
 def test_the_strip_count_is_good_russian(open_site):

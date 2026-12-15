@@ -240,6 +240,35 @@ def test_hero_title_lines_fit_beside_the_portrait(open_site, width, lang):
         assert r < 1.5, f"{lang} line {i + 1} wraps at {width}px ({r:.2f} line heights tall)"
 
 
+@pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
+def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
+    """At the 52px phone floor it took four lines, «это» alone on the third."""
+    page, _ = open_site(lang="ru", viewport={"width": width, "height": 812}, has_touch=True)
+    lines = page.evaluate("""() => { const t = document.querySelector('.hero__title');
+        const fs = parseFloat(getComputedStyle(t).fontSize);
+        return [...t.querySelectorAll('[data-l="ru"] .line__inner')].slice(0, 2)
+            .map(l => l.getBoundingClientRect().height / fs); }""")
+    assert all(h < 1.5 for h in lines), lines
+
+
+@pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_ledes_do_not_end_on_one_stranded_word(open_site, path, lang):
+    """text-wrap: pretty on running text (2026-12-15)."""
+    for width in (375, 768, 1280):
+        page, _ = open_site(lang=lang, path=path, viewport={"width": width, "height": 900}, reduced_motion=True)
+        bad = page.evaluate("""() => [...document.querySelectorAll('.stand, .sec__lede p, .contact__text p')]
+            .filter(el => el.offsetParent).filter(el => {
+                let last = 0; const tops = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+                while (w.nextNode()) for (const m of w.currentNode.textContent.matchAll(/\\S+/g)) {
+                    const r = document.createRange();
+                    r.setStart(w.currentNode, m.index); r.setEnd(w.currentNode, m.index + m[0].length);
+                    const b = [...r.getClientRects()].pop(); if (b) { tops.push(b.top + b.height / 2); last = b.width; } }
+                const n = tops.length;
+                return n > 6 && tops[n - 1] - tops[n - 2] > 6 && last < el.clientWidth / 3; }).map(el => el.textContent.trim().slice(-40))""")
+        assert not bad, (width, bad)
+
+
 @pytest.mark.parametrize("width", [900, 1280, 1920])
 def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 900})
@@ -254,7 +283,7 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
 
 def test_hero_portrait_follows_the_pitch_on_a_phone(open_site):
     """dce5005 (2026-11-23): on a phone the first screen is the title, the
-    pitch and "Choose a discipline"; the portrait comes after them (it used
+    pitch and "Where to start"; the portrait comes after them (it used
     to sit between the title and the pitch, and had to fit the first screen)."""
     page, _ = open_site(viewport=NARROW)
     page.wait_for_timeout(1500)

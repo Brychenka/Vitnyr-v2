@@ -343,6 +343,10 @@ img, svg { max-width: 100%; }
 picture { display: contents; }
 picture > source { display: none; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+/* No single word alone on a last line, in any running text: ledes, captions,
+   the why under a specimen (2026-12-15: 150-odd of them across the widths).
+   Inherited; headings and the short display lines keep their own balance. */
+body { text-wrap: pretty; }
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
@@ -733,6 +737,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    accent clears 4.5:1 as text in both pairs. Weight 500, because 700 isn't
    loaded and would be synthesised. */
 .mark { color: var(--fg); font-weight: 500; }
+/* a term that must not break at its hyphens ("one-on-one") */
+.nobr { white-space: nowrap; }
 
 /* Colour as text, only where a word IS the specimen or IS the fix:
    .mark--target on the method's one target phrase, and the culprit/fix word
@@ -941,6 +947,14 @@ html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em;
    с занятий.), so they keep the English size instead of shrinking to half. */
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; }
+/* Home on a phone: at the 52px floor the title broke into four lines with
+   «это» alone on the third (2026-12-15). It follows the column instead
+   ("Каждое плато —" is 7.73em), so it breaks where it is written to, and
+   the offer fits the first screen. It meets the 52px at ~450px wide. */
+@media (max-width: 479.98px) {
+  html[data-lang="ru"] .hero--home .hero__title { font-size: min(52px, calc((100vw - 2 * var(--gut)) / 7.8)); }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); margin-top: .2em; }
+}
 html[data-lang="ru"] .sec__head h2   { letter-spacing: -.010em; }
 html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 
@@ -949,7 +963,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    filter or caption. On phones and tablets it sits in plain flow between
    the title and the stand. */
 .hero__portrait { margin: 0; width: min(220px, 60%); }
-/* Phones and tablets: the one-line pitch and "Choose a discipline" come
+/* Phones and tablets: the pitch, the offer and "Where to start" come
    before the portrait, so the first screen says what this is and where to
    go; the portrait follows straight after. */
 @media (max-width: 899.98px) {
