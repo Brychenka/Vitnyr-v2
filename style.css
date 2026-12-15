@@ -496,25 +496,31 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
 }
 .langswitch::before { content: "RU"; }
 /* "Photos": a plain text link after the discipline icons. Reserves
-   "Photos" (wider than "Фото"). Only from 900px, with "message me"; there
-   the row leaves the mark 120px of air. Below that the footer's link, and on
-   home the "See me at work" band, are the way in. It stands off the icons by
-   the cluster gap, not their 10px, so the heading over the icons plainly
-   names those three and not these links. */
+   "Photos" (wider than "Фото"). Only from 940px: it is the link that gives
+   way, because the footer and, on home, the "See me at work" band are two
+   more ways in, while "Notes" has no other near the top of a page. Whichever
+   text link comes first stands off the icons by the cluster gap, not their
+   10px, so the heading over the icons plainly names those three and not
+   these links. */
 .tools__photos { margin-left: calc(clamp(18px, 2.6vw, 30px) - 10px); text-align: left; }
 .tools__photos::before { content: "Photos"; }
-@media (max-width: 899.98px) { .tools__photos { display: none; } }
 /* "Notes" beside "Photos", the same pattern; reserves the width of
    "Заметки" (5.5794em in Inter 500 at .09em tracking, measured with the
    font loaded). Its underline is the width of the word showing, not of the
-   reserve: 3.8446em for NOTES. Only from 940px, where the mark keeps ~65px
-   of air (55px is the floor); below that the footer's link is the way in. */
+   reserve: 3.8446em for NOTES. At every width: from 681 to 939px it used to
+   step aside, so an iPad in portrait had no way to the notes from the
+   masthead (2026-12-15). */
 .tools__notes { text-align: left; }
 .tools__notes::before { content: ""; width: 5.5794em; }
 .tools__notes::after, .tools__notes .tool__now { right: auto; width: 3.8446em; }
 html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .tool__now { width: 5.5794em; }
 @media (pointer: coarse) { .tools__notes::after, .tools__notes .tool__now { left: 4px; } }
-@media (max-width: 939.98px) { .tools__notes { display: none; } }
+/* a touch row is ~60px wider, so there Photos joins at 1020px: at 940 it
+   broke the bar onto a second line */
+@media (max-width: 939.98px), (max-width: 1019.98px) and (pointer: coarse) {
+  .tools__photos { display: none; }
+  .tools__notes { margin-left: calc(clamp(18px, 2.6vw, 30px) - 10px); }
+}
 
 /* ---------- progress hairline ----------
    A 1px rule on the masthead's bottom edge; main.js sets --progress (0-1).
@@ -617,7 +623,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 @media (pointer: coarse) { .langswitch { padding: 14px 12px; margin: -3px -8px; } }
 /* "Notes" in the phone row, on touch: 44px tall the same way; its width is
    already past 44. Phones only, so the desktop row's underline stays put. */
-@media (max-width: 602px) and (pointer: coarse) { .tools__notes { padding-block: 14px; margin-block: -3px; } }
+@media (max-width: 680px) and (pointer: coarse) { .tools__notes { padding-block: 14px; margin-block: -3px; } }
 
 /* ---------- "message me" ----------
    The last thing in the row, after its own rule: the way into #contact,
@@ -642,16 +648,13 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   .tools__rule--hint, .tools__hint { display: none; }
 }
 
-@media (max-width: 602px) {
+@media (max-width: 680px) {
   .masthead { flex-wrap: wrap; row-gap: 10px; }
   .tools { flex-basis: 100%; justify-content: flex-end; flex-wrap: nowrap; }
   :root { --head: calc(var(--lockup) * 0.2762 + 2 * clamp(18px, 2.4vw, 30px) + 54px); }
-  /* Notes closes the phone row, where the caption used to open it: a cluster
-     gap from the icons (8px here plus the group's 10px). Its ::before
-     reserves the width of «Заметки», so the row doesn't move on a
-     language switch. 44px tall on touch the same way as "RU": the padding
-     lifts the target, the negative margin hands the extra back. */
-  .tools__notes { display: inline-block; margin-left: 8px; }
+  /* Notes closes the phone row, where the caption used to open it. 44px tall
+     on touch the same way as "RU": the padding lifts the target, the
+     negative margin hands the extra back. */
   /* a 16px floor, so the English row fits at 375 without the nav sliding on
      a language switch */
   .tools { gap: clamp(16px, 4.3vw, 18px); }
@@ -666,7 +669,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 
 /* Once scrolled, the sticky phone masthead tightens its own padding and row
    gap. The 44px targets are untouched. */
-@media (max-width: 602px) {
+@media (max-width: 680px) {
   html.is-scrolled .masthead {
     padding-block: clamp(10px, 1.4vw, 16px);
     /* not the old 6px: the heading over the icons needs the gap */
@@ -677,21 +680,23 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    downward scroll past 120px and drops it on any scroll up, on focus inside
    the bar and during in-page jumps. No visibility: hidden, so Tab still
    reaches the bar and brings it back. */
-@media (max-width: 602px) {
+@media (max-width: 680px) {
   .masthead {
     transition: transform var(--t) var(--e);
   }
   html.mast-hidden .masthead { transform: translateY(-100%); }
 }
 
-/* The phone masthead is two rows: the lockup with the toggles beside it,
-   then the caption and the discipline icons, right-aligned. .masthead is a
+/* The phone masthead is two rows, up to 680px: with Notes in it the one-row
+   bar leaves the mark 24px of air at 603px and 65px at 681 (touch). The
+   lockup with the toggles beside it, then the caption and the discipline
+   icons with Notes, right-aligned. .masthead is a
    two-column grid and .tools spans both rows on a subgrid, so its groups
    land in different rows without leaving the <nav> (display: contents would
    drop landmark semantics in some screen readers). .tools overlaps the
    lockup's cell, so it passes pointer events through. Placement only, never
    transform. */
-@media (max-width: 602px) {
+@media (max-width: 680px) {
   .masthead {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -718,14 +723,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    clears the mark at the 10px row gap. With a mouse the icons carry 4px, so
    the heading rises 8px higher and the rows stand that much further apart
    (a narrow desktop window, not a phone). */
-@media (max-width: 602px) and (pointer: fine) {
+@media (max-width: 680px) and (pointer: fine) {
   .masthead { row-gap: 18px; }
   html.is-scrolled .masthead { row-gap: 22px; }
-}
-/* 603-680px: the one-row bar is a few px short, so the gap between the
-   clusters tightens. */
-@media (min-width: 603px) and (max-width: 680px) {
-  .tools { gap: 14px; }
 }
 
 /* ---------- in-copy emphasis ----------
@@ -869,10 +869,10 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 /* Phones: hero content anchored to the top with less breathing room, so the
    two-row header doesn't push the first line down. After the base rule on
    purpose (same specificity). */
-/* 602, not 600: --head takes its two-line value in the masthead block above,
+/* 680, the phone masthead's own width: --head takes its two-line value in the masthead block above,
    and this padding has to change on exactly the same tick or the hero pads
    for a one-line header the masthead has already stopped drawing. */
-@media (max-width: 602px) {
+@media (max-width: 680px) {
   .hero {
     justify-content: flex-start;
     padding-top: calc(var(--head) + clamp(20px, 3vh, 40px));
@@ -3396,7 +3396,7 @@ html[data-lang="ru"] .note-cite--also::before { content: "Ещё"; }
    rule back (one rule per boundary). From 1024px a chapter
    is the photo view's two columns: the head pinned on the left under the
    fixed masthead while the rows pass on the right. The masthead only hides
-   below 603px, so the pin never opens a gap. */
+   up to 680px, so the pin never opens a gap. */
 .toc {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px;
   font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);

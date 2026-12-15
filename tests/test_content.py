@@ -406,3 +406,17 @@ def test_russian_sources_are_not_shown_on_the_russian_page(open_site):
 def test_russian_sources_show_without_js(open_site):
     page, _ = open_site(path="english/", java_script_enabled=False)
     assert page.locator("#specimen-copula .line-spec__src").is_visible()
+
+
+@pytest.mark.parametrize("path", ["", "climbing/"])
+def test_the_two_climbing_grades_stay_two_grades_in_the_head(open_site, path):
+    """7c is an indoor redpoint and 7C a Kilter boulder: the descriptions
+    search and link previews show must say which is which, never "7c climber"
+    or "7c / 7C climber" (2026-12-15)."""
+    page, _ = open_site(path=path)
+    for text in page.evaluate("""() => [...document.querySelectorAll(
+            'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')]
+            .flatMap(m => [m.content, m.getAttribute('data-head-ru') || ''])"""):
+        assert "7c climber" not in text and "7c / 7C" not in text and "7c, 7C)" not in text, text
+        if "7c" in text:
+            assert "7c redpoint" in text or "7c редпоинт" in text, text

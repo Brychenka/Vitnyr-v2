@@ -80,7 +80,7 @@ def test_icons_link_to_the_discipline_pages_on_every_page(open_site, path, curre
     icons = _icons(page)
     assert icons.count() == 3
     assert [icons.nth(i).get_attribute("href") for i in range(3)] == ICON_HREFS
-    # no title tooltips: from 603px the heading over the icons names the one
+    # no title tooltips: the heading over the icons names the one
     # under the pointer (2026-11-23)
     assert [icons.nth(i).get_attribute("title") for i in range(3)] == [None] * 3
     assert page.locator(".masthead [data-collage-jump]").count() == 0
@@ -178,19 +178,40 @@ def test_discipline_pages_link_to_the_gallery_by_name(open_site, path):
         assert page.locator(sel).get_attribute("href") == "/#collage"
 
 
-def test_masthead_photos_link_steps_aside_below_900(open_site):
-    """Photos joins the row at 900px (with "message me") and Notes at 940px,
-    the widths where the row still leaves the mark its air (measured
-    2026-11-23, once the caption had moved above the icons). The footer's
-    links are there at every width."""
-    page, _ = open_site(viewport={"width": 890, "height": 800}, path="chess/")
-    assert not page.locator(".masthead .tools__photos").is_visible()
-    page, _ = open_site(viewport={"width": 930, "height": 800}, path="chess/")
+def test_photos_gives_way_before_notes(open_site):
+    """Both text links fit from 940px. Below that Photos steps aside and Notes
+    stays (2026-12-15): the footer, and on home the "See me at work" band,
+    lead to the photos, while Notes has no other link near the top of a page.
+    Until then both were gone from 603 to 899px, an iPad in portrait."""
+    for width in (681, 768, 820, 899, 900, 939):
+        page, _ = open_site(viewport={"width": width, "height": 800}, path="chess/")
+        assert not page.locator(".masthead .tools__photos").is_visible(), width
+        assert page.locator(".masthead .tools__notes").is_visible(), width
+    page, _ = open_site(viewport={"width": 940, "height": 800}, path="chess/")
     assert page.locator(".masthead .tools__photos").is_visible()
-    assert not page.locator(".masthead .tools__notes").is_visible()
+    assert page.locator(".masthead .tools__notes").is_visible()
     page, _ = open_site(viewport=NARROW, has_touch=True, path="chess/")
     assert not page.locator(".masthead .tools__photos").is_visible()
     assert page.locator(".foot__photos").count() == 1
+
+
+@pytest.mark.parametrize("width", [681, 768, 820, 900, 940, 1019, 1020, 1180])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_tablet_row_is_one_line_on_touch(open_site, width, lang):
+    """A touch row is about 60px wider than a mouse one. At 940-979px it broke
+    onto a second line, so there Photos joins at 1020px."""
+    page, _ = open_site(viewport={"width": width, "height": 1000}, path="chess/", lang=lang, has_touch=True)
+    mids, gap, right = page.evaluate("""() => {
+        const kids = [...document.querySelectorAll('.masthead .tools .tool, .masthead .tools__hint')].filter(e => e.offsetParent);
+        const r = kids.map(e => e.getBoundingClientRect());
+        return [r.map(b => b.top + b.height / 2),
+                Math.min(...r.map(b => b.left)) - document.querySelector('.lockup').getBoundingClientRect().right,
+                Math.max(...r.map(b => b.right))];
+    }""")
+    assert max(mids) - min(mids) < 2, f"{width}px: the row broke: {mids}"
+    assert gap >= 40, f"{width}px: only {gap:.0f}px beside the mark"
+    assert right <= width
+    assert page.locator(".masthead .tools__notes").is_visible()
 
 
 def test_see_me_at_work_is_still_the_door_that_morphs(open_site):
@@ -244,8 +265,8 @@ def test_lockup_holds_its_brand_minimum_with_icons_present(open_site):
         assert width == pytest.approx(LOCKUP_FLOOR, abs=1), viewport
 
 
-@pytest.mark.parametrize("width", [603, 900, 1280])
-def test_masthead_is_one_row_from_603px(open_site, width):
+@pytest.mark.parametrize("width", [681, 900, 1280])
+def test_masthead_is_one_row_from_681px(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 800})
     lockup = page.locator(".lockup").bounding_box()
     theme = page.locator(".masthead .themeswitch").bounding_box()
@@ -257,7 +278,7 @@ def test_masthead_is_one_row_from_603px(open_site, width):
 @pytest.mark.parametrize("width", [900, 940])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_desktop_row_is_one_line_with_air_before_the_mark(open_site, width, lang):
-    """900 is where "message me" and Photos join the row, 940 Notes: each
+    """900 is where "message me" joins the row, 940 Photos: each
     is its step's tightest width. Every item sits on one centre line and the
     mark keeps at least 48px of air."""
     page, _ = open_site(viewport={"width": width, "height": 800}, path="chess/", lang=lang)
@@ -292,13 +313,13 @@ def test_message_me_closes_the_row_on_the_margin(open_site, lang):
     assert not narrow.locator(".masthead .tools__rule--hint").is_visible()
 
 
-@pytest.mark.parametrize("width", [320, 375, 414, 602])
+@pytest.mark.parametrize("width", [320, 375, 414, 602, 680])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("scrolled", [False, True])
 def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     """C5: row 1 is the mark with theme + language beside it, row 2 the
     three icons and Notes, right-aligned. Since 2026-11-30 the caption is a
-    heading over the icons (as from 603px), which made room for Notes; it
+    heading over the icons (as on the one-row bar), which made room for Notes; it
     clears the wordmark's ink. Same layout before and after scrolling."""
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
     if scrolled:
@@ -350,7 +371,7 @@ def test_the_mark_stays_clickable_under_the_tools_box(open_site):
     assert hit
 
 
-@pytest.mark.parametrize("width", [320, 360, 375, 390, 414, 480, 602])
+@pytest.mark.parametrize("width", [320, 360, 375, 390, 414, 480, 602, 680])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_nav_icons_stay_inside_the_viewport_on_a_phone(open_site, width, lang):
     """2026-09-10: an over-full row once ran the icons off the right edge
@@ -430,7 +451,7 @@ def test_icon_caption_is_localised(open_site):
 
 
 # --- 2026-11-23: the caption is a heading over the icons, not a fourth link.
-# From 603px it sits above the three on a hairline bracket that spans exactly
+# It sits above the three on a hairline bracket that spans exactly
 # them; pointing at (or tabbing to) an icon closes the bracket onto it and the
 # heading says its name. ---
 
@@ -453,11 +474,11 @@ def _heading(page):
     }""")
 
 
-@pytest.mark.parametrize("width", [320, 375, 602, 603, 900, 1280])
+@pytest.mark.parametrize("width", [320, 375, 680, 681, 900, 1280])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_caption_is_a_heading_over_exactly_the_three_icons(open_site, width, lang):
     """At every width since 2026-11-30 (phones used to carry it inline)."""
-    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, has_touch=width <= 602)
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, has_touch=width <= 680)
     h = _heading(page)
     # on touch it tucks into the icons' 10px padding, still above the glyphs
     assert h["bottom"] <= h["glyphTop"] + 1, "the heading sits above the icons"
@@ -503,10 +524,10 @@ def test_icon_names_in_the_heading_are_hidden_from_screen_readers(open_site):
     assert all(names.nth(i).get_attribute("aria-hidden") == "true" for i in range(3))
 
 
-@pytest.mark.parametrize("width", [320, 375, 393, 430, 602])
+@pytest.mark.parametrize("width", [320, 375, 393, 430, 602, 680])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_notes_is_in_the_phone_row(open_site, width, lang):
-    """2026-11-30: Notes, from 940px in the desktop row, is on phones too,
+    """2026-11-30: Notes is in the desktop row and on phones too,
     closing row 2: on screen, a 44px target on touch, and the same width in
     both languages so the row doesn't move on a switch."""
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)

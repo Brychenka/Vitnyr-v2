@@ -75,7 +75,7 @@
      by jumpTo()), since hiding mid-jump would leave headerHeight()'s offset
      as an empty band over the destination. */
   var mastEl = document.querySelector('.masthead');
-  var phoneMast = window.matchMedia('(max-width: 602px)');
+  var phoneMast = window.matchMedia('(max-width: 680px)');
   var navLock = false, lastY = 0, downRun = 0, upRun = 0;
   function showMast() { root.classList.remove('mast-hidden'); downRun = 0; upRun = 0; }
   function releaseNav() { navLock = false; showMast(); }

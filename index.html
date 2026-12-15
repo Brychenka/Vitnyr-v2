@@ -8,12 +8,12 @@
      pair; theme.js swaps in the data-head-ru pair on a Russian load.
      "репетитор" is what Russian searchers type, but Igor doesn't want it in
      visible copy, so it lives only in the RU description and the JSON-LD. -->
-<meta name="description" content="Igor Shatsev coaches English, chess and climbing in Yerevan and online. 100+ English clients, 2100 peak chess rating, 7c climber. Free 30-minute trial." data-head-ru="Igor Shatsev — коуч и репетитор по английскому, тренер по шахматам и скалолазанию в Ереване и онлайн. Пробное занятие на 30 минут — бесплатно.">
+<meta name="description" content="Igor Shatsev coaches English, chess and climbing in Yerevan and online. 100+ English clients, 2100 peak chess rating, 7c redpoint indoor. Free 30-minute trial." data-head-ru="Igor Shatsev — коуч и репетитор по английскому, тренер по шахматам и скалолазанию в Ереване и онлайн. Пробное занятие на 30 минут — бесплатно.">
 <meta name="theme-color" content="#EFEBE3">
 <meta name="yandex-verification" content="b61d5daa994c990d">
 
 <meta property="og:title" content="Igor Shatsev — Vitnyr">
-<meta property="og:description" content="English, chess and climbing coach in Yerevan and online — 100+ English clients, 2100 peak chess rating, 7c climber.">
+<meta property="og:description" content="English, chess and climbing coach in Yerevan and online — 100+ English clients, 2100 peak chess rating, 7c redpoint indoor.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Vitnyr — Igor Shatsev, English coach in Yerevan">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Igor Shatsev — Vitnyr">
-<meta name="twitter:description" content="English, chess and climbing coach in Yerevan and online — 100+ English clients, 2100 peak chess rating, 7c climber.">
+<meta name="twitter:description" content="English, chess and climbing coach in Yerevan and online — 100+ English clients, 2100 peak chess rating, 7c redpoint indoor.">
 <meta name="twitter:image" content="https://vitnyrcoach.com/assets/share/og-share.png">
 
 <!-- hreflang alternates point at the ?lang= URLs theme.js reads and writes.
@@ -137,7 +137,7 @@
 <link rel="icon" href="assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="style.css?v=20261215a">
+<link rel="stylesheet" href="style.css?v=20261215b">
 <script src="theme.js?v=20261208a"></script>
 <script>
 /* Render-blocking, like theme.js: if the URL already points at the collage,
@@ -210,7 +210,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
          link to /english/, /chess/ and /climbing/ on every page, under one
          visible caption ("Coaching") that names the icon under the pointer; their SVG paths come from
          reference/design_handoff_collage_nav_icons/. "Photos" and "Notes" are
-         plain text links after them (desktop; below that, the footer). -->
+         plain text links after them; below 940px Photos gives way
+         (the footer has it too). -->
     <div class="tools__group tools__group--util">
       <button class="tool tool--icon themeswitch" type="button" aria-label="Switch to the dark theme" title="Theme" data-magnetic>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -258,7 +259,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
       <a class="tool tools__notes" href="/notes/" data-magnetic><span data-en="Notes" data-ru="Заметки">Notes</span><span class="tool__now" aria-hidden="true"></span></a>
     </div>
     <!-- "message me": the hand-written way into #contact, last in the row.
-         Desktop only, like the Photos and Notes links. -->
+         From 900px; below that the phone contact bar does its job. -->
     <span class="tools__rule tools__rule--hint" aria-hidden="true"></span>
     <a class="tools__hint" href="#contact" data-magnetic><span class="tools__hint-text" data-en="message me" data-ru="напишите мне">message me</span></a>
   </nav>
@@ -1312,6 +1313,6 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
 <script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/CustomEase-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
-<script src="main.js?v=20261214c" defer></script>
+<script src="main.js?v=20261215b" defer></script>
 </body>
 </html>
