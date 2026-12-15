@@ -6,7 +6,7 @@ below 600px the photos after the lead are a two-across contact sheet of
 squares; every caption starts with a plate number 01-15, the lightbox's
 order; the view ends on the home page's three doors. The lightbox's count
 sits with the caption under the photo, a touch swipe moves or closes it, and
-the view's bar marks the group in view. See BUILD-NOTES "The photo view as
+the site's masthead stays on screen above it all. See BUILD-NOTES "The photo view as
 chapters"."""
 
 import pytest
@@ -241,31 +241,164 @@ def test_photo_growth_releases_its_transition_names(open_site):
     )
 
 
-# --- the view's bar ----------------------------------------------------------------
+# --- the bar: the site's own masthead, not a copy ---------------------------------
+# Until 2026-12-15 the view had a bar of its own: no wordmark, no Notes, no
+# "message me", and three icons that scrolled to the photo groups while the
+# same icons on every other page open the discipline pages.
 
-def test_view_bar_stays_on_top_of_the_photos_when_scrolled(open_site):
-    """Regression: the footer curtain's `html.js main { z-index: 1 }` caught
-    the view's own <main> too and painted the photos over the sticky bar."""
+GROUPS = [("en", "collage-en"), ("chess", "collage-chess"), ("climb", "collage-climb")]
+BOXES = """() => [...document.querySelectorAll('.masthead .lockup, .masthead .tool, .masthead .tools__label, .masthead .tools__hint')]
+    .filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect();
+        return [e.className, Math.round(r.x), Math.round(r.y), Math.round(r.width)]; })"""
+
+
+@pytest.mark.parametrize("width", [375, 820, 1000, 1280, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_bar_does_not_move_when_the_photos_open(open_site, width, lang):
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, reduced_motion=True, has_touch=width < 900)
+    home = page.evaluate(BOXES)
+    page.evaluate("location.hash = 'collage'")
+    page.wait_for_selector("html.collage-open")
+    assert page.evaluate(BOXES) == home
+    assert page.locator("header, .view__bar").count() == 1
+    hit = page.evaluate("""() => { const r = document.querySelector('.masthead .lockup').getBoundingClientRect();
+        return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('.lockup'); }""")
+    assert hit, "the view covers the bar"
+
+
+def test_photos_is_the_current_page_while_it_is_open(open_site):
+    page, _ = open_site(reduced_motion=True)
+    link = page.locator(".masthead .tools__photos")
+    shown = lambda: link.locator(".tool__now").evaluate("e => getComputedStyle(e).display") == "block"
+    assert link.get_attribute("aria-current") is None and not shown()
+    link.click()
+    assert link.get_attribute("aria-current") == "page" and shown()
+    page.keyboard.press("Escape")
+    page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
+    assert link.get_attribute("aria-current") is None and not shown()
+
+
+@pytest.mark.parametrize("i,path", [(0, "/english/"), (1, "/chess/"), (2, "/climbing/")])
+def test_the_icons_open_the_discipline_pages_from_the_photos(open_site, i, path):
+    page, _ = open_site(hash="#collage")
+    page.locator(".masthead .tool--icon[href]").nth(i).click()
+    page.wait_for_url("**" + path)
+
+
+def test_message_me_leaves_the_photos_for_the_contact_section(open_site):
+    page, _ = open_site(hash="#collage")
+    page.locator(".masthead .tools__hint").click()
+    page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
+    page.wait_for_timeout(900)
+    top, bar = page.evaluate("""() => [document.querySelector('#contact').getBoundingClientRect().top,
+        document.querySelector('.masthead').getBoundingClientRect().bottom]""")
+    assert abs(top - bar) < 12, (top, bar)
+    assert page.url.endswith("#contact")
+    assert page.evaluate("document.activeElement.id") == "contact"
+    page.go_back()
+    page.wait_for_selector("html.collage-open")
+
+
+def test_the_mark_goes_to_the_top_of_home(open_site):
+    page, _ = open_site()
+    page.evaluate("window.__lenis.scrollTo(1500, {immediate: true})")
+    page.locator("[data-collage-link]").first.click()
+    page.wait_for_selector("html.collage-open")
+    page.wait_for_timeout(700)
+    page.locator(".masthead .lockup").click()
+    page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
+    page.wait_for_timeout(300)
+    assert page.evaluate("window.__lenis.scroll") < 5
+    assert "is-scrolled" not in page.locator("html").get_attribute("class")
+
+
+def test_the_name_goes_home_when_the_photos_were_opened_from_another_page(open_site):
+    """Not "back": from the English page, browser history says English."""
+    page, _ = open_site(path="english/")
+    page.locator(".masthead .tools__photos").click()
+    page.wait_for_selector("html.collage-open")
+    page.wait_for_timeout(700)
+    page.locator("[data-view-home]").click()
+    page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
+    assert page.evaluate("location.pathname") == "/"
+    assert page.locator(".hero--home").is_visible()
+
+
+def test_the_bar_gets_its_ground_and_hairline_from_the_photos_scroll(open_site):
     page = _open_view(open_site, viewport=WIDE)
+    cls = lambda: page.locator("html").get_attribute("class")
+    prog = lambda: float(page.evaluate("document.querySelector('.progress').style.getPropertyValue('--progress')"))
+    assert "is-scrolled" not in cls() and prog() == 0
     page.evaluate("document.getElementById('collage').scrollTop = 1500")
     page.wait_for_timeout(200)
-    assert page.evaluate(
-        """() => { const b = document.querySelector('.view__bar').getBoundingClientRect();
-             const el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
-             return document.querySelector('.view__bar').contains(el); }"""
-    )
+    assert "is-scrolled" in cls() and 0 < prog() < 1
+    page.evaluate("document.getElementById('collage').scrollTop = 1e6")
+    page.wait_for_timeout(200)
+    assert prog() == 1 and "past-origin" in cls()
 
 
-def test_view_bar_marks_the_group_in_view(open_site):
-    page = _open_view(open_site, viewport=WIDE)
-    current = lambda: page.evaluate(
-        "[...document.querySelectorAll('.view__bar [data-collage-jump]')]"
-        ".filter(b => b.getAttribute('aria-current') === 'true').map(b => b.dataset.collageJump)")
-    assert current() == []
-    for key in ("en", "chess", "climb"):
-        _scroll_to(page, f"#collage-{key}", 300)
-        assert current() == [key]
-    mark = page.locator(".view__bar [data-collage-jump='climb'] .tool__now")
-    assert mark.evaluate("el => getComputedStyle(el).display") == "block"
-    _scroll_to(page, ".view__open", 120)
-    assert current() == []
+def test_the_phone_bar_steps_aside_in_the_photos_too(open_site):
+    page = _open_view(open_site, viewport=NARROW, has_touch=True)
+    hidden = lambda: "mast-hidden" in page.locator("html").get_attribute("class")
+    assert not hidden()
+    page.evaluate("document.activeElement.blur()")
+    for y in (200, 500, 900):
+        page.evaluate(f"document.getElementById('collage').scrollTop = {y}"); page.wait_for_timeout(60)
+    assert hidden()
+    page.evaluate("document.getElementById('collage').scrollTop = 700"); page.wait_for_timeout(60)
+    assert not hidden()
+
+
+def test_browser_back_with_a_photo_enlarged_leaves_both(open_site):
+    """The bar was left inert: Back closed the view but not the photo in it."""
+    page, _ = open_site()
+    page.locator("[data-collage-link]").first.click()
+    page.wait_for_selector("html.collage-open")
+    page.wait_for_timeout(700)
+    page.locator(".collage__trigger").first.click()
+    page.wait_for_selector("html.lightbox-open")
+    page.wait_for_timeout(700)
+    page.go_back()
+    page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
+    assert not page.evaluate("document.documentElement.classList.contains('lightbox-open')")
+    assert page.evaluate("document.querySelector('.masthead').inert") is False
+
+
+def test_an_enlarged_photo_covers_the_bar(open_site):
+    page, _ = open_site(hash="#collage", reduced_motion=True)
+    page.locator(".collage__trigger").first.click()
+    page.wait_for_selector("html.lightbox-open")
+    assert page.evaluate("""() => { const r = document.querySelector('.masthead .lockup').getBoundingClientRect();
+        return !!document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest('.lightbox'); }""")
+
+
+# --- the contents line --------------------------------------------------------------
+
+@pytest.mark.parametrize("lang,text", [("en", "English 3 Chess 6 Climbing 6"), ("ru", "Английский 3 Шахматы 6 Скалолазание 6")])
+def test_the_contents_line_counts_each_group(open_site, lang, text):
+    page = _open_view(open_site, lang=lang)
+    assert " ".join(page.locator("#collage .toc").inner_text().split()) == text
+    counts = page.evaluate("[...document.querySelectorAll('#collage .toc__n')].map(e => +e.textContent)")
+    real = page.evaluate("[...document.querySelectorAll('#collage .view__group')].map(g => g.querySelectorAll('figure').length)")
+    assert counts == real and sum(counts) == COLLAGE_IMAGES
+
+
+@pytest.mark.parametrize("key,heading", GROUPS)
+@pytest.mark.parametrize("viewport,touch", [(WIDE, False), (NARROW, True)])
+def test_the_contents_line_jumps_to_a_group(open_site, key, heading, viewport, touch):
+    page, _ = open_site(hash="#collage", viewport=viewport, has_touch=touch)
+    page.wait_for_function("document.activeElement && document.activeElement.id === 'collage-title'")
+    page.locator(f'#collage [data-collage-jump="{key}"]').click()
+    page.wait_for_function("id => document.activeElement && document.activeElement.id === id", arg=heading)
+    page.wait_for_timeout(1300)
+    assert page.url.endswith("#collage")
+    label, bar = page.evaluate("""id => [document.getElementById(id).closest('.view__group').querySelector('.label').getBoundingClientRect().top,
+        document.querySelector('.masthead').getBoundingClientRect().bottom]""", heading)
+    assert 0 <= label - bar < 70, (label, bar)
+
+
+def test_the_group_glyphs_match_the_mastheads(open_site):
+    page, _ = open_site(hash="#collage")
+    w = page.evaluate("""() => [...document.querySelector('#collage-chess').closest('.view__group').querySelectorAll('.label--glyph rect')]
+        .map(r => r.getAttribute('width'))""")
+    assert w == ["7.5"] * 4

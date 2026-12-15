@@ -113,7 +113,7 @@ Shared files, each with one job, plus one HTML file per page:
   GSAP's ticker, the IntersectionObserver reveal, the hero's line-mask
   entrance, the pointer dot (one dot that is the cursor on a fine pointer
   and eases its fill to an accent over a control; colour only, never size),
-  and a magnetic pull on non-text controls only (`.tool, .view__back,
+  and a magnetic pull on non-text controls only (`.tool,
   .origin__mark, .tools__hint`), never on text links. Plus the routed
   collage view and its lightbox, the specimen reveal and permalinks, the
   method cards' keyboard reach, "Test yourself" (English), the who-rows' Telegram
@@ -248,9 +248,12 @@ These came from Igor directly, so nothing in the code says them:
   pages; "Photos" and "Notes" are text links. New blocks are unnumbered,
   so the counts stand.
 - **The photo view is a routed view inside the home page**, not a separate
-  page: `#collage`, deep-linkable, with its own header and way back, Back
-  closes it, focus moves to its heading. Three groups, **English, then
-  chess, then climbing**, unnumbered.
+  page: `#collage`, deep-linkable; Back closes it, focus moves to its
+  heading. **It has no bar of its own**: the site's masthead stays on screen
+  above it, with "Photos" underlined and the icons opening the discipline
+  pages as everywhere (Igor, 2026-12-15). The way back is "Igor Shatsev /"
+  above the title; the three group links sit beside the count. Three groups,
+  **English, then chess, then climbing**, unnumbered.
 - **Contact channels: Telegram, LinkedIn, Instagram, in that order.** No
   prices on the site. Home doesn't repeat the offer: none in its hero or at
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).

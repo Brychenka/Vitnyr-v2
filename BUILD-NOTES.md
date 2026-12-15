@@ -8630,3 +8630,41 @@ Worth remembering:
 
 Not built, waiting on Igor: F-07 (an interview or IELTS row), F-09 (the §01
 lede), F-20, F-22, L-01 (Red Pen), L-04, L-05.
+
+## The photo view under the site's own bar (2026-12-15, `feature/photos-bar`)
+
+Igor noticed that the Photos bar differed from every other page's: no
+wordmark, no Notes, no "message me", and three icons that scrolled to the
+photo groups while the same icons elsewhere open the discipline pages. The
+bar is gone rather than patched. `.masthead` already sat outside `#app`, so
+it now stays above the view (z-index 61 over 60) and there is no copy to
+drift. Suite at the end: 1301 passed.
+
+- **Out:** `.view__bar`, `.view__back`, the spinning `.footmark`, the "you
+  are here" marks on the group buttons.
+- **In the page instead:** the eyebrow "Igor Shatsev / Photographs", the
+  name being the way back, and the notes index's contents line beside the
+  count (English 3, Chess 6, Climbing 6).
+- **`scroller`** in `main.js` says what the masthead listens to: the view
+  while it is open, the document otherwise. The ground, the hairline and the
+  phone bar's hiding all follow it (`followScroller`).
+- The mark goes to the top of home, and "message me" closes the view onto
+  the contact section (`leaveTo`). The name goes back to the reader's place
+  if they came from home, or to the top of home if they came from another
+  page, where browser history would say "English".
+
+Worth remembering:
+
+- **`#app` is covered, so nothing in it can be measured.** A link out of the
+  view has to close it first, then measure where to land.
+- **Browser Back with a photo enlarged** closed the view and left the
+  lightbox open inside it, and its inert marks with it. `applyClose` now
+  closes the lightbox first.
+- **`transition: none` is not what reduced motion gets here**; it gets
+  .01ms, on every property. That was enough to hold the masthead's old
+  z-index for a frame or two, so `.masthead` names the one property it
+  transitions.
+- **The view has its own scrollbar and the masthead is fixed to the
+  window**, so where scrollbars take room the bar stops short of it
+  (`--view-sb`). Scrollbars follow the theme now; they were white on
+  charcoal.

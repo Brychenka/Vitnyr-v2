@@ -29,7 +29,7 @@ change them, unless the step says so in words.
 | **Languages** | Every visible string exists in English and Russian: short strings as `data-en` / `data-ru` attributes, long blocks as twin elements with `data-l="en"` / `data-l="ru"`. Don't invent a third way. Russian copy is written for Russian readers, not machine-translated; mark any Russian draft as a draft for Igor. |
 | **Content** | Real material only: no invented clients, results, reviews or numbers. If something real is missing, the step waits. |
 | **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, LinkedIn, Instagram. No prices. "Igor Shatsev" in both languages. |
-| **Signature pieces** | The "Your move." footer and its turning glyphs, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .view__back, .origin__mark` and the masthead "message me"). |
+| **Signature pieces** | The "Your move." footer and its turning glyphs, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .origin__mark` and the masthead "message me"). |
 
 ### 0.2 The four-page rule
 

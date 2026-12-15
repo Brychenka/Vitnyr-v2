@@ -137,8 +137,8 @@
 <link rel="icon" href="assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="style.css?v=20261215b">
-<script src="theme.js?v=20261208a"></script>
+<link rel="stylesheet" href="style.css?v=20261215c">
+<script src="theme.js?v=20261215c"></script>
 <script>
 /* Render-blocking, like theme.js: if the URL already points at the collage,
    mark the document open BEFORE first paint so a deep link never shows the
@@ -255,7 +255,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
         <span class="vh" data-en="Climbing" data-ru="Скалолазание">Climbing</span>
         <span class="tool__now" aria-hidden="true"></span>
       </a>
-      <a class="tool tools__photos" href="#collage" data-collage-link data-magnetic><span data-en="Photos" data-ru="Фото">Photos</span></a>
+      <a class="tool tools__photos" href="#collage" data-collage-link data-magnetic><span data-en="Photos" data-ru="Фото">Photos</span><span class="tool__now" aria-hidden="true"></span></a>
       <a class="tool tools__notes" href="/notes/" data-magnetic><span data-en="Notes" data-ru="Заметки">Notes</span><span class="tool__now" aria-hidden="true"></span></a>
     </div>
     <!-- "message me": the hand-written way into #contact, last in the row.
@@ -956,70 +956,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
      attribute tells Lenis to let wheel + touch through to native scrolling
      here. Do not remove without giving the view its scroll back another way. -->
 <section id="collage" class="view" aria-labelledby="collage-title" data-lenis-prevent>
-  <div class="view__bar">
-    <!-- The same one-turn-on-hover mark as the footer, and a link back to the
-         top of the main page, like the masthead's .lockup. Its click handler is
-         in initCollageView (the generic #-anchor handler wouldn't close the
-         view). -->
-    <a class="footmark-home" href="#top" aria-label="Vitnyr — back to the main page">
-      <span class="footmark-spin">
-        <svg class="footmark" viewBox="0 0 100 100" role="img" aria-label="Vitnyr">
-          <path d="M 44.5 50 A 5.5 5.5 0 0 1 55.5 50 L 55.5 78 A 5.5 5.5 0 0 1 44.5 78 Z" fill="var(--green)"/>
-          <path d="M 18.1109 25.8891 L 46.1109 53.8891 A 5.5 5.5 0 0 0 53.8891 53.8891 L 81.8891 25.8891 A 5.5 5.5 0 0 0 74.1109 18.1109 L 50 42.2218 L 25.8891 18.1109 A 5.5 5.5 0 0 0 18.1109 25.8891 Z" fill="var(--amber)"/>
-        </svg>
-      </span>
-    </a>
-    <div class="view__tools">
-      <!-- In-view domain switcher: the masthead is inert while the view is open, so
-           these three reuse its data-collage-jump wiring to move between groups. -->
-      <div class="tools__group">
-        <button class="tool tool--icon" type="button" aria-label="Go to the English photographs" title="English" data-collage-jump="en" data-magnetic>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4.5 5.5c2-1 4.5-1 6.8 0v13.2c-2.3-1-4.8-1-6.8 0z"/>
-            <path d="M19.5 5.5c-2-1-4.5-1-6.8 0v13.2c2.3-1 4.8-1 6.8 0z"/>
-          </svg>
-          <span class="tool__now" aria-hidden="true"></span>
-        </button>
-        <button class="tool tool--icon" type="button" aria-label="Go to the chess photographs" title="Chess" data-collage-jump="chess" data-magnetic>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.75" y="3.75" width="7.5" height="7.5" fill="currentColor"/>
-            <rect x="12.75" y="3.75" width="7.5" height="7.5" fill="none" stroke="currentColor"/>
-            <rect x="3.75" y="12.75" width="7.5" height="7.5" fill="none" stroke="currentColor"/>
-            <rect x="12.75" y="12.75" width="7.5" height="7.5" fill="currentColor"/>
-          </svg>
-          <span class="tool__now" aria-hidden="true"></span>
-        </button>
-        <button class="tool tool--icon" type="button" aria-label="Go to the climbing photographs" title="Climbing" data-collage-jump="climb" data-magnetic>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16.9 8.4C17.7 5.7 16.1 3.6 13.3 3 10.7 2.4 7.7 3.2 6.3 5.4 5 7.5 4.8 10.4 5 13.2 5.2 16.4 6.1 19 7.9 20.5 9.4 21.8 11.5 21.6 12.7 20.1 13.3 19.4 13.6 18.9 13.9 18.4"/>
-            <path d="M16.9 8.4 16.42 10"/>
-            <path d="M14.74 15.6 13.9 18.4"/>
-            <path d="M14.95 10.21 17.53 10.99 16.21 15.39 13.63 14.61Z" stroke-linejoin="miter"/>
-          </svg>
-          <span class="tool__now" aria-hidden="true"></span>
-        </button>
-      </div>
-      <span class="tools__rule" aria-hidden="true"></span>
-      <!-- The same theme and language switches as the masthead's: the open view
-           sits above it, so these are the ones within reach. theme.js wires every
-           copy. -->
-      <button class="tool tool--icon themeswitch" type="button" aria-label="Switch to the dark theme" title="Theme" data-magnetic>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="8.25"/>
-          <path d="M12 3.75a8.25 8.25 0 0 0 0 16.5z" fill="currentColor"/>
-        </svg>
-      </button>
-      <button class="tool langswitch" type="button" data-magnetic>RU</button>
-      <button class="view__back" type="button">
-        <svg aria-hidden="true" viewBox="0 0 26 8"><path d="M26 4H3M7 1 3 4l4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        <span data-en="Back" data-ru="Назад">Back</span>
-      </button>
-    </div>
-  </div>
-
+  <!-- No bar of its own: the site's masthead stays on screen above the view
+       (2026-12-15), with "Photos" underlined. -->
   <!-- The view gets page-level landmarks: its own <main> (a distinct id; #app's
        is inert while this is open) and its own <h1>; the groups below are
        h2s. -->
@@ -1031,11 +969,21 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
          tools/engraving/vignettes.py still-life; never hand-edit the paths. -->
     <div class="view__open">
       <div class="view__open-text">
-        <p class="label"><span data-en="Photographs" data-ru="Фотографии">Photographs</span></p>
+        <p class="eyebrow">
+          <a class="eyebrow__home" href="/" data-view-home data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+          <span class="sep">/</span>
+          <span class="view__here" data-en="Photographs" data-ru="Фотографии">Photographs</span>
+        </p>
         <h1 id="collage-title" tabindex="-1"
             data-en="The process, photographed: a call, a chess match, a climbing wall."
             data-ru="Процесс в кадре: созвон, шахматная партия, скалодром.">The process, photographed: a call, a chess match, a climbing wall.</h1>
-        <p class="view__count"><span data-en="15 photographs" data-ru="15 фотографий">15 photographs</span></p>
+        <!-- the count, then the way to each group: the notes index's contents line -->
+        <div class="view__index">
+          <p class="view__count" id="view-count"><span data-en="15 photographs" data-ru="15 фотографий">15 photographs</span></p>
+          <nav class="toc" aria-labelledby="view-count">
+            <ul class="toc__list"><li><a href="#collage-en" data-collage-jump="en"><span data-en="English" data-ru="Английский">English</span> <span class="toc__n">3</span></a></li><li><a href="#collage-chess" data-collage-jump="chess"><span data-en="Chess" data-ru="Шахматы">Chess</span> <span class="toc__n">6</span></a></li><li><a href="#collage-climb" data-collage-jump="climb"><span data-en="Climbing" data-ru="Скалолазание">Climbing</span> <span class="toc__n">6</span></a></li></ul>
+          </nav>
+        </div>
       </div>
       <figure class="vig vig--still-life" aria-hidden="true">
 <svg class="vig__svg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -1311,6 +1259,6 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
 <script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/CustomEase-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
-<script src="main.js?v=20261215b" defer></script>
+<script src="main.js?v=20261215c" defer></script>
 </body>
 </html>

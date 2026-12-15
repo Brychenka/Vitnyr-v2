@@ -445,7 +445,7 @@ def _translate_xy(page, selector):
 
 
 def test_magnetic_pull_moves_a_control_but_not_a_text_link(open_site):
-    """C16 (2026-09-07): initMagnetic is back, scoped to .tool / .view__back.
+    """C16 (2026-09-07): initMagnetic is back, scoped to .tool.
     A hovered control eases toward the pointer and returns to rest on leave;
     a text link that also carries data-magnetic gets the dot's colour cue but
     never moves."""
@@ -678,30 +678,6 @@ def test_footer_line_link_reads_as_words_not_glyphs(open_site):
     page.evaluate("document.querySelector('.langswitch').click()")
     page.wait_for_timeout(300)
     assert "Ваш ход." in page.locator(".foot__move").aria_snapshot()
-
-
-def test_collage_bar_mark_turns_once_on_hover(open_site):
-    """F1 (2026-09-07): the #collage view bar carries the same one-turn-on-hover
-    Vitnyr mark the footer used to, via the same .footmark-spin wrapper. Open the
-    view, hover the bar mark: one clockwise turn on --t-turn (1.2s), settling
-    back on its own geometry, transition armed on the hover state only."""
-    page, _ = open_site(hash="#collage")
-    page.wait_for_selector("html.collage-open")
-    wrap = page.locator(".view__bar .footmark-spin")
-    mark = page.locator(".view__bar .footmark-spin .footmark")
-
-    # at rest: no rotation, no transition armed
-    assert abs(_rotation_deg(page, ".view__bar .footmark-spin .footmark")) < 0.5
-    assert mark.evaluate("el => getComputedStyle(el).transitionDuration") == "0s"
-
-    wrap.hover()
-    page.wait_for_timeout(250)
-    assert mark.evaluate("el => getComputedStyle(el).transitionDuration") == "1.2s"
-    assert abs(_rotation_deg(page, ".view__bar .footmark-spin .footmark")) > 5, "should be mid-turn"
-
-    # after the turn: back on its own geometry (360deg == rest)
-    page.wait_for_timeout(1300)
-    assert abs(_rotation_deg(page, ".view__bar .footmark-spin .footmark")) < 0.5
 
 
 def _clip_heights(page):

@@ -305,7 +305,7 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
     page.wait_for_timeout(1500)
     t = page.locator(".hero__title").bounding_box()
     f = page.locator(".hero__portrait").bounding_box()
-    e = page.locator(".eyebrow").bounding_box()
+    e = page.locator(".hero .eyebrow").bounding_box()
     assert f["x"] >= t["x"] + t["width"], "the portrait overlaps the title's column"
     assert abs(f["y"] - e["y"]) < 2, "the portrait's top should sit on the eyebrow's line"
     assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01)

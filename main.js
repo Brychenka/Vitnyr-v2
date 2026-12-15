@@ -58,21 +58,32 @@
   var INK_SWITCH_EL = document.getElementById('who') || document.getElementById('origin');
   var inkSwitchY = 0;
   function scrollPos() { return lenis ? lenis.scroll : (window.scrollY || 0); }
+  /* While the photo view is open it is what scrolls, and the masthead above it
+     follows it: `scroller` is the view then, null otherwise (followScroller,
+     called by initCollageView). Its ink switch is the doors at its end. */
+  var scroller = null;
+  function readPos() { return scroller ? scroller.scrollTop : scrollPos(); }
+  function scrollMax() {
+    return Math.max(0, scroller ? scroller.scrollHeight - scroller.clientHeight
+      : root.scrollHeight - window.innerHeight);
+  }
+  function inkSwitchEl() { return scroller ? scroller.querySelector('.view__end') : INK_SWITCH_EL; }
   function measureInkSwitch() {
-    if (INK_SWITCH_EL) inkSwitchY = INK_SWITCH_EL.getBoundingClientRect().top + scrollPos();
+    var el = inkSwitchEl();
+    if (el) inkSwitchY = el.getBoundingClientRect().top + readPos();
   }
   function trackProgress(y) {
     if (!progressEl) return;
-    var max = root.scrollHeight - window.innerHeight;
+    var max = scrollMax();
     var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     progressEl.style.setProperty('--progress', p.toFixed(4));
-    if (INK_SWITCH_EL) root.classList.toggle('past-origin', y + window.innerHeight * 0.5 >= inkSwitchY);
+    // The end of the page is always past it, however short its last part is.
+    if (inkSwitchEl()) root.classList.toggle('past-origin', y + window.innerHeight * 0.5 >= inkSwitchY || (max > 0 && y >= max - 1));
   }
   /* Phone masthead, out of the way while reading: scroll down past 120px and
      the bar slides up (.mast-hidden, its own transform); any scroll up brings
-     it back. Never hidden near the top, while focus is inside it, while the
-     collage view is open, or during a jump from an in-page link (navLock, set
-     by jumpTo()), since hiding mid-jump would leave headerHeight()'s offset
+     it back. Never hidden near the top, while focus is inside it, or during a
+     jump from an in-page link (navLock, set by jumpTo()), since hiding mid-jump would leave headerHeight()'s offset
      as an empty band over the destination. */
   var mastEl = document.querySelector('.masthead');
   var phoneMast = window.matchMedia('(max-width: 680px)');
@@ -80,12 +91,10 @@
   function showMast() { root.classList.remove('mast-hidden'); downRun = 0; upRun = 0; }
   function releaseNav() { navLock = false; showMast(); }
   function trackMast(y) {
-    var max = Math.max(0, root.scrollHeight - window.innerHeight);
-    y = Math.min(max, Math.max(0, y));          // iOS bounce must not flip it
+    y = Math.min(scrollMax(), Math.max(0, y));          // iOS bounce must not flip it
     var dy = y - lastY;
     lastY = y;
     if (!mastEl || !phoneMast.matches || navLock || y <= 120 ||
-        root.classList.contains('collage-open') ||
         mastEl.contains(document.activeElement)) { showMast(); return; }
     // Runs, not single deltas: Lenis reports a smoothed scroll a few px per
     // frame, so one frame's delta almost never clears a threshold on its own.
@@ -99,14 +108,21 @@
   }
   if (mastEl) mastEl.addEventListener('focusin', showMast);
   function onScroll(y) { setStuck(y); trackProgress(y); trackMast(y); }
+  function followScroller(el) {
+    scroller = el;
+    measureInkSwitch();
+    lastY = readPos();   // a change of scroller is not a scroll: the phone bar stays put
+    showMast();
+    onScroll(lastY);
+  }
 
-  if (lenis) lenis.on('scroll', function (e) { onScroll(e.scroll); });
-  else window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
+  if (lenis) lenis.on('scroll', function (e) { if (!scroller) onScroll(e.scroll); });
+  else window.addEventListener('scroll', function () { if (!scroller) onScroll(window.scrollY); }, { passive: true });
   measureInkSwitch();
-  onScroll(scrollPos());
-  window.addEventListener('resize', function () { measureInkSwitch(); onScroll(scrollPos()); }, { passive: true });
+  onScroll(readPos());
+  window.addEventListener('resize', function () { measureInkSwitch(); onScroll(readPos()); }, { passive: true });
   document.addEventListener('vitnyr:langchange', function () {
-    requestAnimationFrame(function () { measureInkSwitch(); onScroll(scrollPos()); });
+    requestAnimationFrame(function () { measureInkSwitch(); onScroll(readPos()); });
   });
 
   /* Every in-page destination lands clear of the fixed masthead. CSS
@@ -135,8 +151,9 @@
     if (a.hasAttribute('data-collage-open')) return;   // the collage router owns this one
     if (a.hasAttribute('data-collage-link')) return;   // and these
     if (a.hasAttribute('data-permalink')) return;      // initSpecimenPermalinks owns these
-    if (a.classList.contains('footmark-home')) return; // initCollageView owns this one too
+    if (a.hasAttribute('data-collage-jump')) return;   // and the view's own contents line
     a.addEventListener('click', function (e) {
+      if (scroller) return;   // the photo view is open: initCollageView takes the masthead's two
       var id = a.getAttribute('href');
       if (!id || id === '#') return;
       var target = document.querySelector(id);
@@ -390,6 +407,7 @@
      the whole #collage view. */
   var lightboxOpen = false;
   var lightboxArmed = false;
+  var closeLightbox = function () {};   // the real one once the lightbox is built
   function initCollageLightbox(view) {
     if (lightboxArmed) return;
     lightboxArmed = true;
@@ -397,7 +415,6 @@
     var figures = Array.prototype.slice.call(view.querySelectorAll('.collage figure'));
     if (!figures.length) return;
 
-    var bar = view.querySelector('.view__bar');
     var body = view.querySelector('.view__body');
     var canInert = 'inert' in HTMLElement.prototype;
 
@@ -544,7 +561,7 @@
       // close.
       if (!finePointer && !morphed) box.classList.add('is-colour');
       if (canInert) {
-        if (bar) bar.inert = true;
+        if (mastEl) mastEl.inert = true;
         if (body) body.inert = true;
       }
       box.focus({ preventScroll: true });
@@ -582,11 +599,12 @@
       box.classList.remove('is-colour');
       root.classList.remove('lightbox-open');
       if (canInert) {
-        if (bar) bar.inert = false;
+        if (mastEl) mastEl.inert = false;
         if (body) body.inert = false;
       }
       if (returnFocusTo && returnFocusTo.focus) returnFocusTo.focus({ preventScroll: true });
     }
+    closeLightbox = close;
     function step(delta) {
       index = (index + delta + figures.length) % figures.length;
       if (canAnimate()) {
@@ -823,7 +841,7 @@
   }
 
   /* ---------- pointer: magnetic pull on controls ----------
-     Non-text controls only (.tool, .view__back, the home mark), never running
+     Non-text controls only (.tool, the home mark), never running
      copy or text links. A 60px halo, up to 12px of displacement, peaking
      halfway out and back to zero at the rim. Past the reduced-motion return.
      The home mark is also a .reveal, so on first hover it drops `transform`
@@ -913,7 +931,7 @@
   function initMagnetic() {
     if (!finePointer) return;
     var RADIUS = 60, PULL = 12;
-    document.querySelectorAll('.tool, .view__back, .origin__mark, .tools__hint').forEach(function (el) {
+    document.querySelectorAll('.tool, .origin__mark, .tools__hint').forEach(function (el) {
       var qx = gsap.quickTo(el, 'x', { duration: D.state, ease: EASE });
       var qy = gsap.quickTo(el, 'y', { duration: D.state, ease: EASE });
       var box = null;
@@ -1140,32 +1158,37 @@
   /* ---------- collage: a hash-routed full-screen view ----------
      #collage behaves like its own page. location.hash is the single source of
      truth, so Back and Forward work: Back drops the hash, hashchange fires,
-     the view closes. Opening makes #app and the masthead inert, moves focus to
-     the heading and parks the Lenis scroll. With this file absent the view is
-     the last section of the document. */
+     the view closes. Opening makes #app inert, moves focus to the heading and
+     parks the Lenis scroll. The masthead stays on screen and in reach, as on
+     every page (2026-12-15: the view had a shorter bar of its own, whose three
+     icons scrolled to the photo groups while the same icons everywhere else
+     open the discipline pages). With this file absent the view is the last
+     section of the document. */
   function initCollageView() {
     var view = document.getElementById('collage');
     if (!view) return;
     var title = document.getElementById('collage-title');
-    var backBtn = view.querySelector('.view__back');
-    var homeLink = view.querySelector('.footmark-home');
+    var homeLink = view.querySelector('[data-view-home]');       // "Igor Shatsev /" above the title
+    var lockup = document.querySelector('.masthead .lockup');
+    var contactLink = document.querySelector('.masthead .tools__hint');
+    var mastLink = document.querySelector('.masthead .tools__photos');
     // The door (the "See me at work" band) is the one opener that morphs into
     // the view. The "Photos" links carry data-collage-link and open with the
     // plain crossfade, wired below.
     var opener = document.querySelector('[data-collage-open]');
-    // The view's own "Photographs" label, the first .label in the view, is the
-    // door's morph target.
-    var doorLabel = view.querySelector('.label');
+    // "Photographs" in the line above the view's title is the door's morph target.
+    var doorLabel = view.querySelector('.view__here');
     var canInert = 'inert' in HTMLElement.prototype;
-    // everything that is not the view, made inert while it is open
+    // everything the view covers, made inert while it is open
     var behind = [
       document.getElementById('app'),
-      document.querySelector('.masthead'),
       document.querySelector('.skip')
     ].filter(Boolean);
     function setBehindInert(on) { if (canInert) behind.forEach(function (el) { el.inert = on; }); }
     var returnFocus = null;
     var savedScroll = 0;   // where the site was when the view opened
+    var leaveFor = null;   // an element to land on instead, when a masthead link closes the view
+    var cameFromHome = false;   // opened from this page, so Back returns to it
     var applied = false;   // have the open side-effects run? The <head> script can set .collage-open on
                            // a deep link, so the class alone isn't the test.
 
@@ -1199,10 +1222,14 @@
         savedScroll = cold ? 0 : bgScroll();
       }
       openCaptured = false;
+      cameFromHome = !cold;
       root.classList.add('collage-open');        // CSS flips the view visible synchronously
       setBehindInert(true);
+      if (mastLink) mastLink.setAttribute('aria-current', 'page');
       if (lenis) lenis.stop();
       view.scrollTop = 0;
+      fitMasthead();
+      followScroller(view);
       promoteCollageImages(view);   // first open: let the figures fetch
       armCollageReveals(view);   // first open: hand the tiles to their own observer
       initCollageLightbox(view);   // first open: wrap the tiles in real controls
@@ -1236,15 +1263,33 @@
     function applyClose() {
       if (!applied) return;
       applied = false;
+      closeLightbox();   // browser Back with a photo enlarged leaves both
       root.classList.remove('collage-open');
       setBehindInert(false);
+      if (mastLink) mastLink.removeAttribute('aria-current');
       if (lenis) lenis.start();
+      // Measured now, with the page laid out at its own width again.
+      if (leaveFor) savedScroll = Math.max(0, leaveFor.getBoundingClientRect().top + bgScroll() - headerHeight());
+      leaveFor = null;
       bgScrollTo(savedScroll);
+      followScroller(null);
       if (returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
       // Reopening lands on a settled view: every tile back to .is-in. Any the
       // observer hasn't fired stay observed.
       view.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
     }
+
+    /* The masthead is fixed to the window and the view has a scrollbar of its
+       own; where scrollbars take room, the bar stops short of it. */
+    function fitMasthead() {
+      root.style.setProperty('--view-sb', (view.offsetWidth - view.clientWidth) + 'px');
+    }
+    window.addEventListener('resize', function () { if (applied) fitMasthead(); }, { passive: true });
+    view.addEventListener('scroll', function () { if (scroller === view) onScroll(view.scrollTop); }, { passive: true });
+    // The wheel over the bar's controls scrolls the photos, as it scrolls any page.
+    if (mastEl) mastEl.addEventListener('wheel', function (e) {
+      if (scroller === view && !e.ctrlKey) view.scrollBy(0, e.deltaY * (e.deltaMode === 1 ? 16 : 1));
+    }, { passive: true });
 
     function sync(cold) { (location.hash === '#collage') ? applyOpen(cold) : applyClose(); }
 
@@ -1323,7 +1368,10 @@
     document.querySelectorAll('[data-collage-link]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        if (location.hash === '#collage') return;
+        if (location.hash === '#collage') {   // already here: to the top, like any current page's link
+          view.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+          return;
+        }
         if (history.pushState) history.pushState(null, '', '#collage');
         else location.hash = 'collage';
         routeAfterHashChange();
@@ -1334,30 +1382,29 @@
     // (hover, focus or touch on a way in), so they are there when it opens
     // rather than filling in during the first seconds.
     var warmPhotos = function () { promoteCollageImages(view); };
-    document.querySelectorAll('[data-collage-link], [data-collage-open], [data-collage-jump]').forEach(function (a) {
+    document.querySelectorAll('[data-collage-link], [data-collage-open]').forEach(function (a) {
       ['pointerenter', 'focus', 'touchstart'].forEach(function (ev) {
         a.addEventListener(ev, warmPhotos, { once: true, passive: true });
       });
     });
 
-    /* Jumps into a domain group of the view: open it if it's closed, slide that
-       group's label to the top and focus its heading. Native smooth scroll on
+    /* The contents line beside the count ("English 3, Chess 6, Climbing 6"):
+       slide that group's label up under the masthead and focus its heading. Native smooth scroll on
        the view's own container (Lenis is parked), instant under reduced motion.
        Synchronous, not in a rAF, for the same reason as applyOpen's focus. */
     var jumpers = document.querySelectorAll('[data-collage-jump]');
-    var bar = view.querySelector('.view__bar');
-    var JUMP_GAP = 16;   // breathing room left between the sticky bar and the landed label
+    var JUMP_GAP = 16;   // breathing room left between the masthead and the landed label
     function jumpToGroup(key) {
       var heading = document.getElementById('collage-' + key);
       if (!heading) return;
       var group = heading.closest('.view__group');
-      /* Land the group's label under the sticky bar: it carries the glyph that
-         was clicked. */
       var anchor = (group && group.querySelector('.label')) || heading;
-      var barH = bar ? bar.getBoundingClientRect().height : 0;
+      navLock = true;   // the phone bar stays while the photos pass, so its height holds
+      showMast();
+      setTimeout(releaseNav, 900);
       var top = anchor.getBoundingClientRect().top
               - view.getBoundingClientRect().top
-              + view.scrollTop - barH - JUMP_GAP;
+              + view.scrollTop - headerHeight() - JUMP_GAP;
       if (top < 0) top = 0;
       if (view.scrollTo) view.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
       else view.scrollTop = top;
@@ -1366,63 +1413,41 @@
     jumpers.forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        var key = btn.getAttribute('data-collage-jump');
-        // Focus the button first so applyOpen records it for Back; Safari doesn't
-        // focus a <button> on a mouse click.
-        btn.focus({ preventScroll: true });
-        if (location.hash !== '#collage') {
-          if (history.pushState) history.pushState(null, '', '#collage');
-          else location.hash = 'collage';
-          sync(false);        // masthead goes inert here; the icons are one-shot
-        }
-        jumpToGroup(key);
+        jumpToGroup(btn.getAttribute('data-collage-jump'));
       });
     });
 
-    /* You are here, in the view's bar: the jump icon of the group under a
-       band ~40% down the view wears .tool__now, the masthead's current-page
-       underline (aria-current="true", not "page": it is a place in this
-       page). Cleared over the opening and the closing doors. A jump marks its
-       group at once and the observer waits out the smooth scroll, so the
-       groups it passes don't flicker on the way. */
-    var spyBtns = Array.prototype.slice.call(view.querySelectorAll('.view__bar [data-collage-jump]'));
-    var spyHold = 0;
-    function markGroup(key) {
-      spyBtns.forEach(function (b) {
-        if (key && b.getAttribute('data-collage-jump') === key) b.setAttribute('aria-current', 'true');
-        else b.removeAttribute('aria-current');
-      });
-    }
-    if (spyBtns.length && 'IntersectionObserver' in window) {
-      var spyIo = new IntersectionObserver(function (entries) {
-        if (Date.now() < spyHold) return;
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var h = en.target.querySelector('h2[id^="collage-"]');
-          markGroup(h ? h.id.replace('collage-', '') : '');
-        });
-      }, { root: view, rootMargin: '-38% 0px -58% 0px', threshold: 0 });
-      view.querySelectorAll('.view__open, .view__group, .view__end').forEach(function (el) { spyIo.observe(el); });
-      spyBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          spyHold = Date.now() + (reduce ? 0 : 900);
-          markGroup(b.getAttribute('data-collage-jump'));
-        });
-      });
-    }
-
-    if (backBtn) backBtn.addEventListener('click', leave);
-    // The mark always goes to the top of the main page, like the masthead's
-    // .lockup. A plain #top link would fall into the generic #-anchor handler
-    // and never close the view, so: pushState #top (no hashchange), force the
-    // close to land at the very top, and run the usual transition path.
-    if (homeLink) homeLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (history.pushState) history.pushState(null, '', '#top');
-      else location.hash = 'top';
+    /* Out of the view by a link. The masthead's mark goes to the top of home
+       and "message me" to its contact section; #app is covered, so the plain
+       in-page jump can't run and the close lands there instead. pushState fires
+       no hashchange, so the transition is called by hand. */
+    function leaveTo(hash) {
+      if (history.pushState) history.pushState(null, '', hash || (location.pathname + location.search));
+      else location.hash = hash;
       savedScroll = 0;
       returnFocus = null;
+      var target = hash && hash !== '#top' && document.querySelector(hash);
+      if (target) {
+        leaveFor = target;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        returnFocus = target;
+      }
       withTransition(applyClose);
+    }
+    [lockup, contactLink].forEach(function (a) {
+      if (a) a.addEventListener('click', function (e) {
+        if (!applied) return;
+        e.preventDefault();
+        leaveTo(a.getAttribute('href'));
+      });
+    });
+    // "Igor Shatsev /" is the way back: to the place on home the reader left,
+    // or to the top of home if they arrived from another page.
+    if (homeLink) homeLink.addEventListener('click', function (e) {
+      if (!applied || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (cameFromHome) leave();
+      else leaveTo('');
     });
     window.addEventListener('hashchange', function () { routeAfterHashChange(); });
     document.addEventListener('keydown', function (e) {

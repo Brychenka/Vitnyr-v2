@@ -364,6 +364,8 @@ html[data-lang="en"] [data-l="ru"],
 html[data-lang="ru"] [data-l="en"] { display: none !important; }
 
 /* ---------- shell ---------- */
+/* The scrollbar follows the theme, the page's and the photo view's (it inherits). */
+html[data-theme="dark"] { color-scheme: dark; }
 .hero, .sec, .foot__in, .masthead {
   max-width: var(--maxw);
   margin-inline: auto;
@@ -381,6 +383,7 @@ html[data-lang="ru"] [data-l="en"] { display: none !important; }
 
 /* ---------- masthead ---------- */
 .masthead {
+  --half: 50vw;   /* half the width its ground and the hairline cover */
   position: fixed; inset: 0 0 auto 0;
   z-index: 40;
   display: flex; align-items: center; justify-content: space-between;
@@ -400,7 +403,7 @@ html[data-lang="ru"] [data-l="en"] { display: none !important; }
    phone bar's hide transform with it. */
 .masthead::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: 0 calc(50% - 50vw) -1px;
+  inset: 0 calc(50% - var(--half)) -1px;
   border-bottom: 1px solid transparent;
   transition: background var(--t) var(--e), border-color var(--t) var(--e);
 }
@@ -408,6 +411,17 @@ html[data-lang="ru"] [data-l="en"] { display: none !important; }
 html.is-scrolled .masthead::before {
   background: var(--bg);
   border-bottom-color: var(--rule);
+}
+/* Over the photo view (60), where it stays, the same bar as on any page; but
+   under an enlarged photo, which lives inside the view. The view scrolls
+   itself, so the bar stops at that scrollbar (--view-sb, main.js). */
+html.js.collage-open:not(.lightbox-open) .masthead { z-index: 61; }
+/* Only the phone bar's slide ever transitions: with "all", reduced motion's
+   .01ms override held the old z-index for a frame or two. */
+html.js .masthead { transition-property: transform; }
+html.js.collage-open .masthead {
+  right: var(--view-sb, 0px);
+  --half: calc((100vw - var(--view-sb, 0px)) / 2);
 }
 /* flex: none holds the mark at its 176px floor (the brand's clear space);
    .tools gives way instead. */
@@ -471,9 +485,10 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
   height: 1px; background: var(--ink-target); pointer-events: none;
 }
 .tool[aria-current="page"] .tool__now { display: block; }
-/* the photo view's bar marks the group you are in (main.js, initCollageView) */
-.view__bar .tool[aria-current="true"] { color: var(--fg); }
-.view__bar .tool[aria-current="true"] .tool__now { display: block; }
+/* "Photos" is the current page while the photo view is open. Keyed on the
+   html class, which the head script sets before first paint on a deep link. */
+html.collage-open .tools__photos { color: var(--fg); }
+html.collage-open .tools__photos .tool__now { display: block; }
 /* Mouse only: a touch browser keeps :hover on whatever was tapped last, so
    the theme switch would keep this green line, which reads as the masthead's
    "you are here" underline. */
@@ -508,6 +523,12 @@ html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: gly
    these links. */
 .tools__photos { margin-left: calc(clamp(18px, 2.6vw, 30px) - 10px); text-align: left; }
 .tools__photos::before { content: "Photos"; }
+/* its underline is the word's width too, like Notes' below: «ФОТО» is 3.3158em */
+html[data-lang="ru"] .tools__photos::after, html[data-lang="ru"] .tools__photos .tool__now { right: auto; width: 3.3158em; }
+@media (pointer: coarse) {
+  .tools__photos::after, .tools__photos .tool__now { left: 4px; }
+  html[data-lang="en"] .tools__photos::after, html[data-lang="en"] .tools__photos .tool__now { right: 4px; }
+}
 /* "Notes" beside "Photos", the same pattern; reserves the width of
    "Заметки" (5.5794em in Inter 500 at .09em tracking, measured with the
    font loaded). Its underline is the width of the word showing, not of the
@@ -534,8 +555,8 @@ html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .t
 .progress {
   position: absolute;
   /* the full window, like the rule it rides on (.masthead::before) */
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
+  left: calc(50% - var(--half));
+  right: calc(50% - var(--half));
   bottom: 0;
   height: 1px;
   overflow: hidden;
@@ -1749,6 +1770,7 @@ html.js .view {
   background: var(--bg);
   overflow-y: auto; overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
+  scroll-padding-top: var(--head);   /* a photo reached by Tab lands clear of the masthead */
   opacity: 0; visibility: hidden; pointer-events: none;
   /* opacity is not the transform channel; visibility flips after the fade so
      the panel can't be tabbed into while it is on its way out. */
@@ -1797,12 +1819,14 @@ html.js.vt-route .view { transition: none; }
 
 /* Moving between pages is a cross-document View Transition with the same
    root crossfade; the masthead, the same on every page, holds still in its
-   own group. Scoped by a transition type so the collage route never picks
-   up the masthead's name. Off under reduced motion. */
+   own group. Named only while one of the two routes runs, so the growing
+   photo never carries it. Off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; types: page; }
 }
 html:active-view-transition-type(page) .masthead { view-transition-name: masthead; }
+/* and through the photo view's own route (.vt-route, main.js), in and out */
+html.vt-route .masthead { view-transition-name: masthead; }
 ::view-transition-group(masthead) {
   animation-duration: var(--t);
   animation-timing-function: var(--e);
@@ -1812,6 +1836,8 @@ html:active-view-transition-type(page) .masthead { view-transition-name: masthea
    has it (home has no current link) it draws in from the left, or out to it,
    the way the hover underline does. */
 html:active-view-transition-type(page) .tool[aria-current="page"] .tool__now { view-transition-name: tool-now; }
+html.collage-open:active-view-transition-type(page) .tools__photos .tool__now { view-transition-name: tool-now; }
+html.vt-route.collage-open .tools__photos .tool__now { view-transition-name: tool-now; }
 ::view-transition-group(tool-now) {
   animation-duration: var(--t);
   animation-timing-function: var(--e);
@@ -1920,57 +1946,16 @@ html.js.lightbox-open .view { overflow: hidden; }
 .view { border-top: 1px solid var(--rule); }
 html.js .view { border-top: 0; }
 
-.view__bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  max-width: var(--maxw); margin-inline: auto;
-  padding: clamp(18px, 2.4vw, 30px) var(--gut);
-}
-html.js .view__bar {
-  /* z-index: the footer's curtain gives every <main> z-index 1
-     (html.js main), the view's own included, which painted the photos over
-     this bar as soon as the view scrolled. */
-  position: sticky; top: 0; z-index: 2;
-  max-width: none;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-.view .footmark { width: 34px; height: 34px; flex: none; }
-.footmark-home{ display: block; flex: none; border-radius: 4px; }
-.footmark-home:focus-visible{ outline: 2px solid var(--fg); outline-offset: 4px; }
-
-/* Cream/Charcoal + Back, grouped at the right end of the bar (footmark holds
-   the left). Mirrors the masthead's tools cluster. */
-.view__tools { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
-
-/* The in-view domain switcher would be crushed into the theme toggle below
-   400px, so it is hidden there. */
-@media (max-width: 400px) {
-  .view__bar .tools__group,
-  .view__bar .tools__rule { display: none; }
-}
-
-.view__back {
-  -webkit-appearance: none; appearance: none;
-  background: none; border: 0; margin: 0; padding: 8px 0;
-  cursor: pointer; color: var(--fg2);
-  font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
-  letter-spacing: .1em; text-transform: uppercase;
-  display: inline-flex; align-items: center; gap: 10px;
-  transition: color var(--t) var(--e);
-}
-.view__back:hover { color: var(--fg); }
-.view__back svg { width: 22px; height: 8px; display: block; }
-/* touch: a taller target for Back, close to the icons' 44px */
-@media (pointer: coarse) { .view__back { padding-block: 13px; } }
-
 .view__body {
   max-width: var(--maxw); margin-inline: auto;
   padding: clamp(32px, 5vw, 72px) var(--gut) clamp(80px, 12vh, 160px);
 }
-/* The opening: label, title, count; the still life beside them from 900px
+/* under the masthead, on the line every inner page opens on (.hero--page) */
+html.js .view__body { padding-top: calc(var(--head) + clamp(28px, 5vh, 64px)); }
+/* The opening: the eyebrow, title, count and contents; the still life beside them from 900px
    (the .sec__head columns), under them on a phone. */
 .view__open { margin-bottom: clamp(40px, 6vw, 88px); }
-.view__open .label { margin-bottom: clamp(20px, 3vw, 32px); }
+.view__open .eyebrow { margin-bottom: clamp(20px, 3vw, 32px); }
 .view__open h1 {
   font-size: var(--fs-title); font-weight: 500;
   line-height: 1.12; letter-spacing: -.02em;
@@ -1982,8 +1967,12 @@ html[data-lang="ru"] .view__open h1 { letter-spacing: -.01em; }
    It is not a control, so no visible ring. */
 .view__open h1:focus,
 .view__open h1:focus-visible { outline: none; }
+.view__index {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px;
+  margin-top: clamp(14px, 2vw, 22px);
+}
 .view__count {
-  margin: clamp(14px, 2vw, 22px) 0 0;
+  margin: 0;
   font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2);
 }
 .vig--still-life { height: clamp(110px, 32vw, 140px); margin-top: clamp(32px, 6vw, 48px); }
@@ -2001,8 +1990,7 @@ html[data-lang="ru"] .view__open h1 { letter-spacing: -.01em; }
    English, chess, climbing: each a labelled chapter with a .sec's top
    hairline. Unnumbered: the collage is its own view. From 1024px the head
    (label, heading, intro) takes the left third and stays pinned under the
-   sticky bar while the group's photos pass on the right; the bar is
-   2 x its padding + 42px tall. Unpinned on short screens, where the head
+   masthead while the group's photos pass on the right. Unpinned on short screens, where the head
    could outgrow them. */
 .view__group { border-top: 1px solid var(--rule); padding-top: clamp(44px, 6vw, 88px); }
 .view__group + .view__group { margin-top: clamp(44px, 6vw, 88px); }
@@ -2013,7 +2001,7 @@ html[data-lang="ru"] .view__open h1 { letter-spacing: -.01em; }
   max-width: 24ch; margin: 0 0 clamp(14px, 2vw, 22px);
 }
 html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
-/* the h2 takes focus when an icon jumps to its group: no mouse outline, the
+/* the h2 takes focus when the contents line jumps to its group: no mouse outline, the
    keyboard ring stays */
 .view__head > h2:focus { outline: none; }
 .view__head > h2:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 6px; }
@@ -2025,9 +2013,8 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   .view__head .view__group-lede { margin-bottom: 0; }
 }
 @media (min-width: 1024px) and (min-height: 640px) {
-  /* .js only: without JS the view is the page's last section and its bar
-     doesn't stick, so there is nothing to pin under */
-  html.js .view__head { position: sticky; top: calc(2 * clamp(18px, 2.4vw, 30px) + 42px + 28px); }
+  /* .js only: without JS the view is the page's last section */
+  html.js .view__head { position: sticky; top: calc(var(--head) + 28px); }
 }
 
 /* ---------- the view's way on ----------
@@ -2701,20 +2688,6 @@ html.js .foot__clock[hidden] .foot__time:empty::before { content: "00:00"; }
 .foot__photos { margin-left: auto; }
 /* "Notes" sits between "Photos" and "Back to top"; .tool needs nothing more. */
 
-/* The mark shape (#collage view bar). */
-.footmark { width: 48px; height: 48px; flex: none; }
-/* Hover turns the mark one full clockwise turn, back onto its own geometry.
-   --e is fine here because the turn never returns to its start. The
-   transition sits on the hover state only, so leaving snaps home with no
-   reverse spin. */
-.footmark-spin { display: inline-flex; }
-.footmark-spin .footmark { transform: rotate(0deg); pointer-events: none; }
-.footmark-spin:hover .footmark {
-  transform: rotate(360deg);
-  transition: transform var(--t-turn) var(--e);
-  will-change: transform;
-}
-
 /* ---------- pointer ----------
    One dot that rides the pointer. Enabled by JS only on a fine pointer with
    motion allowed. No mix-blend-mode: a difference blend invents colours. */
@@ -2753,7 +2726,7 @@ html.has-cursor.cursor-active .cursor.on-foot .cursor__dot { background: var(--i
 
 /* The magnetic pull (initMagnetic) is on non-text controls only; the layer
    hint only while the pointer is over one. */
-.tool:hover, .view__back:hover, .origin__mark:hover { will-change: transform; }
+.tool:hover, .origin__mark:hover { will-change: transform; }
 
 /* ---------- reveal rhythm ----------
    The hidden state applies only when JS is running, so the page is fully
@@ -2788,13 +2761,12 @@ html.js .collage .reveal.is-in .collage__slot {
   .scrollcue:hover svg { animation: none; }
   .cursor, .line__inner { will-change: auto !important; }
   /* initMagnetic never runs under reduced motion; drop the layer hint too. */
-  .tool:hover, .view__back:hover, .origin__mark:hover { will-change: auto !important; }
-  .tool, .view__back { transform: none !important; }
+  .tool:hover, .origin__mark:hover { will-change: auto !important; }
+  .tool { transform: none !important; }
   /* the collage hover scale goes too, like the magnetic pull */
   .collage__trigger:hover img, .collage__trigger:focus-visible img { transform: none !important; }
-  /* no hover turn on either Vitnyr mark (the global override below would make
+  /* no hover turn on the Vitnyr mark (the global override below would make
      it an instant flip) */
-  .footmark-spin:hover .footmark,
   .fspin:hover .fglyph,
   .foot__move:focus-visible .fglyph { transform: none !important; will-change: auto !important; }
   /* the mark is simply there, complete. Explicit px: a clip rect's height: auto
