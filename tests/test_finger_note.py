@@ -21,7 +21,7 @@ WIDE = {"width": 1280, "height": 900}
 def test_fig_2_is_to_scale():
     """Both bars at one scale: their ends are where the study's days are."""
     svg = vignettes.two_starts()
-    xs = lambda cls: [[float(x) for x in re.findall(r"[ML](-?\d+) ", d)]
+    xs = lambda cls: [[float(x) for x in re.findall(r"[ML](-?[\d.]+) ", d)]
                       for d in re.findall(rf'<path class="{cls}" d="(M[^"]*Z)"', svg)]
     waits, works = xs("vig__weakline"), xs("vig__tgtline")
     assert len(waits) == len(works) == 2

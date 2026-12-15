@@ -3694,8 +3694,9 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .essay__vig--figure .person--thick { stroke-width: 5.4; }
 .essay__vig--figure .person--leg { stroke-width: 6.6; }
 .essay__vig--figure .person--thin { stroke-width: 4.6; }
-.vig .vig__far { stroke-opacity: .5; }
-.vig .vig__far .person__head { fill-opacity: .5; }
+.essay__vig--figure .person { stroke-opacity: 1; }   /* no darker joints at this size */
+.vig .vig__far { opacity: .5; }
+.essay__vig--figure .plate__halo--draw { stroke-width: 6; }
 .vig .vig__far .person--torso { stroke-width: 5; }
 .vig .vig__far .person--thick { stroke-width: 2.6; }
 .vig .vig__far .person--leg { stroke-width: 3.2; }

@@ -8707,4 +8707,12 @@ says he is a coach, not a doctor.
   rounds changed: the closing question cut (Igor), so the note ends on when
   to stop; a close-up of the open hand in Fig. 3 (overgrip Fig. 4's hand,
   mirrored); what matters set large in the drawings; the table.
+- **The engravings, checked at full-screen size** (`@fine` in
+  `vignettes.py`, this note's figures only, so no other plate's paths move):
+  a tenth of a unit instead of whole ones (small circles were octagons), no
+  ruling under the hatching, ragged cuts round the notes. Fig. 1's pain line
+  stops where the pain does. Fig. 2 has one stroke per day (62 and 83,
+  counted). Fig. 3: both arms show, limbs join the body without dark
+  overlaps, the lens is tied to the hand by a ring, and no hold is left half
+  behind the climber.
 - style.css 20261216a.
