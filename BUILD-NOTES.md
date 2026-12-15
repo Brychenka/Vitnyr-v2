@@ -8571,6 +8571,16 @@ is `calculation-ru-en-v2.txt`; nothing else in the prose was changed).
   every corner of a board is a square.
 - **Fig. 3 is to scale**: 180 s over 40 moves against 20 minutes
   (`BLITZ_S`, `HARD_S`).
+- **Review pass, same day.** Fig. 2 had three and thirty made-up replies; it
+  is now Fig. 1's own position, counted (Qe6+ leaves 2, Nf3 leaves 31:
+  `TREE_CHECK`, `TREE_QUIET`, tested). Fig. 3's caption gives the ratio
+  (267 blitz moves). The two studies are cited, with DOIs checked at Crossref.
+  The answer links to the position on Lichess's analysis board (a plain
+  link, nothing loads from there) and its line says "Hide" when open.
+- **The note's own share card** is the puzzle: "White to play. Find the
+  mate." beside the board. `card_figure` in a long-form NOTE puts its figure
+  on the card, `data-shelf` gives it the shelf's facts, and
+  `export_cards.py <slug>` exports just that one.
 - **Three tabs on a phone**: under 480px the switcher drops its icons and
   counts, or Russian wraps to two rows.
 - A note's section id must not be one of the site's (`method`): it picks up

@@ -63,6 +63,29 @@ def test_both_printed_lines_end_in_mate():
     assert mate.mates_in(after, 2) == [] and "f7h6" in names(mate.mates_in(after, 3))
 
 
+def test_fig_2_counts_the_replies_it_says():
+    board, _ = mate.parse(vignettes.TRAP)
+    for (move, count), check in ((vignettes.TREE_CHECK, True), (vignettes.TREE_QUIET, False)):
+        mv = (mate.sq(move[:2]), mate.sq(move[2:]))
+        assert mv in mate.moves(board, True) and mv[1] not in board      # legal, not a capture
+        after = mate.play(board, mv)
+        assert mate.in_check(after, False) is check
+        assert len(mate.moves(after, False)) == count
+    # the dropped reply, Kf8, loses at once
+    assert mate.mates_in(play("e2e6 g8f8"), 1)
+
+
+def test_whatever_black_plays_after_the_quiet_queen_move_is_mate():
+    board = play("e2e6 g8h8 e6h6")
+    assert all(mate.mates_in(mate.play(board, m), 1) for m in mate.moves(board, False))
+
+
+def test_fig_3_counts_the_blitz_moves_it_says():
+    n = round(vignettes.HARD_S / vignettes.BLITZ_S)
+    html = (REPO_ROOT / NOTE / "index.html").read_text()
+    assert f"about {n} blitz moves" in html and f"примерно {n} ходов" in html
+
+
 def _san(line):
     """The line in the notation the note prints, from the moves themselves."""
     board, white = mate.parse(vignettes.TRAP)
@@ -92,6 +115,10 @@ def test_the_answer_stays_folded_until_asked(open_site):
     assert page.locator(".puzzle__pair").is_visible()
     assert page.locator(".puzzle__pair .vig__way--specimen").count() == 1
     assert page.locator(".puzzle__pair .vig__way--target").count() == 1
+    assert page.locator(".puzzle__answer > summary").inner_text().strip() == "Hide the answer"
+    # the link opens this very position
+    href = page.locator(".puzzle__check a").get_attribute("href")
+    assert vignettes.TRAP.split()[0] in href and href.startswith("https://lichess.org/analysis/standard/")
     # nothing in the question's own board gives it away
     assert page.locator(".puzzle__ask .vig__way").count() == 0
 
@@ -145,6 +172,23 @@ def test_the_chess_shelf_has_its_own_scorebook(open_site):
     assert page.locator(".shelf[aria-current=page]").get_attribute("href") == "/notes/chess/"
     page, _ = open_site(path="notes/climbing/", viewport=WIDE, reduced_motion=True)
     assert page.locator(".vig--scorebook").count() == 0
+
+
+def test_the_studies_are_cited(open_site):
+    page, _ = open_site(path=NOTE, reduced_motion=True)
+    links = page.locator(".essay__src a")
+    assert [a.get_attribute("href") for a in links.all()] == [
+        "https://doi.org/10.1016/j.cognition.2008.05.005", "https://doi.org/10.1016/j.cognition.2012.03.005"]
+    assert all(a.get_attribute("target") == "_blank" and "noopener" in a.get_attribute("rel") for a in links.all())
+
+
+def test_the_note_has_its_own_share_card():
+    """The question and the board, in both languages, at the size crawlers want."""
+    html = (REPO_ROOT / NOTE / "index.html").read_text()
+    assert "/assets/share/og-note-calculation.png" in html
+    for suf in ("", "-ru"):
+        png = (REPO_ROOT / f"assets/share/og-note-calculation{suf}.png").read_bytes()
+        assert (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) == (1200, 630)
 
 
 def test_the_byline_says_only_what_the_chess_page_says(open_site):

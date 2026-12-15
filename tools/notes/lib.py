@@ -237,7 +237,7 @@ def article_ld(path, headline, desc, crumb, iso, card, service="english", shelf=
       "datePublished": "{iso}",
       "author": {{ "@id": "{SITE}/#igor" }},
       "publisher": {{ "@id": "{SITE}/#igor" }},
-      "isPartOf": {{ "@id": "{SITE}/notes/#page" }},
+      "isPartOf": {{ "@id": "{SITE}{shelf[1] if shelf else '/notes/'}#page" }},
       "about": {{ "@id": "{SITE}/{service}/#service" }},
       "image": "{SITE}/assets/share/{card}.png",
       "breadcrumb": {{ "@id": "{SITE}{path}#breadcrumb" }}

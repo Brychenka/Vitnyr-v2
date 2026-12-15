@@ -223,7 +223,8 @@ def build_longform(note, nxt):
   </div>
 </section>""")
     parts.append(pager(nxt, "Next note", "Следующая заметка", sh["path"], sh["all_en"], sh["all_ru"]))
-    card = f"og-{sh['id']}"   # PLACEHOLDER: the note's own share card (export_cards.py) is still to make
+    # its own card if it has one; else the discipline page's (PLACEHOLDER: overgrip's)
+    card = f"og-note-{note['slug']}" if "card_en" in note else f"og-{sh['id']}"
     page(path=path, comment=note["comment"],
          title_en=note["title"], title_ru=note["title_ru_head"],
          desc_en=note["desc_en"], desc_ru=note["desc_ru"],
@@ -446,7 +447,19 @@ def build_cards(notes):
     p = ROOT / "assets" / "share" / "share-card.html"
     html = p.read_text(encoding="utf-8")
     start, end = "<!-- notes:cards (tools/notes/build.py) -->", "<!-- /notes:cards -->"
-    block = "\n".join(f"""    <div data-page="note-{n['slug']}">
+    def longform(n):
+        """A long-form note's card: the question and its figure, beside each
+        other, with its shelf's facts (data-shelf)."""
+        return f"""    <div class="withfig" data-page="note-{n['slug']}" data-shelf="{n['shelf']}">
+      <div>
+        <p class="headline" data-l="en">{n['card_en']}</p>
+        <p class="headline" data-l="ru">{n['card_ru']}</p>
+        <p class="spec" data-l="en">{n['card_spec_en']}</p>
+        <p class="spec" data-l="ru">{n['card_spec_ru']}</p>
+      </div>
+      <div class="fig vig">{n['card_figure']()}</div>
+    </div>"""
+    block = "\n".join(longform(n) if n.get("longform") else f"""    <div data-page="note-{n['slug']}">
       <p class="headline" data-l="en">{n['card_en']}</p>
       <p class="headline" data-l="ru">{n['card_ru']}</p>
       <p class="spec">{n['card_spec']}</p>
@@ -647,7 +660,7 @@ def main():
     for sh in SHELVES[1:]:
         entries += build_shelf(notes, sh["id"])
     build_sitemap(entries)
-    build_cards(english)
+    build_cards([n for n in notes if "card_en" in n])
     build_strips(notes)
     print("built", len(notes), "notes:", ", ".join(n["slug"] for n in notes))
 

@@ -3534,7 +3534,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 }
 .feature__plate img, .feature__plate .vig__svg { display: block; width: 100%; height: auto; }
 .feature__text { display: grid; gap: 12px; justify-items: start; }
-.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; }
+.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .feature__sub { color: var(--fg2); max-width: 34ch; }
 .feature__more {
   display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
@@ -3668,7 +3668,24 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .puzzle__moves { display: block; margin-top: 6px; font-family: var(--mono); font-size: var(--fs-small); line-height: 1.7; color: var(--fg2); }
 .puzzle__moves span { white-space: nowrap; }
 .puzzle__why { display: block; margin-top: 8px; max-width: 34ch; }
-@media (max-width: 699px) { .puzzle__text { order: -1; } }   /* the question, then the board */
+.puzzle__hide, .puzzle__answer[open] .puzzle__show { display: none; }
+.puzzle__answer[open] .puzzle__hide { display: inline; }
+.puzzle__check { margin: 0; padding: 0 0 clamp(20px, 2.4vw, 28px); font-size: var(--fs-small); }
+.puzzle__check a, .essay__src a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; transition: text-decoration-color var(--t) var(--e); }
+.puzzle__check a { display: inline-block; padding-block: 12px; }
+.puzzle__check a:hover, .essay__src a:hover { text-decoration-color: currentColor; }
+/* the studies a note names, after its last line */
+.essay__src { margin-top: clamp(24px, 3vw, 40px); font-size: var(--fs-small); color: var(--fg2); line-height: 1.6; }
+.essay__src .label { margin: 0; }
+.essay__src ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.essay__src a { color: var(--fg); overflow-wrap: anywhere; }
+/* on a phone: the question, then the board; the question a step under the
+   part's own heading, which stands right above it */
+@media (max-width: 699px) {
+  .puzzle__text { order: -1; }
+  .puzzle__q { font-size: var(--fs-serif-m); }
+  .puzzle__hint { margin-top: 8px; }
+}
 @media (min-width: 700px) {
   .puzzle__ask { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(28px, 3vw, 44px); align-items: center; }
   .puzzle__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 44px); }

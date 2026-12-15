@@ -6,6 +6,7 @@ Russian, and writes assets/share/og-notes(-ru).png and
 og-note-<slug>(-ru).png at 1200x630. Run build.py first (it writes the
 cards' text into share-card.html). Needs Playwright with Chromium (the test
 suite's environment has it: tests/.venv/bin/python tools/notes/export_cards.py).
+Name slugs to export only those cards: export_cards.py calculation
 """
 import functools
 import http.server
@@ -22,8 +23,12 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 
 def main():
-    slugs = [importlib.import_module(m).NOTE["slug"] for m in ORDER]
-    jobs = [("notes", "og-notes")] + [(f"note-{s}", f"og-note-{s}") for s in slugs]
+    notes = [importlib.import_module(m).NOTE for m in ORDER]
+    slugs = [n["slug"] for n in notes if "card_en" in n]
+    only = sys.argv[1:]
+    if only:
+        slugs = [s for s in slugs if s in only]
+    jobs = ([] if only else [("notes", "og-notes")]) + [(f"note-{s}", f"og-note-{s}") for s in slugs]
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass

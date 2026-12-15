@@ -8,7 +8,11 @@ Fig. 1 asks before the text tells: our own position with the study's idea
 in it (a familiar smothered mate in five, a quicker mate in three), proved
 by tools/notes/mate.py in tests/test_chess_notes.py. The figures' words
 (captions, the question, the notes in the drawings) are ours, not Igor's:
-DRAFT. PLACEHOLDER: the references for the two studies and for Aagaard."""
+DRAFT. Fig. 2 counts the replies in Fig. 1's position, Fig. 3 is to scale.
+The two studies' references are checked against their DOI records.
+PLACEHOLDER: which Aagaard book."""
+from urllib.parse import quote
+
 import vignettes
 from overgrip import P, UL, VIG
 
@@ -42,6 +46,10 @@ def mate_fig(svg, name_en, name_ru, line, why_en, why_ru, alt):
         </figure>"""
 
 
+# the same position on Lichess's analysis board: nothing loads from there
+LICHESS = "https://lichess.org/analysis/standard/" + quote(vignettes.TRAP.replace(" ", "_") + "_-_-_0_1", safe="/")
+
+
 PUZZLE = f"""  <div class="puzzle">
     <div class="puzzle__ask">
       <figure class="essay__vig vig reveal">
@@ -57,18 +65,34 @@ PUZZLE = f"""  <div class="puzzle">
       </div>
     </div>
     <details class="puzzle__answer">
-      <summary><span data-en="Show the answer" data-ru="Показать ответ">Show the answer</span><svg class="puzzle__sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="puzzle__sign-v" d="M8 1V15"/></svg></summary>
+      <summary><span class="puzzle__show" data-en="Show the answer" data-ru="Показать ответ">Show the answer</span><span class="puzzle__hide" data-en="Hide the answer" data-ru="Скрыть ответ">Hide the answer</span><svg class="puzzle__sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="puzzle__sign-v" d="M8 1V15"/></svg></summary>
       <div class="puzzle__pair">
 {mate_fig(vignettes.trap_five(), "The familiar one: mate in five", "Знакомый: мат в пять ходов", FIVE,
           "The knight mates a king walled in by its own pieces.", "Конь матует короля, запертого своими же фигурами.",
           ("The final position of the smothered mate: the white knight on f7, the black king on h8 shut in by its rook on g8 and pawns on g7 and h7.",
            "Итоговая позиция спёртого мата: белый конь на f7, чёрный король на h8 заперт своей ладьёй g8 и пешками g7 и h7."))}
 {mate_fig(vignettes.trap_three(), "The quicker one: mate in three", "Быстрый: мат в три хода", THREE,
-          "The g7 pawn can’t take the queen: the bishop on b2 pins it.", "Пешка g7 не может взять ферзя: её связывает слон b2.",
+          "The g7 pawn can’t take the queen: the bishop on b2 pins it. Whatever Black plays, it’s mate next move.", "Пешка g7 не может взять ферзя: её связывает слон b2. Что бы ни сыграли чёрные, следующим ходом мат.",
           ("The final position of the mate in three: the white queen on h7, protected by the knight on g5.",
            "Итоговая позиция мата в три хода: белый ферзь на h7 под защитой коня g5."))}
       </div>
+      <p class="puzzle__check"><a href="{LICHESS}" target="_blank" rel="noopener"><span data-en="Check it with an engine on Lichess" data-ru="Проверить с движком на Lichess">Check it with an engine on Lichess</span></a></p>
     </details>
+  </div>"""
+
+
+def source(text, doi):
+    return f'<li><span lang="en">{text}</span> <a href="https://doi.org/{doi}" target="_blank" rel="noopener">doi.org/{doi}</a></li>'
+
+
+SOURCES = """  <div class="essay__src">
+    <p class="label"><span data-en="The studies" data-ru="Исследования">The studies</span></p>
+    <ul>
+      """ + "\n      ".join([
+    source("Bilalić, McLeod, Gobet. Why good thoughts block better ones: the mechanism of the pernicious Einstellung (set) effect. <i>Cognition</i> 108, 2008.", "10.1016/j.cognition.2008.05.005"),
+    source("Moxley, Ericsson, Charness, Krampe. The role of intuition and deliberative thinking in experts’ superior tactical decision-making. <i>Cognition</i> 124, 2012.", "10.1016/j.cognition.2012.03.005"),
+]) + """
+    </ul>
   </div>"""
 
 
@@ -111,10 +135,10 @@ SECTIONS += [
             ("Stop when things cool down. In the middle of a trade, with a piece hanging, the position is noisy and hard to judge. Once nothing is forced, stop and ask yourself: who’s better? Engines do something similar: they play out the captures before they judge a position.",
              "Остановись, когда ситуация остыла. Посреди размена, когда висит фигура, ситуация считается шумной, и её сложно оценить. Когда ничего не форсировано, остановись и спроси себя: у кого лучше? Движки делают похоже: сначала досчитывают взятия, потом оценивают позицию.")]),
         VIG(vignettes.tree(),
-            "Fig. 2. A check leaves lines you can follow. A quiet move can leave thirty.",
-            "Рис. 2. После шаха варианты можно досчитать. После тихого хода их может быть тридцать.",
-            alt=("Two trees of replies. After a check there are three: one is dropped because it is already worse, one is followed until the position is quiet. After a quiet move there are thirty.",
-                 "Два дерева ответов. После шаха их три: один отброшен, потому что уже хуже, другой досчитан до тихой позиции. После тихого хода их тридцать.")),
+            "Fig. 2. The position from Fig. 1, counted. A check on e6 leaves Black two replies. A quiet knight move to f3 leaves thirty-one.",
+            "Рис. 2. Позиция с рис. 1. На шах с e6 у чёрных два ответа. На тихий ход конём на f3 — тридцать один.",
+            alt=("Two trees of replies. After the check there are two: one is dropped because it is already worse, one is followed until the position is quiet. After the quiet move there are thirty-one.",
+                 "Два дерева ответов. После шаха их два: один отброшен, потому что уже хуже, другой досчитан до тихой позиции. После тихого хода их тридцать один.")),
     ])),
     ("puzzles", "Training", "Тренировка", "About puzzles", "Касательно пазлов", "\n".join([
         P("Puzzles teach you both to calculate and to notice. That’s useful, but how do you get the most out of them?",
@@ -134,13 +158,14 @@ SECTIONS += [
         P("3+0 gives you three minutes for the whole game. Over 40 moves, that’s about " + hot("four and a half seconds a move") + ". You can’t build a habit of calculating 3 to 10 moves ahead in that time.",
           "3+0 даёт три минуты на всю партию. Если в ней 40 ходов, это примерно " + hot("четыре с половиной секунды на ход") + ". За это время привычку считать на 3–10 ходов не построишь."),
         VIG(vignettes.think_time(),
-            "Fig. 3. The same scale. The first one is the thin line.", "Рис. 3. Масштаб один. Первое — это тонкая чёрточка.",
+            "Fig. 3. One scale for both. Twenty minutes is about 267 blitz moves.", "Рис. 3. Масштаб один. Двадцать минут — это примерно 267 ходов в блице.",
             alt=("Two spans of time at one scale: a blitz move of 4.5 seconds is a sliver, 20 minutes on one hard position is the full width.",
                  "Два отрезка времени в одном масштабе: ход в блице, 4,5 секунды, — тонкая чёрточка; 20 минут на одну сложную позицию — вся ширина.")),
         P("For me, this is the uncomfortable part. I need to play longer games, which I have no experience with at all. And I need to build new skills.",
           "Для меня это самая неприятная часть. Нужно играть партии подлиннее, то, в чём у меня совсем нет опыта. И вырабатывать новые навыки."),
         P("One last thing. All of this works great if you find it interesting and enjoy it. If you have to force yourself, the results will probably be modest. Maybe it’s just not the time yet.",
           "В довершение статьи хочу напомнить, что всё это отлично работает, если тебе это интересно и нравится. Если пушить себя через «не хочу», то результат, скорее всего, будет весьма скромным. Возможно, тогда ещё не пришло время."),
+        SOURCES,
     ])),
 ]
 
@@ -176,8 +201,11 @@ NOTE = dict(
     desc_ru="Почему первая идея прячет лучшую, как считать варианты и не утонуть, как решать задачи и почему блиц 3+0 этому не научит. С позицией, которую можно решить. Igor Shatsev, тренер по шахматам в Ереване.",
     og_title="Blitz taught me to guess — Igor Shatsev",
     og_desc="Time to learn to calculate. Why your first idea hides a better one, and how to look past it.",
-    og_alt="Blitz taught me to guess. A chess note by Igor Shatsev.",
+    og_alt="A chess diagram. White to play, find the mate. Blitz taught me to guess, a chess note by Igor Shatsev.",
     ld_headline="Blitz taught me to guess. Time to learn to calculate.",
+    card_en="White to play. <em>Find the mate.</em>", card_ru="Ход белых. <em>Найди мат.</em>",
+    card_spec_en="Blitz taught me to guess.", card_spec_ru="Блиц научил меня угадывать.",
+    card_figure=vignettes.trap,
     contact_lede_en="Want to see where your own calculation stops? Tell me your rating and what you play. [[The 30-minute trial lesson is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Хотите увидеть, где обрывается ваш расчёт? Напишите свой рейтинг и во что играете. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
     tg_en="Hi! I came from your note about calculation. I’d like to book a free trial chess lesson.",

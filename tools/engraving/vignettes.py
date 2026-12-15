@@ -1431,11 +1431,16 @@ def trap_corner():
     return p.svg()
 
 
+# the move from TRAP, and how many legal replies it leaves Black
+TREE_CHECK, TREE_QUIET = ("e2e6", 2), ("g5f3", 31)
+
+
 def tree():
-    """Fig. 2: why forcing moves come first. A check leaves a few replies, so
-    the lines can be followed: one is dropped where it is already worse
-    (amber), one is followed until nothing is forced (green). A quiet move
-    leaves thirty, drawn as thirty."""
+    """Fig. 2: why forcing moves come first, counted on Fig. 1's position
+    (TREE_CHECK, TREE_QUIET; test_chess_notes.py proves both). The check
+    leaves two replies: one loses at once and is dropped (amber), one is
+    followed until nothing is forced (green). The quiet move leaves
+    thirty-one, drawn as thirty-one."""
     p = Plate(600, 330, 12)
     p.ruled(6, 324, p.vignette(300, 165, 330, 190, .34))
     def node(x, y, r=4.2, cls="plate__dot"):
@@ -1444,27 +1449,25 @@ def tree():
         m = ((a[0] + b[0]) / 2 + bow, (a[1] + b[1]) / 2)
         return f"M{a[0]:.1f} {a[1]:.1f}Q{m[0]:.1f} {m[1]:.1f} {b[0]:.1f} {b[1]:.1f}"
     root = (142, 66)
-    k1, k2, k3 = (62, 138), (142, 138), (222, 138)
-    for k in (k1, k2, k3):
+    k1, k3 = (62, 138), (222, 138)
+    for k in (k1, k3):
         p.o["line"].append(branch(root, k, (k[0] - root[0]) * .12))
     # the left line: dropped early
     p.o["line"].append(branch(k1, (62, 186), 2))
     p.o["weakline"].append(p.ink([(51, 186), (62, 197), (73, 208)], .3, 4, 10) + p.ink([(73, 186), (62, 197), (51, 208)], .3, 4, 10))
-    # the middle one: answered at once, nothing there
-    p.o["line"].append(branch(k2, (142, 186), -2))
     # the right one: followed until it goes quiet
     for a, b in ((root, k3), (k3, (214, 186)), ((214, 186), (226, 232)), ((226, 232), (218, 272))):
         p.o["rope"].append(branch(a, b, (b[0] - a[0]) * .12))
     p.o["rope"].append(line_d((200, 278), (236, 278)))
-    for n in (root, k1, k2, (142, 186)): node(*n)
+    for n in (root, k1): node(*n)
     for n in (k3, (214, 186), (226, 232)): node(*n, cls="vig__tgtdot")
-    label(p, root[0], 38, "a check", "шах", anchor="middle")
+    label(p, root[0], 38, "the check", "шах", anchor="middle")
     label(p, 62, 236, "already|worse", "уже|хуже", "specimen", "middle")
     label(p, 218, 304, "quiet: stop", "тихо: стоп", "target", "middle")
-    # the quiet move: thirty replies, each with a stub of what follows
+    # the quiet move: every reply, each with a stub of what follows
     q = (440, 66)
-    for i in range(30):
-        t = (i + .5) / 30
+    for i in range(TREE_QUIET[1]):
+        t = (i + .5) / TREE_QUIET[1]
         a = math.radians(168 - 156 * t)
         r = 172 + p.rng.uniform(-5, 5)
         e = (q[0] + r * math.cos(a) * .84, q[1] + r * math.sin(a) * 1.0)
@@ -1474,8 +1477,8 @@ def tree():
             p.o["faint"].append(branch(e, g))
         node(*e, r=2.2)
     node(*q)
-    label(p, q[0], 38, "a quiet move", "тихий ход", anchor="middle")
-    label(p, q[0], 304, "thirty replies, or more", "тридцать ответов и больше", anchor="middle")
+    label(p, q[0], 38, "the quiet move", "тихий ход", anchor="middle")
+    label(p, q[0], 304, "thirty-one replies", "тридцать один ответ", anchor="middle")
     return p.svg()
 
 
