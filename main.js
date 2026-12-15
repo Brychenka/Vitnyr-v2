@@ -1438,9 +1438,10 @@
 
   /* ---------- who: the rows answer the question ----------
      Each row gets an invisible overlay <button> (built here, so a no-JS
-     reader sees plain rows and a static CTA). Picking is single-choice and
-     toggleable; it adds a first-person clause from the row's data-prefill-*
-     to the Telegram message. Interaction, not decoration: wired before the
+     reader sees plain rows and a static CTA) with a tick box at its right
+     end. Any number can be ticked (it was one at a time until 2026-12-15, and
+     nothing on the page said so); each adds a first-person clause from the
+     row's data-prefill-* to the Telegram message, in the page's order. Interaction, not decoration: wired before the
      reduced-motion return. */
   function initWhoRows() {
     var cta = document.querySelector('.contact__cta');
@@ -1449,7 +1450,7 @@
     if (!cta || !rows.length || !ref || ref.indexOf('?text=') < 0) return;
 
     var BASE = ref.slice(0, ref.indexOf('?text=') + 6);   // "https://t.me/<handle>?text="
-    var selected = null;                                   // picked row index, or null
+    var picked = [];                                       // ticked row indexes, in page order
 
     function lang() { return root.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }
     function decodedBase(l) {
@@ -1459,17 +1460,17 @@
     }
     // The one place the offer's Telegram links are written: the CTA, the phone
     // contact bar (.dock), the footer's "Your move" line and the draft preview.
-    // No pick: theme.js's per-language default. A pick: the base message, " — ",
-    // and the row's clause in the current language.
+    // No pick: theme.js's per-language default. Picks: the base message, " — ",
+    // and each ticked row's clause (full sentences) in the current language.
     var targets = document.querySelectorAll('.contact__cta, .dock, .foot__move, .page-cta');
     var draft = document.querySelector('.contact__draft');
     function updateCta() {
       var l = lang();
       var href = cta.getAttribute('data-href-' + l);
       var message = null;
-      if (selected !== null) {
-        var clause = rows[selected].getAttribute('data-prefill-' + l) || '';
-        message = decodedBase(l) + ' — ' + clause;
+      if (picked.length) {
+        var clauses = picked.map(function (i) { return rows[i].getAttribute('data-prefill-' + l) || ''; });
+        message = decodedBase(l) + ' — ' + clauses.join(' ');
         href = BASE + encodeURIComponent(message);
       }
       targets.forEach(function (a) { a.setAttribute('href', href); });
@@ -1487,44 +1488,45 @@
       }
     }
 
-    // The pick status under the rows: silent at rest; confirms a pick and points
-    // at the contact section. aria-live, so the confirmation is announced.
+    // The pick status under the rows: silent at rest; while anything is ticked
+    // it says so (with the count from two up) and points at the contact
+    // section. aria-live, so a tick and an untick are both announced.
     var list = document.querySelector('.rows');
     var status = document.createElement('p');
     status.className = 'rows__status';
     status.setAttribute('aria-live', 'polite');
     list.parentNode.insertBefore(status, list.nextSibling);
-    function setStatus(picked) {
+    function twin(en, ru, cls) {
+      var t = document.createElement('span');
+      if (cls) t.className = cls;
+      t.setAttribute('data-en', en);
+      t.setAttribute('data-ru', ru);
+      t.textContent = t.dataset[lang()];
+      return t;
+    }
+    function setStatus(added) {
+      var shown = !!status.querySelector('a');
       status.textContent = '';
-      var l = lang();
-      if (picked) {
-        var a = document.createElement('a');
-        a.href = '#contact';
-        var t = document.createElement('span');
-        t.setAttribute('data-en', 'Added to your message');
-        t.setAttribute('data-ru', 'Добавлено в ваше сообщение');
-        t.textContent = t.dataset[l];
-        a.appendChild(t);
-        a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 24" aria-hidden="true"><path d="M6 0 V22 M1 17 L6 22 L11 17" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>');
-        a.addEventListener('click', function (e) {
-          var dest = document.getElementById('contact');
-          if (!dest) return;
-          e.preventDefault();
-          jumpTo(dest);
-        });
-        status.appendChild(a);
-        requestAnimationFrame(function () { a.classList.add('is-in'); });
-      } else {
-        var v = document.createElement('span');
-        v.className = 'vh';
-        v.setAttribute('data-en', 'Removed from your message');
-        v.setAttribute('data-ru', 'Убрано из сообщения');
-        v.textContent = v.dataset[l];
-        status.appendChild(v);
-      }
+      if (!added) status.appendChild(twin('Removed from your message. ', 'Убрано из сообщения. ', 'vh'));
+      if (!picked.length) return;
+      var a = document.createElement('a');
+      a.href = '#contact';
+      a.appendChild(picked.length === 1
+        ? twin('Added to your message', 'Добавлено в ваше сообщение')
+        : twin('Added to your message: ' + picked.length, 'Добавлено в ваше сообщение: ' + picked.length));
+      a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 24" aria-hidden="true"><path d="M6 0 V22 M1 17 L6 22 L11 17" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>');
+      a.addEventListener('click', function (e) {
+        var dest = document.getElementById('contact');
+        if (!dest) return;
+        e.preventDefault();
+        jumpTo(dest);
+      });
+      status.appendChild(a);
+      // it fades in once; a second tick only changes the count
+      if (shown) a.classList.add('is-in');
+      else requestAnimationFrame(function () { a.classList.add('is-in'); });
     }
 
-    var picks = [];
     rows.forEach(function (li, i) {
       var h3 = li.querySelector('h3');
       if (!h3) return;
@@ -1541,15 +1543,17 @@
       if (h3.dataset.ru) vh.setAttribute('data-ru', h3.dataset.ru);
       vh.textContent = h3.dataset[lang()] || h3.textContent || '';
       btn.appendChild(vh);
+      btn.insertAdjacentHTML('beforeend', '<svg class="row__box" viewBox="0 0 18 18" aria-hidden="true" fill="none"><rect x=".5" y=".5" width="17" height="17" stroke="currentColor"/><path class="row__tick" pathLength="1" d="M4 9.5 7.5 13 14 5"/></svg>');
       btn.addEventListener('click', function () {
-        selected = (selected === i) ? null : i;      // toggleable, single-choice
-        picks.forEach(function (b, j) { b.setAttribute('aria-pressed', selected === j ? 'true' : 'false'); });
-        rows.forEach(function (r, j) { r.classList.toggle('is-picked', selected === j); });
+        var on = picked.indexOf(i) < 0;
+        picked = on ? picked.concat(i).sort(function (a, b) { return a - b; })
+                    : picked.filter(function (j) { return j !== i; });
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        li.classList.toggle('is-picked', on);
         updateCta();
-        setStatus(selected !== null);
+        setStatus(on);
       });
       li.appendChild(btn);
-      picks.push(btn);
     });
 
     // A language switch resets the default href and fires this; the one writer
@@ -1559,8 +1563,7 @@
 
   /* ---------- phone contact bar ----------
      Shows .dock whenever the hero's own CTA (.page-cta) is off screen, so a
-     phone always has a way to act, from the first screen on; home's hero has
-     no CTA, so there it shows from the start. Hidden while #contact or the
+     phone always has a way to act, from the first screen on. Hidden while #contact or the
      footer is on screen, so it never doubles a real CTA. Visibility, not
      motion: wired before the reduced-motion return. */
   function initDock() {

@@ -373,8 +373,8 @@ def test_see_the_work_reads_at_full_foreground_and_underlined_at_rest(open_site)
 
 # --- Spark Order S5 / move 19: section 04's four "which of these is you?"
 # rows are selectable — an invisible overlay <button> per row toggles a
-# first-person clause onto the section 05 Telegram CTA. Single-choice,
-# toggleable, marked with a hairline rule, gone entirely without JS. ---
+# first-person clause onto the section 05 Telegram CTA. Any number since
+# 2026-12-15 (one at a time before), toggleable, marked with a hairline rule, gone entirely without JS. ---
 
 _CTA = ".contact__cta"
 
@@ -412,17 +412,66 @@ def test_deselecting_restores_the_default_prefill(open_site):
     assert page.locator(".rows > li.is-picked").count() == 0
 
 
-def test_picking_a_second_row_replaces_the_first(open_site):
+def test_ticked_rows_add_up_in_page_order(open_site):
+    """Every ticked row goes into the message, in the page's order whatever
+    the order of the ticks; unticking one takes only its own clause out."""
     page, _ = open_site(path="english/")
     rows = page.locator(".rows > li")
-    rows.nth(0).locator(".row__pick").click()
+    text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
+    c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
     rows.nth(2).locator(".row__pick").click()
-    assert rows.nth(0).locator(".row__pick").get_attribute("aria-pressed") == "false"
-    assert rows.nth(2).locator(".row__pick").get_attribute("aria-pressed") == "true"
-    assert page.locator(".rows > li.is-picked").count() == 1
-    assert rows.nth(2).get_attribute("data-prefill-en") in _decoded_text(
-        page, page.locator(_CTA).get_attribute("href")
-    )
+    rows.nth(0).locator(".row__pick").click()
+    assert page.locator(".rows > li.is-picked").count() == 2
+    assert text().endswith(f" — {c[0]} {c[2]}")
+    assert c[1] not in text()
+    assert page.locator(".rows__status a").inner_text().strip() == "Added to your message: 2"
+    rows.nth(2).locator(".row__pick").click()
+    assert rows.nth(2).locator(".row__pick").get_attribute("aria-pressed") == "false"
+    assert text().endswith(f" — {c[0]}")
+    assert page.locator(".rows__status a").inner_text().strip() == "Added to your message"
+    assert "Removed from your message" in page.locator(".rows__status .vh").text_content()
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 900, 1280])
+def test_who_rows_say_they_can_be_ticked(open_site, path, lang, width):
+    """A line above the rows and a box on each: until 2026-12-15 the rows built
+    the best message on the site and nothing at rest said so. The box never
+    sits on the row's text."""
+    page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang, reduced_motion=True)
+    hint = page.locator(".rows__hint")
+    assert hint.is_visible()
+    assert hint.inner_text().strip() == {
+        "en": "Tick what’s true, and it goes into your message to me.",
+        "ru": "Отметьте, что про вас, — это попадёт в ваше сообщение мне."}[lang]
+    hits = page.evaluate("""() => [...document.querySelectorAll('.rows > li')].map(li => {
+        const b = li.querySelector('.row__box').getBoundingClientRect(); let hit = b.right > innerWidth || b.width !== 18;
+        for (const el of li.querySelectorAll('h3, p')) { if (!el.offsetParent) continue;
+            const r = document.createRange(); r.selectNodeContents(el);
+            for (const t of r.getClientRects()) if (t.right > b.left - 8) hit = true; }
+        return hit; })""")
+    assert hits and not any(hits), hits
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_home_makes_the_offer_in_the_first_screen(open_site, lang):
+    """The discipline pages' own line under the home pitch, opening the same
+    message as the contact section's."""
+    for vp in (WIDE, {"width": 1440, "height": 900}, {"width": 820, "height": 1180}):
+        page, _ = open_site(viewport=vp, lang=lang, reduced_motion=True)
+        cta = page.locator("#hero .page-cta")
+        assert cta.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), vp
+        assert cta.get_attribute("href") == page.locator(_CTA).get_attribute("href")
+
+
+def test_the_photo_view_ends_on_a_way_to_write(open_site):
+    page, _ = open_site(hash="#collage", viewport=NARROW, has_touch=True)
+    page.wait_for_selector("html.collage-open")
+    cta = page.locator("#collage .view__end .page-cta")
+    cta.scroll_into_view_if_needed()
+    assert cta.is_visible()
+    assert cta.get_attribute("href") == page.locator(_CTA).get_attribute("href")
 
 
 def test_rows_are_keyboard_operable(open_site):
@@ -443,6 +492,7 @@ def test_rows_are_keyboard_operable(open_site):
 def test_who_rows_are_plain_and_cta_static_without_js(open_site):
     page, _ = open_site(java_script_enabled=False, path="english/")
     assert page.locator(".row__pick").count() == 0
+    assert not page.locator(".rows__hint").is_visible()
     cta = page.locator(_CTA)
     assert cta.get_attribute("href") == cta.get_attribute("data-href-en")
 

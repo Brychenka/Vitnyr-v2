@@ -225,10 +225,16 @@ def test_origin_mark_shows_a_focus_ring_on_the_visible_figure(open_site):
 # native I-beam. Its one signal is colour: the fill eases to an accent over a
 # control (mouseover/mouseout toggle .cursor-active), same size either way. ---
 
+def _onto_plain_text(page):
+    """The middle of the hero's paragraph, well clear of any control."""
+    box = page.locator(".stand:visible").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+
+
 def test_dot_is_the_pointer_page_wide(open_site):
     page, _ = open_site()
     page.mouse.move(400, 300)
-    page.mouse.move(400, 760)   # inside .stand, well clear of any control
+    _onto_plain_text(page)
     page.wait_for_timeout(200)
     assert page.evaluate("document.documentElement.classList.contains('has-cursor')")
     # native cursor is suppressed page-wide, not just on links
@@ -255,7 +261,7 @@ def test_dot_stays_one_size_and_only_recolours_over_hot_targets(open_site):
     link = page.locator(".masthead .tools__hint")
 
     page.mouse.move(400, 300)
-    page.mouse.move(400, 760)   # plain text
+    _onto_plain_text(page)
     page.wait_for_timeout(200)
     assert page.evaluate("document.documentElement.classList.contains('has-cursor')")
     assert dot.evaluate("el => parseFloat(getComputedStyle(el).opacity)") > 0.95
@@ -277,7 +283,7 @@ def test_dot_stays_one_size_and_only_recolours_over_hot_targets(open_site):
         == "rgb(76, 122, 82)"  # --ink-target on charcoal (open_site default)
     )
 
-    page.mouse.move(400, 760)
+    _onto_plain_text(page)
     page.wait_for_timeout(400)
     assert "cursor-active" not in (page.locator("html").get_attribute("class") or "")
     assert dot.evaluate("el => parseFloat(getComputedStyle(el).opacity)") > 0.95

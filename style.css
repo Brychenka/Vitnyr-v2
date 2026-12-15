@@ -909,6 +909,8 @@ html.js:not(.hero-done) .line__inner { will-change: transform; }
 @media (min-width: 900px) {
   .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
 }
+/* home: the pitch and the offer under it, one block */
+.hero__say { display: grid; gap: clamp(24px, 3vw, 36px); justify-items: start; }
 .stand { max-width: var(--measure); color: var(--fg2); }
 .stand { font-family: Inter, "Inter Prose Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
@@ -986,7 +988,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   }
   .hero--home > .hero__portrait { grid-area: face; width: auto; align-self: start; }
   .hero--home > .hero__foot { display: contents; }
-  .hero--home .stand { grid-area: stand; }
+  .hero--home .hero__say { grid-area: stand; }
   .hero--home .scrollcue { grid-area: cue; align-self: end; justify-self: start; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
      past the 8.6 the column allows, so it wrapped inside its mask. .46em
@@ -1575,6 +1577,30 @@ html.js .origin__mark.is-in #glyphClipStem  rect { animation: glyph-draw-stem .4
   opacity: 0; transition: opacity var(--t) var(--e);
 }
 html.js .rows > li.is-picked::before { opacity: 1; }
+/* The tick box at the row's right end says the rows can be answered; at rest
+   nothing did, so nobody knew (2026-12-15). Neutral until ticked, then the
+   tick draws in the target ink beside the rule's. The row keeps a column
+   free for it. main.js builds it with the button, so no-JS has neither, nor
+   the line above the rows that explains them. */
+html.js .rows > li { padding-right: calc(var(--gut) + 18px + clamp(16px, 3vw, 40px)); }
+.row__box {
+  position: absolute; right: var(--gut); width: 18px; height: 18px;
+  top: calc(clamp(26px, 3vw, 40px) + (1.25 * var(--fs-serif-s) - 18px) / 2);   /* centred on the heading's first line */
+  color: var(--fg2); transition: color var(--t) var(--e);
+}
+.row__pick:hover .row__box, .row__pick:focus-visible .row__box, .is-picked .row__box { color: var(--fg); }
+.row__tick {
+  stroke: var(--ink-target); stroke-width: 2.25;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--t) var(--e);
+}
+.is-picked .row__tick { stroke-dashoffset: 0; }
+.rows__hint {
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1.6; color: var(--fg2);
+  text-align: center; text-wrap: balance;
+  margin: calc(-1 * clamp(24px, 3.5vw, 48px)) 0 clamp(24px, 3.5vw, 48px);   /* half of .sec__head's gap above, half below */
+}
+html:not(.js) .rows__hint { display: none; }
 
 /* ---------- collage composition ----------
    Inside the collage view, once per domain group: a plain grid of figures at
@@ -2001,6 +2027,9 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   grid-column: 1; grid-row: 2;
   font-size: var(--fs-aside); color: var(--fg2); max-width: 36ch;
 }
+/* The offer under the doors: until 2026-12-15 the photo view had no way to
+   write, and the phone's contact bar steps aside while it is open. */
+.view__end-cta { margin-top: clamp(32px, 4vw, 48px); }
 .view__door-arrow {
   grid-column: 2; grid-row: 1; align-self: center;
   width: 26px; height: 8px; color: var(--fg2);
