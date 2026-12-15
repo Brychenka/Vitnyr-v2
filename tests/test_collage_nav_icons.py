@@ -28,7 +28,6 @@ ICON_HREFS = ["/english/", "/chess/", "/climbing/"]
 PAGES = [("index.html", None), ("english/", 0), ("chess/", 1), ("climbing/", 2)]
 
 # data-collage-jump key -> the group heading id it must land focus on
-JUMP_TARGETS = [("chess", "collage-chess"), ("climb", "collage-climb"), ("en", "collage-en")]
 
 # --lockup's floor. 13vw only exceeds this above ~1354px, so both NARROW and
 # WIDE (1280) sit on the floor.
@@ -165,7 +164,7 @@ def test_masthead_photos_link_opens_the_gallery_on_home(open_site):
     page.wait_for_selector("html.collage-open")
     assert "#collage" in page.url
     # Back returns focus to the link that opened it
-    page.locator(".view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_function("!document.documentElement.classList.contains('collage-open')")
     page.wait_for_function(
         "document.activeElement && document.activeElement.classList.contains('tools__photos')")
@@ -222,30 +221,6 @@ def test_see_me_at_work_is_still_the_door_that_morphs(open_site):
     assert page.locator("[data-collage-open]").count() == 1
     assert "proof__link" in page.locator("[data-collage-open]").get_attribute("class")
     assert page.locator("[data-collage-link]").count() == 2
-
-
-@pytest.mark.parametrize("jump_key,heading_id", JUMP_TARGETS)
-def test_gallery_switcher_jumps_to_its_group(open_site, jump_key, heading_id):
-    """Inside the open gallery, the switcher's three glyphs (same drawings)
-    still carry data-collage-jump: a click slides that group's label under
-    the sticky bar and moves focus onto its heading."""
-    page, _ = open_site(hash="#collage")
-    page.wait_for_selector("html.collage-open")
-    btn = page.locator(f'#collage .view__tools [data-collage-jump="{jump_key}"]')
-    assert btn.count() == 1
-    btn.click()
-    page.wait_for_function(
-        "id => document.activeElement && document.activeElement.id === id", arg=heading_id
-    )
-    page.wait_for_timeout(600)  # let the smooth scroll finish before measuring
-    placed = page.locator(f"#{heading_id}").evaluate(
-        """el => {
-            const r = el.getBoundingClientRect();
-            const bar = document.querySelector('#collage .view__bar').getBoundingClientRect();
-            return r.top >= bar.bottom - 2 && r.top < innerHeight * 0.75;
-        }"""
-    )
-    assert placed, f"{heading_id} not brought to the top of the view"
 
 
 def test_nothing_opens_the_view_on_load(open_site):
@@ -395,7 +370,7 @@ def test_masthead_does_not_overlap_hero_content(open_site):
     for touch in (False, True):
         page, _ = open_site(viewport={"width": 375, "height": 780}, has_touch=touch)
         mb = page.locator(".masthead").bounding_box()
-        eyebrow_top = page.locator(".eyebrow").bounding_box()["y"]
+        eyebrow_top = page.locator(".hero .eyebrow").bounding_box()["y"]
         assert eyebrow_top >= mb["y"] + mb["height"] - 1
 
 
@@ -416,13 +391,6 @@ def test_text_tool_touch_targets_clear_24px_on_coarse_pointers(open_site):
     for selector in (".masthead .themeswitch", ".masthead .langswitch", ".foot__photos", ".foot__top"):
         box = page.locator(selector).bounding_box()
         assert box["width"] >= 24 and box["height"] >= 24, f"{selector}: {box}"
-
-
-def test_view_back_touch_target_clears_24px_on_coarse_pointers(open_site):
-    page, _ = open_site(hash="#collage", viewport={"width": 375, "height": 780}, has_touch=True)
-    assert page.evaluate("matchMedia('(pointer: coarse)').matches")
-    box = page.locator(".view__back").bounding_box()
-    assert box["width"] >= 24 and box["height"] >= 24, box
 
 
 # --- P10: the icons carry one shared visible caption (a touch reader never

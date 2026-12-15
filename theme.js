@@ -32,8 +32,8 @@
      slides to the next page's link). style.css names them on the page being
      opened, but Chrome captures the old page without restyling it for the
      transition's type, so here they are named by hand, and unnamed again if
-     the page comes back from the back/forward cache, where the collage
-     route's own transition must not pick them up. */
+     the page comes back from the back/forward cache: the names belong to
+     that one move. */
   function carryNames(on) {
     var m = document.querySelector('.masthead');
     var n = document.querySelector('.tool[aria-current="page"] .tool__now');
@@ -66,8 +66,7 @@
     labelTheme();
   }
   function labelTheme() {
-    /* More than one .themeswitch: the masthead's, plus the one in the collage
-       view's bar (which sits above the masthead when that view is open). */
+    /* One today, in the masthead; a loop, so a page may carry more. */
     var btns = document.querySelectorAll('.themeswitch');
     if (!btns.length) return;
     var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
@@ -101,8 +100,7 @@
     for (var h = 0; h < hrefNodes.length; h++) {
       hrefNodes[h].setAttribute('href', hrefNodes[h].dataset['href' + (l === 'ru' ? 'Ru' : 'En')]);
     }
-    /* More than one .langswitch: the masthead's, plus the one in the collage
-       view's bar. */
+    /* One today, in the masthead; a loop, like .themeswitch's. */
     var sws = document.querySelectorAll('.langswitch');
     for (var j = 0; j < sws.length; j++) {
       sws[j].textContent = (l === 'ru') ? 'EN' : 'RU';

@@ -99,7 +99,7 @@ def test_content_behind_the_lightbox_goes_inert(open_site):
     _open_collage(page)
 
     _open_photo(page)
-    assert page.evaluate("document.querySelector('.view__bar').inert") is True
+    assert page.evaluate("document.querySelector('.masthead').inert") is True
     assert page.evaluate("document.querySelector('.view__body').inert") is True
 
 
@@ -188,10 +188,8 @@ def test_lightbox_opens_immediately_under_reduced_motion(open_site):
 
 
 def test_caption_reflects_the_language_active_when_it_opens(open_site):
-    """Switching language happens through the view's own bar copy, which
-    (unlike the masthead's) is still reachable with the view open and the
-    lightbox not yet up — .view__bar only goes inert once the lightbox
-    itself opens. Confirms render()'s language check picks the current
+    """The masthead's language switch works with the view open; the bar only
+    goes inert once the lightbox itself opens. Confirms render()'s language check picks the current
     pair rather than a stale default."""
     page, _ = open_site()
     _open_collage(page)
@@ -200,7 +198,7 @@ def test_caption_reflects_the_language_active_when_it_opens(open_site):
         "() => document.querySelectorAll('.collage figure')[0]"
         ".querySelector('figcaption [data-ru]').getAttribute('data-ru')"
     )
-    page.locator("#collage .view__tools .langswitch").click()
+    page.locator(".masthead .langswitch").click()
     page.wait_for_timeout(150)
 
     _open_photo(page)
@@ -208,16 +206,17 @@ def test_caption_reflects_the_language_active_when_it_opens(open_site):
 
 
 def test_language_switch_is_unreachable_while_the_lightbox_traps_focus(open_site):
-    """The full inert trap: .masthead is already inert once #collage is open
-    (the view's own doing), and .view__bar joins it once the lightbox is —
-    so neither language switch is reachable while a photo is enlarged."""
+    """The full inert trap: the masthead, live over the open view, goes inert
+    with a photo enlarged, and comes back with the close."""
     page, _ = open_site()
     _open_collage(page)
     _open_photo(page)
 
     assert page.evaluate(
-        "() => document.querySelector('#collage .view__tools .langswitch').closest('[inert]') !== null"
+        "() => document.querySelector('.masthead .langswitch').closest('[inert]') !== null"
     )
+    page.keyboard.press("Escape")
+    assert page.evaluate("document.querySelector('.masthead').inert") is False
 
 
 def test_no_console_errors_opening_the_lightbox(open_site, console_guard):

@@ -89,7 +89,7 @@ def test_switch_mirrors_the_choice_into_the_url(open_site):
 def test_url_mirroring_does_not_reload_or_lose_hash(open_site):
     page, _ = open_site(hash="#collage")
     page.wait_for_timeout(200)
-    page.locator(".view__tools .langswitch").click()
+    page.locator(".masthead .langswitch").click()
     assert page.url.endswith("#collage") or "#collage" in page.url
     assert "lang=ru" in page.url
     # still the same document — a real navigation would have reset scroll

@@ -41,7 +41,8 @@ def test_page_behind_is_inert_and_locked(open_site):
     page.wait_for_timeout(200)
 
     assert page.evaluate("document.getElementById('app').inert") is True
-    assert page.evaluate("document.querySelector('.masthead').inert") is True
+    # the masthead stays in reach: it is the view's bar too (2026-12-15)
+    assert page.evaluate("document.querySelector('.masthead').inert") is False
     assert page.evaluate("getComputedStyle(document.body).overflow") == "hidden"
 
 
@@ -60,11 +61,11 @@ def test_escape_closes_and_restores_focus(open_site):
     )
 
 
-def test_back_button_in_bar_closes_the_view(open_site):
+def test_the_name_above_the_title_closes_the_view(open_site):
     page, _ = open_site()
     page.locator("[data-collage-open]").click()
     page.wait_for_timeout(150)
-    page.locator(".view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_timeout(400)
     assert not _is_open(page)
 
@@ -96,7 +97,7 @@ def test_scroll_position_restored_on_return(open_site):
 
     page.locator("[data-collage-open]").click()
     page.wait_for_timeout(200)
-    page.locator(".view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_timeout(600)
 
     after = page.evaluate("window.__lenis ? window.__lenis.scroll : window.scrollY")
@@ -123,7 +124,7 @@ def test_cold_deep_link_returns_to_the_top_on_close(open_site):
     # post-load settle() all run before we leave
     page.wait_for_timeout(300)
 
-    page.locator(".view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_timeout(600)
 
     assert not _is_open(page)
@@ -134,8 +135,6 @@ def test_cold_deep_link_returns_to_the_top_on_close(open_site):
 
 def test_theme_and_language_persist_through_the_view(open_site):
     page, _ = open_site(theme="dark")
-    # .themeswitch now exists twice (masthead + collage view bar); the collage
-    # copy is unreachable until the view opens, so drive the masthead one.
     page.locator(".masthead .themeswitch").click()  # -> light
     page.locator(".masthead .langswitch").click()   # -> ru
     page.locator("[data-collage-open]").click()
@@ -150,13 +149,9 @@ def test_theme_and_language_persist_through_the_view(open_site):
     ) == "rgb(239, 235, 227)"
 
 
-# --- C1: the language switch, not just the theme switch, reaches into the
-# collage bar — previously the only Cream/Charcoal-and-EN/RU control open to
-# a reader once the view covers the masthead was the theme switch. ---
-
-def test_language_switch_inside_the_collage_bar_actually_works(open_site):
+def test_language_switch_works_with_the_view_open(open_site):
     page, _ = open_site(hash="#collage")
-    bar_lang = page.locator("#collage .view__tools .langswitch")
+    bar_lang = page.locator(".masthead .langswitch")
     assert bar_lang.is_visible()
     assert bar_lang.text_content().strip() == "RU"
 
@@ -164,10 +159,7 @@ def test_language_switch_inside_the_collage_bar_actually_works(open_site):
     html = page.locator("html")
     assert html.get_attribute("data-lang") == "ru"
     assert bar_lang.text_content().strip() == "EN"
-    # the masthead's own copy (behind the view, but still in the DOM) is
-    # kept in sync by the same querySelectorAll loop theme.js already ran
-    # for .themeswitch
-    assert page.locator(".masthead .langswitch").text_content().strip() == "EN"
+    assert page.locator(".langswitch").count() == 1
     # the group heading itself re-rendered in Russian too
     assert "Сама работа" in page.locator("#collage-en").text_content()
 
@@ -183,13 +175,6 @@ def test_no_js_fallback_leaves_collage_as_a_plain_section(open_site):
     assert page.locator("[data-collage-open]").get_attribute("href") == "#collage"
     # the view is a normal-flow section, not a fixed overlay
     assert collage.evaluate("el => getComputedStyle(el).position") == "static"
-
-
-def test_collage_has_own_header_and_back_affordance(open_site):
-    page, _ = open_site(hash="#collage")
-    bar = page.locator("#collage .view__bar")
-    assert bar.locator(".view__back").is_visible()
-    assert bar.locator("svg[aria-label='Vitnyr']").count() == 1
 
 
 # --- Stage 4: the tiles run the page's reveal rhythm, off the view's own root ---
@@ -240,7 +225,7 @@ def test_collage_reopen_lands_on_a_settled_view(open_site):
     page, _ = open_site()
     page.locator("[data-collage-open]").click()
     page.wait_for_timeout(300)
-    page.locator("#collage .view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_timeout(400)
     page.locator("[data-collage-open]").click()
     page.wait_for_timeout(300)
@@ -292,7 +277,7 @@ def test_collage_tile_wipe_still_settled_on_reopen(open_site):
     page, _ = open_site()
     page.locator("[data-collage-open]").click()
     page.wait_for_timeout(300)
-    page.locator("#collage .view__back").click()
+    page.locator("[data-view-home]").click()
     page.wait_for_timeout(400)
     page.locator("[data-collage-open]").click()
     # the .9s clip-path transition on the forced-settled tiles (applyClose()
@@ -469,7 +454,7 @@ def test_door_morph_clears_its_view_transition_name_after_opening(open_site):
     # cleared only once the transition's own `finished` promise settles,
     # which takes the full route duration (--t, .6s)
     page.wait_for_timeout(900)
-    door_label = page.locator("#collage .view__open .label").first
+    door_label = page.locator("#collage .view__here").first
     assert door_label.evaluate("el => el.style.viewTransitionName") in ("", None)
 
 
