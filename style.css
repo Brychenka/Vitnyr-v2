@@ -941,19 +941,21 @@ html[data-lang="ru"] .stand { max-width: 68ch; }
    830/1000 em, so Russian display lines run long. */
 html[data-lang="ru"] .hero__title    { letter-spacing: -.018em; }
 /* The Russian trifecta line is wider, so it is set smaller to stay on one
-   line inside .line's single-line mask. */
-html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em; }
+   line inside .line's single-line mask. At half size its line box is short
+   too, and the tails of «р» and «у» above ran into it; the margin holds
+   them apart (2026-12-15). */
+html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em; margin-top: .25em; }
 /* The notes' Russian endings are one or two short words (мало., нечего.,
    с занятий.), so they keep the English size instead of shrinking to half. */
 html[data-lang="ru"] .hero--note .hero__title em,
-html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; }
+html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
 /* Home on a phone: at the 52px floor the title broke into four lines with
    «это» alone on the third (2026-12-15). It follows the column instead
    ("Каждое плато —" is 7.73em), so it breaks where it is written to, and
    the offer fits the first screen. It meets the 52px at ~450px wide. */
 @media (max-width: 479.98px) {
   html[data-lang="ru"] .hero--home .hero__title { font-size: min(52px, calc((100vw - 2 * var(--gut)) / 7.8)); }
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); margin-top: .2em; }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); }
 }
 html[data-lang="ru"] .sec__head h2   { letter-spacing: -.010em; }
 html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
@@ -976,6 +978,19 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
 .hero__head { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 60px); }
+/* A tablet in portrait: the portrait stands beside the pitch and the offer,
+   not alone on the left under them (2026-12-15). */
+@media (min-width: 681px) and (max-width: 899.98px) {
+  .hero--home {
+    display: grid; align-content: center;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: clamp(32px, 5vw, 44px);
+    row-gap: clamp(28px, 4vh, 48px);
+  }
+  .hero--home > .hero__head { grid-column: 1 / -1; }
+  .hero--home > .hero__portrait { grid-column: 2; grid-row: 2; align-self: start; width: auto; margin-top: .45em; }   /* its top on the pitch's capitals */
+  .hero--home > .hero__foot { grid-column: 1; grid-row: 2; align-content: start; }
+}
 /* >=900px: two columns, .hero__head beside the portrait, with the stand and
    the scroll cue on the last row, bottoms aligned (.hero__foot steps aside
    with display: contents). .line's mask clips anything wider than its
@@ -2919,20 +2934,46 @@ html.js .collage .reveal.is-in .collage__slot {
 .hero.hero--page { min-height: 0; justify-content: flex-start; padding-top: calc(var(--head) + clamp(28px, 5vh, 64px)); }
 .eyebrow__home { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; transition: text-decoration-color var(--t) var(--e), color var(--t) var(--e); }
 .eyebrow__home:hover, .eyebrow__home:focus-visible { color: var(--fg); text-decoration-color: currentColor; }
-.page-hero__foot { align-items: end; }
+/* From 900px a discipline page opens the way home does: the photo, 4:5,
+   starts on the eyebrow's line beside the title, and the text runs down the
+   left. Before 2026-12-15 it sat beside the last paragraph, at the bottom
+   right, under an empty quarter of the screen. Grid only; .hero__foot steps
+   aside, as on home. The photos are landscape, so --crop (on the figure)
+   says which part of each the tall box keeps. The Russian titles run to
+   11.1em, so from 900px they follow the text column; the English ones have
+   room to spare. Phones and tablets keep the wide photo after the text. */
 @media (min-width: 900px) {
-  .hero__foot.page-hero__foot { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); }
+  .hero--discipline {
+    --face-w: clamp(220px, 25vw, 320px);
+    --face-gap: clamp(40px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--face-w);
+    grid-template-areas:
+      "brow  face"
+      "title face"
+      "text  face";
+    grid-template-rows: auto auto 1fr;
+    align-content: center;
+    column-gap: var(--face-gap);
+    row-gap: clamp(28px, 5vh, 60px);
+  }
+  .hero--discipline > .eyebrow { grid-area: brow; }
+  .hero--discipline > .hero__title { grid-area: title; }
+  .hero--discipline > .hero__foot { display: contents; }
+  .hero--discipline .page-hero__text { grid-area: text; align-self: start; }
+  .hero--discipline .page-hero__photo { grid-area: face; align-self: start; }
+  .hero--discipline .page-hero__photo .collage__slot { aspect-ratio: 4 / 5; }
+  .hero--discipline .page-hero__photo img { object-position: var(--crop, 50% 50%); }
+  html[data-lang="ru"] .hero--discipline .hero__title {
+    font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
+  }
 }
+.page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
 .page-hero__photo { margin: 0; min-width: 0; }
 .page-hero__photo .collage__slot { aspect-ratio: 3 / 2; }
-/* The photo has no frame. Where the screen is at least 880px tall its column
-   grows to .85fr; "half the width" everywhere would wrap the credentials and
-   push the trial button below the fold at 1366x768 and 1280x800. */
+/* The photo has no frame. */
 .page-hero__photo .collage__slot { border: 0; padding: 0; }
-@media (min-width: 900px) and (min-height: 880px) {
-  .hero__foot.page-hero__foot { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-}
 
 /* One image rule for every photo a discipline page shows inline: the
    collage view's treatment (grayscale per theme, cover-fit in a reserved

@@ -240,6 +240,36 @@ def test_hero_title_lines_fit_beside_the_portrait(open_site, width, lang):
         assert r < 1.5, f"{lang} line {i + 1} wraps at {width}px ({r:.2f} line heights tall)"
 
 
+@pytest.mark.parametrize("width", [681, 768, 820, 899])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_on_a_tablet_the_portrait_stands_beside_the_pitch(open_site, width, lang):
+    """It used to sit alone on the left under the scroll cue (2026-12-15)."""
+    page, _ = open_site(viewport={"width": width, "height": 1100}, lang=lang, has_touch=True, reduced_motion=True)
+    f = page.locator(".hero__portrait").bounding_box()
+    s = page.locator(".hero--home .stand:visible").bounding_box()
+    assert f["x"] >= s["x"] + s["width"] - 1
+    assert abs(f["y"] - s["y"]) < 16
+    assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01)
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("vp", [(900, 900), (1024, 768), (1280, 800), (1440, 900), (1920, 1080)])
+def test_a_discipline_photo_stands_beside_its_title(open_site, path, lang, vp):
+    """As the portrait does on home: its top on the eyebrow's line, clear of
+    the title, no title line wrapped, and the offer still in the first screen."""
+    page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, path=path, lang=lang, reduced_motion=True)
+    r = page.evaluate("""() => { const q = s => document.querySelector(s).getBoundingClientRect();
+        const ink = [...document.querySelectorAll('.hero__title .line__inner')].filter(e => e.offsetParent).map(e => {
+            const r = document.createRange(); r.selectNodeContents(e); const box = e.querySelector('em') || e;
+            return [r.getBoundingClientRect().right, box.getBoundingClientRect().height / parseFloat(getComputedStyle(box).fontSize)]; });
+        return {photo: q('.page-hero__photo .collage__slot').toJSON(), brow: q('.eyebrow').top, ink, cta: q('.page-cta').bottom}; }""")
+    assert abs(r["photo"]["top"] - r["brow"]) < 16
+    assert max(right for right, _ in r["ink"]) < r["photo"]["left"] - 24
+    assert all(h < 1.5 for _, h in r["ink"]), r["ink"]
+    assert r["cta"] <= vp[1]
+
+
 @pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
 def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
     """At the 52px phone floor it took four lines, «это» alone on the third."""
