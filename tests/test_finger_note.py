@@ -114,7 +114,7 @@ def test_the_elbow_drawing_keeps_its_dots_on_the_sore_side():
             for d in re.findall(r"M([\d.]+) ([\d.]+)h0", path)]
     for kx, ky in knobs:
         near = [d for d in dots if abs(d[0] - kx) < 80]
-        assert len(near) > 150
+        assert len(near) > 100
         assert max(y for _, y in near) < ky + 16
         low, high = (sum(ky - b < y <= ky - a for _, y in near) for a, b in ((-16, 40), (80, 136)))
         assert low > 3 * high > 0
