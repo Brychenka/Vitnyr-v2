@@ -1820,6 +1820,148 @@ def floor_pull():
     return p.svg()
 
 
+def _resample(pts, n=60):
+    """A Catmull-Rom curve through pts, cut into n even steps."""
+    P, out = [pts[0]] + list(pts) + [pts[-1]], []
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1:i + 3]
+        for k in range(24):
+            t = k / 24
+            out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t
+                                   + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)))
+    out.append(pts[-1])
+    s = [0]
+    for a, b in zip(out, out[1:]): s.append(s[-1] + math.dist(a, b))
+    res, j = [], 0
+    for k in range(n + 1):
+        L = s[-1] * k / n
+        while j < len(s) - 2 and s[j + 1] < L: j += 1
+        u = (L - s[j]) / max(1e-6, s[j + 1] - s[j])
+        res.append(tuple(out[j][i] + (out[j + 1][i] - out[j][i]) * u for i in (0, 1)))
+    return res
+
+
+def _fibres(p, pts, prof, n):
+    """A muscle drawn as its own fibres: lines that run its length, fanning
+    out from the tendon and closing again, crowded on the shaded side.
+    prof: (how far along, half width) pairs."""
+    c = _resample(pts, 70); m = len(c) - 1; N = []
+    for i in range(m + 1):
+        a, b = c[max(0, i - 1)], c[min(m, i + 1)]; L = math.dist(a, b) or 1
+        N.append((-(b[1] - a[1]) / L, (b[0] - a[0]) / L))
+    def half(t):
+        for (a, x), (b, y) in zip(prof, prof[1:]):
+            if t <= b:
+                u = (t - a) / (b - a)
+                return x + (y - x) * u * u * (3 - 2 * u)
+        return prof[-1][1]
+    at = lambda i, s: (c[i][0] + N[i][0] * s * half(i / m), c[i][1] + N[i][1] * s * half(i / m))
+    d = ""
+    for k in range(1, n):
+        s = 1 - 2 * (1 - k / n) ** 1.35
+        a, end = int(m * p.rng.uniform(0, .05)), m - int(m * p.rng.uniform(0, .1))
+        while a < end - 4:                       # the burin lifts now and then
+            b = min(end, a + p.rng.randint(22, 52))
+            q = [at(i, s) for i in range(a, b, 3)] + [at(b - 1, s)]
+            if len(q) > 2: d += smooth(q)
+            a = b + p.rng.randint(1, 2)
+    p.extra.append(f'<path class="plate__paper" stroke="none" d="{poly_d([at(i, 1) for i in range(m + 1)] + [at(i, -1) for i in range(m, -1, -1)])}"/><path class="eng eng--2" d="{d}"/>')
+
+
+def _stipple(p, o, aim, reach, spread, n, within):
+    """Pain, dotted as an engraver would: thick at the sore spot, thinning
+    along the muscle. Dots are round-capped strokes of no length, in four
+    weights; none falls outside the arm."""
+    dx, dy = aim[0] - o[0], aim[1] - o[1]; L = math.hypot(dx, dy); dx, dy = dx / L, dy / L
+    done, by = [], {}
+    for _ in range(n * 8):
+        t, s = abs(p.rng.gauss(0, .36)), p.rng.gauss(0, .42)
+        w = 9 + spread * t
+        x, y = o[0] + dx * (t * reach - 6) - dy * s * w, o[1] + dy * (t * reach - 6) + dx * s * w
+        if t > 1 or not inside(within, x, y) or any((x - a) ** 2 + (y - b) ** 2 < (2.8 + 3.5 * t) ** 2 for a, b in done): continue
+        done.append((x, y)); by.setdefault(min(3, int(t * 5)), []).append(f"M{x:.1f} {y:.1f}h0")
+        if len(done) == n: break
+    for k, d in sorted(by.items()):
+        p.extra.append(f'<path class="vig__stipple" stroke-width="{3.4 - .6 * k:.1f}" d="{"".join(d)}"/>')
+
+
+@fine
+def elbow_sides():
+    """Finger note, Fig. 4: where an elbow hurts. The same right arm hanging
+    from a bar, from the palm side and from the back. The muscles that close
+    the hand start at the inner elbow, those that open it at the outer one;
+    both knobs are on the left here, because turning the arm over swaps the
+    thumb's side with the little finger's."""
+    p = Plate(600, 452, 23)
+    p.ruled(8, 446, p.vignette(300, 226, 345, 240, .45))
+    BY = 72                                       # the bar's top
+    def draw(cls, d):
+        bare = ' stroke="none"' if cls == "plate__paper" else ""
+        p.extra.append(f'<path class="{cls}"{bare} d="{d}"/>')
+    def finger(x, y0, y1, nail):
+        c = _capsule((x, y0), (x, y1), 7.8, 16)
+        lit = p.hatch(c, 0, 2.5, minlen=2, bow=.6, keep=lambda a, b: a > x + 1.5)
+        draw("plate__paper", poly_d(c)); draw("eng eng--2", lit); draw("eng eng--3", poly_d(c))
+        if nail: draw("eng eng--2", f"M{x - 3.6:.1f} {y1 - 3:.1f}v4.5q3.6 5 7.2 0v-4.5q-3.6 -2.6 -7.2 0")
+        else: draw("eng eng--1", f"M{x - 5:.1f} {y0 + 22:.1f}q5 2.6 10 0M{x - 4:.1f} {y0 + 25:.1f}q4 2 8 0")
+    def panel(X, palm):
+        Y = BY + 72                               # the wrist
+        L = _resample([(X - 24.5, Y), (X - 25, Y + 22), (X - 38, Y + 78), (X - 45, Y + 126), (X - 41, Y + 170), (X - 43, Y + 196), (X - 39, Y + 220), (X - 39, Y + 258), (X - 44, 462)], 60)
+        R = _resample([(X + 24.5, Y), (X + 26, Y + 22), (X + 41, Y + 74), (X + 45, Y + 118), (X + 37, Y + 166), (X + 36, Y + 200), (X + 38, Y + 236), (X + 43, Y + 280), (X + 45, 462)], 60)
+        arm = L + R[::-1]
+        bar = rect(X - 82, BY, X + 82, BY + 17)
+        knuckles = [(X - 24.7, 4), (X - 8.3, -1), (X + 8.1, -2), (X + 24.5, 2)]
+        palmq = _resample([(X - 34, BY + 20), (X - 33, BY + 46), (X - 26.5, BY + 60), (X - 24.5, Y), (X + 24.5, Y), (X + 27, BY + 58), (X + 33, BY + 44), (X + 34, BY + 20)], 40)
+        def grip():
+            draw("plate__paper", poly_d(bar))
+            draw("eng eng--2", p.hatch(bar, 0, 2.5, minlen=8, bow=.2, keep=lambda x, y: y > BY + 5))
+            draw("eng eng--3", line_d(bar[0], bar[1]) + line_d(bar[3], bar[2]))
+        def back_of_hand():
+            side = [q for q in palmq if q[1] <= Y - 4]
+            a, b = [q for q in side if q[0] < X], [q for q in side if q[0] > X]
+            draw("plate__paper", poly_d(palmq)); draw("eng eng--3", smooth(a[:-1:2] + [L[0], L[1]]) + smooth([R[1], R[0]] + b[1::2] + [b[-1]]))
+        # the arm first, so the hand closes over the wrist
+        draw("plate__paper", poly_d(arm))
+        d = ""
+        for (x0, y0), (x1, y1) in list(zip(L, R))[1:]:          # strokes that go round the arm
+            w = x1 - x0
+            d += f"M{x0 + w * p.rng.uniform(.64, .74):.1f} {y0 + 4.5:.1f}Q{x0 + w * .88:.1f} {y0 + 4:.1f} {x1 - 1:.1f} {y1:.1f}M{x0 + 1:.1f} {y0:.1f}l{w * p.rng.uniform(.05, .1):.1f} 2"
+        draw("eng eng--2", d); draw("eng eng--3", smooth(L[::3]) + smooth(R[::3]))
+        O = (X - 29, Y + 197)
+        _fibres(p, [O, (X - 24, Y + 162), (X - 12, Y + 114), (X - 5, Y + 60), (X - 1, Y + 18), (X, Y - 4)],
+                [(0, 5), (.15, 10), (.42, 22), (.7, 14), (.9, 8), (1, 6)], 17)
+        if palm:                                  # fingertips toward us, the thumb's pad, the palm's creases
+            back_of_hand(); grip()
+            for x, up in knuckles: finger(x, BY - 2 + up, BY + 22 + up * .4, True)
+            draw("eng eng--1", f"M{X + 26} {BY + 38}q-16 8 -18 30M{X - 27} {BY + 42}q14 5 32 -1M{X - 14} {Y - 4}q14 4 28 0")
+            draw("eng eng--2", p.hatch([(X - 30, BY + 36), (X - 12, BY + 42), (X - 14, BY + 66), (X - 22, BY + 66)], 78, 3, minlen=3))
+            draw("eng eng--1", f"M{X - 18} {Y + 205}Q{X + 5} {Y + 216} {X + 29} {Y + 202}M{X - 10} {Y + 213}Q{X + 7} {Y + 221} {X + 23} {Y + 212}")
+            th = _capsule((X + 31, BY + 46), (X + 45, BY + 15), 7.6, 16); tx = X + 38
+        else:                                     # knuckles toward us, the point of the elbow
+            grip(); back_of_hand()
+            for x, up in knuckles: finger(x, BY - 1 + up, BY + 40 + up * .4, False)
+            draw("eng eng--1", "".join(f"M{x:.1f} {BY + 53}L{X + (x - X) * .6:.1f} {Y - 3}" for x, _ in knuckles))
+            ol = _resample([(X + 1, Y + 228), (X - 6, Y + 210), (X - 2, Y + 193), (X + 8, Y + 188), (X + 18, Y + 194), (X + 21, Y + 212), (X + 14, Y + 229)], 40)
+            draw("plate__paper", poly_d(ol)); draw("eng eng--2", p.hatch([(max(x, X + 9 + 2 * math.sin(y)), y) for x, y in ol], 8, 2.6, minlen=2, bow=.5)); draw("eng eng--3", smooth(ol[::2]))
+            th = _capsule((X - 31, BY + 46), (X - 45, BY + 18), 7.6, 16); tx = X - 38
+        draw("plate__paper", poly_d(th)); draw("eng eng--2", p.hatch(th, 10, 2.5, minlen=2, keep=lambda x, y: x > tx)); draw("eng eng--3", poly_d(th))
+        p.extra.append(f'<circle class="plate__paper" stroke="none" cx="{f(O[0])}" cy="{f(O[1])}" r="13"/>')
+        _stipple(p, O, (X - 14, Y + 120), 116, 17, 230, arm)
+        p.extra.append(f'<circle class="vig__weakline" cx="{f(O[0])}" cy="{f(O[1])}" r="14"/>')
+        _clear(p, X - 46, X + 46, BY - 12, 452)   # nothing ruled behind the arm
+        return O
+    for X, palm, rows in ((216, True, [("name", "specimen", "inner", "локоть"), ("name", "specimen", "elbow", "изнутри"),
+                                       ("says", "", "these muscles", "эти мышцы"), ("says", "", "close the", "сжимают"), ("says", "", "hand", "пальцы")]),
+                          (506, False, [("name", "specimen", "outer", "локоть"), ("name", "specimen", "elbow", "снаружи"),
+                                        ("says", "", "these muscles", "эти мышцы"), ("says", "", "open the", "разжимают"), ("says", "", "hand", "пальцы")])):
+        ox, oy = panel(X, palm)
+        x = X - 202
+        for lang, w in (("en", 64), ("ru", 106)):       # from the end of the word, in each language
+            p.extra.append(f'<path class="vig__lead" data-l="{lang}" d="M{x + w} {oy - 35}H{x + 126}L{ox - 15} {oy - 6}"/>')
+        note(p, x, oy - 60, rows)
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
@@ -1827,7 +1969,7 @@ MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loo
           "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys,
           "trap": trap, "trap-five": trap_five, "trap-three": trap_three, "trap-corner": trap_corner,
           "tree": tree, "think-time": think_time, "scorebook": scorebook,
-          "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull}
+          "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull, "elbow-sides": elbow_sides}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

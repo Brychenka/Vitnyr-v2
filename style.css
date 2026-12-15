@@ -1279,6 +1279,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 .vig .eng--faint { fill: none; stroke: currentColor; stroke-width: .7; stroke-opacity: .4; stroke-linecap: round; }
 
 .vig__weak { fill: none; stroke: var(--ink-specimen); stroke-width: 1; stroke-opacity: .9; stroke-linecap: round; }
+.vig__stipple { fill: none; stroke: var(--ink-specimen); stroke-linecap: round; }
 .vig__weakline { fill: none; stroke: var(--ink-specimen); stroke-width: 1.8; stroke-linecap: round; }
 .vig__handink { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
 .vig__handink--m { stroke-width: 2.2; }

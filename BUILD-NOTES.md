@@ -8715,4 +8715,10 @@ says he is a coach, not a doctor.
   counted). Fig. 3: both arms show, limbs join the body without dark
   overlaps, the lens is tied to the hand by a ring, and no hold is left half
   behind the climber.
+- **Fig. 4** (`elbow_sides`, in "Elbows"): Igor's pick of four ideas drawn
+  for him in Claude Design. One arm on a bar, palm side and back; the muscles
+  as their own fibres (`_fibres`), the pain as dots (`_stipple`,
+  `.vig__stipple`). Both sore spots are on the left: turning the arm over
+  swaps the thumb's side. In `extra`, paper needs `stroke="none"`, or the
+  svg's own stroke outlines it.
 - style.css 20261216a.

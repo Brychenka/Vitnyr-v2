@@ -96,3 +96,25 @@ def test_the_note_has_its_own_share_card():
     for suf in ("", "-ru"):
         png = (REPO_ROOT / f"assets/share/og-note-finger-injury{suf}.png").read_bytes()
         assert (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) == (1200, 630)
+
+
+def test_the_figures_are_numbered_in_order():
+    html = (REPO_ROOT / NOTE / "index.html").read_text()
+    for word in (r"Fig\.", r"Рис\."):
+        assert re.findall(rf"<span data-l=\"\w\w\">{word} (\d)\.", html) == ["1", "2", "3", "4"]
+
+
+def test_the_elbow_drawing_keeps_its_dots_on_the_sore_side():
+    """Fig. 4: in each half the pain is dotted round the knob on the left of
+    the arm, thick there and thinner up the forearm."""
+    svg = vignettes.elbow_sides()
+    knobs = [tuple(map(float, k)) for k in re.findall(r'<circle class="vig__weakline" cx="([\d.]+)" cy="([\d.]+)"', svg)]
+    assert len(knobs) == 2
+    dots = [tuple(map(float, d)) for path in re.findall(r'<path class="vig__stipple"[^>]* d="([^"]+)"', svg)
+            for d in re.findall(r"M([\d.]+) ([\d.]+)h0", path)]
+    for kx, ky in knobs:
+        near = [d for d in dots if abs(d[0] - kx) < 80]
+        assert len(near) > 150
+        assert max(y for _, y in near) < ky + 16
+        low, high = (sum(ky - b < y <= ky - a for _, y in near) for a, b in ((-16, 40), (80, 136)))
+        assert low > 3 * high > 0
