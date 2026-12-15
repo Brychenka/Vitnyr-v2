@@ -10,8 +10,10 @@ chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place), notebook (the notes index's opening, written in by
 tools/notes/build.py), route-notebook (the climbing shelf's opening, the
 same), grip-trace, traverse and crimp-open (spot figures in
-/notes/overgrip/, written in by tools/notes/overgrip.py; the only
-vignettes with words, hand-written in both languages: see label())."""
+/notes/overgrip/, written in by tools/notes/overgrip.py, with forearm and
+pulleys: hand-written notes in both languages, see label()), scorebook (the
+chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
+(the figures of /notes/calculation/; trap-corner is its plate on the shelf)."""
 import math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -1309,11 +1311,290 @@ def pulleys():
     return p.svg()
 
 
+# ---------------------------------------------------------------- the chess notes
+# A board seen from above, as a chess book prints it: flat Staunton figures
+# drawn here in a 44-unit square (no chess font), the dark squares hatched.
+# Each piece is a body and the few lines cut into it.
+FLAT = {
+    "P": ("M22 8.4A5.6 5.6 0 0 1 25.4 18.5C29 20.3 30.8 23.6 30.1 27.6C33 29.6 34.6 33 34.6 38H9.4C9.4 33 11 29.6 13.9 27.6C13.2 23.6 15 20.3 18.6 18.5A5.6 5.6 0 0 1 22 8.4Z", ""),
+    "R": ("M11 9H16V12.6H19.6V9H24.4V12.6H28V9H33V17L29.4 20V30L33 33.4V38H11V33.4L14.6 30V20L11 17Z", "M11.4 17H32.6M14.6 20.4H29.4M14.6 29.8H29.4M11.4 33.4H32.6"),
+    "N": ("M14.4 38C14.4 30.4 17.4 27.2 20.8 23.6C22 22.2 22.4 20.8 22.2 19.2C19.8 21.2 17.6 21.6 15.6 22.4L12.4 25.4C10.6 26.6 8.2 24.8 8.6 22.4C9 20 12 17.6 13 14.6C13.6 12.8 14.6 11.6 16 10.8L15.8 6L19.8 9L22.6 5.8L24 9.4C31.8 11.2 35.4 18.6 35.4 28V38Z", "M16.6 14.6L18 14.2M11.4 22.6L12 22M26 12.4C30.4 15.4 32.2 21 32.2 28V35"),
+    "B": ("M22 4.6A2.6 2.6 0 0 1 23.8 9.2C28.8 13 31.2 17 31.2 21.4C31.2 24.4 29.8 26.6 27.8 28L28.8 32H30C33 32.6 34.6 34.6 35 38H9C9.4 34.6 11 32.6 14 32H15.2L16.2 28C14.2 26.6 12.8 24.4 12.8 21.4C12.8 17 15.2 13 20.2 9.2A2.6 2.6 0 0 1 22 4.6Z", "M22 15V23M18 19H26M16.4 28H27.6M15.2 32H28.8"),
+    "Q": ("M6.6 11.4A2.1 2.1 0 1 1 9.4 13.2L15.4 21.4L14.6 10.4A2.1 2.1 0 1 1 17 10.2L22 20L27 10.2A2.1 2.1 0 1 1 29.4 10.4L28.6 21.4L34.6 13.2A2.1 2.1 0 1 1 37.4 11.4L31.6 29.4C32.8 31 33.4 34 33.4 38H10.6C10.6 34 11.2 31 12.4 29.4Z", "M12.4 29.4C18 27.8 26 27.8 31.6 29.4M11.4 33.6C18 32 26 32 32.6 33.6"),
+    "K": ("M20.6 4H23.4V6.8H26.2V9.6H23.4V13.2C24.6 14.2 25.2 15.6 25 17.2C28.4 13.6 34 13.4 36.2 16.8C38.2 20.2 36.4 24.6 31.8 28.6C33 30.6 33.4 34 33.4 38H10.6C10.6 34 11 30.6 12.2 28.6C7.6 24.6 5.8 20.2 7.8 16.8C10 13.4 15.6 13.6 19 17.2C18.8 15.6 19.4 14.2 20.6 13.2V9.6H17.8V6.8H20.6Z", "M22 27C21.6 22.6 20.6 19.6 19 17.2M22 27C22.4 22.6 23.4 19.6 25 17.2M12.2 28.6C18 26.8 26 26.8 31.8 28.6M11.2 33.2C18 31.6 26 31.6 32.8 33.2"),
+}
+
+
+def flat_piece(kind, x, y, s, white):
+    body, cut = FLAT[kind]
+    return (f'<g class="piece piece--flat piece--{"w" if white else "b"}" transform="translate({x:.1f} {y:.1f}) scale({s / 44:.3f})">'
+            f'<path class="piece__body" d="{body}"/><path class="piece__line" d="{body}"/>'
+            + (f'<path class="piece__cut" d="{cut}"/>' if cut else "") + '</g>')
+
+
+def flat_board(p, x0, y0, s, board, ranks=(0, 8), coords=True):
+    """The board's squares, frame and pieces, White at the bottom. board is
+    tools/notes/mate.py's dict of (file, rank) -> piece; ranks crops it.
+    Returns at(square name), the square's centre."""
+    lo, hi = ranks
+    X = lambda fl: x0 + fl * s
+    Y = lambda rk: y0 + (hi - 1 - rk) * s
+    W, H = 8 * s, (hi - lo) * s
+    p.o["paper"].append(poly_d(rect(x0, y0, x0 + W, y0 + H)))
+    for rk in range(lo, hi):
+        for fl in range(8):
+            if (fl + rk) % 2 == 0:
+                p.o["hatch"].append(p.hatch(rect(X(fl), Y(rk), X(fl) + s, Y(rk) + s), 45, s / 11, minlen=2, bow=.5))
+    p.o["line"].append(poly_d(rect(x0, y0, x0 + W, y0 + H)) + poly_d(rect(x0 - 4, y0 - 4, x0 + W + 4, y0 + H + 4)))
+    if coords:
+        for fl in range(8):
+            p.extra.append(f'<text class="vig__coord" x="{f(X(fl) + s / 2)}" y="{f(y0 + H + 22)}" text-anchor="middle">{"abcdefgh"[fl]}</text>')
+        for rk in range(lo, hi):
+            p.extra.append(f'<text class="vig__coord" x="{f(x0 - 12)}" y="{f(Y(rk) + s / 2 + 5)}" text-anchor="end">{rk + 1}</text>')
+    for (fl, rk), k in sorted(board.items()):
+        if lo <= rk < hi:
+            p.mid.append(flat_piece(k.upper(), X(fl) + s * .04, Y(rk) + s * .03, s * .92, k.isupper()))
+    return lambda n: (X(ord(n[0]) - 97) + s / 2, Y(int(n[1]) - 1) + s / 2)
+
+
+def _path_arrow(p, pts, tone, s, trim=.36, home=0):
+    """A piece's way across the board, under the pieces: a stroke through
+    the squares it stopped on (a dot on each), with an open head short of the
+    last one. home bows the last leg, for a piece that goes back the way it
+    came."""
+    (ax, ay), (bx, by) = pts[-2], pts[-1]
+    L = math.hypot(bx - ax, by - ay)
+    end = (bx - (bx - ax) / L * s * trim, by - (by - ay) / L * s * trim)
+    run = pts[:-1] + [end]
+    a = math.atan2(by - ay, bx - ax)
+    if home:
+        nx, ny = -math.sin(a) * home, math.cos(a) * home
+        end = (end[0] + nx * .45, end[1] + ny * .45)
+        c = ((ax + bx) / 2 + nx, (ay + by) / 2 + ny)
+        d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts[:-1]) + f"Q{c[0]:.1f} {c[1]:.1f} {end[0]:.1f} {end[1]:.1f}"
+        a = math.atan2(end[1] - c[1], end[0] - c[0])
+    else:
+        d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in run)
+    head = "".join(f"M{end[0]:.1f} {end[1]:.1f}L{end[0] - 12 * math.cos(a + t):.1f} {end[1] - 12 * math.sin(a + t):.1f}" for t in (-.5, .5))
+    dots = "".join(f'<circle class="vig__way-dot vig__way-dot--{tone}" cx="{x:.1f}" cy="{y:.1f}" r="4.4"/>' for x, y in pts[:-1] if (x, y) != pts[-1])
+    p.mid.insert(0, f'<path class="vig__way-halo" d="{d}{head}"/><path class="vig__way vig__way--{tone}" d="{d}{head}"/>{dots}')
+
+
+# Fig. 1 of /notes/calculation/: our own position with the study's idea in
+# it, a familiar smothered mate in five and a quicker mate in three.
+# tests/test_chess_notes.py proves both with tools/notes/mate.py.
+TRAP = "3r2k1/pp4pp/n7/1q1p2N1/8/1P1P4/PB2QPPP/6K1 w"
+TRAP_FIVE = "e2e6 g8h8 g5f7 h8g8 f7h6 g8h8 e6g8 d8g8 h6f7"
+TRAP_THREE = "e2e6 g8h8 e6h6 d8d7 h6h7"
+
+
+def _position(line=""):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notes"))
+    import mate
+    b, _ = mate.parse(TRAP)
+    for m in line.split():
+        b = mate.play(b, (mate.sq(m[:2]), mate.sq(m[2:])))
+    return b
+
+
+def _trap(line="", way=(), tone="", seed=7):
+    p = Plate(520, 520, seed)
+    at = flat_board(p, 42, 12, 58, _position(line))
+    if way:
+        _path_arrow(p, [at(n) for n in way], tone, 58)
+    return p.svg()
+
+
+def trap():
+    """White to play: the question, with nothing given away."""
+    return _trap()
+
+
+def trap_five():
+    """The familiar mate, at the end: the knight's way round, in amber."""
+    p = Plate(520, 520, 8)
+    at = flat_board(p, 42, 12, 58, _position(TRAP_FIVE))
+    # out to f7 and h6, then back: the way home bows under the way out
+    _path_arrow(p, [at(n) for n in ("g5", "f7", "h6", "f7")], "specimen", 58, .5, home=-34)
+    return p.svg()
+
+
+def trap_three():
+    """The quicker mate, at the end: the queen's way, in green."""
+    return _trap(TRAP_THREE, ("e2", "e6", "h6", "h7"), "target", 9)
+
+
+def trap_corner():
+    """The shelf's plate: the top half of the same board."""
+    p = Plate(800, 408, 10)
+    flat_board(p, 8, 8, 98, _position(), ranks=(4, 8), coords=False)
+    return p.svg()
+
+
+# the move from TRAP, and how many legal replies it leaves Black
+TREE_CHECK, TREE_QUIET = ("e2e6", 2), ("g5f3", 31)
+
+
+def tree():
+    """Fig. 2: why forcing moves come first, counted on Fig. 1's position
+    (TREE_CHECK, TREE_QUIET; test_chess_notes.py proves both). The check
+    leaves two replies: one loses at once and is dropped (amber), one is
+    followed until nothing is forced (green). The quiet move leaves
+    thirty-one, drawn as thirty-one."""
+    p = Plate(600, 330, 12)
+    p.ruled(6, 324, p.vignette(300, 165, 330, 190, .34))
+    def node(x, y, r=4.2, cls="plate__dot"):
+        p.extra.append(f'<circle class="{cls}" cx="{f(x)}" cy="{f(y)}" r="{r}"/>')
+    def branch(a, b, bow=0):
+        m = ((a[0] + b[0]) / 2 + bow, (a[1] + b[1]) / 2)
+        return f"M{a[0]:.1f} {a[1]:.1f}Q{m[0]:.1f} {m[1]:.1f} {b[0]:.1f} {b[1]:.1f}"
+    root = (142, 66)
+    k1, k3 = (62, 138), (222, 138)
+    for k in (k1, k3):
+        p.o["line"].append(branch(root, k, (k[0] - root[0]) * .12))
+    # the left line: dropped early
+    p.o["line"].append(branch(k1, (62, 186), 2))
+    p.o["weakline"].append(p.ink([(51, 186), (62, 197), (73, 208)], .3, 4, 10) + p.ink([(73, 186), (62, 197), (51, 208)], .3, 4, 10))
+    # the right one: followed until it goes quiet
+    for a, b in ((root, k3), (k3, (214, 186)), ((214, 186), (226, 232)), ((226, 232), (218, 272))):
+        p.o["rope"].append(branch(a, b, (b[0] - a[0]) * .12))
+    p.o["rope"].append(line_d((200, 278), (236, 278)))
+    for n in (root, k1): node(*n)
+    for n in (k3, (214, 186), (226, 232)): node(*n, cls="vig__tgtdot")
+    label(p, root[0], 38, "the check", "шах", anchor="middle")
+    label(p, 62, 236, "already|worse", "уже|хуже", "specimen", "middle")
+    label(p, 218, 304, "quiet: stop", "тихо: стоп", "target", "middle")
+    # the quiet move: every reply, each with a stub of what follows
+    q = (440, 66)
+    for i in range(TREE_QUIET[1]):
+        t = (i + .5) / TREE_QUIET[1]
+        a = math.radians(168 - 156 * t)
+        r = 172 + p.rng.uniform(-5, 5)
+        e = (q[0] + r * math.cos(a) * .84, q[1] + r * math.sin(a) * 1.0)
+        p.o["eng1"].append(branch(q, e, (e[0] - q[0]) * .05))
+        for da in (-.05, .05):
+            g = (e[0] + 26 * math.cos(a + da * 4) * .84, e[1] + 26 * math.sin(a + da * 4))
+            p.o["faint"].append(branch(e, g))
+        node(*e, r=2.2)
+    node(*q)
+    label(p, q[0], 38, "the quiet move", "тихий ход", anchor="middle")
+    label(p, q[0], 304, "thirty-one replies", "тридцать один ответ", anchor="middle")
+    return p.svg()
+
+
+BLITZ_S, HARD_S = 180 / 40, 20 * 60      # 3+0 over 40 moves; one hard position
+
+
+def think_time():
+    """Fig. 3: a blitz move and twenty minutes on one hard position, drawn to
+    the same scale, so the first is a sliver. A rule of twenty minutes."""
+    p = Plate(600, 192, 14)
+    X0, X1 = 20, 580
+    W = X1 - X0
+    p.ruled(6, 186, p.vignette(300, 96, 330, 116, .34))
+    w = W * BLITZ_S / HARD_S
+    y0, y1 = 44, 62
+    p.extra.append(f'<rect class="vig__sliver" x="{X0}" y="{y0}" width="{w:.2f}" height="{y1 - y0}"/>')
+    label(p, X0 + 16, y1 - 4, "one move in 3+0: 4.5 seconds", "один ход в 3+0: 4,5 секунды", "specimen")
+    b0, b1 = 92, 124
+    bar = rect(X0, b0, X1, b1)
+    p.o["paper"].append(poly_d(bar))
+    p.extra.append(f'<path class="vig__tgthatch" d="{p.hatch(bar, 90, 3.4, bow=.3)}"/><path class="vig__tgtline" d="{poly_d(bar)}"/>')
+    p.o["line"].append("".join(line_d((X0 + W * k / 20, b1), (X0 + W * k / 20, b1 + (10 if k % 5 == 0 else 5))) for k in range(21)))
+    _clear(p, 0, 600, b1 + 1, b1 + 34)            # no rule through the minutes
+    for k in (5, 10, 20):
+        p.extra.append(f'<text class="vig__coord" x="{f(X0 + W * k / 20)}" y="{b1 + 26}" text-anchor="{"end" if k == 20 else "middle"}">{k}</text>')
+    label(p, X0, b1 + 54, "one hard position: 20 minutes", "одна сложная позиция: 20 минут", "target")
+    return p.svg()
+
+
+def scorebook():
+    """The chess shelf's twin of the notebook: the same open book, the chess
+    coach's. The left page holds a position, in lighter ink; the right page
+    is the game's score in two columns, one move struck once in the specimen
+    ink and the better one written over it in the target ink. A captured pawn
+    stands on the page where the pencil lies on the English one."""
+    p = Plate(600, 250, 31)
+    GY, SX = 226, 300
+    p.ruled(6, GY - 4, p.vignette(300, 140, 330, 120, .55))
+    p.ground(GY, 40, 580)
+    def near(x):
+        t = abs(x - SX) / 220
+        return GY - 12 + 6 * t - 16 * math.sin(math.pi * min(t, 1) * .5) ** .6 * (1 - t)
+    def far(x):
+        t = abs(x - SX) / 180
+        return 72 + 8 * t - 10 * (1 - t) ** 2
+    def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    def page(side):
+        n = 40
+        return ([(SX + side * 220 * k / n, near(SX + side * 220 * k / n)) for k in range(n + 1)],
+                [(SX + side * 180 * k / n, far(SX + side * 180 * k / n)) for k in range(n + 1)])
+    def on(np_, fp, u, t):
+        k = u * (len(np_) - 1); i = min(int(k), len(np_) - 2); fr = k - i
+        return lerp(lerp(np_[i], np_[i + 1], fr), lerp(fp[i], fp[i + 1], fr), t)
+    def pl(pts): return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    block = [(SX - 226, GY - 2), (SX, GY + 8), (SX + 226, GY - 2), (SX + 222, GY - 12), (SX, GY - 2), (SX - 222, GY - 12)]
+    p.o["shadow"].append(p.hatch([(SX - 240, GY + 2), (SX + 190, GY + 12), (SX + 150, GY + 18), (SX - 260, GY + 6)], 0, 2.4))
+    p.solid(block, 0, 1.6)
+    p.o["line"].append(line_d((SX, near(SX)), (SX, far(SX))))
+    for side in (-1, 1):
+        np_, fp = page(side)
+        outline = np_ + fp[::-1]
+        p.o["paper"].append(poly_d(outline))
+        p.o["hatch"].append(p.hatch(outline, 90 + side * 10, 3.2, keep=lambda x, y: abs(x - SX) < 16 + p.rng.uniform(0, 8)))
+        p.o["line"].append(smooth(np_) + smooth(fp) + line_d(np_[-1], fp[-1]))
+        P = lambda u, t, np_=np_, fp=fp: on(np_, fp, u, t)
+        if side < 0:
+            # the diagram, printed on the page: u runs right to left here
+            U0, U1, T0, T1 = .86, .2, .1, .92
+            C = lambda fl, rk: P(U0 + (U1 - U0) * fl / 8, T0 + (T1 - T0) * rk / 8)
+            for fl in range(8):
+                for rk in range(8):
+                    if (fl + rk) % 2 == 0:
+                        p.o["hatch"].append(p.hatch([C(fl, rk), C(fl + 1, rk), C(fl + 1, rk + 1), C(fl, rk + 1)], 0, 1.9, minlen=1))
+            edge = [C(k / 4, 0) for k in range(33)] + [C(8, 8)] + [C(8 - k / 4, 8) for k in range(33)] + [C(0, 0)]
+            p.extra.append(f'<path class="eng eng--3" d="{pl(edge)}"/>')
+            for (fl, rk), k in sorted(_position().items(), key=lambda t: -t[0][1]):
+                x, y = C(fl + .5, rk + .5)
+                p.extra.append(flat_piece(k.upper(), x - 9, y - 11.5, 18, k.isupper()))
+        else:
+            for t in [j / 9 for j in range(1, 9)]:
+                p.o["faint"].append(pl([P(u / 20, t) for u in range(2, 20)]))
+            for u in (.2, .55):
+                p.o["faint"].append(pl([P(u, .06), P(u, .95)]))
+            def word(u, w, t, amp=2.2, n=70):
+                q_n = int(w * n) + 2
+                pts = []
+                for q in range(q_n):
+                    x, y = P(u + w * q / (q_n - 1), t)
+                    pts.append((x, y - amp - amp * math.sin(q * 1.9 + p.rng.uniform(-.4, .4))))
+                return smooth(pts)
+            struck = (4, .25)
+            for j in (8, 7, 6, 5, 4):
+                t = j / 9 + .012
+                p.extra.append(f'<path class="eng eng--2" d="{word(.12, .035, t)}"/>')
+                for u in (.25, .6):
+                    if j == 4 and u > .5: continue
+                    w = p.rng.uniform(.14, .2)
+                    p.extra.append(f'<path class="eng eng--2" d="{word(u, w, t)}"/>')
+                    if (j, u) == struck:
+                        a, b = P(u - .015, t), P(u + w + .02, t)
+                        p.o["weakline"].append(p.ink([(a[0], a[1] - 3), (b[0], b[1] - 3)], .4, 6, 20))
+                        p.extra.append(f'<path class="vig__handink--s" d="{word(u + w + .05, .17, t + .004, 3)}"/>')
+    # the captured pawn, standing on the open half of the page
+    px, py, S = 470, 198, 62
+    sh = [(px + 8, py + 1), (px + 54, py - 5), (px + 52, py - 10), (px + 6, py - 5)]
+    p.extra.append(f'<path class="eng eng--1" d="{p.hatch(sh, -7, 1.8)}"/>' + flat_piece("P", px - S / 2, py - S * 38 / 44, S, False))
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
           "route-notebook": route_notebook, "grip-trace": grip_trace, "traverse": traverse,
-          "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys}
+          "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys,
+          "trap": trap, "trap-five": trap_five, "trap-three": trap_three, "trap-corner": trap_corner,
+          "tree": tree, "think-time": think_time, "scorebook": scorebook}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

@@ -23,17 +23,17 @@ from lib import ROOT as _ROOT
 sys.path.insert(0, str(_ROOT / "tools" / "engraving"))
 import vignettes  # noqa: E402  (the notebooks in the index's and the climbing shelf's openings)
 
-from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero,
+from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero, hero_lines,
                  page, pager, strong)
 
-ORDER = ["overgrip", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
+ORDER = ["calculation", "overgrip", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
 # agree.py ("I am agree") is parked on feature/notes-agree until Igor decides (2026-11-20).
 
 
 # The shelves (2026-12-13): one library, a shelf per discipline, each at
 # its own URL. A note's "shelf" (default english) picks its shelf, its frame
 # (lib.FRAMES: masthead, contact, prefills) and its pager. A shelf with no
-# notes isn't shown (chess, until its first note). English is /notes/
+# notes isn't shown. English is /notes/
 # itself, so no existing link moved.
 SRC_EN = (ROOT / "english" / "index.html").read_text(encoding="utf-8")
 
@@ -46,7 +46,44 @@ def icon(href):
 
 SHELVES = [
     {"id": "english", "path": "/notes/", "en": "English", "ru": "Английский", "icon": icon("/english/")},
-    {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/")},
+    {"id": "chess", "path": "/notes/chess/", "en": "Chess", "ru": "Шахматы", "icon": icon("/chess/"),
+     "name": "Notes from the board",
+     "h1_en": ["Notes", "from the board."], "h1_ru": ["Заметки", "за доской."],
+     # DRAFT for Igor: the chess shelf's intro
+     "stand_en": "What I see in games, my students’ and my own, taken apart one habit at a time: what loses them, why, and what to do instead.",
+     "stand_ru": "То, что я вижу в партиях, своих и учеников, разобрано по одной привычке: из-за чего они проигрываются, откуда это и что делать.",
+     "all_en": "All chess notes", "all_ru": "Все заметки о шахматах",
+     "title_en": "Chess notes: calculation and the habits that cost games — Igor Shatsev",
+     "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Igor Shatsev",
+     "desc_en": "Notes from a chess coach in Yerevan: the habits that keep a rating where it is, taken apart one at a time. By Igor Shatsev.",
+     "desc_ru": "Заметки тренера по шахматам из Еревана: привычки, из-за которых рейтинг стоит на месте, разобранные по одной. Igor Shatsev.",
+     "og_desc": "The habits that keep a rating where it is, taken apart one at a time.",
+     "og_alt": "Notes from the board. Igor Shatsev, chess coach in Yerevan.",
+     "tg_en": "Hi! I came from your chess notes. I’d like to book a free trial chess lesson.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на бесплатное занятие по шахматам.",
+     "plate": ("vig--scorebook", vignettes.scorebook),
+     "byline": [("Igor Shatsev, chess coach", "Igor Shatsev, тренер по шахматам"),
+                ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
+                ("30 students to 1800+", "30 учеников до 1800+")]},
+    {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/"),
+     "name": "Notes from the wall",
+     "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],
+     # DRAFT for Igor: the climbing shelf's intro
+     "stand_en": "What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.",
+     "stand_ru": "То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.",
+     "all_en": "All climbing notes", "all_ru": "Все заметки о скалолазании",
+     "title_en": "Climbing notes: technique, grip and fear — Igor Shatsev",
+     "title_ru": "Заметки о скалолазании: техника, хват и страх — Igor Shatsev",
+     "desc_en": "Notes from a climbing coach in Yerevan: the habits that hold climbers at one grade, taken apart one at a time. By Igor Shatsev.",
+     "desc_ru": "Заметки тренера по скалолазанию из Еревана: привычки, которые держат на одной категории, разобранные по одной. Igor Shatsev.",
+     "og_desc": "The habits that hold climbers at one grade, taken apart one at a time.",
+     "og_alt": "Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
+     "tg_en": "Hi! I came from your climbing notes. I’d like to book a free trial climbing session.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию.",
+     "plate": ("vig--route", vignettes.route_notebook),
+     "byline": [("Igor Shatsev, climbing coach", "Igor Shatsev, тренер по скалолазанию"),
+                "7c redpoint · 7C Kilter",
+                ("13 climbers to 7a in a year", "13 скалолазов до 7a за год")]},
 ]
 SHELF = {sh["id"]: sh for sh in SHELVES}
 
@@ -113,6 +150,13 @@ def plate_pic(slug, name, sizes="(min-width: 900px) 50vw, 100vw"):
     return "".join(out)
 
 
+def byline(sh):
+    """Who writes this shelf's notes: only facts the discipline page states."""
+    sep = '\n        <span class="sep" aria-hidden="true">·</span>\n'
+    return sep.join(f'        <span>{b}</span>' if isinstance(b, str) else
+                    f'        <span data-en="{b[0]}" data-ru="{b[1]}">{b[0]}</span>' for b in sh["byline"])
+
+
 def build_longform(note, nxt):
     """A long-form note (overgrip.py): the hero with its contents, an
     unlabelled lead, then numbered parts, each a label and a heading over
@@ -154,11 +198,7 @@ def build_longform(note, nxt):
     </nav>
     <div class="note-meta">
       <p class="note-byline">
-        <span data-en="Igor Shatsev, climbing coach" data-ru="Igor Shatsev, тренер по скалолазанию">Igor Shatsev, climbing coach</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span>7c redpoint · 7C Kilter</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span data-en="13 climbers to 7a in a year" data-ru="13 скалолазов до 7a за год">13 climbers to 7a in a year</span>
+{byline(sh)}
       </p>
       <p class="note-source">{date}<span class="sep" aria-hidden="true">·</span><span data-en="{m_en}" data-ru="{m_ru}">{m_en}</span></p>
     </div>
@@ -182,9 +222,9 @@ def build_longform(note, nxt):
 {html}
   </div>
 </section>""")
-    all_en, all_ru = f"All {sh['en'].lower()} notes", {"climbing": "Все заметки о скалолазании"}.get(sh["id"], "Все заметки")
-    parts.append(pager(nxt, "Next note", "Следующая заметка", sh["path"], all_en, all_ru))
-    card = "og-climbing"   # PLACEHOLDER: the note's own share card (export_cards.py) is still to make
+    parts.append(pager(nxt, "Next note", "Следующая заметка", sh["path"], sh["all_en"], sh["all_ru"]))
+    # its own card if it has one; else the discipline page's (PLACEHOLDER: overgrip's)
+    card = f"og-note-{note['slug']}" if "card_en" in note else f"og-{sh['id']}"
     page(path=path, comment=note["comment"],
          title_en=note["title"], title_ru=note["title_ru_head"],
          desc_en=note["desc_en"], desc_ru=note["desc_ru"],
@@ -407,7 +447,19 @@ def build_cards(notes):
     p = ROOT / "assets" / "share" / "share-card.html"
     html = p.read_text(encoding="utf-8")
     start, end = "<!-- notes:cards (tools/notes/build.py) -->", "<!-- /notes:cards -->"
-    block = "\n".join(f"""    <div data-page="note-{n['slug']}">
+    def longform(n):
+        """A long-form note's card: the question and its figure, beside each
+        other, with its shelf's facts (data-shelf)."""
+        return f"""    <div class="withfig" data-page="note-{n['slug']}" data-shelf="{n['shelf']}">
+      <div>
+        <p class="headline" data-l="en">{n['card_en']}</p>
+        <p class="headline" data-l="ru">{n['card_ru']}</p>
+        <p class="spec" data-l="en">{n['card_spec_en']}</p>
+        <p class="spec" data-l="ru">{n['card_spec_ru']}</p>
+      </div>
+      <div class="fig vig">{n['card_figure']()}</div>
+    </div>"""
+    block = "\n".join(longform(n) if n.get("longform") else f"""    <div data-page="note-{n['slug']}">
       <p class="headline" data-l="en">{n['card_en']}</p>
       <p class="headline" data-l="ru">{n['card_ru']}</p>
       <p class="spec">{n['card_spec']}</p>
@@ -423,6 +475,7 @@ STRIP_START, STRIP_END = "<!-- notes:strip (tools/notes/build.py) -->", "<!-- /n
 STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, heading en, ru)
     "index.html": (None, "/notes/", "Notes from the lessons", "Заметки с занятий"),
     "english/index.html": ("english", "/notes/", "More mistakes: notes from the lessons", "Ещё ошибки: заметки с занятий"),
+    "chess/index.html": ("chess", "/notes/chess/", "Notes from the board", "Заметки за доской"),
     "climbing/index.html": ("climbing", "/notes/climbing/", "Notes from the wall", "Заметки с тренировок"),
 }
 STRIP_COUNT = 3
@@ -488,10 +541,6 @@ def build_strips(notes):
         p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
 
 
-CLIMB_TG_EN = "Hi! I came from your climbing notes. I’d like to book a free trial climbing session."
-CLIMB_TG_RU = "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию."
-
-
 def essay_row(n):
     m_en, m_ru = minutes(n)
     return f"""      <li class="ledger__item reveal">
@@ -518,7 +567,7 @@ def build_shelf(every, sid):
         n = notes[0]
         m_en, m_ru = minutes(n)
         listing = f"""  <a class="feature reveal" href="/notes/{n['slug']}/">
-    <span class="feature__plate">{plate_pic(n['slug'], n['thumb'])}</span>
+    <span class="feature__plate{'' if isinstance(n['thumb'], str) else ' vig'}">{plate_pic(n['slug'], n['thumb']) if isinstance(n['thumb'], str) else n['thumb']()}</span>
     <span class="feature__text">
       <span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span>
       <span class="feature__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
@@ -536,7 +585,7 @@ def build_shelf(every, sid):
       "@type": "CollectionPage",
       "@id": "{SITE}{path}#page",
       "url": "{SITE}{path}",
-      "name": "Notes from the wall — Igor Shatsev",
+      "name": "{sh['name']} — Igor Shatsev",
       "inLanguage": ["en", "ru"],
       "isPartOf": {{ "@id": "{SITE}/#website" }},
       "about": {{ "@id": "{SITE}/{sid}/#service" }},
@@ -548,8 +597,8 @@ def build_shelf(every, sid):
   ]
 }}"""
     # the shelf's own engraving, in the notebook's slot (its layout is .vig--notebook's)
-    plate = ('  <figure class="vig vig--notebook vig--route reveal" aria-hidden="true">'
-             f'{vignettes.route_notebook()}</figure>') if sid == "climbing" else ""
+    plate = (f'  <figure class="vig vig--notebook {sh["plate"][0]} reveal" aria-hidden="true">'
+             f'{sh["plate"][1]()}</figure>')
     body = f"""<section class="hero hero--page hero--notes hero--shelf" id="hero">
   <p class="eyebrow">
     <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
@@ -560,41 +609,36 @@ def build_shelf(every, sid):
   </p>
   <h1 class="hero__title">
     <span data-l="en">
-      <span class="line"><span class="line__inner">Notes</span></span>
-      <span class="line"><span class="line__inner"><em>from the wall.</em></span></span>
+{hero_lines(sh["h1_en"])}
     </span>
     <span data-l="ru">
-      <span class="line"><span class="line__inner">Заметки</span></span>
-      <span class="line"><span class="line__inner"><em>с тренировок.</em></span></span>
+{hero_lines(sh["h1_ru"])}
     </span>
   </h1>
   <div class="hero__foot page-hero__foot">
     <div class="page-hero__text">
 {shelves_nav(every, sid)}
-      <!-- DRAFT for Igor: the climbing shelf's intro -->
-      <p class="stand" data-l="en">What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.</p>
-      <p class="stand" data-l="ru">То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.</p>
+      <!-- DRAFT for Igor: the shelf's intro -->
+      <p class="stand" data-l="en">{sh["stand_en"]}</p>
+      <p class="stand" data-l="ru">{sh["stand_ru"]}</p>
     </div>
   </div>
 {plate}
 </section>
 
 <section class="sec sec--ledger sec--shelf" id="notes" aria-labelledby="notes-title">
-  <h2 class="vh" id="notes-title" data-en="All climbing notes" data-ru="Все заметки о скалолазании">All climbing notes</h2>
+  <h2 class="vh" id="notes-title" data-en="{sh["all_en"]}" data-ru="{sh["all_ru"]}">{sh["all_en"]}</h2>
 {listing}
 </section>"""
     page(path=path,
          comment=f"{path}: the {sid} shelf of the notes library.",
-         title_en="Climbing notes: technique, grip and fear — Igor Shatsev",
-         title_ru="Заметки о скалолазании: техника, хват и страх — Igor Shatsev",
-         desc_en="Notes from a climbing coach in Yerevan: the habits that hold climbers at one grade, taken apart one at a time. By Igor Shatsev.",
-         desc_ru="Заметки тренера по скалолазанию из Еревана: привычки, которые держат на одной категории, разобранные по одной. Igor Shatsev.",
-         og_title="Notes from the wall — Igor Shatsev",
-         og_desc="The habits that hold climbers at one grade, taken apart one at a time.",
-         og_image="og-climbing", og_alt="Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
+         title_en=sh["title_en"], title_ru=sh["title_ru"],
+         desc_en=sh["desc_en"], desc_ru=sh["desc_ru"],
+         og_title=f"{sh['name']} — Igor Shatsev", og_desc=sh["og_desc"],
+         og_image=f"og-{sid}", og_alt=sh["og_alt"],
          og_type="website", jsonld=jsonld, body=body,
          contact_lede_en=None, contact_lede_ru=None,
-         tg_en=CLIMB_TG_EN, tg_ru=CLIMB_TG_RU, frame=sid)
+         tg_en=sh["tg_en"], tg_ru=sh["tg_ru"], frame=sid)
     return [(path, max(n["iso"] for n in notes))] + [(f"/notes/{n['slug']}/", n["iso"]) for n in notes]
 
 
@@ -616,7 +660,7 @@ def main():
     for sh in SHELVES[1:]:
         entries += build_shelf(notes, sh["id"])
     build_sitemap(entries)
-    build_cards(english)
+    build_cards([n for n in notes if "card_en" in n])
     build_strips(notes)
     print("built", len(notes), "notes:", ", ".join(n["slug"] for n in notes))
 

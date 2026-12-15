@@ -29,7 +29,8 @@ def between(text, start, end, include_end=True):
 class Frame:
     """The shared parts of one discipline page, cut out on every run: a
     note is framed by its shelf's page (English notes by english/index.html,
-    climbing notes by climbing/index.html, 2026-12-13), so its contact
+    climbing notes by climbing/index.html, 2026-12-13, chess notes by
+    chess/index.html, 2026-12-15), so its contact
     section, Telegram prefills and phone bar are that discipline's."""
     def __init__(self, rel):
         src = (ROOT / rel).read_text(encoding="utf-8")
@@ -49,7 +50,7 @@ class Frame:
         self.ru_tg = re.search(r'class="contact__cta"[^>]*?data-href-ru="([^"]+)"', src, re.S).group(1)
 
 
-FRAMES = {"english": Frame("english/index.html"), "climbing": Frame("climbing/index.html")}
+FRAMES = {d: Frame(f"{d}/index.html") for d in ("english", "chess", "climbing")}
 
 # Inter, fetched with the HTML instead of after the CSS, on the note pages
 # only: a late swap rewrapped the standfirst (now holding mono words) and
@@ -236,7 +237,7 @@ def article_ld(path, headline, desc, crumb, iso, card, service="english", shelf=
       "datePublished": "{iso}",
       "author": {{ "@id": "{SITE}/#igor" }},
       "publisher": {{ "@id": "{SITE}/#igor" }},
-      "isPartOf": {{ "@id": "{SITE}/notes/#page" }},
+      "isPartOf": {{ "@id": "{SITE}{shelf[1] if shelf else '/notes/'}#page" }},
       "about": {{ "@id": "{SITE}/{service}/#service" }},
       "image": "{SITE}/assets/share/{card}.png",
       "breadcrumb": {{ "@id": "{SITE}{path}#breadcrumb" }}
