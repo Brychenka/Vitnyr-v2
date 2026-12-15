@@ -252,7 +252,9 @@ These came from Igor directly, so nothing in the code says them:
   closes it, focus moves to its heading. Three groups, **English, then
   chess, then climbing**, unnumbered.
 - **Contact channels: Telegram, LinkedIn, Instagram, in that order.** No
-  prices on the site. Every contact section says what happens next (message,
+  prices on the site. Home doesn't repeat the offer: none in its hero or at
+  the end of the photo view (Igor, 2026-12-15: too many "message me"s).
+  Every contact section says what happens next (message,
   30-minute trial, a plan).
 - **The theme follows the OS** until the reader picks one with the theme
   control.

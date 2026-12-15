@@ -513,24 +513,13 @@ def test_who_rows_say_they_can_be_ticked(open_site, path, lang, width):
     assert hits and not any(hits), hits
 
 
-@pytest.mark.parametrize("lang", ["en", "ru"])
-def test_home_makes_the_offer_in_the_first_screen(open_site, lang):
-    """The discipline pages' own line under the home pitch, opening the same
-    message as the contact section's."""
-    for vp in (WIDE, {"width": 1440, "height": 900}, {"width": 820, "height": 1180}):
-        page, _ = open_site(viewport=vp, lang=lang, reduced_motion=True)
-        cta = page.locator("#hero .page-cta")
-        assert cta.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), vp
-        assert cta.get_attribute("href") == page.locator(_CTA).get_attribute("href")
-
-
-def test_the_photo_view_ends_on_a_way_to_write(open_site):
-    page, _ = open_site(hash="#collage", viewport=NARROW, has_touch=True)
-    page.wait_for_selector("html.collage-open")
-    cta = page.locator("#collage .view__end .page-cta")
-    cta.scroll_into_view_if_needed()
-    assert cta.is_visible()
-    assert cta.get_attribute("href") == page.locator(_CTA).get_attribute("href")
+def test_home_does_not_repeat_the_offer(open_site):
+    """Igor, 2026-12-15: an offer in the hero and one at the end of the photo
+    view were too many "message me"s. Home keeps the masthead's, the contact
+    section's and the phone's contact bar."""
+    page, _ = open_site(reduced_motion=True)
+    assert page.locator(".page-cta").count() == 0
+    assert page.locator('#hero a[href*="t.me"], #collage .view__end a[href*="t.me"]').count() == 0
 
 
 def test_rows_are_keyboard_operable(open_site):

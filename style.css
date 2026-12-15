@@ -929,8 +929,6 @@ html.js:not(.hero-done) .line__inner { will-change: transform; }
 @media (min-width: 900px) {
   .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
 }
-/* home: the pitch and the offer under it, one block */
-.hero__say { display: grid; gap: clamp(24px, 3vw, 36px); justify-items: start; }
 .stand { max-width: var(--measure); color: var(--fg2); }
 .stand { font-family: Inter, "Inter Prose Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
@@ -965,8 +963,8 @@ html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
 /* Home on a phone: at the 52px floor the title broke into four lines with
    «это» alone on the third (2026-12-15). It follows the column instead
-   ("Каждое плато —" is 7.73em), so it breaks where it is written to, and
-   the offer fits the first screen. It meets the 52px at ~450px wide. */
+   ("Каждое плато —" is 7.73em), so it breaks where it is written to. It
+   meets the 52px at ~450px wide. */
 @media (max-width: 479.98px) {
   html[data-lang="ru"] .hero--home .hero__title { font-size: min(52px, calc((100vw - 2 * var(--gut)) / 7.8)); }
   html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); }
@@ -983,7 +981,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    this 277px box, a little soft (2026-12-15): Chrome rounds down to a file
    until the screen passes the geometric mean of two steps, so a 720 changed
    nothing and the step has to sit close, at 600. */
-/* Phones and tablets: the pitch, the offer and "Where to start" come
+/* Phones and tablets: the pitch and "Where to start" come
    before the portrait, so the first screen says what this is and where to
    go; the portrait follows straight after. */
 @media (max-width: 899.98px) {
@@ -996,7 +994,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
 .hero__head { display: flex; flex-direction: column; gap: clamp(28px, 5vh, 60px); }
-/* A tablet in portrait: the portrait stands beside the pitch and the offer,
+/* A tablet in portrait: the portrait stands beside the pitch,
    not alone on the left under them (2026-12-15). */
 @media (min-width: 681px) and (max-width: 899.98px) {
   .hero--home {
@@ -1035,7 +1033,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   }
   .hero--home > .hero__portrait { grid-area: face; width: auto; align-self: start; }
   .hero--home > .hero__foot { display: contents; }
-  .hero--home .hero__say { grid-area: stand; }
+  .hero--home .stand { grid-area: stand; }
   .hero--home .scrollcue { grid-area: cue; align-self: end; justify-self: start; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
      past the 8.6 the column allows, so it wrapped inside its mask. .46em
@@ -2074,8 +2072,8 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   grid-column: 1; grid-row: 2;
   font-size: var(--fs-aside); color: var(--fg2); max-width: 36ch;
 }
-/* The offer under the doors: until 2026-12-15 the photo view had no way to
-   write, and the phone's contact bar steps aside while it is open. */
+/* The 404's offer under its doors. The photo view had one for a day; Igor
+   took it out (2026-12-15). */
 .view__end-cta { margin-top: clamp(32px, 4vw, 48px); }
 .view__door-arrow {
   grid-column: 2; grid-row: 1; align-self: center;

@@ -8589,7 +8589,7 @@ is `calculation-ru-en-v2.txt`; nothing else in the prose was changed).
 ## The December audit's five batches (2026-12-15, `feature/site-audit`)
 
 The audit is `reference/site-audit-2026-12.md`; its F- and L-numbers are
-used here. One commit per batch. Suite at the end: 1293 passed.
+used here. One commit per batch. Suite at the end: 1291 passed.
 
 1. **Fixes.** Notes is in the masthead at every width (F-01: it was missing
    between 603 and 939px); Photos is the one that gives way. The phone
@@ -8597,8 +8597,9 @@ used here. One commit per batch. Suite at the end: 1293 passed.
    indoor" and "7C Kilter", never one "7c" (F-03). Home's share card carries
    the headline (F-02). Found on the way: at 940-979px a touch screen broke
    the masthead onto a second line.
-2. **The path to a message.** Home's hero has the offer (F-04), the photo
-   view ends on it (F-06), and the who-rows say what they do and take more
+2. **The path to a message.** Home's hero got the offer (F-04) and the photo
+   view ended on it (F-06); Igor had both taken out the same day, too many
+   "message me"s. The who-rows say what they do and take more
    than one tick (F-05, L-02): the message is composed in page order,
    whatever order they were ticked in. The Russian prefills no longer guess
    the writer's gender (F-08).

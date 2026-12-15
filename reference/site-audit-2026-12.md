@@ -547,7 +547,8 @@ Rules       fits
 
 **Status, 2026-12-15:** all five are built on `feature/site-audit`, one commit
 each; what changed on the way is in `BUILD-NOTES.md`. F-21 shipped as a 600px
-step, not 720 (Chrome never picked the 720). Not merged.
+step, not 720 (Chrome never picked the 720). F-04 and F-06 were taken out
+again on Igor's word: too many "message me"s.
 
 Each is one feature branch, needs nothing from open questions unless marked,
 and is listed in recommended order.
