@@ -3516,6 +3516,12 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   .shelf { font-size: 17px; gap: 8px; }
   .shelf svg { width: 18px; height: 18px; }
 }
+/* three shelves on a phone's one row: the names alone, in Russian too */
+@media (max-width: 479px) {
+  .shelves__list { justify-content: space-between; gap: 0; }
+  .shelf { font-size: 16px; }
+  .shelf svg, .shelf__n { display: none; }
+}
 .shelf__n { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--fg2); font-variant-numeric: tabular-nums; }
 
 /* A shelf of one: the note as a feature, its plate beside the title (one
@@ -3526,9 +3532,9 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   display: grid; gap: clamp(20px, 3vw, 32px); align-items: center; color: var(--fg);
   border-top: 1px solid var(--rule); padding-top: clamp(24px, 3vw, 40px);
 }
-.feature__plate img { display: block; width: 100%; height: auto; }
+.feature__plate img, .feature__plate .vig__svg { display: block; width: 100%; height: auto; }
 .feature__text { display: grid; gap: 12px; justify-items: start; }
-.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; }
+.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 .feature__sub { color: var(--fg2); max-width: 34ch; }
 .feature__more {
   display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
@@ -3617,6 +3623,73 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig__hand--target { fill: var(--green-text); }
 .vig__lead { fill: none; stroke: var(--fg2); stroke-width: .8; stroke-opacity: .7; }
 .essay figcaption { text-wrap: pretty; }
+/* The chess notes' boards (vignettes.py flat_board): a printed diagram. The
+   pieces take .piece--w / .piece--b's fills, so White stays the lighter side
+   in both themes; the cut lines inside a black piece take the paper's
+   colour. A piece's way across the board is one stroke, amber for the
+   familiar line and green for the better one. */
+.vig__coord { font-family: var(--mono); font-size: 15px; fill: var(--fg2); stroke: none; }
+:root[data-theme] .vig .piece.piece--flat .piece__body { fill-opacity: 1; }   /* no hatching through a piece */
+.vig .piece__cut { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linecap: round; stroke-linejoin: round; }
+.vig .piece--b .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
+:root[data-theme="dark"] .vig .piece--w .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
+:root[data-theme="dark"] .vig .piece--b .piece__cut { stroke: currentColor; stroke-opacity: .82; }
+.vig__way-halo { fill: none; stroke: var(--bg); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.vig__way { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.vig__way--specimen { stroke: var(--ink-specimen); }
+.vig__way--target { stroke: var(--ink-target); }
+.vig__way-dot { stroke: none; }
+.vig__way-dot--specimen, .vig__sliver { fill: var(--ink-specimen); stroke: none; }
+.vig__way-dot--target { fill: var(--ink-target); }
+/* Fig. 1 asks before the text tells: the board, its question beside it, and
+   the answer folded under both (a plain <details>, so it needs no script).
+   Opened, the two mates stand side by side. */
+.essay > .puzzle { max-width: none; margin: clamp(16px, 2vw, 28px) 0; }
+.puzzle__ask { display: grid; gap: 20px; }
+.puzzle .essay__vig { margin: 0; }
+.puzzle .essay__vig figcaption { padding-inline: 0; }
+.puzzle figcaption > :last-child, .puzzle figcaption > [data-l] { margin-right: 44px; }
+/* on a board every corner is a square, so the button sits by the caption */
+.puzzle .figzoom__open { top: auto; bottom: -10px; right: -10px; }
+.puzzle__q { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+.puzzle__hint { margin: 12px 0 0; color: var(--fg2); max-width: 30ch; }
+.puzzle__answer { margin-top: clamp(20px, 3vw, 32px); border-block: 1px solid var(--rule); }
+.puzzle__answer > summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-height: 56px; font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s);
+}
+.puzzle__answer > summary::-webkit-details-marker { display: none; }
+.puzzle__answer > summary:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 2px; }
+.puzzle__sign { flex: none; width: 16px; height: 16px; }
+.puzzle__sign path { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.puzzle__answer[open] .puzzle__sign .puzzle__sign-v { display: none; }
+.puzzle__pair { display: grid; gap: 32px; padding: 4px 0 clamp(24px, 3vw, 36px); }
+.puzzle__name { display: block; font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); color: var(--fg); }
+.puzzle__moves { display: block; margin-top: 6px; font-family: var(--mono); font-size: var(--fs-small); line-height: 1.7; color: var(--fg2); }
+.puzzle__moves span { white-space: nowrap; }
+.puzzle__why { display: block; margin-top: 8px; max-width: 34ch; }
+.puzzle__hide, .puzzle__answer[open] .puzzle__show { display: none; }
+.puzzle__answer[open] .puzzle__hide { display: inline; }
+.puzzle__check { margin: 0; padding: 0 0 clamp(20px, 2.4vw, 28px); font-size: var(--fs-small); }
+.puzzle__check a, .essay__src a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; transition: text-decoration-color var(--t) var(--e); }
+.puzzle__check a { display: inline-block; padding-block: 12px; }
+.puzzle__check a:hover, .essay__src a:hover { text-decoration-color: currentColor; }
+/* the studies a note names, after its last line */
+.essay__src { margin-top: clamp(24px, 3vw, 40px); font-size: var(--fs-small); color: var(--fg2); line-height: 1.6; }
+.essay__src .label { margin: 0; }
+.essay__src ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.essay__src a { color: var(--fg); overflow-wrap: anywhere; }
+/* on a phone: the question, then the board; the question a step under the
+   part's own heading, which stands right above it */
+@media (max-width: 699px) {
+  .puzzle__text { order: -1; }
+  .puzzle__q { font-size: var(--fs-serif-m); }
+  .puzzle__hint { margin-top: 8px; }
+}
+@media (min-width: 700px) {
+  .puzzle__ask { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(28px, 3vw, 44px); align-items: center; }
+  .puzzle__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 44px); }
+}
 /* On a phone a plate keeps a readable size and scrolls sideways; a spot
    figure runs edge to edge instead (its notes are at the line ends, which
    a sideways scroll would hide), its notes at about 12.5px. */
