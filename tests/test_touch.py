@@ -94,3 +94,26 @@ def test_credential_figures_keep_two_left_edges_on_a_phone(open_site, path, lang
         })"""
     )
     assert max(gaps) <= 8, f"{path}/{lang}: a label drifted from its number {gaps}"
+
+
+# --- 2026-12-15: the small links get a 44px finger area from an invisible
+# ::before, so nothing on the page grows. Measured by hitting the page, since
+# a bounding box can't see a pseudo-element. ---
+
+@pytest.mark.parametrize("path,selectors", [
+    ("", [".hero .page-cta", ".hero .scrollcue", ".foot__base .foot__top"]),
+    ("english/", [".eyebrow__home", ".hero .page-cta", ".hero .scrollcue", ".more-link", ".voices__more", ".ear__check"]),
+    ("notes/", [".toc a"]),
+    ("notes/agree/", [".eyebrow__home", ".note-pager__all"]),
+])
+def test_small_links_answer_a_44px_finger(open_site, path, selectors):
+    page, _ = open_site(viewport={"width": 375, "height": 812}, has_touch=True, path=path, reduced_motion=True)
+    for sel in selectors:
+        got = page.evaluate("""sel => { const el = document.querySelector(sel);
+            if (el.closest('.foot')) scrollTo(0, document.documentElement.scrollHeight);   // pinned under <main>
+            else el.scrollIntoView({block: 'center', behavior: 'instant'});
+            const r = el.getClientRects()[0], x = r.left + Math.min(r.width / 2, 40), mid = r.top + el.getBoundingClientRect().height / 2;
+            const hit = y => { const t = document.elementFromPoint(x, y); return !!t && el.contains(t); };
+            let up = 0, down = 0; while (up < 60 && hit(mid - up - 1)) up++; while (down < 60 && hit(mid + down + 1)) down++;
+            return up + down + 1; }""", sel)
+        assert got >= 43, f"{path}{sel}: {got}px"

@@ -420,3 +420,31 @@ def test_the_two_climbing_grades_stay_two_grades_in_the_head(open_site, path):
         assert "7c climber" not in text and "7c / 7C" not in text and "7c, 7C)" not in text, text
         if "7c" in text:
             assert "7c redpoint" in text or "7c редпоинт" in text, text
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_404_leads_somewhere(open_site, lang):
+    """Made of the site's own parts (2026-12-15): the mark, the three doors
+    and the offer, in the reader's language, every path root-absolute because
+    it is served at whatever address was wrong."""
+    page, errors = open_site(path="404.html", lang=lang)
+    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex"
+    assert page.locator("h1:visible").count() == 1
+    assert ("isn’t here" if lang == "en" else "страницы нет") in page.locator("h1").inner_text()
+    assert page.locator(".view__doors a").evaluate_all("els => els.map(e => e.getAttribute('href'))") == [
+        "/english/", "/chess/", "/climbing/"]
+    assert page.locator(".page-cta").get_attribute("href").startswith("https://t.me/vitnyr?text=")
+    assert page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily").startswith("Lora")
+    urls = page.evaluate("""() => [...document.querySelectorAll('[href], [src]')]
+        .map(e => e.getAttribute('href') || e.getAttribute('src'))""")
+    assert all(u.startswith("/") or u.startswith("https://") for u in urls), urls
+    page.locator(".langswitch").click()
+    assert page.locator("html").get_attribute("data-lang") == ("ru" if lang == "en" else "en")
+
+
+def test_the_404_loads_the_same_css_as_home(open_site):
+    """Its cache key is bumped with the others'."""
+    get = "document.querySelector('link[rel=stylesheet]').getAttribute('href').split('?')[1]"
+    home, _ = open_site()
+    lost, _ = open_site(path="404.html")
+    assert home.evaluate(get) == lost.evaluate(get)

@@ -732,6 +732,20 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   html.is-scrolled .masthead { row-gap: 22px; }
 }
 
+/* ---------- touch: 44px for the small links ----------
+   A finger's hit area around links whose ink is 20-43px tall, as an
+   invisible ::before, so nothing on the page moves or grows. It never
+   shrinks a link that is already taller (a two-line offer). */
+@media (pointer: coarse) {
+  .eyebrow__home, .scrollcue, .page-cta, .more-link, .note-pager__all,
+  .note-source__link, .voices__more, .toc a, .foot__base .tool { position: relative; }
+  .eyebrow__home::before, .scrollcue::before, .page-cta::before, .more-link::before, .note-pager__all::before,
+  .note-source__link::before, .voices__more::before, .toc a::before, .foot__base .tool::before {
+    content: ""; position: absolute; inset-inline: 0;
+    inset-block: min(0px, (100% - 44px) / 2);
+  }
+}
+
 /* ---------- in-copy emphasis ----------
    Body copy is --fg2, so emphasis lifts to --fg rather than to a colour: no
    accent clears 4.5:1 as text in both pairs. Weight 500, because 700 isn't
@@ -965,6 +979,10 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    filter or caption. On phones and tablets it sits in plain flow between
    the title and the stand. */
 .hero__portrait { margin: 0; width: min(220px, 60%); }
+/* Three widths of the file, 480/600/960. A retina laptop took the 480 for
+   this 277px box, a little soft (2026-12-15): Chrome rounds down to a file
+   until the screen passes the geometric mean of two steps, so a 720 changed
+   nothing and the step has to sit close, at 600. */
 /* Phones and tablets: the pitch, the offer and "Where to start" come
    before the portrait, so the first screen says what this is and where to
    go; the portrait follows straight after. */
