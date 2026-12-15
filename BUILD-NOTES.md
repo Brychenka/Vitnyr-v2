@@ -8585,3 +8585,47 @@ is `calculation-ru-en-v2.txt`; nothing else in the prose was changed).
   counts, or Russian wraps to two rows.
 - A note's section id must not be one of the site's (`method`): it picks up
   that section's layout. Part 2 is `#calculate`.
+
+## The December audit's five batches (2026-12-15, `feature/site-audit`)
+
+The audit is `reference/site-audit-2026-12.md`; its F- and L-numbers are
+used here. One commit per batch. Suite at the end: 1293 passed.
+
+1. **Fixes.** Notes is in the masthead at every width (F-01: it was missing
+   between 603 and 939px); Photos is the one that gives way. The phone
+   masthead now runs to 680px. The grades in the heads are "7c redpoint
+   indoor" and "7C Kilter", never one "7c" (F-03). Home's share card carries
+   the headline (F-02). Found on the way: at 940-979px a touch screen broke
+   the masthead onto a second line.
+2. **The path to a message.** Home's hero has the offer (F-04), the photo
+   view ends on it (F-06), and the who-rows say what they do and take more
+   than one tick (F-05, L-02): the message is composed in page order,
+   whatever order they were ticked in. The Russian prefills no longer guess
+   the writer's gender (F-08).
+3. **Typesetting.** `text-wrap: pretty` on `body` for stranded last words
+   (F-10; 148 cases to 14), the Russian home title on its two written lines
+   on a phone (F-11), the cue and the counts (F-17, F-18, F-19). The notes
+   strip skips a note the page already links to (F-14).
+4. **Layout.** A discipline page's photo stands beside its title, 4:5, as
+   the portrait does on home (F-13; `.hero--discipline`, `--crop` per
+   photo). On tablets home's portrait stands beside the pitch (F-12). The
+   tails of the Russian titles ran into the italic line under them on every
+   page; the audit had missed it.
+5. **Edges.** A 404 made of the site's own parts (F-15), a 44px finger area
+   on small links (F-16), a 600px portrait step (F-21).
+
+Worth remembering:
+
+- **A `srcset` step has to sit close to the one below it.** Chrome rounds
+  down to the smaller file until the screen's need passes the geometric mean
+  of the two, so a 720 beside the 480 was never picked for a 554px need; a
+  600 is.
+- **`text-wrap: pretty` is a hint, not a promise**, so the test allows a
+  short last word that is at least a third of its column.
+- **A bounding box can't see a `::before` hit area.** The touch test asks
+  `elementFromPoint` instead.
+- **404.html copies the masthead's mark, theme and language controls and the
+  photo view's doors.** It has no test for drift, only for its cache key.
+
+Not built, waiting on Igor: F-07 (an interview or IELTS row), F-09 (the §01
+lede), F-20, F-22, L-01 (Red Pen), L-04, L-05.

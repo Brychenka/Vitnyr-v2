@@ -127,6 +127,10 @@ Shared files, each with one job, plus one HTML file per page:
   that is clearly smaller, served through a `<picture>`: after adding or
   replacing a photo, run `python3 tools/images/webp.py` (then the notes
   generator), never hand-write the `<source>`.
+- **`404.html`**: served at whatever address was wrong, so every path in it
+  is root-absolute. It copies the masthead's mark and switches and the photo
+  view's doors, and loads `style.css` and `theme.js` (bump its `?v=` with
+  the others), not `main.js`.
 - **`assets/share/`**: the share cards, exported from `share-card.html`
   (`?page=`, `?lang=ru`) at 1200x630; the edge function serves the `-ru`
   twin for `?lang=ru`. **`tools/engraving/`** generates the engraved
