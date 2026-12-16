@@ -5,8 +5,16 @@
 // carries. Every other request passes straight through to the static file.
 const SITE = 'https://vitnyrcoach.com';
 
+// Pages that changed address. Here and not in a _redirects file, which
+// Cloudflare doesn't apply to requests a function answers (this one answers all).
+const MOVED = {
+  '/notes/finger-injury': '/notes/rest-alone/',
+};
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const moved = MOVED[url.pathname.replace(/\/(index\.html)?$/, '')];
+  if (moved) return Response.redirect(url.origin + moved + url.search, 301);
   const res = await handle(context, url);
   // the *.pages.dev address is a duplicate of the real domain: keep it out of search
   if (url.hostname.endsWith('.pages.dev')) {

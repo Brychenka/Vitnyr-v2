@@ -1,4 +1,4 @@
-"""/notes/finger-injury/: the second climbing note (2026-12-16), long-form
+"""/notes/rest-alone/: the second climbing note (2026-12-16), long-form
 like overgrip. Igor's own text, EN and RU (bad-advice-1-full-rest-ru-en.txt),
 set word for word but for the fixes he approved on 2026-12-16: four Russian
 typos, the closing question cut at his word the same day, the elbow's pain limit made the same in both languages, and the safety
@@ -170,7 +170,7 @@ def words():
 
 
 NOTE = dict(
-    slug="finger-injury",
+    slug="rest-alone",
     shelf="climbing",
     longform=True,
     iso="2026-12",
@@ -187,7 +187,7 @@ NOTE = dict(
     stand_ru="Почему «просто отдохни» плохо работает и часто приводит к повторной травме?",
     intro=INTRO,
     sections=SECTIONS,
-    comment="/notes/finger-injury/: rest alone won't fix a finger, the second climbing note.",
+    comment="/notes/rest-alone/: rest alone won't fix a finger, the second climbing note.",
     title="Finger pulley injury in climbing: why rest alone won’t fix it — Igor Shatsev",
     title_ru_head="Травма пальца у скалолаза: почему одного отдыха мало и что делать — Igor Shatsev",
     desc_en="Pain leaves a tweaked finger before strength comes back. Why early, gentle loading beats waiting, what a pulley plan looks like week by week, and when you really should stop. By Igor Shatsev, climbing coach in Yerevan.",
@@ -201,7 +201,7 @@ NOTE = dict(
     card_figure=vignettes.gap_card,
     contact_lede_en="Coming back after a break, or stuck at one grade? Tell me what you climb now and what’s in the way. [[The 30-minute trial session is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Возвращаетесь после перерыва или застряли на одной категории? Напишите, что сейчас лазаете и что мешает. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
-    tg_en="Hi! I came from your note about finger injuries. I’d like to book a free trial climbing session.",
-    tg_ru="Здравствуйте! Я с вашей заметки про травмы пальцев. Хочу записаться на бесплатное занятие по скалолазанию.",
+    tg_en="Hi! I came from your note about rest and injuries. I’d like to book a free trial climbing session.",
+    tg_ru="Здравствуйте! Я с вашей заметки про отдых и травмы. Хочу записаться на бесплатное занятие по скалолазанию.",
 )
 NOTE["minutes"] = max(1, round(words() / 220))

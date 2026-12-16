@@ -14,7 +14,7 @@ same), grip-trace, traverse and crimp-open (spot figures in
 pulleys: hand-written notes in both languages, see label()), scorebook (the
 chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
 (the figures of /notes/calculation/; trap-corner is its plate on the shelf), gap,
-two-starts and floor-pull (the figures of /notes/finger-injury/; gap-card is
+two-starts and floor-pull (the figures of /notes/rest-alone/; gap-card is
 the first one on the share card)."""
 import functools, math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
@@ -1605,7 +1605,7 @@ def scorebook():
     return p.svg()
 
 
-# ---------------------------------------------------------------- the finger-injury note's figures
+# ---------------------------------------------------------------- the rest-alone note's figures
 def _gap(p, X, TOP, BOT):
     """Two small plots on one time line. Above, the finger's strength: down
     at the injury, lower still on the sofa, back to the dashed "before" line
