@@ -8671,7 +8671,7 @@ Worth remembering:
 
 ## The finger note (2026-12-16, `feature/note-finger-injury`)
 
-`/notes/finger-injury/`, the second climbing note, long-form. Igor's article
+`/notes/rest-alone/`, the second climbing note, long-form. Igor's article
 in both languages, word for word but for the fixes he approved: four Russian
 typos, the elbow's pain limit (EN said "below", RU "up to"; now both "up
 to"), and the safety line, which names the partial tear the plan covers and
@@ -8721,4 +8721,9 @@ says he is a coach, not a doctor.
   `.vig__stipple`). Both sore spots are on the left: turning the arm over
   swaps the thumb's side. In `extra`, paper needs `stroke="none"`, or the
   svg's own stroke outlines it.
+- **Renamed the day it went live**: `/notes/finger-injury/` became
+  `/notes/rest-alone/` (Igor: the note is about rest, not a finger protocol).
+  The old address redirects in `functions/_middleware.js` (`MOVED`), because
+  Cloudflare skips `_redirects` for requests a function answers. The search
+  title keeps "Finger pulley injury": that is what people look for.
 - style.css 20261216a.

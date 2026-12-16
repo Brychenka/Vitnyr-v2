@@ -1,4 +1,4 @@
-"""The second climbing note, /notes/finger-injury/ (2026-12-16). It gives
+"""The second climbing note, /notes/rest-alone/ (2026-12-16). It gives
 injury advice, so the tests hold the safety line and the figure that states
 numbers."""
 
@@ -11,10 +11,10 @@ from conftest import NARROW, REPO_ROOT, horizontal_overflow
 
 for d in ("notes", "engraving"):
     sys.path.insert(0, str(REPO_ROOT / "tools" / d))
-import finger_injury  # noqa: E402
+import rest_alone  # noqa: E402
 import vignettes  # noqa: E402
 
-NOTE = "notes/finger-injury/"
+NOTE = "notes/rest-alone/"
 WIDE = {"width": 1280, "height": 900}
 
 
@@ -35,7 +35,7 @@ def test_fig_2_is_to_scale():
 
 def test_the_numbers_drawn_are_the_numbers_written():
     assert (vignettes.EARLY, vignettes.LATE) == ((2, 62.5), (9, 83))
-    timing = next(s[5] for s in finger_injury.SECTIONS if s[0] == "timing")
+    timing = next(s[5] for s in rest_alone.SECTIONS if s[0] == "timing")
     for words in ("two days after the injury", "after nine", "62 days", "83.", "через 62 дня", "через 83"):
         assert words in timing
 
@@ -92,9 +92,9 @@ def test_the_pulleys_link_lands_on_the_drawn_pulleys(open_site):
 
 def test_the_note_has_its_own_share_card():
     html = (REPO_ROOT / NOTE / "index.html").read_text()
-    assert "/assets/share/og-note-finger-injury.png" in html
+    assert "/assets/share/og-note-rest-alone.png" in html
     for suf in ("", "-ru"):
-        png = (REPO_ROOT / f"assets/share/og-note-finger-injury{suf}.png").read_bytes()
+        png = (REPO_ROOT / f"assets/share/og-note-rest-alone{suf}.png").read_bytes()
         assert (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) == (1200, 630)
 
 
@@ -118,3 +118,14 @@ def test_the_elbow_drawing_keeps_its_dots_on_the_sore_side():
         assert max(y for _, y in near) < ky + 16
         low, high = (sum(ky - b < y <= ky - a for _, y in near) for a, b in ((-16, 40), (80, 136)))
         assert low > 3 * high > 0
+
+
+def test_the_old_address_leads_here():
+    """It was /notes/finger-injury/ for its first hours. The edge function
+    redirects it; nothing on the site links to it any more."""
+    mw = (REPO_ROOT / "functions/_middleware.js").read_text()
+    assert "'/notes/finger-injury': '/notes/rest-alone/'" in mw
+    assert not (REPO_ROOT / "notes/finger-injury").exists()
+    pages = [*REPO_ROOT.glob("*.html"), REPO_ROOT / "sitemap.xml",
+             *(p for d in ("english", "chess", "climbing", "notes") for p in (REPO_ROOT / d).rglob("*.html"))]
+    assert not [str(p) for p in pages if "finger-injury" in p.read_text()]
