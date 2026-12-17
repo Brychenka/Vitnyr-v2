@@ -3680,6 +3680,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig__abbr { font-family: var(--mono); font-size: .74em; letter-spacing: .04em; }
 .vig__tgthatch { fill: none; stroke: var(--ink-target); stroke-width: .8; stroke-opacity: .75; stroke-linecap: round; }
 .vig__tgtline { fill: none; stroke: var(--ink-target); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.vig__digit { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }   /* half of it shows: the paper covers the inside */
 .vig__tgtline--tendon { stroke-width: 2.1; }
 .vig__tendon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-opacity: .85; stroke-linecap: round; }
 .vig__tendon--thick { stroke-width: 2.6; }

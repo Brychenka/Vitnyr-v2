@@ -15,7 +15,8 @@ pulleys: hand-written notes in both languages, see label()), scorebook (the
 chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
 (the figures of /notes/calculation/; trap-corner is its plate on the shelf), gap,
 two-starts and floor-pull (the figures of /notes/rest-alone/; gap-card is
-the first one on the share card)."""
+the first one on the share card), and two-tips and incut (the figures of
+/notes/talon-grip/; talon-card is its claw alone)."""
 import functools, math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -1962,6 +1963,116 @@ def elbow_sides():
     return p.svg()
 
 
+# ---------------------------------------------------------------- the talon-grip note's figures
+def _phalanx(a, b, r0, r1, waist=.1, n=14):
+    """One part of a finger: round at both ends, a little slimmer between
+    the joints, r0 wide at a and r1 at b."""
+    ang = math.atan2(b[1] - a[1], b[0] - a[0])
+    at = lambda c, r, t: (c[0] + r * math.cos(t), c[1] + r * math.sin(t))
+    def side(t, sg):
+        r = (r0 + (r1 - r0) * t) * (1 - waist * math.sin(math.pi * t))
+        return (a[0] + (b[0] - a[0]) * t - sg * r * math.sin(ang), a[1] + (b[1] - a[1]) * t + sg * r * math.cos(ang))
+    back = [at(a, r0, ang + math.pi / 2 + math.pi * k / n) for k in range(n + 1)]
+    tip = [at(b, r1, ang - math.pi / 2 + math.pi * k / n) for k in range(n + 1)]
+    return back + [side(k / 12, -1) for k in range(1, 12)] + tip + [side(1 - k / 12, 1) for k in range(1, 12)]
+
+
+def _digit(p, parts):
+    """One finger side-on as a single outline: every part's line first, then
+    every part's paper over them all, so no line crosses a joint. parts:
+    (from, to, radius at from, radius at to), hand to tip. Shaded on the palm
+    side with short strokes across the finger, longer towards the joints."""
+    shapes = [_phalanx(*q) for q in parts]
+    out = "".join(f'<path class="vig__digit" d="{poly_d(c)}"/>' for c in shapes)
+    out += "".join(f'<path class="plate__paper" stroke="none" d="{poly_d(c)}"/>' for c in shapes)
+    d = ""
+    for k, (a, b, r0, r1) in enumerate(parts):
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        nx, ny = -uy, ux                                 # the palm side, hand to tip
+        t = r0 * (.75 if k else .3)
+        while t < L - r1 * (.55 if k < len(parts) - 1 else -.35):
+            u = min(1, t / L); r = (r0 + (r1 - r0) * u) * (1 - .1 * math.sin(math.pi * u))
+            if t > L: r *= math.sqrt(max(0, 1 - ((t - L) / r1) ** 2))
+            h1, h0 = r - .6, r * (.5 - .22 * abs(2 * u - 1) + p.rng.uniform(-.1, .1))
+            q = lambda h, e=0: (a[0] + ux * (t + e) + nx * h, a[1] + uy * (t + e) + ny * h)
+            (x0, y0), (xm, ym), (x1, y1) = q(h0), q((h0 + h1) / 2, 1.3), q(h1)
+            d += f"M{f(x0)} {f(y0)}Q{f(xm)} {f(ym)} {f(x1)} {f(y1)}"
+            t += p.rng.uniform(2.7, 3.5)
+    return out + f'<path class="eng eng--2" d="{d}"/>'
+
+
+def _nail(a, b, r):
+    """The nail on the back of the last joint, a->b: one short curved line."""
+    L = math.hypot(b[0] - a[0], b[1] - a[1]); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    nx, ny = uy, -ux                                     # the back of the finger
+    at = lambda t, h: (a[0] + ux * t + nx * h, a[1] + uy * t + ny * h)
+    q = [at(L * .45, r * .96), at(L * .5, r * .6), at(L * .85, r * .5), at(L + r * .62, r * .62)]
+    return f'<path class="eng eng--2" d="{smooth(q)}"/>'
+
+
+# the knuckle, the two joints and the tip of one finger on an edge whose lip
+# is y = 0 and whose wall is x = 0: the tip bent back, the tip curled, and
+# the same claw let down behind an incut edge's lip
+FOLDED = ((-168, 66), (-124, -62), (-62, -20), (-20, -16))
+CURLED = ((-174, 78), (-134, -40), (-68, -61), (-33, -15.5))
+HOOKED = ((-174, 82), (-132, -34), (-65, -50), (-27, -6))
+
+
+def _on_edge(p, wx, ey, S, joints, top, bot, lip=0):
+    """A finger on an edge jutting from a wall face. lip: how far an incut
+    edge's top falls from its lip to the wall."""
+    M = lambda q: (wx + S * q[0], ey + S * q[1])
+    p.solid([(wx, top), (wx + 22, top), (wx + 22, bot), (wx, bot)], 90, 2.4)
+    edge = [M(q) for q in ((0, lip), (-50, 0), (-55, 4), (-54, 17), (-40, 32), (0, 44))]
+    p.solid(edge, 28, 2.0, minlen=2)
+    mcp, pip, dip, tip = map(M, joints)
+    wrist = M((joints[0][0] - 4, joints[0][1] + 190))
+    p.extra.append(_digit(p, [(wrist, mcp, 30 * S, 25 * S), (mcp, pip, 22 * S, 19.5 * S), (pip, dip, 19 * S, 17 * S), (dip, tip, 16.5 * S, 15.5 * S)])
+                   + _nail(dip, tip, 16 * S))
+    return M
+
+
+@fine
+def two_tips():
+    """Talon note, Fig. 1: what the reader has just tried. One finger on one
+    edge twice: the tip bent back and flat, held partly by what is stretched
+    under the last joint (amber), and the tip curled in (green)."""
+    p = Plate(600, 320, 41)
+    p.ruled(6, 314, p.vignette(300, 170, 340, 160, .4))
+    A = _on_edge(p, 262, 172, 1, FOLDED, 70, 320)
+    B = _on_edge(p, 560, 172, 1, CURLED, 70, 320)
+    for M, q, cls in ((A, FOLDED[2], "vig__weakline"), (B, CURLED[2], "vig__tgtline vig__tgtline--tendon")):
+        x, y = M(q)
+        p.extra.append(f'<circle class="{cls}" cx="{f(x)}" cy="{f(y)}" r="25"/>')
+    label(p, 128, 36, "the tip bends back:|ligaments and skin help", "кончик выгнут назад:|связки и кожа помогают", "specimen", "middle", lead=[(176, 68), (194, 127)])
+    label(p, 410, 36, "the tip is curled:|the muscle holds it", "кончик согнут:|держит мышца", "target", "middle", lead=[(456, 68), (479, 87)])
+    return p.svg()
+
+
+@fine
+def incut():
+    """Talon note, Fig. 2: the same claw on a flat edge and on an incut one."""
+    p = Plate(600, 320, 43)
+    p.ruled(6, 314, p.vignette(300, 170, 340, 160, .4))
+    _on_edge(p, 262, 172, 1, CURLED, 70, 320)
+    M = _on_edge(p, 560, 172, 1, HOOKED, 70, 320, lip=20)
+    p.extra.append(f'<path class="vig__tgtline vig__tgtline--tendon" d="{line_d(M((-50, 0)), M((-1, 19.6)))}"/>')
+    label(p, 128, 36, "flat edge:|all on the very tip", "плоская планка:|всё на самом кончике", "", "middle")
+    label(p, 410, 36, "incut edge:|the tip hooks behind the lip", "планка с бортиком:|кончик цепляется за край", "target", "middle", lead=[(462, 68), (508, 168)])
+    return p.svg()
+
+
+@fine
+def talon_card():
+    """The claw alone, large: the share card and the shelf's thumb."""
+    p = Plate(440, 400, 41)
+    p.ruled(6, 394, p.vignette(220, 200, 260, 220, .4))
+    M = _on_edge(p, 372, 196, 1.55, CURLED, 20, 400)
+    x, y = M(CURLED[2])
+    p.extra.append(f'<circle class="vig__tgtline vig__tgtline--tendon" cx="{f(x)}" cy="{f(y)}" r="38"/>')
+    return p.svg()
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
@@ -1969,7 +2080,8 @@ MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loo
           "crimp-open": crimp_open, "forearm": forearm, "pulleys": pulleys,
           "trap": trap, "trap-five": trap_five, "trap-three": trap_three, "trap-corner": trap_corner,
           "tree": tree, "think-time": think_time, "scorebook": scorebook,
-          "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull, "elbow-sides": elbow_sides}
+          "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull, "elbow-sides": elbow_sides,
+          "two-tips": two_tips, "incut": incut, "talon-card": talon_card}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
