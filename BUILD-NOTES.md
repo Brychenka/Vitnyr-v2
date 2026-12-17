@@ -8727,3 +8727,22 @@ says he is a coach, not a doctor.
   Cloudflare skips `_redirects` for requests a function answers. The search
   title keeps "Finger pulley injury": that is what people look for.
 - style.css 20261216a.
+
+## The talon-grip note (2026-12-17, `feature/note-talon-grip`)
+
+`/notes/talon-grip/`, the third climbing note, long-form. Igor's article in
+both languages, with the review's fixes: Hooper's first step back in (he says
+to start there), part 01 no longer claims a crimp underloads the muscle (the
+2006 paper it cites calls the deep flexor the main flexor there), a sore
+finger sent to the rest note, the feet on the ground and the flat edge marked
+as Igor's own.
+
+- **Two figures**, `two_tips` and `incut`; `talon_card` is the claw alone.
+  `_digit` draws a finger as one outline: every part's line, then every
+  part's paper over them, so no line crosses a joint (`.vig__digit`, half of
+  whose stroke is covered).
+- **Section ids can collide with the discipline pages' CSS**: `#who` and
+  `#method` centre their heading. The part is `#need`. Tested.
+- **The share card has its own copy of the figure styles**: a new `vig__`
+  class needs a line in `share-card.html` too.
+- style.css 20261217a.
