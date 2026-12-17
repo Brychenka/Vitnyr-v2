@@ -8746,3 +8746,6 @@ as Igor's own.
 - **The share card has its own copy of the figure styles**: a new `vig__`
   class needs a line in `share-card.html` too.
 - style.css 20261217a.
+- **Renamed the same day** (Igor): "How to hold on like an angry eagle." became
+  "A new grip from one of the best." / «Новый хват от одного из лучших.»; the
+  eagle moved to the standfirst. The address stays `/notes/talon-grip/`.
