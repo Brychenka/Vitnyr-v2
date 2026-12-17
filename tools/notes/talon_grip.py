@@ -134,6 +134,7 @@ def words():
 
 NOTE = dict(
     slug="talon-grip",
+    card_v=2,  # the first card said "How to hold on like an angry eagle."
     shelf="climbing",
     longform=True,
     iso="2026-12",

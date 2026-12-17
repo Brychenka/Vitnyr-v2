@@ -116,9 +116,15 @@ def load():
     return notes
 
 
+def card_name(note):
+    """The share card's file. /assets/* is cached for a year, so a card whose
+    picture changes after it went live takes a new name: bump `card_v`."""
+    return f"og-note-{note['slug']}" + (f"-{note['card_v']}" if "card_v" in note else "")
+
+
 def build_note(note, nxt, wrapped):
     path = f"/notes/{note['slug']}/"
-    card = f"og-note-{note['slug']}"
+    card = card_name(note)
     kind = ("Newest note", "Самая новая заметка") if wrapped else ("Earlier note", "Предыдущая заметка")
     body = "\n\n".join([hero(note), note["body"](note), pager(nxt, *kind) if nxt else ""])
     page(path=path, comment=note["comment"],
@@ -224,7 +230,7 @@ def build_longform(note, nxt):
 </section>""")
     parts.append(pager(nxt, "Next note", "Следующая заметка", sh["path"], sh["all_en"], sh["all_ru"]))
     # its own card if it has one; else the discipline page's (PLACEHOLDER: overgrip's)
-    card = f"og-note-{note['slug']}" if "card_en" in note else f"og-{sh['id']}"
+    card = card_name(note) if "card_en" in note else f"og-{sh['id']}"
     page(path=path, comment=note["comment"],
          title_en=note["title"], title_ru=note["title_ru_head"],
          desc_en=note["desc_en"], desc_ru=note["desc_ru"],

@@ -32,9 +32,10 @@ EN_NOTES = sorted(s for s in NOTES if SHELF_OF[s] == "english")
 PATHS = ["/notes/"] + SHELF_PATHS + [f"/notes/{slug}/" for slug in NOTES]
 # a shelf shares its discipline page's card, and so does a long-form note that
 # has no card of its own yet (overgrip, SITE-PLAN NQ14)
+_BY = {n["slug"]: n for n in _ALL}
 OWN_CARD = {n["slug"] for n in _ALL if "card_en" in n}
 CARD = {"/notes/": "og-notes", **{p: f"og-{p.strip('/').split('/')[-1]}" for p in SHELF_PATHS},
-        **{f"/notes/{s}/": (f"og-note-{s}" if s in OWN_CARD else f"og-{SHELF_OF[s]}")
+        **{f"/notes/{s}/": (_build.card_name(_BY[s]) if s in OWN_CARD else f"og-{SHELF_OF[s]}")
            for s in NOTES}}
 # what a page's Telegram prefill names, by shelf
 TG_WORDS = {"english": ("English", "английскому"), "climbing": ("climbing", "скалолазанию"),
