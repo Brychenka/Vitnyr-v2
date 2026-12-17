@@ -3458,6 +3458,23 @@ html[data-lang="ru"] .note-cite--also::before { content: "Ещё"; }
 .ledger__link:hover .ledger__title, .ledger__link:focus-visible .ledger__title { color: var(--fg); text-decoration-color: currentColor; }
 .ledger__link:hover .ledger__arrow, .ledger__link:focus-visible .ledger__arrow { color: var(--fg); }
 .ledger__link:hover .ledger__arrow svg, .ledger__link:focus-visible .ledger__arrow svg { transform: translateX(6px); }
+/* A long-form note's row with its teaser drawing (tools/notes/covers) on the
+   right: the text and the count stay together on the left. */
+.ledger__link--cover {
+  grid-template-columns: minmax(0, 1fr) auto auto; column-gap: clamp(24px, 3vw, 48px);
+  grid-template-areas: "main cover arrow" "meta cover arrow"; grid-template-rows: 2.2fr 1fr;
+}
+.ledger__link--cover .ledger__main { align-self: end; }
+.ledger__link--cover .ledger__meta { align-self: start; }
+.ledger__link--cover .ledger__arrow { align-self: center; }
+.ledger__cover { grid-area: cover; align-self: center; width: clamp(150px, 17vw, 220px); color: var(--fg); }
+.ledger__cover svg { display: block; width: 100%; height: auto; overflow: hidden; }
+@media (max-width: 599px) {
+  .ledger__link--cover { grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr) 116px; column-gap: 18px; grid-template-areas: "main cover" "meta arrow"; }
+  .ledger__link--cover .ledger__main, .ledger__cover { align-self: start; }
+  .ledger__cover { width: 116px; }
+  .ledger__link--cover .ledger__meta { align-self: baseline; }
+}
 
 /* The index in chapters (2026-12-06): Grammar, Words, Sound, written by
    tools/notes/build.py. The contents line ("29 notes: Grammar 9 ...") sits

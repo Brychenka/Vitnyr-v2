@@ -565,15 +565,24 @@ def build_strips(notes):
         p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
 
 
+def cover(n):
+    """The note's teaser drawing, covers/<slug>.svg, inlined so it takes the
+    theme's colours. A note without one keeps the plain row."""
+    f = ROOT / "tools" / "notes" / "covers" / f"{n['slug']}.svg"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
 def essay_row(n):
     m_en, m_ru = minutes(n)
+    art = cover(n)
+    pic = f'\n          <span class="ledger__cover" aria-hidden="true">{art}</span>' if art else ""
     return f"""      <li class="ledger__item reveal">
-        <a class="ledger__link" href="/notes/{n['slug']}/">
+        <a class="ledger__link{' ledger__link--cover' if art else ''}" href="/notes/{n['slug']}/">
           <span class="ledger__main">
             <span class="nstrip__essay" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
             <span class="ledger__title" data-en="{n['sub_en']}" data-ru="{n['sub_ru']}">{n['sub_en']}</span>
           </span>
-          <span class="ledger__meta"><span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span></span>
+          <span class="ledger__meta"><span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span></span>{pic}
           <span class="ledger__arrow" aria-hidden="true">{ARROW}</span>
         </a>
       </li>"""

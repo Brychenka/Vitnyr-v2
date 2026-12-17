@@ -8749,3 +8749,12 @@ as Igor's own.
 - **Renamed the same day** (Igor): "How to hold on like an angry eagle." became
   "A new grip from one of the best." / «Новый хват от одного из лучших.»; the
   eagle moved to the standfirst. The address stays `/notes/talon-grip/`.
+
+## Teaser drawings on the climbing shelf (2026-12-18)
+
+Each row on `/notes/climbing/` carries its note's drawing on the right:
+`tools/notes/covers/<slug>.svg`, inlined by `cover()` in `tools/notes/build.py`
+so it takes the theme's colours (`currentColor`, `--bg`, `--ink-target`,
+`--ink-specimen`). A note with no file there keeps the plain row. The three
+are Igor's picks from the "Climbing engravings" design canvas; the fixed
+colours were swapped for the variables and the hammock's frame cropped.
