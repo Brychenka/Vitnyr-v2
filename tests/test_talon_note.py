@@ -76,5 +76,5 @@ def test_sources_figures_and_card():
     for word in (r"Fig\.", r"Рис\."):
         assert re.findall(rf"<span data-l=\"\w\w\">{word} (\d)\.", html) == ["1", "2"]
     for suf in ("", "-ru"):
-        png = (REPO_ROOT / f"assets/share/og-note-talon-grip{suf}.png").read_bytes()
+        png = (REPO_ROOT / f"assets/share/og-note-talon-grip-2{suf}.png").read_bytes()
         assert (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big")) == (1200, 630)

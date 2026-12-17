@@ -3,7 +3,7 @@
 Serves the repo on a free local port, opens assets/share/share-card.html for
 the index and every note in tools/notes/build.py's ORDER, in English and
 Russian, and writes assets/share/og-notes(-ru).png and
-og-note-<slug>(-ru).png at 1200x630. Run build.py first (it writes the
+og-note-<slug>(-<card_v>)(-ru).png at 1200x630. Run build.py first (it writes the
 cards' text into share-card.html). Needs Playwright with Chromium (the test
 suite's environment has it: tests/.venv/bin/python tools/notes/export_cards.py).
 Name slugs to export only those cards: export_cards.py calculation
@@ -17,18 +17,19 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import ORDER  # noqa: E402
+from build import ORDER, card_name  # noqa: E402
 from lib import ROOT  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 
 def main():
     notes = [importlib.import_module(m).NOTE for m in ORDER]
-    slugs = [n["slug"] for n in notes if "card_en" in n]
+    cards = {n["slug"]: card_name(n) for n in notes if "card_en" in n}
+    slugs = list(cards)
     only = sys.argv[1:]
     if only:
         slugs = [s for s in slugs if s in only]
-    jobs = ([] if only else [("notes", "og-notes")]) + [(f"note-{s}", f"og-note-{s}") for s in slugs]
+    jobs = ([] if only else [("notes", "og-notes")]) + [(f"note-{s}", cards[s]) for s in slugs]
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass

@@ -8758,3 +8758,6 @@ so it takes the theme's colours (`currentColor`, `--bg`, `--ink-target`,
 `--ink-specimen`). A note with no file there keeps the plain row. The three
 are Igor's picks from the "Climbing engravings" design canvas; the fixed
 colours were swapped for the variables and the hammock's frame cropped.
+- A share card that changes after it went live needs a new file name
+  (`/assets/*` is cached for a year): set or bump `card_v` in the note's dict,
+  then run `export_cards.py <slug>`. Talon grip is on `-2` since its rename.
