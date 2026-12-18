@@ -8770,5 +8770,6 @@ to get 90% of the way at 60 Hz), and since `cursor: none` is page-wide it was
 the only pointer, so the lag read as a slow mouse. It now takes the mouse's
 position straight from `mousemove`: no easing, no rAF loop. Colour, size and
 the magnetic pull are unchanged. If people still complain, the next step is
-the native pointer. main.js 20261218a;
+the native pointer. main.js 20261218b (the edge
+cached the old file under `a`: never request a new key before its deploy is live);
 `test_dot_sits_on_the_mouse_without_lag` guards it.
