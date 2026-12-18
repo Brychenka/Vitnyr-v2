@@ -8761,3 +8761,14 @@ colours were swapped for the variables and the hammock's frame cropped.
 - A share card that changes after it went live needs a new file name
   (`/assets/*` is cached for a year): set or bump `card_v` in the note's dict,
   then run `export_cards.py <slug>`. Talon grip is on `-2` since its rename.
+
+## The pointer dot without the lag (2026-12-18, `feature/cursor-no-lag`)
+
+Everyone Igor showed the site to complained about a slow cursor. The dot
+covered 15% of the remaining distance per frame (about a quarter of a second
+to get 90% of the way at 60 Hz), and since `cursor: none` is page-wide it was
+the only pointer, so the lag read as a slow mouse. It now takes the mouse's
+position straight from `mousemove`: no easing, no rAF loop. Colour, size and
+the magnetic pull are unchanged. If people still complain, the next step is
+the native pointer. main.js 20261218a;
+`test_dot_sits_on_the_mouse_without_lag` guards it.

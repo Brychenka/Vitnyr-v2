@@ -776,38 +776,20 @@
 
     var setX = gsap.quickSetter(el, 'x', 'px');
     var setY = gsap.quickSetter(el, 'y', 'px');
-    var mx = 0, my = 0, cx = 0, cy = 0;
-    var shown = false, running = false;
+    var shown = false;
 
-    // The lerp is the whole effect, so it writes straight to the transform.
-    // A quickTo here would smooth an already-smoothed value and the dot would
-    // swim behind the pointer instead of trailing it.
-    function frame() {
-      var ex = mx - cx, ey = my - cy;
-      if (Math.abs(ex) < 0.05 && Math.abs(ey) < 0.05) {
-        cx = mx; cy = my; setX(cx); setY(cy);
-        running = false;                 // caught up: stop burning frames
-        return;
-      }
-      cx += ex * 0.15;
-      cy += ey * 0.15;
-      setX(cx); setY(cy);
-      requestAnimationFrame(frame);
-    }
-    function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-
+    // The dot replaces the native pointer, so it sits exactly on the mouse:
+    // written straight from the event, with no easing. A trailing dot read as
+    // a slow mouse (Igor's visitors, 2026-12-18); don't bring the lag back.
     window.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
+      setX(e.clientX); setY(e.clientY);
       if (!shown) {
         // First real move: .has-cursor hides the native pointer page-wide and fades
         // the dot in (the opacity is the sheet's).
         shown = true;
-        cx = mx; cy = my;
-        gsap.set(el, { x: mx, y: my });
         root.classList.add('has-cursor');
       }
       root.classList.remove('cursor-out');   // back inside the window
-      kick();
     }, { passive: true });
 
     /* The dot is the pointer, so it answers the pointer leaving the window
