@@ -163,6 +163,34 @@
     });
   });
 
+  /* ---------- the reader's place across a language switch ----------
+     On the live site the other language is another page (theme.js, savePlace),
+     and a page opens at its top. Put the reader back in the section they were
+     reading, and a keyboard reader back on the switch. Again on load, after
+     the browser's own jump to a #hash. Not under the photo view. */
+  var langPlace = (function () {
+    try {
+      var p = JSON.parse(sessionStorage.getItem('vitnyr-lang-place'));
+      sessionStorage.removeItem('vitnyr-lang-place');
+      if (!p || p.path !== location.pathname) return null;
+      var sw = document.querySelector('.langswitch');
+      if (p.key && sw) sw.focus({ preventScroll: true });
+      return location.hash === '#collage' ? null : p.at;
+    } catch (e) { return null; }
+  })();
+  function toLangPlace() {
+    var sec = document.getElementById(langPlace.id);
+    if (!sec) return;
+    var r = sec.getBoundingClientRect();
+    var y = Math.max(0, Math.round(window.scrollY + r.top + r.height * langPlace.part - headerHeight()));
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  }
+  if (langPlace) {
+    toLangPlace();
+    if (location.hash) window.addEventListener('load', toLangPlace);
+  }
+
   /* The collage view is routing, not motion — it has to work under reduced
      motion and with GSAP present but Lenis off, so it is wired before the
      reduced-motion path returns. */
@@ -344,8 +372,9 @@
     // the browser restore the reader's place, which lands after this runs
     // (by the first scroll event, or by load). Everything above that place
     // is shown as it stands; only what is still ahead of the reader rises.
+    // The same after a language switch, which puts the reader back (langPlace).
     var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-    if (nav && nav.type === 'back_forward') {
+    if (langPlace || (nav && nav.type === 'back_forward')) {
       var showAbove = function () {
         rest.forEach(function (el) {
           if (el.getBoundingClientRect().bottom <= 0) { el.classList.add('is-in'); io.unobserve(el); }

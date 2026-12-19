@@ -10,8 +10,8 @@ leads; see "Decisions" below). Four pages, home, `/english/`, `/chess/` and
 `/climbing/`, plus a notes library at `/notes/`. Static HTML/CSS/JS, no
 framework, no package.json. Live at `vitnyrcoach.com` on Cloudflare Pages:
 `build.sh` copies the publishable files into `dist/` and minifies the CSS
-and JS there; `functions/_middleware.js` rewrites the `<head>` of any
-`?lang=ru` page for crawlers, which never run `theme.js`.
+and JS there; `functions/_middleware.js` sends each page in one
+language, Russian at `?lang=ru` and English elsewhere.
 
 Repo: https://github.com/Brychenka/Vitnyr-v2 (branch `main`). This
 `site-v2/` folder is the repo root. It has disappeared from local disk twice
@@ -138,7 +138,13 @@ Shared files, each with one job, plus one HTML file per page:
 
 ### i18n: dual-language DOM, not a template system
 
-Every translatable string exists twice in the DOM:
+Every translatable string exists twice in the static files. The live site
+sends only one of the two: the edge function strips the other and marks the
+page `<html data-only="en|ru">`, and the switch then opens the other address
+instead of swapping in place (2026-12-19, `BUILD-NOTES.md`). Both paths have
+to work, because the tests' server and the artifact serve the static files.
+Match internal links in CSS or JS by `href^=`, since Russian pages add
+`?lang=ru`. In the files:
 
 - Short strings: `<span data-en="..." data-ru="...">`; `theme.js`'s
   `applyLang()` copies the right one into `textContent`. Never put

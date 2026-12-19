@@ -250,9 +250,11 @@ def article_ld(path, headline, desc, crumb, iso, card, service="english", shelf=
 
 # -------------------------------------------------------------- page pieces
 def byline():
-    """Who wrote this, in the confirmed facts only (CLAUDE.md)."""
+    """Who wrote this, in the confirmed facts only (CLAUDE.md). The role links
+    to the English page in the words people search for (Igor, 2026-12-19);
+    the Russian keeps "коуч": "репетитор" stays off the visible page."""
     return """      <p class="note-byline">
-        <span data-en="Igor Shatsev, English coach" data-ru="Igor Shatsev, коуч по английскому">Igor Shatsev, English coach</span>
+        <span>Igor Shatsev, <a class="note-source__link" href="/english/" data-magnetic><span data-en="English tutor in Yerevan" data-ru="коуч по английскому в Ереване">English tutor in Yerevan</span></a></span>
         <span class="sep" aria-hidden="true">·</span>
         <span>C2 · IELTS 9</span>
         <span class="sep" aria-hidden="true">·</span>

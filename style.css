@@ -607,12 +607,12 @@ html.past-origin .progress__fill--target { opacity: 1; }
   transition: margin var(--t) var(--e), border-color var(--t) var(--e);
 }
 .tools__group--disciplines:has(.tool--icon:is(:hover, :focus-visible)) .tools__name.is-rest { opacity: 0; }
-.tools__group--disciplines:has(a[href="/english/"]:is(:hover, :focus-visible)) .tools__name[data-for="/english/"],
-.tools__group--disciplines:has(a[href="/chess/"]:is(:hover, :focus-visible)) .tools__name[data-for="/chess/"],
-.tools__group--disciplines:has(a[href="/climbing/"]:is(:hover, :focus-visible)) .tools__name[data-for="/climbing/"] { opacity: 1; color: var(--fg); }
-.tools__group--disciplines:has(a[href="/english/"]:is(:hover, :focus-visible)) .tools__label::after { margin-right: calc(2 * var(--icon) + 26px); }
-.tools__group--disciplines:has(a[href="/chess/"]:is(:hover, :focus-visible)) .tools__label::after { margin-inline: calc(var(--icon) + 16px); }
-.tools__group--disciplines:has(a[href="/climbing/"]:is(:hover, :focus-visible)) .tools__label::after { margin-left: calc(2 * var(--icon) + 26px); }
+.tools__group--disciplines:has(a[href^="/english/"]:is(:hover, :focus-visible)) .tools__name[data-for="/english/"],
+.tools__group--disciplines:has(a[href^="/chess/"]:is(:hover, :focus-visible)) .tools__name[data-for="/chess/"],
+.tools__group--disciplines:has(a[href^="/climbing/"]:is(:hover, :focus-visible)) .tools__name[data-for="/climbing/"] { opacity: 1; color: var(--fg); }
+.tools__group--disciplines:has(a[href^="/english/"]:is(:hover, :focus-visible)) .tools__label::after { margin-right: calc(2 * var(--icon) + 26px); }
+.tools__group--disciplines:has(a[href^="/chess/"]:is(:hover, :focus-visible)) .tools__label::after { margin-inline: calc(var(--icon) + 16px); }
+.tools__group--disciplines:has(a[href^="/climbing/"]:is(:hover, :focus-visible)) .tools__label::after { margin-left: calc(2 * var(--icon) + 26px); }
 .tools__group--disciplines:has(.tool--icon:is(:hover, :focus-visible)) .tools__label::after { border-color: var(--fg2); }
 /* pointing at the heading lifts the three it names */
 .tools__group--disciplines:has(.tools__label:hover) .tool--icon { color: var(--fg); }
