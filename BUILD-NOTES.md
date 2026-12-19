@@ -8773,3 +8773,8 @@ the magnetic pull are unchanged. If people still complain, the next step is
 the native pointer. main.js 20261218b (the edge
 cached the old file under `a`: never request a new key before its deploy is live);
 `test_dot_sits_on_the_mouse_without_lag` guards it.
+
+**Reversed 2026-12-19** (`feature/cursor-trail-back`). Igor, after using it:
+*"bring back the cursor. i like it more like it was"*. The trailing dot is
+back as it was (15% of the distance per frame) and the no-lag test is gone.
+main.js 20261219a.

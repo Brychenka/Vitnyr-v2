@@ -247,23 +247,6 @@ def test_dot_is_the_pointer_page_wide(open_site):
     ) > 0.95
 
 
-def test_dot_sits_on_the_mouse_without_lag(open_site):
-    """The dot is the only pointer, so it must be at the mouse as soon as the
-    move event has been handled, not ease towards it (visitors read the old
-    trailing dot as a slow mouse, 2026-12-18)."""
-    page, _ = open_site()
-    page.mouse.move(100, 100)
-    gaps = page.evaluate("""() => {
-      const el = document.querySelector('.cursor');
-      return [[900, 600], [200, 150], [640, 400]].map(([x, y]) => {
-        window.dispatchEvent(new MouseEvent('mousemove', { clientX: x, clientY: y }));
-        const b = el.getBoundingClientRect();
-        return Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y);
-      });
-    }""")
-    assert max(gaps) < 1, gaps
-
-
 def test_dot_stays_one_size_and_only_recolours_over_hot_targets(open_site):
     """The dot never changes size. Its one state change is colour: .cursor-active
     is added over a link/button (fill -> --ink-target) and removed off it, while
