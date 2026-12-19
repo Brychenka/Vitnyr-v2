@@ -84,9 +84,48 @@
   }
 
   var lang = new URLSearchParams(location.search).get('lang');
-  if (lang !== 'ru' && lang !== 'en') {
+  var asked = lang === 'ru' || lang === 'en';   /* the address names a language */
+  if (!asked) {
     lang = stored(LANG_KEY, 'ru', 'en')
         || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+  }
+
+  /* The live site sends one language per page (functions/_middleware.js) and
+     says which in data-only. There the other language is another address: a
+     reader whose language differs from a plain address is sent on before
+     anything paints, and the switch below opens the other address. An address
+     that names its language is never sent on, so this cannot loop. Without
+     data-only (the static files, the artifact) the page holds both languages
+     and swaps in place. */
+  var only = document.documentElement.getAttribute('data-only');
+  function langUrl(l) {
+    var url = new URL(location.href);
+    url.searchParams.set('lang', l);
+    return url.href;
+  }
+  if (only) {
+    if (!asked && lang !== only) {
+      document.documentElement.style.visibility = 'hidden';
+      setTimeout(function () { document.documentElement.style.visibility = ''; }, 3000);   /* if the other page never comes */
+      location.replace(langUrl(lang));
+    }
+    lang = only;
+  }
+
+  /* Where the reader is, for the page in the other language: the section under
+     the masthead and how far through it (the languages differ in length).
+     main.js puts them back there (langPlace). */
+  function savePlace(byKey) {
+    try {
+      var line = document.querySelector('.masthead').getBoundingClientRect().bottom, at = null;
+      var secs = document.querySelectorAll('main section[id]');
+      for (var i = 0; i < secs.length; i++) {
+        var r = secs[i].getBoundingClientRect();
+        if (r.height && r.top <= line) at = { id: secs[i].id, part: (line - r.top) / r.height };
+      }
+      sessionStorage.setItem('vitnyr-lang-place',
+        JSON.stringify({ path: location.pathname, at: scrollY > 4 ? at : null, key: byKey }));
+    } catch (e) {}
   }
   function applyLang(l) {
     var d = document.documentElement;
@@ -175,10 +214,11 @@
     applyTheme();
 
     var langBtns = document.querySelectorAll('.langswitch');
-    for (var k = 0; k < langBtns.length; k++) langBtns[k].addEventListener('click', function () {
+    for (var k = 0; k < langBtns.length; k++) langBtns[k].addEventListener('click', function (e) {
       var next = document.documentElement.getAttribute('data-lang') === 'ru' ? 'en' : 'ru';
-      lang = next;
       save(LANG_KEY, next);
+      if (only) { savePlace(e.detail === 0); location.replace(langUrl(next)); return; }
+      lang = next;
       /* The swap itself. main.js may wrap it in a crossfade by installing
          window.__vitnyrLangFade; without it (no main.js, no GSAP, reduced motion)
          the swap runs straight through, instantly. */

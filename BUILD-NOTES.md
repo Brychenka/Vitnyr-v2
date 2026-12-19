@@ -8778,3 +8778,41 @@ cached the old file under `a`: never request a new key before its deploy is live
 *"bring back the cursor. i like it more like it was"*. The trailing dot is
 back as it was (15% of the distance per frame) and the no-lag test is gone.
 main.js 20261219a.
+
+## One language per page (2026-12-19, `feature/one-language-per-page`)
+
+Igor asked why "english coach yerevan" finds him and "english tutor yerevan"
+doesn't. Both addresses of every page sent Google the same body with both
+languages in it (the English page: 1,228 English words, 515 Russian); only
+the `<head>` differed. Google judges a page's language from its text, not
+from `lang` or the address, and asks for one language per page
+(developers.google.com, "Managing multi-regional and multilingual sites").
+Its results offered to translate the English pages, filed all four main ones
+under Russian too, and the home snippet read "Where do you want to start?С
+чего начнём?". Whether this held the rankings down is not proven.
+
+- **`functions/_middleware.js` sends one language**, chosen by the address
+  alone: Russian at `?lang=ru`, English elsewhere, the same for a reader and
+  a crawler. It takes out the other `[data-l]` blocks; on a Russian page it
+  also writes the `data-ru` strings and Telegram links in, and adds
+  `?lang=ru` to links to other pages. `<html data-only>` names the language.
+- **The static files still hold both**, so the tests' server and the artifact
+  swap in place as before. `theme.js` looks at `data-only`: with it, the
+  switch opens the other address (`location.replace`), and a reader whose
+  stored or browser language differs from a plain address is sent on before
+  paint. An address that names its language is never sent on.
+- **The reader's place survives the switch**: `savePlace` (theme.js) and
+  `langPlace` (main.js), by section and how far through it. Ticked rows and a
+  finished "Test yourself" do not: it is a new page.
+- **CSS that matches a link by its address must use `^=`**: the masthead's
+  icon labels matched `[href="/chess/"]` and would have died on Russian pages.
+- **The rewritten page keeps the static file's ETag**, so a change to the
+  middleware alone needs a `?v=` bump to reach returning readers.
+- `tests/test_one_language.py` runs the real function under wrangler; skipped
+  without it (`WRANGLER=/path/to/wrangler`).
+- **Words**: the English page's eyebrow says "English tutor & coach" (RU
+  unchanged), and an English note's by-line links its role to `/english/` as
+  "English tutor in Yerevan" / «коуч по английскому в Ереване».
+- Considered and dropped: hidden text, a page per synonym, llms.txt, more
+  schema, real `/ru/` addresses (still deferred).
+- style.css, theme.js, main.js 20261219b.
