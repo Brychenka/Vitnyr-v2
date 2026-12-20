@@ -851,7 +851,7 @@
     /* The one signal is colour: .cursor-active plus the two ink variants. Over
        a control inside #specimen the dot takes amber, elsewhere the target ink.
        The sheet owns every visual; this only names the state. */
-    var HOT = 'a, button, [data-magnetic]';
+    var HOT = 'a, button, summary, [data-magnetic]';
     // The footer grounds in the other pair, so the dot flips its ink there
     // (.on-foot).
     document.addEventListener('mouseover', function (e) {
@@ -1132,10 +1132,10 @@
      Each specimen has a stable id and its label links to it, so a reader can
      share the one mistake that is theirs. A click also copies the URL and
      says so briefly. With this file absent the label is still a plain anchor.
+     The English ledger has no labels, only the ids: a link to one opens its row.
      Navigation, not motion: reduced motion only makes the scroll instant. */
   function initSpecimenPermalinks() {
     var links = document.querySelectorAll('.spec__permalink[data-permalink]');
-    if (!links.length) return;
     links.forEach(function (a) {
       var status = a.parentNode.querySelector('.spec__permalink-status');
       var clearStatus = null;
@@ -1169,6 +1169,7 @@
        for load, after the browser's own jump to the fragment. */
     var landed = document.getElementById((location.hash || '').slice(1));
     if (landed && landed.classList.contains('spec') && !document.querySelector('.origin__mark')) {
+      if (landed.tagName === 'DETAILS') landed.open = true;
       if (!landed.hasAttribute('tabindex')) landed.setAttribute('tabindex', '-1');
       landed.focus({ preventScroll: true });
       var land = function () {

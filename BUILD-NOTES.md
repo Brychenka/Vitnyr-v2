@@ -8891,6 +8891,24 @@ hidden for its first hours and opened the same day (last point below).
   in place of the quieter line shown before. The notes keep "Send me your
   score": their message names the note it came from.
 
+## English §01 is a ledger (2026-12-20, `feature/quiz-ending`)
+
+The three mistakes took about 810px on a desktop, most of it air, and 1315px on
+a phone. Igor picked the ledger from four mock-ups (three columns, pick one,
+ledger, the same layout tightened). Each mistake now shares a line with its
+correction, and the reason and the note link open under the row: about 340px
+and 670px in Russian. English adds the faint Russian source under each mistake.
+
+- A plain `<details class="spec">` per row, so it works without JS. The first is
+  open on arrival. Rows don't close each other: a closing row above the pointer
+  would pull the page up under it.
+- The headings ("Register, not grammar") and their # copy links are gone here.
+  The ids stay: a link to one opens its row (`initSpecimenPermalinks`).
+- `.specs--ledger` is the English page's only. Chess and climbing keep the
+  full-width rows and their labels.
+- `summary` counts as a control for the pointer dot, so it takes its colour over
+  a row, and over the folded answer in a chess note.
+
 ## The line about the logo, cut (2026-12-20, `feature/doors-lede`)
 
 Home §01 opened with "English, chess and climbing: one stroke of the mark for
