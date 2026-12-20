@@ -80,8 +80,8 @@ def chess():
             results += (f'<div class="dec__res dec__res--{kind}" data-for="{s}">'
                         f'{now}{line(kind, it[kind], extra="dec__line")}</div>')
         # the board is aria-hidden, so the position is told in words; the
-        # tilt row's sentence is the sketch's own caption, shown to everyone
-        note = tw(*d["alt"], cls="dec__note" + ("" if d["fig"] == "tilt" else " vh"))
+        # graph is described the same way
+        note = tw(*d["alt"], cls="dec__note vh")
         answers = "".join(f'<button type="button" data-go="{i + 1}" aria-pressed="false">{sh(*d["a"][i])}</button>'
                           for i in (0, 1))
         rows.append(
