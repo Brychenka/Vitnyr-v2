@@ -851,7 +851,7 @@
     /* The one signal is colour: .cursor-active plus the two ink variants. Over
        a control inside #specimen the dot takes amber, elsewhere the target ink.
        The sheet owns every visual; this only names the state. */
-    var HOT = 'a, button, [data-magnetic]';
+    var HOT = 'a, button, summary, [data-magnetic]';
     // The footer grounds in the other pair, so the dot flips its ink there
     // (.on-foot).
     document.addEventListener('mouseover', function (e) {
@@ -1132,10 +1132,10 @@
      Each specimen has a stable id and its label links to it, so a reader can
      share the one mistake that is theirs. A click also copies the URL and
      says so briefly. With this file absent the label is still a plain anchor.
+     The English ledger has no labels, only the ids: a link to one opens its row.
      Navigation, not motion: reduced motion only makes the scroll instant. */
   function initSpecimenPermalinks() {
     var links = document.querySelectorAll('.spec__permalink[data-permalink]');
-    if (!links.length) return;
     links.forEach(function (a) {
       var status = a.parentNode.querySelector('.spec__permalink-status');
       var clearStatus = null;
@@ -1169,6 +1169,7 @@
        for load, after the browser's own jump to the fragment. */
     var landed = document.getElementById((location.hash || '').slice(1));
     if (landed && landed.classList.contains('spec') && !document.querySelector('.origin__mark')) {
+      if (landed.tagName === 'DETAILS') landed.open = true;
       if (!landed.hasAttribute('tabindex')) landed.setAttribute('tabindex', '-1');
       landed.focus({ preventScroll: true });
       var land = function () {
@@ -1519,7 +1520,8 @@
     // contact bar (.dock, or its .dock__msg half), the footer's "Your move" line and the draft preview.
     // No pick: theme.js's per-language default. Picks: the base message, " — ",
     // and each ticked row's clause (full sentences) in the current language.
-    var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta');
+    // .page-cta only where it already opens Telegram: the quiz's goes to the level test.
+    var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta[href*="t.me/"]');
     var draft = document.querySelector('.contact__draft');
     function updateCta() {
       var l = lang();
@@ -1758,8 +1760,9 @@
   /* ---------- "Test yourself" (English page) ----------
      The reader toggles the sentences that sound right, then checks. Each row
      shows its verdict and, for the wrong ones, the natural form; the score and
-     the habits behind the misses read out in a polite live region, and "Send
-     me your score" carries the score into a prefilled Telegram message.
+     the habits behind the misses read out in a polite live region. In a note,
+     "Send me your score" carries the score into a prefilled Telegram message;
+     the English page has no such link and ends on the full level test.
      Nothing is stored. Re-renders on a language switch. Wired before the
      reduced-motion return. */
   function initEarTest() {
@@ -1772,8 +1775,8 @@
     var scoreEl = root.querySelector('.ear__score');
     var habitEl = root.querySelector('.ear__habit');
     var send = root.querySelector('.ear__send');
-    if (!items.length || !check || !again || !result || !scoreEl || !habitEl || !send) return;
-    var baseHref = send.getAttribute('href');
+    if (!items.length || !check || !again || !result || !scoreEl || !habitEl) return;
+    var baseHref = send && send.getAttribute('href');
     var checked = false;
     var T = {
       en: {
@@ -1782,8 +1785,7 @@
         natural: 'missed: this one is natural',
         habits: function (l) { return 'What tripped you: ' + l + '.'; },
         strict: 'No wrong sentence got past you; you were stricter than English is.',
-        clean: 'All correct. Saying it under pressure is the next skill, and that’s where a lesson starts.',
-        msg: function (n, t) { return 'Hi! I took the test on your site: ' + n + '/' + t + '. I’d like a free trial English lesson.'; }
+        clean: 'All correct. Saying it under pressure is the next skill, and that’s where a lesson starts.'
       },
       ru: {
         score: function (n, t) { return 'Вы верно оценили ' + n + ' из ' + t + '.'; },
@@ -1791,8 +1793,7 @@
         natural: 'мимо: так говорят',
         habits: function (l) { return 'Где вы споткнулись: ' + l + '.'; },
         strict: 'Ни одна ошибка не прошла мимо; вы оказались строже самого английского.',
-        clean: 'Всё верно. Следующий навык — сказать так же под давлением, с этого и начинается занятие.',
-        msg: function (n, t) { return 'Здравствуйте! Мой результат в тесте на вашем сайте: ' + n + '/' + t + '. Хочу записаться на бесплатное пробное занятие по английскому.'; }
+        clean: 'Всё верно. Следующий навык — сказать так же под давлением, с этого и начинается занятие.'
       }
     };
     function lang() { return document.documentElement.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }
@@ -1824,10 +1825,10 @@
       });
       scoreEl.textContent = t.score(hits, items.length);
       habitEl.textContent = habits.length ? t.habits(habits.join(', ')) : (strict ? t.strict : t.clean);
+      if (!send) return;
       // A note's test names itself in the message (data-msg-en/-ru, {n}/{t}),
       // so Igor can tell which note a message came from.
-      var own = root.getAttribute('data-msg-' + l);
-      var msg = own ? own.replace('{n}', hits).replace('{t}', items.length) : t.msg(hits, items.length);
+      var msg = root.getAttribute('data-msg-' + l).replace('{n}', hits).replace('{t}', items.length);
       send.setAttribute('href', 'https://t.me/vitnyr?text=' + encodeURIComponent(msg));
     }
 
@@ -1857,7 +1858,7 @@
       result.hidden = true;
       again.hidden = true;
       check.hidden = false;
-      send.setAttribute('href', baseHref);
+      if (send) send.setAttribute('href', baseHref);
       pick(items[0]).focus();
     });
     document.addEventListener('vitnyr:langchange', render);

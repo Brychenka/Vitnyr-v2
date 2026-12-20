@@ -355,9 +355,9 @@ def test_cursor_takes_target_ink_over_the_contact_cta(open_site):
 
 def test_cursor_takes_specimen_ink_over_a_control_inside_specimen(open_site):
     """The delegated handler keys the dot's ink off `closest('#specimen')`.
-    Each specimen's permalink label is the control there."""
+    Each ledger row's <summary> is the control there."""
     page, _ = open_site(path="english/")
-    prompt = page.locator("#specimen .spec__permalink").first
+    prompt = page.locator("#specimen summary").nth(1)
     # the prompt itself, not just the section: on /english/ it sits below the
     # fold, and hover() would otherwise scroll it in under a still pointer
     prompt.scroll_into_view_if_needed()

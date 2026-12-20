@@ -8882,6 +8882,32 @@ hidden for its first hours and opened the same day (last point below).
   level" took the place of the "Free trial lesson" label. Both are on
   `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
   the notes, which have their own line to the test.
+- **"Test yourself" ends on the full test** (2026-12-20, `feature/quiz-ending`,
+  Igor). The quiz stays: it takes half a minute and shows a reader a mistake of
+  their own, which the long test can't do for someone still skimming. But its
+  result offered two steps, "Send me your score" and the line to the test, and a
+  score out of eight told Igor little. The score link is gone from `/english/`;
+  after the check, `.ear__next` says what the full test adds and links to it,
+  in place of the quieter line shown before. The notes keep "Send me your
+  score": their message names the note it came from.
+
+## English §01 is a ledger (2026-12-20, `feature/quiz-ending`)
+
+The three mistakes took about 810px on a desktop, most of it air, and 1315px on
+a phone. Igor picked the ledger from four mock-ups (three columns, pick one,
+ledger, the same layout tightened). Each mistake now shares a line with its
+correction, and the reason and the note link open under the row: about 340px
+and 670px in Russian. English adds the faint Russian source under each mistake.
+
+- A plain `<details class="spec">` per row, so it works without JS. The first is
+  open on arrival. Rows don't close each other: a closing row above the pointer
+  would pull the page up under it.
+- The headings ("Register, not grammar") and their # copy links are gone here.
+  The ids stay: a link to one opens its row (`initSpecimenPermalinks`).
+- `.specs--ledger` is the English page's only. Chess and climbing keep the
+  full-width rows and their labels.
+- `summary` counts as a control for the pointer dot, so it takes its colour over
+  a row, and over the folded answer in a chess note.
 
 ## The line about the logo, cut (2026-12-20, `feature/doors-lede`)
 

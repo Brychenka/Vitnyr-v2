@@ -1374,6 +1374,35 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .spec__more { grid-column: 2; grid-row: 2; }
 }
 
+/* English: a ledger (2026-12-20). Mistake and correction share a line, on the
+   section head's grid from 900px, and the reason opens under them. */
+.specs--ledger > .spec { display: block; padding-block: 0; }
+.specs--ledger .spec__lines {
+  list-style: none; cursor: pointer; display: grid;
+  padding: 16px 44px 16px 0;                /* the sign's own column */
+}
+.specs--ledger .spec__lines::-webkit-details-marker { display: none; }
+.specs--ledger .spec__lines:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 2px; }
+.specs--ledger .line-spec__src { display: block; }
+.specs--ledger .spec__lines .right { margin-top: 8px; }
+/* level with the first line: the row's padding, the line's, half its height */
+.spec__sign { position: absolute; right: 4px; top: calc(21px + var(--fs-mono) * .775 - 8px); width: 16px; height: 16px; }
+.spec__sign path { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.spec[open] .spec__sign-v { display: none; }
+.spec__body { padding: 4px 0 28px 16px; }   /* 16px: the line's rule and its inset */
+@media (min-width: 900px) {
+  .specs--ledger .spec__lines, .spec__body {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 90px);
+  }
+  .specs--ledger .wrong, .specs--ledger .line-spec__src { grid-column: 1; }
+  .specs--ledger .spec__lines .right { grid-column: 2; grid-row: 1; margin: 0 44px 0 0; }
+  .specs--ledger .spec__lines { padding-right: 0; }   /* the sign's room comes off the right column alone, so the grid is the head's */
+  .spec__body { display: grid; padding-left: 0; }
+  .spec__body > * { padding-left: 16px; }
+  .spec__body .spec__why { grid-column: 1; }
+  .spec__body .spec__more { grid-column: 2; grid-row: 1; margin-top: 2px; }
+}
+
 .spec__lines { min-width: 0; position: relative; }   /* positioning context for .spec__perform */
 .spec__label {
   font-family: var(--sans); font-size: var(--fs-small); font-weight: 500;
@@ -1503,6 +1532,10 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .ear__score { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); color: var(--fg); outline: none; }
 .ear__habit { color: var(--fg2); }
 .ear__send { justify-self: start; }
+/* The English page's ending: the full test replaces the line under the quiz. */
+.ear__next { margin-top: clamp(18px, 2.4vw, 28px); color: var(--fg2); }
+.ear__next .page-cta { margin-top: 18px; }
+.ear.is-checked .test-door { display: none; }
 /* The way to the full level test (/english/test/): under "Test yourself", and
    at the end of an English note, above its pager. */
 .test-door { color: var(--fg2); margin-top: clamp(28px, 4vw, 44px); }
