@@ -227,11 +227,11 @@ def test_text_contrast_on_every_kind_of_screen(open_site, theme):
 # --- the ways in -------------------------------------------------------------------
 
 def test_open_and_linked_from_the_english_pages_only():
-    """Opened 2026-12-20 on Igor's word. Two ways in on /english/ and one at the
+    """Opened 2026-12-20 on Igor's word. Four ways in on /english/ and one at the
     end of every English note; home, chess and climbing don't offer it."""
     assert 'name="robots"' not in HTML
     links = lambda p: len(re.findall(r'href="/english/test/"', p.read_text()))
-    assert links(REPO_ROOT / "english" / "index.html") == 3      # the hero, and one per language under "Test yourself"
+    assert links(REPO_ROOT / "english" / "index.html") == 5      # the hero, one per language under "Test yourself", the card, the phone bar
     for d in ("", "chess", "climbing", "notes", "notes/chess", "notes/climbing"):
         assert links(REPO_ROOT / d / "index.html") == 0, d
     english = re.findall(r'class="ledger__link" href="/([^"]+)"', (REPO_ROOT / "notes" / "index.html").read_text())
@@ -248,3 +248,83 @@ def test_the_links_open_the_test(open_site, path, where, lang):
     page.locator(f'{where} a[href^="/english/test/"]:visible').click()
     page.wait_for_url("**/english/test/*")
     assert page.locator("#start").is_visible()
+
+
+# --- the corner card and the phone bar (2026-12-20) ----------------------------------
+
+CARD_ON = "document.querySelector('.test-card').classList.contains('is-on')"
+
+
+def scroll_to(page, selector, offset=0):
+    page.evaluate("([s, o]) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + o)", [selector, offset])
+
+
+def test_the_card_waits_for_the_hero_and_steps_aside(open_site, console_guard):
+    page, _ = open_site(path="english/", reduced_motion=True)
+    console_guard.watch(page)
+    card = page.locator(".test-card")
+    page.wait_for_timeout(300)
+    assert not card.is_visible()
+    for place, shown in (("#specimen", True), ("#ear", False), ("#method", True), ("#who", False), ("#voices", False), ("#contact", False), ("#specimen", True)):
+        scroll_to(page, place, 150)
+        page.wait_for_function(f"{CARD_ON} === {str(shown).lower()}")
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_function(f"!{CARD_ON}")
+    console_guard.assert_clean()
+
+
+@pytest.mark.parametrize("how", ["close", "follow"])
+def test_the_card_is_done_once_closed_or_followed(open_site, how):
+    page, _ = open_site(path="english/", reduced_motion=True)
+    scroll_to(page, "#specimen", 150)
+    page.wait_for_function(CARD_ON)
+    if how == "close":
+        page.get_by_role("button", name="Close").click()
+        page.wait_for_function(f"!{CARD_ON}")
+        page.reload()
+    else:
+        page.locator(".test-card a").click()
+        page.wait_for_url("**/english/test/*")
+        page.go_back()
+    scroll_to(page, "#method", 150)
+    page.wait_for_timeout(400)
+    assert not page.locator(".test-card").is_visible()
+
+
+def test_no_card_for_a_reader_with_a_sitting_saved(open_site):
+    page, _ = open_site(path="english/", reduced_motion=True)
+    page.evaluate("k => localStorage.setItem(k, '{}')", re.search(r"const KEY = '([^']+)'", (REPO_ROOT / PATH / "test.js").read_text()).group(1))
+    page.reload()
+    scroll_to(page, "#specimen", 150)
+    page.wait_for_timeout(400)
+    assert not page.locator(".test-card").is_visible()
+
+
+@pytest.mark.parametrize("width", [320, 375, 768])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_phone_bar_holds_both_links(open_site, width, lang):
+    page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": width, "height": 700}, has_touch=True)
+    scroll_to(page, "#specimen", 150)
+    page.locator(".dock.is-on").wait_for()
+    assert not page.locator(".test-card").is_visible()
+    test, msg = page.locator(".dock__test").bounding_box(), page.locator(".dock__msg").bounding_box()
+    assert test["height"] >= 44 and msg["height"] >= 44
+    assert test["x"] >= 0 and test["x"] + test["width"] <= msg["x"] + 1 and msg["x"] + msg["width"] <= width
+    for half in (".dock__test", ".dock__msg .dock__v"):      # one line each
+        assert page.evaluate("s => { const r = document.createRange(); r.selectNodeContents(document.querySelector(s)); return r.getBoundingClientRect().height }", half) < 30
+    page.locator(".dock__test").click()
+    page.wait_for_url("**/english/test/*")
+
+
+def test_a_pick_reaches_the_phone_bars_message_and_not_its_test_link(open_site):
+    page, _ = open_site(path="english/", reduced_motion=True, viewport=NARROW, has_touch=True)
+    before = page.locator(".dock__msg").get_attribute("href")
+    page.locator(".row__pick").first.click()
+    assert page.locator(".dock__msg").get_attribute("href") == page.locator(".contact__cta").get_attribute("href") != before
+    assert page.locator(".dock__test").get_attribute("href") == "/english/test/"
+
+
+def test_notes_keep_the_plain_phone_bar():
+    for note in (REPO_ROOT / "notes").glob("**/index.html"):
+        html = note.read_text()
+        assert "test-card" not in html and "dock--two" not in html and html.count('<a class="dock"') == 1 == html.count("dock__k"), note

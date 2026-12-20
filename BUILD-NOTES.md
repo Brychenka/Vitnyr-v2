@@ -8872,3 +8872,13 @@ hidden for its first hours and opened the same day (last point below).
   voice message as its smaller step; not on home, chess, climbing or in the
   masthead. The question difficulties are still estimates: Igor opened it before
   trying it with students whose level he knows.
+- **A corner card and the phone bar** (2026-12-20, same branch; Igor picked them
+  from four mock-ups: a block after the hero, the bar, the card, a pop-up). From
+  900px, a card set into the bottom right corner (`.test-card`, `initTestCard()`):
+  up once the hero is read past, through the mistakes and the method; away while
+  "Test yourself" is on screen and from "Which of these is you?" down (it covered
+  the tick boxes, and that half of the page leads to the message). Gone for good
+  once closed, followed, or when a sitting is already saved. Below 900px the bar holds two links: "Find your
+  level" took the place of the "Free trial lesson" label. Both are on
+  `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
+  the notes, which have their own line to the test.

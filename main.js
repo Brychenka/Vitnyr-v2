@@ -197,6 +197,7 @@
   initCollageView();
   initWhoRows();
   initDock();
+  initTestCard();
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
   initFigureZoom();       // a note's figures, full screen
@@ -1515,10 +1516,10 @@
       return i < 0 ? '' : decodeURIComponent(h.slice(i + 6));
     }
     // The one place the offer's Telegram links are written: the CTA, the phone
-    // contact bar (.dock), the footer's "Your move" line and the draft preview.
+    // contact bar (.dock, or its .dock__msg half), the footer's "Your move" line and the draft preview.
     // No pick: theme.js's per-language default. Picks: the base message, " — ",
     // and each ticked row's clause (full sentences) in the current language.
-    var targets = document.querySelectorAll('.contact__cta, .dock, .foot__move, .page-cta');
+    var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta');
     var draft = document.querySelector('.contact__draft');
     function updateCta() {
       var l = lang();
@@ -1643,6 +1644,49 @@
     }, { rootMargin: '0px 0px -56px 0px' });
     if (cta) io.observe(cta);
     io.observe(contact); if (foot) io.observe(foot);
+  }
+
+  /* ---------- the level test's corner card (English page) ----------
+     Up once the hero has been read past, through the mistakes and the method;
+     away while "Test yourself" is on screen (it has its own way to the test)
+     and from "Which of these is you?" down, where the page turns to the message.
+     Never for a reader who closed it, followed it or already has a sitting
+     saved. Below 900px style.css hides it: the phone bar carries the link. */
+  function initTestCard() {
+    var card = document.querySelector('.test-card');
+    var hero = document.getElementById('hero');
+    if (!card || !hero || !('IntersectionObserver' in window)) return;
+    var KEY = 'vitnyr-test-card';
+    try {
+      if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
+    } catch (e) {}
+    var ear = document.getElementById('ear'), who = document.getElementById('who');
+    var read = false, atEar = false, atWho = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.target === hero) read = !en.isIntersecting && en.boundingClientRect.top < 0;
+        else atEar = en.isIntersecting;
+      });
+      show();
+    });
+    // The top margin reaches over the whole page above, so "at who" stays true
+    // below it too, even after a jump that never passes it on screen.
+    var past = new IntersectionObserver(function (entries) {
+      atWho = entries[entries.length - 1].isIntersecting;
+      show();
+    }, { rootMargin: '100000px 0px 0px 0px' });
+    function show() { card.classList.toggle('is-on', read && !atEar && !atWho); }
+    io.observe(hero);
+    if (ear) io.observe(ear);
+    if (who) past.observe(who);
+    function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
+    card.querySelector('.more-link').addEventListener('click', done);
+    card.querySelector('.test-card__x').addEventListener('click', function () {
+      done();
+      io.disconnect();
+      past.disconnect();
+      card.classList.remove('is-on');
+    });
   }
 
   /* ---------- footer: Yerevan clock and keyboard reach ----------
