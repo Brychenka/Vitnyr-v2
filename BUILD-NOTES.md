@@ -8882,3 +8882,11 @@ hidden for its first hours and opened the same day (last point below).
   level" took the place of the "Free trial lesson" label. Both are on
   `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
   the notes, which have their own line to the test.
+
+## The line about the logo, cut (2026-12-20, `feature/doors-lede`)
+
+Home §01 opened with "English, chess and climbing: one stroke of the mark for
+each." above the three doors. Igor cut it in both languages (audit F-09): the
+three names stand right below it, and at that point the reader is choosing a
+door, not reading about the logo. "Open yours to see the mistakes I fix and who
+I coach." stays, and so does the story of the name under the doors.
