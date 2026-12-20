@@ -86,7 +86,7 @@
 <link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="/style.css?v=20261220b">
+<link rel="stylesheet" href="/style.css?v=20261220q">
 <script src="/theme.js?v=20261219b"></script>
 </head>
 <body>
@@ -368,8 +368,8 @@
 <!-- "Test yourself". Unnumbered, and outside #specimen (whose prose carries no
      digit), because it shows a score. The reader taps the sentences that
      sound right, then checks; each then shows the specimens' own device. The
-     score goes into a prefilled Telegram message and nowhere else; nothing is
-     stored. JS only (initEarTest): hidden without JS. -->
+     score stays on the page, and the full level test is the one next step;
+     nothing is stored. JS only (initEarTest): hidden without JS. -->
 <section class="sec sec--ear" id="ear" aria-labelledby="ear-title">
   <p class="label reveal"><span data-en="Test yourself" data-ru="Проверьте себя">Test yourself</span></p>
   <div class="sec__head">
@@ -427,9 +427,13 @@
     <div class="ear__result" hidden>
       <p class="ear__score" aria-live="polite"></p>
       <p class="ear__habit"></p>
-      <a class="lede__link ear__send" href="https://t.me/vitnyr?text=Hi%21%20I%20took%20the%20test%20on%20your%20site.%20I%27d%20like%20a%20free%20trial%20English%20lesson." target="_blank" rel="noopener" data-magnetic><span data-en="Send me your score" data-ru="Отправить мне результат">Send me your score</span></a>
+      <div class="ear__next">
+        <p data-l="en">That was eight sentences. The full test finds your level and the habit that keeps you on a plateau.</p>
+        <p data-l="ru">Это было восемь предложений. Полный тест покажет ваш уровень и привычку, которая держит вас на плато.</p>
+        <a class="page-cta" href="/english/test/" data-magnetic><span data-en="Find your level · 12 min" data-ru="Узнать свой уровень · 12 мин">Find your level · 12 min</span><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+      </div>
     </div>
-    <!-- Always shown, not only with the score: the long test is the next step either way. -->
+    <!-- Before the check only: .ear__next, in the result, takes its place after. -->
     <div class="test-door">
       <p data-l="en">Want to know your level? <a class="lede__link" href="/english/test/">Take the full <span class="nobr">12-minute</span> test</a></p>
       <p data-l="ru">Хотите узнать свой уровень? <a class="lede__link" href="/english/test/">Пройдите полный тест, 12 минут</a></p>
@@ -862,6 +866,6 @@
 <script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/CustomEase-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
-<script src="/main.js?v=20261220a" defer></script>
+<script src="/main.js?v=20261220q" defer></script>
 </body>
 </html>
