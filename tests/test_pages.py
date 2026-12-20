@@ -141,6 +141,8 @@ def test_page_body_never_names_the_other_disciplines(open_site, slug):
                 return t.toLowerCase();
             }"""
         )
+        # "climb the ratings" is chess talk (the §01 heading), not a pointer to climbing
+        text = text.replace("climb the ratings", "")
         for word in OTHERS[slug]:
             assert word not in text, (slug, lang, word)
 

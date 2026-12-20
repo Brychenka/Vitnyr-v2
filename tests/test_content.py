@@ -313,8 +313,9 @@ def test_each_specimen_is_addressable_by_its_own_permalink(open_site):
                       a.querySelector('.spec__permalink').getAttribute('href'),
             }))"""
         )
-        # the English ledger keeps the ids but has no labels (2026-12-20)
-        want = [None] * 3 if path == "english/" else ["#" + p["id"] for p in pairs]
+        # the ledger and the chess and climbing rows keep the ids but have no
+        # label links (2026-12-20, 2026-12-21)
+        want = [None] * 3
         assert [p["href"] for p in pairs] == want
         ids += [p["id"] for p in pairs]
     assert ids == SPECIMEN_IDS
@@ -334,22 +335,9 @@ def test_specimen_why_paragraphs_are_not_empty_in_either_language(open_site):
             assert text, f"{specimen_id}/{lang}: .spec__why is empty"
 
 
-def test_specimen_permalink_updates_the_url_and_moves_focus(open_site):
-    """Clicking a specimen's label writes that permalink to the address bar
-    (so it can be copied and shared) and moves focus into the specimen, not
-    just the scroll position. Back then clears it."""
-    page, _ = open_site(path="chess/")
-    page.locator("#specimen-chess-calculation .spec__permalink").click()
-    page.wait_for_timeout(150)
-    assert page.evaluate("location.hash") == "#specimen-chess-calculation"
-    assert page.evaluate(
-        "() => document.activeElement.closest('.spec') && document.activeElement.closest('.spec').id"
-    ) == "specimen-chess-calculation"
-    page.go_back()
-    page.wait_for_timeout(150)
-    assert page.evaluate("location.hash") == ""
-    assert page.evaluate("() => !document.body.classList.contains('collage-open') "
-                         "&& !document.documentElement.classList.contains('collage-open')")
+# test_specimen_permalink_updates_the_url_and_moves_focus clicked a label
+# link that no page has since 2026-12-21; the cold load of a permalink is
+# tests/test_motion.py's.
 
 
 def test_no_straight_apostrophes_in_visible_english_copy(open_site):
