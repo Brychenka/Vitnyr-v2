@@ -62,7 +62,7 @@ def test_masthead_ground_turns_opaque_after_scroll(open_site):
 # with the sentence pair beside its explanation, not stacked above it. ---
 
 def test_specimen_pair_sits_beside_its_explanation_at_desktop_width(open_site):
-    page, _ = open_site(viewport=WIDE, path="english/")
+    page, _ = open_site(viewport=WIDE, path="chess/")
     first = page.locator(".spec").first
     lines_box = first.locator(".spec__lines").bounding_box()
     why_box = first.locator(".spec__why:visible").bounding_box()
@@ -73,7 +73,7 @@ def test_specimen_pair_sits_beside_its_explanation_at_desktop_width(open_site):
 
 
 def test_specimen_pair_stacks_above_its_explanation_at_mobile_width(open_site):
-    page, _ = open_site(viewport=NARROW, path="english/")
+    page, _ = open_site(viewport=NARROW, path="chess/")
     first = page.locator(".spec").first
     lines_box = first.locator(".spec__lines").bounding_box()
     why_box = first.locator(".spec__why:visible").bounding_box()
@@ -97,13 +97,56 @@ def test_wrong_and_right_lines_have_a_visible_gap(open_site):
     where the wrong/right distinction is the entire point of the device.
     Both lines are on screen at rest."""
     lines = "#specimen .spec__lines"
-    page, _ = open_site(viewport=WIDE, path="english/")
+    page, _ = open_site(viewport=WIDE, path="chess/")
     wrong = page.locator(f"{lines} >> .wrong").first
     right = page.locator(f"{lines} >> .right").first
     wrong_box = wrong.bounding_box()
     right_box = right.bounding_box()
     gap = right_box["y"] - (wrong_box["y"] + wrong_box["height"])
     assert gap > 4, f"only {gap}px between the two rules"
+
+
+# --- The English ledger (2026-12-20): each mistake level with its correction,
+# the reason folded under the row in a <details>. ---
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_english_ledger_sets_each_correction_beside_its_mistake(open_site, lang):
+    page, _ = open_site(viewport=WIDE, path="english/", lang=lang)
+    lede_x = page.locator("#specimen .sec__lede").bounding_box()["x"]
+    for row in page.locator(".specs--ledger .spec").all():
+        wrong, right = row.locator(".wrong").bounding_box(), row.locator(".right").bounding_box()
+        assert abs(wrong["y"] - right["y"]) < 1
+        assert abs(right["x"] - lede_x) < 2, "the corrections start on the lede's edge"
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_english_ledger_stacks_the_pair_on_a_phone(open_site, lang):
+    page, _ = open_site(viewport=NARROW, path="english/", lang=lang, has_touch=True)
+    for row in page.locator(".specs--ledger .spec").all():
+        wrong, right = row.locator(".wrong").bounding_box(), row.locator(".right").bounding_box()
+        assert right["y"] - (wrong["y"] + wrong["height"]) > 4
+    assert not horizontal_overflow(page)
+
+
+@pytest.mark.parametrize("js", [True, False])
+def test_english_ledger_opens_a_row_and_leaves_the_others(open_site, js):
+    """The first reason is open on arrival. Opening another keeps it open, so
+    nothing above the reader's pointer moves. Works without JS."""
+    page, _ = open_site(viewport=WIDE, path="english/", java_script_enabled=js)
+    whys = page.locator(".specs--ledger .spec__why:visible")
+    assert whys.count() == 1
+    page.locator("#specimen-register summary").click()
+    assert whys.count() == 2
+    page.locator("#specimen-register summary").press("Enter")
+    assert whys.count() == 1
+
+
+@pytest.mark.parametrize("reduced", [True, False])
+def test_a_link_to_one_english_mistake_opens_its_row(open_site, reduced):
+    page, _ = open_site(path="english/", hash="#specimen-register", reduced_motion=reduced)
+    page.wait_for_timeout(600)
+    assert page.locator("#specimen-register .spec__more").is_visible()
+    assert page.evaluate("document.activeElement.id") == "specimen-register"
 
 
 # --- C12: .sec's own top rule spans its full 1320px box; the row dividers
@@ -689,18 +732,20 @@ def test_channels_stack_below_1100px(open_site, width):
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
-def test_specimen_note_link_sits_under_its_explanation(open_site, lang):
-    """On a wide screen the "Read the full note" link sits in the
-    explanation's column, right under it, however tall the pair beside it."""
+def test_specimen_note_link_sits_under_the_correction(open_site, lang):
+    """In the English ledger, on a wide screen, an open row puts the reason
+    under the mistake and "Read the full note" beside it, under the correction."""
     page, _ = open_site(viewport=WIDE, path="english/", lang=lang)
     for spec in page.locator(".spec").all():
+        spec.evaluate("el => { el.open = true; }")
         why = spec.locator(".spec__why:visible").bounding_box()
         more = spec.locator(".spec__more").bounding_box()
-        assert abs(more["x"] - why["x"]) < 2
-        assert 0 <= more["y"] - (why["y"] + why["height"]) <= 30
+        right = spec.locator(".right").bounding_box()
+        assert abs(more["x"] - right["x"]) < 2 and more["x"] > why["x"] + why["width"]
+        assert abs(more["y"] - why["y"]) < 12
 
 
-@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("path", ["chess/", "climbing/"])
 def test_specimen_explanation_starts_on_the_ledes_edge(open_site, path):
     page, _ = open_site(viewport=WIDE, path=path)
     lede_x = page.locator("#specimen .sec__lede").bounding_box()["x"]

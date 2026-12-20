@@ -254,11 +254,11 @@ def test_text_contrast_on_every_kind_of_screen(open_site, theme):
 # --- the ways in -------------------------------------------------------------------
 
 def test_open_and_linked_from_the_english_pages_only():
-    """Opened 2026-12-20 on Igor's word. Four ways in on /english/ and one at the
+    """Opened 2026-12-20 on Igor's word. Five ways in on /english/ and one at the
     end of every English note; home, chess and climbing don't offer it."""
     assert 'name="robots"' not in HTML
     links = lambda p: len(re.findall(r'href="/english/test/"', p.read_text()))
-    assert links(REPO_ROOT / "english" / "index.html") == 5      # the hero, one per language under "Test yourself", the card, the phone bar
+    assert links(REPO_ROOT / "english" / "index.html") == 6      # the hero, the end of "Test yourself", one per language under "Test yourself", the card, the phone bar
     for d in ("", "chess", "climbing", "notes", "notes/chess", "notes/climbing"):
         assert links(REPO_ROOT / d / "index.html") == 0, d
     english = re.findall(r'class="ledger__link" href="/([^"]+)"', (REPO_ROOT / "notes" / "index.html").read_text())

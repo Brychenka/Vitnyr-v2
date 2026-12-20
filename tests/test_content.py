@@ -299,7 +299,7 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
 
 
 def test_each_specimen_is_addressable_by_its_own_permalink(open_site):
-    """Every <article class="spec"> carries a stable, language-neutral id and a
+    """Every .spec carries a stable, language-neutral id and a
     label that links to exactly that id — so a reader can send one specific
     error, not the whole section. The ids survived the split unchanged, which
     is what the home page's old-link redirect relies on."""
@@ -313,7 +313,9 @@ def test_each_specimen_is_addressable_by_its_own_permalink(open_site):
                       a.querySelector('.spec__permalink').getAttribute('href'),
             }))"""
         )
-        assert [p["href"] for p in pairs] == ["#" + p["id"] for p in pairs]
+        # the English ledger keeps the ids but has no labels (2026-12-20)
+        want = [None] * 3 if path == "english/" else ["#" + p["id"] for p in pairs]
+        assert [p["href"] for p in pairs] == want
         ids += [p["id"] for p in pairs]
     assert ids == SPECIMEN_IDS
 
@@ -327,6 +329,7 @@ def test_specimen_why_paragraphs_are_not_empty_in_either_language(open_site):
     for lang in ("en", "ru"):
         page, _ = open_site(lang=lang, path="english/")
         for specimen_id in SPECIMEN_WHY_IDS:
+            page.evaluate("id => { document.getElementById(id).open = true; }", specimen_id)
             text = page.locator(f"#{specimen_id} .spec__why:visible").inner_text().strip()
             assert text, f"{specimen_id}/{lang}: .spec__why is empty"
 
@@ -335,13 +338,13 @@ def test_specimen_permalink_updates_the_url_and_moves_focus(open_site):
     """Clicking a specimen's label writes that permalink to the address bar
     (so it can be copied and shared) and moves focus into the specimen, not
     just the scroll position. Back then clears it."""
-    page, _ = open_site(path="english/")
-    page.locator("#specimen-copula .spec__permalink").click()
+    page, _ = open_site(path="chess/")
+    page.locator("#specimen-chess-calculation .spec__permalink").click()
     page.wait_for_timeout(150)
-    assert page.evaluate("location.hash") == "#specimen-copula"
+    assert page.evaluate("location.hash") == "#specimen-chess-calculation"
     assert page.evaluate(
         "() => document.activeElement.closest('.spec') && document.activeElement.closest('.spec').id"
-    ) == "specimen-copula"
+    ) == "specimen-chess-calculation"
     page.go_back()
     page.wait_for_timeout(150)
     assert page.evaluate("location.hash") == ""

@@ -7,8 +7,6 @@ F1: English, "Test yourself".
 F2 (chess, "Is your rating actually stuck?") was removed on 2026-11-23.
 """
 
-from urllib.parse import unquote
-
 import pytest
 
 from conftest import NARROW, horizontal_overflow
@@ -63,10 +61,13 @@ def test_ear_test_toggles_checks_and_scores(open_site):
     assert page.locator(".ear__fix:visible").count() == 6
     assert page.locator(".ear__item.is-miss").count() == 2
     assert picks.nth(1).is_disabled()
-    # the score travels in a prefilled Telegram message, naming the discipline
-    href = unquote(page.locator(".ear__send").get_attribute("href"))
-    assert href.startswith("https://t.me/vitnyr?text=")
-    assert "6/8" in href and "English" in href
+    # one next step, the full test; a score goes to Telegram only from a note
+    # (test_notes.py)
+    assert _ear(page).locator('a[href*="t.me"]').count() == 0
+    links = _ear(page).locator("a:visible")
+    assert links.count() == 1
+    assert links.get_attribute("href").startswith("/english/test/")
+    assert links.inner_text() == "Find your level · 12 min"
 
 
 def test_ear_test_marks_use_the_two_inks_only(open_site):
@@ -91,8 +92,8 @@ def test_ear_test_follows_a_language_switch_after_the_check(open_site):
     page.evaluate("document.querySelector('.masthead .langswitch').click()")
     page.wait_for_timeout(100)
     assert page.locator(".ear__score").inner_text().startswith("Вы верно оценили")
-    href = unquote(page.locator(".ear__send").get_attribute("href"))
-    assert "по английскому" in href
+    assert page.locator(".ear__next a").inner_text() == "Узнать свой уровень · 12 мин"
+    assert _ear(page).locator("a:visible").count() == 1
 
 
 def test_ear_test_try_again_resets_everything(open_site):
@@ -101,6 +102,7 @@ def test_ear_test_try_again_resets_everything(open_site):
     page.locator(".ear__check").click()
     page.locator(".ear__again").click()
     assert page.locator(".ear__result").is_hidden()
+    assert page.locator("#ear .test-door").is_visible()   # the line from before the check is back
     assert page.locator(".ear__check").is_visible() and page.locator(".ear__again").is_hidden()
     assert page.locator('.ear__pick[aria-pressed="true"]').count() == 0
     assert page.locator(".ear__fix:visible").count() == 0
