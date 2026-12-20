@@ -58,26 +58,8 @@ def test_masthead_ground_turns_opaque_after_scroll(open_site):
     assert "is-scrolled" in page.locator("html").get_attribute("class")
 
 
-# --- C10: specimens rebuilt as full-width rows (were three cramped columns)
-# with the sentence pair beside its explanation, not stacked above it. ---
-
-def test_specimen_pair_sits_beside_its_explanation_at_desktop_width(open_site):
-    page, _ = open_site(viewport=WIDE, path="chess/")
-    first = page.locator(".spec").first
-    lines_box = first.locator(".spec__lines").bounding_box()
-    why_box = first.locator(".spec__why:visible").bounding_box()
-    assert abs(lines_box["y"] - why_box["y"]) < 20, "columns aren't top-aligned"
-    assert why_box["x"] > lines_box["x"] + lines_box["width"] - 20, "explanation isn't beside the pair"
-    # and it runs the section's full width, not a third of it
-    assert lines_box["width"] + why_box["width"] > 900
-
-
-def test_specimen_pair_stacks_above_its_explanation_at_mobile_width(open_site):
-    page, _ = open_site(viewport=NARROW, path="chess/")
-    first = page.locator(".spec").first
-    lines_box = first.locator(".spec__lines").bounding_box()
-    why_box = first.locator(".spec__why:visible").bounding_box()
-    assert why_box["y"] > lines_box["y"] + lines_box["height"] - 5
+# --- C10's pair-beside-its-explanation tests read the chess rows, which are
+# decisions on a board since 2026-12-21 (tests/test_mistakes.py). ---
 
 
 def test_specimen_sentence_pair_reads_at_showpiece_size(open_site):
@@ -95,9 +77,11 @@ def test_wrong_and_right_lines_have_a_visible_gap(open_site):
     with no margin between them, so a 2px amber rule ran straight into a 2px
     green one and read as one stroke changing colour halfway down, right
     where the wrong/right distinction is the entire point of the device.
-    Both lines are on screen at rest."""
+    Both lines are on screen at rest. (Read on the English ledger at phone
+    width, where the pair stacks; chess shows one line at a time since
+    2026-12-21.)"""
     lines = "#specimen .spec__lines"
-    page, _ = open_site(viewport=WIDE, path="chess/")
+    page, _ = open_site(viewport=NARROW, path="english/")
     wrong = page.locator(f"{lines} >> .wrong").first
     right = page.locator(f"{lines} >> .right").first
     wrong_box = wrong.bounding_box()
@@ -743,14 +727,6 @@ def test_specimen_note_link_sits_under_the_correction(open_site, lang):
         right = spec.locator(".right").bounding_box()
         assert abs(more["x"] - right["x"]) < 2 and more["x"] > why["x"] + why["width"]
         assert abs(more["y"] - why["y"]) < 12
-
-
-@pytest.mark.parametrize("path", ["chess/", "climbing/"])
-def test_specimen_explanation_starts_on_the_ledes_edge(open_site, path):
-    page, _ = open_site(viewport=WIDE, path=path)
-    lede_x = page.locator("#specimen .sec__lede").bounding_box()["x"]
-    why_x = page.locator("#specimen .spec__why:visible").first.bounding_box()["x"]
-    assert abs(lede_x - why_x) < 2
 
 
 @pytest.mark.parametrize("path,section", [
