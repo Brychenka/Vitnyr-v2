@@ -46,7 +46,8 @@ def test_masthead_is_the_same_on_all_four_pages():
         h = re.sub(r'\saria-label="[^"]*"', "", h)
         return re.sub(r"\s+", " ", h).strip()
     base = norm(PAGES[0])
-    for path in PAGES[1:]:
+    # the level test carries the same bar (it shows before and after the questions)
+    for path in PAGES[1:] + ["english/test/index.html"]:
         assert norm(path) == base, f"{path}: masthead has drifted from index.html's"
 
 

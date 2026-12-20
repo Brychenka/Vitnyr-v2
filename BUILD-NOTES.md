@@ -8816,3 +8816,39 @@ under Russian too, and the home snippet read "Where do you want to start?С
 - Considered and dropped: hidden text, a page per synonym, llms.txt, more
   schema, real `/ru/` addresses (still deferred).
 - style.css, theme.js, main.js 20261219b.
+
+## The English level test (2026-12-20, `feature/english-test`)
+
+Igor's 12-minute test (level A1 to C2, how fast new words stick, the habit
+behind the plateau) as a page of its own, `/english/test/`. **It is hidden on
+purpose**: `noindex`, not in the sitemap, linked from nowhere, until he has
+tried it with students whose level he knows. Opening it is SITE-PLAN E8.
+
+- **Where, and why.** Its own page rather than a block on `/english/`: twelve
+  minutes of questions don't fit between a masthead and a contact bar.
+  `/english/` already has the eight-sentence "Test yourself"; the long test is
+  its next step. Not in the masthead (chess and climbing readers would get an
+  English test) and not on home (no extra offers there).
+- **Three files**: `index.html` (frame, and the opening screen in both
+  languages), `test.css`, `test.js` (questions, scoring, screens). It loads
+  `style.css` and `theme.js`, not `main.js`, like `404.html`: no smooth
+  scroll, pointer dot or contact bar. `build.sh` minifies both files.
+- **The menu leaves during the questions** (`html.is-testing`); the mark, the
+  theme and the language stay. It comes back with the result, where "message
+  me" points at the result's own ending.
+- **One way to write to Igor**, at the end, with the level and the type in the
+  message. The source file's contact form and its second Telegram button were
+  left out.
+- **Nothing leaves the browser.** Answers sit in `localStorage`
+  (`vitnyr-test-v2`, a week), which is also how they survive the language
+  switch, a page load on the live site.
+- **No `<noscript>` with twins in it**: HTMLRewriter takes its inside as plain
+  text, so the edge function left both languages on each address. The line is
+  `.nojs`, hidden under `html.js`.
+- **The scoring** is a Bayesian estimate over item difficulties on a 1-6
+  scale. Simulated students land on their level 87-95% of the time, if those
+  difficulties are right; they are estimates, and no real student has checked
+  them yet.
+- Quotes are typed straight in `test.js` and curled on display (`esc`); what
+  a reader typed goes through `raw`.
+- `tests/test_level_test.py` sits the test in both languages.

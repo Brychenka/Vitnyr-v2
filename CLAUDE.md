@@ -104,6 +104,10 @@ Shared files, each with one job, plus one HTML file per page:
   `notes/**/index.html` by hand; re-run the generator after changing the
   English page's masthead, contact or footer (a test fails until you do).
   Adding a note: the checklist is in `SITE-PLAN.md` under H4.
+- **`english/test/`**: the English level test, three files of its own
+  (`index.html`, `test.css`, `test.js`) on top of `style.css` and `theme.js`,
+  no `main.js`. Its masthead is a fifth copy of the shared one. Hidden
+  (`noindex`, no links) until Igor opens it: `SITE-PLAN.md` E8.
 - **`theme.js`**: loaded synchronously in `<head>`, render-blocking on
   purpose. Stamps `data-theme` (from the OS setting, or the reader's stored
   choice) and `data-lang` on `<html>` before first paint, writes the

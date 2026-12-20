@@ -136,6 +136,21 @@ page's hairline style, plus `FAQPage` JSON-LD. Both languages.
 Only if Igor moves Telegram/Instagram to `vitnyrcoach`. Then: everywhere,
 JSON-LD, tests.
 
+### E8. Open the English level test · S · waits (Igor's students)
+
+**Why:** `/english/test/` is built but hidden (`BUILD-NOTES.md`, 2026-12-20).
+Its difficulty numbers are estimates.
+
+**Do, once Igor has tried it with about five students whose level he knows
+and is happy with the levels it gives:**
+1. `english/test/index.html`: take out the `robots` line. Add both addresses
+   to `sitemap.xml`. Remove `test_hidden_until_igor_opens_it`.
+2. `/english/` hero: "Find your level · 12 min" in place of "The mistakes I
+   fix" beside the main offer.
+3. `/english/` "Test yourself": under the score, a door to the full test.
+4. Later, the same door at the end of the English notes. Nothing on home, and
+   nothing in the masthead.
+
 ### F3. Chess positions you can step through [FT4.1] · L · waits (Q8)
 
 Each of the three chess mistakes gets a real board from Igor's games:
