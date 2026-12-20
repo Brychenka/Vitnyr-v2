@@ -8864,3 +8864,11 @@ tried it with students whose level he knows. Opening it is SITE-PLAN E8.
   goals under the reader as well, because the list followed the track; now it
   follows the role. A sitting saved with one goal still opens.
   The Telegram message names the goals as well, so Igor can prepare the trial.
+
+## The line about the logo, cut (2026-12-20, `feature/doors-lede`)
+
+Home §01 opened with "English, chess and climbing: one stroke of the mark for
+each." above the three doors. Igor cut it in both languages (audit F-09): the
+three names stand right below it, and at that point the reader is choosing a
+door, not reading about the logo. "Open yours to see the mistakes I fix and who
+I coach." stays, and so does the story of the name under the doors.
