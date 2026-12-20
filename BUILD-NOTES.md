@@ -8852,3 +8852,7 @@ tried it with students whose level he knows. Opening it is SITE-PLAN E8.
 - Quotes are typed straight in `test.js` and curled on display (`esc`); what
   a reader typed goes through `raw`.
 - `tests/test_level_test.py` sits the test in both languages.
+- **Wording pass, same day.** The instructions, results, habit advice and "How
+  this test works" were rewritten in both languages to sound like Igor, not a
+  translation. Questions, answers and scoring did not change. Russian buttons
+  and answers avoid gendered forms («Уже знаю», not «знал(а)»).

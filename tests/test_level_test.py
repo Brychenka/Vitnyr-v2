@@ -66,7 +66,7 @@ def test_a_sitting_ends_in_a_result_and_one_way_to_message_igor(open_site, conso
     assert re.fullmatch(r"[ABC][12]", page.locator(".big span").inner_text())
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
     assert links.count() == 1
-    assert "Level%3A" in links.get_attribute("href")
+    assert "My%20level%20is" in links.get_attribute("href")
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
     console_guard.assert_clean()
