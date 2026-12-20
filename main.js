@@ -147,20 +147,21 @@
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
   }
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  // Delegated, because the level test writes its links as it goes.
+  document.addEventListener('click', function (e) {
+    var a = !e.defaultPrevented && e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
     if (a.hasAttribute('data-collage-open')) return;   // the collage router owns this one
     if (a.hasAttribute('data-collage-link')) return;   // and these
     if (a.hasAttribute('data-permalink')) return;      // initSpecimenPermalinks owns these
     if (a.hasAttribute('data-collage-jump')) return;   // and the view's own contents line
-    a.addEventListener('click', function (e) {
-      if (scroller) return;   // the photo view is open: initCollageView takes the masthead's two
-      var id = a.getAttribute('href');
-      if (!id || id === '#') return;
-      var target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      jumpTo(target);
-    });
+    if (scroller) return;   // the photo view is open: initCollageView takes the masthead's two
+    var id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    jumpTo(target);
   });
 
   /* ---------- the reader's place across a language switch ----------
@@ -851,7 +852,7 @@
     /* The one signal is colour: .cursor-active plus the two ink variants. Over
        a control inside #specimen the dot takes amber, elsewhere the target ink.
        The sheet owns every visual; this only names the state. */
-    var HOT = 'a, button, [data-magnetic]';
+    var HOT = 'a, button, label, summary, [data-magnetic]';
     // The footer grounds in the other pair, so the dot flips its ink there
     // (.on-foot).
     document.addEventListener('mouseover', function (e) {
@@ -859,8 +860,10 @@
     });
     document.addEventListener('mouseover', function (e) {
       var hot = e.target.closest && e.target.closest(HOT);
+      // Both ways: the level test swaps a question out from under the pointer,
+      // and a removed button never sends its mouseout.
+      root.classList.toggle('cursor-active', !!hot);
       if (!hot) return;
-      root.classList.add('cursor-active');
       el.classList.toggle('is-specimen', !!hot.closest('#specimen'));
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
     });
@@ -1647,44 +1650,42 @@
   }
 
   /* ---------- the level test's corner card (English page) ----------
-     Up once the hero has been read past, through the mistakes and the method;
-     away while "Test yourself" is on screen (it has its own way to the test)
-     and from "Which of these is you?" down, where the page turns to the message.
+     There from the first moment. From "Test yourself" down it lies low, only
+     its title showing, so it doesn't cover what the page asks the reader to
+     tick; away only at the footer.
      Never for a reader who closed it, followed it or already has a sitting
      saved. Below 900px style.css hides it: the phone bar carries the link. */
   function initTestCard() {
     var card = document.querySelector('.test-card');
-    var hero = document.getElementById('hero');
-    if (!card || !hero || !('IntersectionObserver' in window)) return;
+    if (!card) return;
     var KEY = 'vitnyr-test-card';
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
     } catch (e) {}
-    var ear = document.getElementById('ear'), who = document.getElementById('who');
-    var read = false, atEar = false, atWho = false;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.target === hero) read = !en.isIntersecting && en.boundingClientRect.top < 0;
-        else atEar = en.isIntersecting;
-      });
-      show();
-    });
-    // The top margin reaches over the whole page above, so "at who" stays true
-    // below it too, even after a jump that never passes it on screen.
-    var past = new IntersectionObserver(function (entries) {
-      atWho = entries[entries.length - 1].isIntersecting;
-      show();
-    }, { rootMargin: '100000px 0px 0px 0px' });
-    function show() { card.classList.toggle('is-on', read && !atEar && !atWho); }
-    io.observe(hero);
-    if (ear) io.observe(ear);
-    if (who) past.observe(who);
+    var ear = document.getElementById('ear'), edge = document.querySelector('.foot-edge');
+    var ios = [];
+    // The top margin reaches over the whole page above, so "reached" stays true
+    // below the mark too, even after a jump that never passes it on screen.
+    function reached(el, margin, fn) {
+      if (!el || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        fn(entries[entries.length - 1].isIntersecting);
+      }, { rootMargin: '100000px 0px ' + margin + ' 0px' });
+      io.observe(el);
+      ios.push(io);
+    }
+    card.classList.add('is-on');
+    reached(ear, '0px', function (on) { card.classList.toggle('is-low', on); });
+    reached(edge, '-64px', function (on) { card.classList.toggle('is-on', !on); });   // the footer's own links are in that corner
     function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
     card.querySelector('.more-link').addEventListener('click', done);
+    // Lying low with no pointer to hover it, a tap on the title brings it up.
+    card.addEventListener('click', function (e) {
+      if (!e.target.closest('a, button')) card.querySelector('.more-link').focus({ preventScroll: true });
+    });
     card.querySelector('.test-card__x').addEventListener('click', function () {
       done();
-      io.disconnect();
-      past.disconnect();
+      ios.forEach(function (io) { io.disconnect(); });
       card.classList.remove('is-on');
     });
   }

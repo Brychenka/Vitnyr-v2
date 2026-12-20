@@ -105,9 +105,11 @@ Shared files, each with one job, plus one HTML file per page:
   English page's masthead, contact or footer (a test fails until you do).
   Adding a note: the checklist is in `SITE-PLAN.md` under H4.
 - **`english/test/`**: the English level test, three files of its own
-  (`index.html`, `test.css`, `test.js`) on top of `style.css` and `theme.js`,
-  no `main.js`. Its masthead is a fifth copy of the shared one. Linked
-  from `/english/` and from the end of every English note, nowhere else.
+  (`index.html`, `test.css`, `test.js`) on top of the shared ones. `test.js`
+  runs before `main.js` and writes every screen into `#app`, so nothing in
+  `main.js` may hold on to an element in there. Its masthead and footer are a
+  fifth copy of the shared ones. Linked from `/english/` and from the end of
+  every English note, nowhere else.
 - **`theme.js`**: loaded synchronously in `<head>`, render-blocking on
   purpose. Stamps `data-theme` (from the OS setting, or the reader's stored
   choice) and `data-lang` on `<html>` before first paint, writes the

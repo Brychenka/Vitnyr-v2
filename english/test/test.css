@@ -6,23 +6,17 @@
    mistake or the fix (.mark--specimen / .mark--target). */
 
 /* ---------- frame ---------- */
-/* No main.js here, so the bar scrolls away (as on 404), and the mark, which
-   main.js draws in on a first visit, is simply there. */
-.masthead { position: absolute; }
-html.js:not(.mark-drawn) .lockup #lockClipLeft  rect { height: 42px; }
-html.js:not(.mark-drawn) .lockup #lockClipRight rect { y: 15px; height: 42px; }
-html.js:not(.mark-drawn) .lockup #lockClipStem  rect { height: 44px; }
 /* During the questions: the mark, the theme, the language. Nothing to wander
    off to. The menu comes back with the result. */
 html.is-testing .tools__group--nav,
 html.is-testing .tools__rule,
 html.is-testing .tools__hint,
-html.is-testing .tfoot { display: none; }
+html.is-testing .foot { display: none; }
 
 .test {
   max-width: var(--maxw); margin-inline: auto;
   padding: calc(var(--head) + clamp(28px, 5vh, 64px)) var(--gut) clamp(64px, 10vh, 120px);
-  min-height: 86svh;
+  min-height: 100svh;
 }
 /* one row of masthead here, also on a phone, where the menu's own row is gone */
 html.is-testing .test {
@@ -59,7 +53,8 @@ html.is-testing .test {
 .restart { margin-top: clamp(40px, 7vh, 72px); }
 
 /* ---------- opening screen ---------- */
-html.js .nojs, html:not(.js) #start { display: none; }
+/* main.js takes .js off if GSAP never arrives; the test still runs then */
+html:is(.js, .has-test) .nojs, html:not(.js, .has-test) #start { display: none; }
 .tintro { display: grid; justify-items: start; }
 .tintro .hero__title { font-size: clamp(40px, 6vw, 88px); max-width: 11em; margin: clamp(28px, 5vh, 60px) 0 clamp(22px, 3.4vh, 36px); }
 html .test .hero__title em { font-size: .78em; margin-top: 0; }
@@ -221,12 +216,5 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 .how { margin: 0; font-size: var(--fs-aside); max-width: var(--measure); }
 .how dt { font-weight: 500; margin-top: 16px; }
 .how dd { margin: 2px 0 0; color: var(--fg2); }
-
-/* ---------- foot ---------- */
-.tfoot { max-width: var(--maxw); margin-inline: auto; padding: 24px var(--gut) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: var(--fs-small); color: var(--fg2); }
-.tfoot a { display: inline-block; padding: 8px 0; margin-right: 24px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; }
-.tfoot a:last-child { margin-right: 0; }
-.tfoot a:hover { color: var(--fg); text-decoration-color: currentColor; }
-.tfoot p { display: flex; align-items: center; }
 
 @media (prefers-reduced-motion: reduce) { .test *, .test *::after { transition: none !important; } }

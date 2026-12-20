@@ -34,7 +34,7 @@ def test_footer_is_the_same_on_all_four_pages():
         f = _common(_block(path, r"<footer\b.*?</footer>"))
         return re.sub(r"\s+", " ", f).strip()
     base = norm(PAGES[0])
-    for path in PAGES[1:]:
+    for path in PAGES[1:] + ["english/test/index.html"]:
         assert norm(path) == base, f"{path}: footer has drifted from index.html's"
 
 

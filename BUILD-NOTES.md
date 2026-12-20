@@ -8890,3 +8890,26 @@ each." above the three doors. Igor cut it in both languages (audit F-09): the
 three names stand right below it, and at that point the reader is choosing a
 door, not reading about the logo. "Open yours to see the mistakes I fix and who
 I coach." stays, and so does the story of the name under the doors.
+
+## The card stays, and the test page moves like the site (2026-12-20, `feature/test-page-feel`)
+
+Igor on the live card: it comes up and leaves at a certain point; make it stick
+from the start. And the test page had neither the site's scroll nor its cursor.
+
+- **The card is up from the first moment** and no longer comes and goes. From
+  "Test yourself" down it slides to its title (64px) and stays, because at full
+  size it covers the tick boxes and the reviews; the pointer, Tab or a tap on
+  the title brings it up. Under 1100px wide or 660px tall it starts that way:
+  full size it covered the Russian "message me" link. Away only over the footer,
+  whose own links are in that corner.
+- **The test page loads `main.js`** (with GSAP and Lenis), so it has the smooth
+  scroll, the trailing dot, the fixed masthead and its hairline, the magnetic
+  controls and the title's rise. Its thin footer of its own is replaced by the
+  site's. During the questions the footer and menu stay away, as before.
+- What that took: `go()` tells Lenis to jump to the top, or the old scroll ran
+  on into the new question; in-page links are one delegated listener, since the
+  result writes its own; the dot's colour is set both ways on `mouseover`,
+  because a removed button never sends `mouseout`; `test.js` ignores the
+  language event theme.js fires on load, which would redraw the title under its
+  own animation. If GSAP never arrives `main.js` takes `.js` off, so the Start
+  button keys off `.has-test` too.
