@@ -529,7 +529,7 @@ const T = {
          gen: ['Warm-up', 'Word sprint', 'Real or fake?', 'Spot the mistake', 'Corrupted message', 'Say it naturally', 'Glorp', 'Word sprint, check', 'Habits'] },
     of: 'of',
     ownL: 'Your goal, in a few words', ownPh: 'e.g. read research papers, talk to my partner\'s family', ownPlan: 'Lessons around your own goal: "{g}".',
-    role: 'What do you do?', field: 'Which field are you in?', fieldP: 'A few questions may come from your field. The rest are everyday English.', goal: 'What do you need English for most?',
+    role: 'What do you do?', field: 'Which field are you in?', fieldP: 'A few questions may come from your field. The rest are everyday English.', goal: 'What do you need English for?', goalP: 'Pick up to three.',
     self: 'When you need to use English, you…',
     studyH: 'Learn these six words. I\'ll check them later, without warning.',
     studyP: 'Tick any you already knew and I won\'t count them. A minute is enough.',
@@ -571,7 +571,7 @@ const T = {
          gen: ['Разминка', 'Словесный спринт', 'Слово или фейк?', 'Найдите ошибку', 'Битое сообщение', 'Естественные фразы', 'Глорп', 'Словесный спринт: проверка', 'Привычки'] },
     of: 'из',
     ownL: 'Ваша цель в двух словах', ownPh: 'например, читать научные статьи, общаться с семьёй партнёра', ownPlan: 'Занятия под вашу цель: «{g}».',
-    role: 'Чем вы занимаетесь?', field: 'В какой вы сфере?', fieldP: 'Пара вопросов может быть из вашей сферы. Остальное — обычный английский.', goal: 'Зачем вам английский в первую очередь?',
+    role: 'Чем вы занимаетесь?', field: 'В какой вы сфере?', fieldP: 'Пара вопросов может быть из вашей сферы. Остальное — обычный английский.', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
     self: 'Когда нужно говорить по-английски, вы…',
     studyH: 'Запомните шесть слов. Проверю позже, без предупреждения.',
     studyP: 'Отметьте те, что уже знаете, их я не посчитаю. Минуты хватит.',
@@ -646,7 +646,7 @@ const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'forget'
 const L = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 /* ---------- state ---------- */
 const KEY = 'vitnyr-test-v2';
-const fresh = () => ({ v: 2, sc: 'intro', role: '', goal: '', self: 0, known: {}, rf: {}, rfOrder: [],
+const fresh = () => ({ v: 2, sc: 'intro', role: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
   predB: null, bugs: [], bugCur: '', bugTap: null, predC: null, log: '', logAns: {}, logDone: false, sen: [], senCur: '', glorp: {}, recAns: {}, recDone: false, studyT: 0, studyMs: 0, hab: {}, hi: 0, t0: Date.now() });
 let S;
 function hash(s) { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
@@ -654,9 +654,14 @@ function shuffle(a, seed) { a = a.slice(); let x = hash(seed) || 1; for (let i =
 const lang = () => (ROOT.getAttribute('data-lang') === 'ru' ? 'ru' : 'en');   // the site's switch decides (theme.js)
 const t = () => T[lang()];
 /* Track: people in or moving into IT get the IT set; everyone else gets the general set with no tech content. */
-/* An IT person whose goal is everyday life gets the general set for most things, with 20% IT questions mixed in. */
-const MIX = () => S.role && S.role !== 'nonit' && S.goal === 'life';
+/* An IT person who picks everyday life and no work goal gets the general set for most things, with 20% IT questions mixed in. */
+const WORKGOALS = ['interview', 'meetings', 'writing'];
+const MIX = () => S.role && S.role !== 'nonit' && S.goals.includes('life') && !S.goals.some(g => WORKGOALS.includes(g));
 const TRK = () => (S.role === 'nonit' || MIX() ? 'gen' : 'it');
+/* The goals on offer follow the role, not the track: picking "everyday life" changes the track, and must not change the list under it. */
+const MAXGOALS = 3;
+const goalsOn = () => GOALS.filter(g => g[3] === 'both' || g[3] === (S.role === 'nonit' ? 'gen' : 'it'));
+const keepGoals = () => { S.goals = S.goals.filter(x => goalsOn().some(g => g[0] === x)); };
 const inTrack = (x, trk = TRK()) => (!x.tr || x.tr === 'both' || x.tr === trk) && (!x.fld || (S.role === 'nonit' && x.fld === S.field));
 const WSET = () => TRK() + (S.self && S.self <= 2 ? 'Low' : S.self >= 5 ? 'High' : '');
 const SP = () => SPRINTS[WSET()], RC = () => RECALLS[WSET()], GL = () => GLORPS[TRK()];
@@ -777,8 +782,8 @@ const SCREENS = {
   role() {
     return head() + `<h2>${esc(t().role)}</h2><div class="chips">${ROLES.map(r => `<button class="chip${S.role === r[0] ? ' on' : ''}" aria-pressed="${S.role === r[0]}" data-role="${r[0]}">${esc(r[1 + li()])}</button>`).join('')}</div>
     ${S.role === 'nonit' ? `<h3 class="mt">${esc(t().field)}</h3><div class="chips">${FIELDS.map(f => `<button class="chip${S.field === f[0] ? ' on' : ''}" aria-pressed="${S.field === f[0]}" data-field="${f[0]}">${esc(f[1 + li()])}</button>`).join('')}</div><p class="muted small">${esc(t().fieldP)}</p>` : ''}
-    ${S.role ? `<h2 class="mt">${esc(t().goal)}</h2><div class="chips">${GOALS.filter(g => g[3] === 'both' || g[3] === TRK()).map(g => `<button class="chip${S.goal === g[0] ? ' on' : ''}" aria-pressed="${S.goal === g[0]}" data-goal="${g[0]}">${esc(g[1 + li()])}</button>`).join('')}</div>
-    ${S.goal === 'own' ? `<label class="own">${esc(t().ownL)}<input id="goalOwn" maxlength="120" value="${raw(S.goalOwn || '')}" placeholder="${esc(t().ownPh)}"></label>` : ''}` : ''}
+    ${S.role ? `<h2 class="mt" id="goalH">${esc(t().goal)}</h2><p class="muted small" id="goalP">${esc(t().goalP)}</p><div class="chips" role="group" aria-labelledby="goalH" aria-describedby="goalP">${goalsOn().map(g => { const on = S.goals.includes(g[0]); return `<button class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-goal="${g[0]}" ${!on && S.goals.length >= MAXGOALS ? 'disabled' : ''}>${esc(g[1 + li()])}</button>`; }).join('')}</div>
+    ${S.goals.includes('own') ? `<label class="own">${esc(t().ownL)}<input id="goalOwn" maxlength="120" value="${raw(S.goalOwn || '')}" placeholder="${esc(t().ownPh)}"></label>` : ''}` : ''}
     <button class="page-cta go" id="nx" ${roleDone() ? '' : 'disabled'}>${esc(t().next)}</button>`;
   },
   self() {
@@ -857,7 +862,7 @@ function gapHTML(txt, id, ans, done, start) {
     return `<span class="cw${mark}">${pre}<input id="${id}${i}" data-${id}="${i}" data-pre="${pre}" data-n="${n}" maxlength="${pre.length + n}" placeholder="${done ? '' : '·'.repeat(n)}" enterkeyhint="next" style="width:${n + 1}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${pre}…" value="${raw(a.v || '')}" ${done ? 'disabled' : ''}>${done && !a.ok ? `<sup class="mark--target">${esc(pre + rest.split('/')[0])}</sup>` : ''}</span>`;
   });
 }
-function roleDone() { return S.role && S.goal && (S.role !== 'nonit' || S.field) && (S.goal !== 'own' || (S.goalOwn || '').trim()); }
+function roleDone() { return S.role && S.goals.length && (S.role !== 'nonit' || S.field) && (!S.goals.includes('own') || (S.goalOwn || '').trim()); }
 function predict(q, max, key) {
   return `<h2>${esc(q)}</h2><div class="chips chips--num">${Array.from({ length: max + 1 }, (_, i) => `<button class="chip" data-pred="${key}" data-v="${i}">${i}</button>`).join('')}</div>`;
 }
@@ -920,7 +925,7 @@ function resultHTML() {
   const p = LOGS.find(l => l.id === S.log); const gs = gaps(p);
   const lw = gs.map((g, i) => ({ g, a: S.logAns[i] })).filter(x => !x.a?.ok).map(x => `${x.g.pre}<u>${x.g.alts[0]}</u>`);
   if (lw.length) ms.push(`<li><p class="ctx">${esc(tt('s')[4])}</p><p><b>${esc(lx.right)}:</b> ${lw.join(', ')}</p></li>`);
-  const plan = [GOALLINE[S.goal] ? GOALLINE[S.goal][k] : S.goal === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', S.goalOwn.trim()) : '', LEVELLINE[r.lv.i <= 1 ? 0 : r.lv.i === 2 ? 1 : r.lv.i === 3 ? 2 : 3][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
+  const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[r.lv.i <= 1 ? 0 : r.lv.i === 2 ? 1 : r.lv.i === 3 ? 2 : 3][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
   const tgText = lang() === 'ru'
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${sub}, тип «${A[0]}». Хочу записаться на бесплатное пробное занятие.`
     : `Hi! I took your English test. My level is ${sub}, and my type is ${A[0]}. I'd like a free trial lesson.`;
@@ -986,9 +991,11 @@ function bind() {
     if (b.id === 'restart') { if (confirm(t().sure)) { S = fresh(); save(); go('intro'); } return; }
     if (b.id === 'undo') return undo();
     if (b.id === 'share') return shareResult();
-    if (d.role) { S.role = d.role; const g = GOALS.find(x => x[0] === S.goal); if (g && g[3] !== 'both' && g[3] !== TRK()) S.goal = ''; save(); return render(); }
+    if (d.role) { S.role = d.role; keepGoals(); save(); return render(); }
     if (d.field) { S.field = d.field; save(); return render(); }
-    if (d.goal) { S.goal = d.goal; save(); render(); if (d.goal === 'own') $('goalOwn')?.focus(); return; }
+    if (d.goal) {
+      const on = !S.goals.includes(d.goal); if (on && S.goals.length >= MAXGOALS) return;
+      S.goals = on ? [...S.goals, d.goal] : S.goals.filter(g => g !== d.goal); save(); render(); if (on && d.goal === 'own') $('goalOwn')?.focus(); return; }
     if (d.self) { S.self = +d.self; return advance(); }
     if (d.rf !== undefined) return answerRF(+d.rf);
     if (d.pred) { S[d.pred] = +d.v; return advance(); }
@@ -1065,6 +1072,7 @@ function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'
 const INTRO = $('app').innerHTML;
 const HINT = document.querySelector('.tools__hint')?.getAttribute('href') || '/english/#contact';
 S = load() || fresh();
+if (!S.goals) { S.goals = S.goal ? [S.goal] : []; delete S.goal; if (S.sc === 'role') keepGoals(); }   // saved when the test took one goal
 bind(); render();
 /* The static files swap language in place; the live site opens the other address, and the saved answers carry over. */
 document.addEventListener('vitnyr:langchange', () => render());

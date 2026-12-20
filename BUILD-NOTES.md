@@ -8856,3 +8856,10 @@ tried it with students whose level he knows. Opening it is SITE-PLAN E8.
   this test works" were rewritten in both languages to sound like Igor, not a
   translation. Questions, answers and scoring did not change. Russian buttons
   and answers avoid gendered forms («Уже знаю», not «знал(а)»).
+- **Up to three goals** (2026-12-20, `feature/test-several-goals`, Igor).
+  Goals never touch the score; each one picked adds a line to the plan, in the
+  order picked. The one that does more is "Everyday life and travel" for IT
+  people: alone (or with "abroad" or "freezing") it still brings in the general
+  questions; beside a work goal the IT set stays. It used to swap the list of
+  goals under the reader as well, because the list followed the track; now it
+  follows the role. A sitting saved with one goal still opens.
