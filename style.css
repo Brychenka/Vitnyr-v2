@@ -1483,13 +1483,17 @@ html:not(.js) .dec__answers { display: none; }
 .rung__body { display: grid; grid-template-columns: minmax(0, 1fr); }
 .rung__body .rung__gap, .rung__body .rung__wall { display: none; }
 .rung__copy { padding: 14px 0 20px; border-top: 1px solid var(--rule); }
+/* after the last row: the wall goes on, the three are examples */
+.rungs__more { display: grid; grid-template-columns: var(--fw) var(--ww) minmax(0, 1fr); min-height: 64px; margin: 0; }
+.rungs__moretext { align-self: center; padding: 12px 0 12px 12px; font: 500 18px/1.25 var(--serif); color: var(--fg2); }
 html:not(.js) .flip { display: none; }
 html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
 @media (min-width: 700px) {
   .rungs { --fw: 190px; --ww: 28px; }
   .rungs__top { justify-content: flex-start; padding: 18px 0 18px calc(var(--fw) + var(--ww) + 36px); }
   .rung__text { padding: 22px 0 14px 36px; max-width: 600px; }
-  .rung__name { font-size: var(--fs-serif-s); }
+  .rung__name, .rungs__moretext { font-size: var(--fs-serif-s); }
+  .rungs__moretext { padding-left: 36px; }
   .line-spec.rung__line { font-size: 16px; }
   .rung__body { grid-template-columns: calc(var(--fw) - var(--ov)) calc(var(--ww) + var(--ov)) minmax(0, 560px); }
   .rung__body .rung__gap, .rung__body .rung__wall { display: block; }

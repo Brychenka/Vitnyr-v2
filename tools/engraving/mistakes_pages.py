@@ -69,6 +69,7 @@ def research(sid):
 
 
 MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока свой набор.')
+MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза свой набор.')
 
 
 def chess():
@@ -127,6 +128,8 @@ def climbing():
             f'{sh("Show", "Показать", cls="vh")}'.replace('class="vh"', 'class="vh" id="flip-label"') +
             f'<button type="button" data-side="w" aria-pressed="true">{sh("The mistake", "Ошибка")}</button>'
             f'<button type="button" data-side="r" aria-pressed="false">{sh("The fix", "Как правильно")}</button></div>')
+    rows.append(f'<p class="rungs__more reveal"><span aria-hidden="true"></span><span class="rung__wall" aria-hidden="true">{HATCH}</span>'
+                f'{sh(*MORE_CLIMB, cls="rungs__moretext")}</p>')
     return (f'<div class="specs rungs" data-side="w">{ROCK}\n'
             f'    <div class="rungs__top">{flip}</div>\n    ' + "\n\n    ".join(rows) + "\n  </div>")
 
