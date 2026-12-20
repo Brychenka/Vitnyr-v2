@@ -167,10 +167,37 @@ def test_the_menu_is_away_during_the_questions_and_back_with_the_result(open_sit
     assert page.locator("#contact").count() == 1
 
 
-def test_the_mark_shows_without_main_js(open_site):
-    page, _ = open_site(path=PATH)
-    heights = page.evaluate("[...document.querySelectorAll('.lockup clipPath rect')].map(r => parseFloat(getComputedStyle(r).height))")
-    assert heights == [42, 42, 44]
+def test_it_scrolls_and_points_like_the_rest_of_the_site(open_site, console_guard):
+    page, _ = open_site(path=PATH, lang="en")
+    console_guard.watch(page)
+    page.wait_for_function("document.documentElement.classList.contains('hero-done')")
+    page.mouse.move(400, 300)
+    page.locator("html.has-cursor.lenis").wait_for(state="attached")
+    assert page.evaluate("getComputedStyle(document.querySelector('.masthead')).position") == "fixed"
+    page.mouse.wheel(0, 500)
+    page.wait_for_function("document.documentElement.classList.contains('is-scrolled')")
+    # a new screen starts at its top, though the smooth scroll is still running
+    page.mouse.wheel(0, 400)
+    page.evaluate("document.querySelector('#start').click()")
+    page.wait_for_timeout(700)
+    assert page.evaluate("scrollY") == 0
+    assert not page.locator(".foot").is_visible()
+    # the title rises once; put back by "Start again" it is simply there
+    page.on("dialog", lambda d: d.accept())
+    tap(page, "#restart")
+    assert page.evaluate("new DOMMatrix(getComputedStyle(document.querySelector('.line__inner')).transform).f") == 0
+    assert page.locator(".foot").count() == 1
+    console_guard.assert_clean()
+
+
+def test_it_runs_when_the_animation_scripts_never_arrive(open_site):
+    page, _ = open_site(path=PATH, lang="en")
+    page.route("**/assets/vendor/*", lambda r: r.abort())
+    page.reload()
+    assert page.evaluate("!window.gsap && !document.documentElement.classList.contains('js')")
+    assert not page.locator(".nojs").is_visible()
+    tap(page, "#start")
+    assert page.locator("[data-role=dev]").is_visible()
 
 
 @pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
@@ -227,11 +254,11 @@ def test_text_contrast_on_every_kind_of_screen(open_site, theme):
 # --- the ways in -------------------------------------------------------------------
 
 def test_open_and_linked_from_the_english_pages_only():
-    """Opened 2026-12-20 on Igor's word. Four ways in on /english/ and one at the
+    """Opened 2026-12-20 on Igor's word. Five ways in on /english/ and one at the
     end of every English note; home, chess and climbing don't offer it."""
     assert 'name="robots"' not in HTML
     links = lambda p: len(re.findall(r'href="/english/test/"', p.read_text()))
-    assert links(REPO_ROOT / "english" / "index.html") == 5      # the hero, one per language under "Test yourself", the card, the phone bar
+    assert links(REPO_ROOT / "english" / "index.html") == 6      # the hero, the end of "Test yourself", one per language under "Test yourself", the card, the phone bar
     for d in ("", "chess", "climbing", "notes", "notes/chess", "notes/climbing"):
         assert links(REPO_ROOT / d / "index.html") == 0, d
     english = re.findall(r'class="ledger__link" href="/([^"]+)"', (REPO_ROOT / "notes" / "index.html").read_text())
@@ -259,18 +286,40 @@ def scroll_to(page, selector, offset=0):
     page.evaluate("([s, o]) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + o)", [selector, offset])
 
 
-def test_the_card_waits_for_the_hero_and_steps_aside(open_site, console_guard):
+SHOWING = "() => Math.round(innerHeight - document.querySelector('.test-card').getBoundingClientRect().top)"
+
+
+def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open_site, console_guard):
     page, _ = open_site(path="english/", reduced_motion=True)
     console_guard.watch(page)
-    card = page.locator(".test-card")
-    page.wait_for_timeout(300)
-    assert not card.is_visible()
-    for place, shown in (("#specimen", True), ("#ear", False), ("#method", True), ("#who", False), ("#voices", False), ("#contact", False), ("#specimen", True)):
-        scroll_to(page, place, 150)
-        page.wait_for_function(f"{CARD_ON} === {str(shown).lower()}")
+    page.locator(".test-card").wait_for()                     # nobody has scrolled
+    assert page.evaluate(SHOWING) > 150
+    for y, low in ((40, False), (300, True), (2000, True), (1500, True), (40, True), (0, False), (300, True)):   # up again is not a reason to rise, the top is
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_timeout(120)
+        assert (page.evaluate(SHOWING) == 64) is low, y
+        assert page.evaluate(CARD_ON)
+    scroll_to(page, "#who", 0)
+    page.wait_for_function(f"({SHOWING})() == 64")
+    page.locator(".test-card__title").click()                 # pointed at, tapped or tabbed to, it comes up whole
+    page.mouse.move(5, 300)
+    page.wait_for_function(f"({SHOWING})() > 150")
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_function(f"!{CARD_ON}")
+    page.wait_for_function(f"!{CARD_ON}")                     # the footer's links are in that corner
     console_guard.assert_clean()
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(1000, 700), (1280, 640), (1280, 720), (1440, 900)])
+def test_the_card_covers_none_of_the_first_screens_words(open_site, lang, size):
+    page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})
+    page.locator(".test-card").wait_for()
+    assert page.evaluate("""() => {
+      const c = document.querySelector('.test-card').getBoundingClientRect();
+      return [...document.querySelectorAll('#hero a, #hero .stand, #hero .creds li, #hero .line__inner')].filter(e => {
+        const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect();
+        return r.width && r.right > c.left && r.bottom > c.top && r.top < c.bottom; }).map(e => e.textContent.trim());
+    }""") == []
 
 
 @pytest.mark.parametrize("how", ["close", "follow"])
@@ -283,6 +332,7 @@ def test_the_card_is_done_once_closed_or_followed(open_site, how):
         page.wait_for_function(f"!{CARD_ON}")
         page.reload()
     else:
+        page.locator(".test-card__title").hover()             # folded by now; the pointer opens it
         page.locator(".test-card a").click()
         page.wait_for_url("**/english/test/*")
         page.go_back()

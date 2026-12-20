@@ -744,7 +744,9 @@ const SECTION = { role: 0, self: 0, study: 1, rf: 2, predB: 3, bug: 3, predC: 4,
 /* After every answer the page ignores taps for a moment, so a double-click can't answer the next question too. */
 let lock = 0;
 const hold = () => { lock = Date.now() + 400; };
-function go(sc) { S.sc = sc; hold(); save(); render(true); scrollTo({ top: 0, behavior: 'instant' }); }
+function go(sc) { S.sc = sc; hold(); save(); render(true); toTop(); }
+/* main.js's smooth scroll would carry on from where it was, so it is told too. */
+function toTop() { if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo({ top: 0, behavior: 'instant' }); }
 function advance() { go(FLOW[FLOW.indexOf(S.sc) + 1]); }
 /* One step back, only where the right answer hasn't been shown yet. */
 function canUndo() {
@@ -1072,11 +1074,15 @@ function render(moved) {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 2 && Date.now() - d.t0 < 7 * 864e5) return d; } catch (e) {} return null; }
 /* The opening screen is written in the page, in both languages, so it reads without scripts; here it is only put back. */
-const INTRO = $('app').innerHTML;
+let INTRO = $('app').innerHTML;
 const HINT = document.querySelector('.tools__hint')?.getAttribute('href') || '/english/#contact';
 S = load() || fresh();
 if (!S.goals) { S.goals = S.goal ? [S.goal] : []; delete S.goal; if (S.sc === 'role') keepGoals(); }   // saved when the test took one goal
+ROOT.classList.add('has-test');
 bind(); render();
+/* main.js raises the title once, on load. Put back later, it is simply there. */
+INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="transform:none"');
 /* The static files swap language in place; the live site opens the other address, and the saved answers carry over. */
-document.addEventListener('vitnyr:langchange', () => render());
+let drawnIn = lang();   // theme.js also fires this once on load, which changes nothing
+document.addEventListener('vitnyr:langchange', () => { if (lang() !== drawnIn) { drawnIn = lang(); render(); } });
 }
