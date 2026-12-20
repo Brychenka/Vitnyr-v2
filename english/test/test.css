@@ -13,14 +13,18 @@ html.is-testing .tools__rule,
 html.is-testing .tools__hint,
 html.is-testing .foot { display: none; }
 
+/* <main> is the curtain over the pinned footer (style.css), so its ground
+   runs the full width: the column is made by padding, not by max-width,
+   or the footer shows down both sides (2026-12-21). --col is the column,
+   gutters included, as max-width had it. */
 .test {
-  max-width: var(--maxw); margin-inline: auto;
-  padding: calc(var(--head) + clamp(28px, 5vh, 64px)) var(--gut) clamp(64px, 10vh, 120px);
+  --col: var(--maxw);
+  padding: calc(var(--head) + clamp(28px, 5vh, 64px)) max(var(--gut), calc((100% - var(--col)) / 2 + var(--gut))) clamp(64px, 10vh, 120px);
   min-height: 100svh;
 }
 /* one row of masthead here, also on a phone, where the menu's own row is gone */
 html.is-testing .test {
-  max-width: calc(760px + 2 * var(--gut)); min-height: 100svh;
+  --col: calc(760px + 2 * var(--gut)); min-height: 100svh;
   padding-top: calc(var(--lockup) * .2762 + 2 * clamp(18px, 2.4vw, 30px) + clamp(20px, 5vh, 64px));
 }
 .test button, .test input { font: inherit; color: inherit; border-radius: 0; }
