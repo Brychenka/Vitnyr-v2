@@ -1503,6 +1503,10 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .ear__score { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); color: var(--fg); outline: none; }
 .ear__habit { color: var(--fg2); }
 .ear__send { justify-self: start; }
+/* The way to the full level test (/english/test/): under "Test yourself", and
+   at the end of an English note, above its pager. */
+.test-door { color: var(--fg2); margin-top: clamp(28px, 4vw, 44px); }
+.test-door--note { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut) clamp(32px, 5vh, 56px); }
 
 /* Under each English mistake, faintly, the Russian sentence it comes from,
    so the reader sees where the error starts. --fg2, smaller, the body face,
@@ -2535,6 +2539,60 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .dock:active .dock__arrow svg, .dock:focus-visible .dock__arrow svg { color: var(--fg); transform: translateX(6px); }
 .dock:focus-visible { outline-offset: -4px; }
 
+/* The English page's bar holds two links, the level test and the message, with
+   a hairline between them. Each is as tall as the bar. */
+@media (max-width: 899.98px) and (min-height: 481px) {
+  html.js .dock--two { padding-block: 0 env(safe-area-inset-bottom); align-items: stretch; gap: 0; }
+}
+.dock__test, .dock__msg { flex: 1 1 auto; display: flex; align-items: center; }
+.dock__test {
+  padding-right: 12px; border-right: 1px solid var(--rule);
+  font-size: var(--fs-aside); font-weight: 500;
+}
+.dock__msg { justify-content: flex-end; padding-left: 12px; }
+.dock__msg .dock__v { white-space: nowrap; }
+.dock__msg:active .dock__arrow svg, .dock__msg:focus-visible .dock__arrow svg { color: var(--fg); transform: translateX(6px); }
+.dock__test:focus-visible, .dock__msg:focus-visible { outline-offset: -4px; }
+
+/* The level test's card, from 900px (below that the bar has the link). Set
+   into the window's corner like the bar is into its bottom edge: the page's own
+   ground and two hairlines, no shadow; they are --fg2, so the corner stands
+   apart from the --rule lines it passes over. The six levels are a ruler, unmarked: the
+   test says where the reader stands, the card doesn't guess. */
+.test-card { display: none; }
+@media (min-width: 900px) and (min-height: 481px) {
+  html.js .test-card {
+    position: fixed; right: 0; bottom: 0; z-index: 39;
+    width: 356px; padding: 20px 28px 26px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+    background: var(--bg); border: solid var(--fg2); border-width: 1px 0 0 1px;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity var(--t) var(--e), transform var(--t) var(--e), visibility 0s var(--t);
+  }
+  html.js .test-card.is-on {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity var(--t) var(--e), transform var(--t) var(--e), visibility 0s 0s;
+  }
+}
+.test-card__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); line-height: 1.3; padding-top: 4px; }
+.test-card__x {
+  -webkit-appearance: none; appearance: none;
+  background: none; border: 0; padding: 12px; margin: -6px -16px 0 0;
+  color: var(--fg2); cursor: pointer; transition: color var(--t) var(--e);
+}
+.test-card__x:hover { color: var(--fg); }
+.test-card__x:focus-visible { outline-offset: -6px; }
+.test-card__x svg { display: block; width: 20px; height: 20px; }
+.test-card__text, .test-card__scale { grid-column: 1 / -1; }
+.test-card__text { font-size: var(--fs-aside); color: var(--fg2); margin-top: 2px; }
+.test-card__scale {
+  display: flex; justify-content: space-between; margin: 20px 0 22px; border-top: 1px solid var(--fg2);
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1; color: var(--fg2);
+}
+.test-card__scale li { position: relative; padding-top: 14px; }
+.test-card__scale li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 8px; background: var(--fg2); }
+.test-card .more-link { grid-column: 1 / -1; justify-self: start; }
+
 /* ---------- footer: "Your move" ----------
    The flipped pair: under a cream page the footer is charcoal, under a
    charcoal page cream. The values are the two pairs' own; keep them in
@@ -2785,7 +2843,7 @@ html.js .collage .reveal.is-in .collage__slot {
   html.js .lockup #lockClipRight rect { y: 15px !important; height: 42px !important; animation: none !important; }
   html.js .lockup #lockClipStem rect { height: 44px !important; animation: none !important; }
   /* Phone contact bar: opacity only, no rise. */
-  html.js .dock { transform: none !important; }
+  html.js .dock, html.js .test-card { transform: none !important; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 

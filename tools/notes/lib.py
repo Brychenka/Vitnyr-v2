@@ -25,6 +25,27 @@ def between(text, start, end, include_end=True):
     return text[i: j + (len(end) if include_end else 0)]
 
 
+def must_sub(pattern, repl, text, flags=0):
+    """re.sub that fails the build when the English page no longer has what
+    it cuts, instead of quietly shipping the full section."""
+    out, n = re.subn(pattern, repl, text, count=1, flags=flags)
+    if n != 1:
+        raise SystemExit(f"notes build: english/index.html has no {pattern!r}; update note_contact()")
+    return out
+
+
+def one_link_bar(tail):
+    """The English page's level-test card and two-link phone bar are its own:
+    a note ends on its own line to the test (TEST_DOOR), so it keeps the plain
+    bar the other pages have. A page without them passes through."""
+    if "dock--two" not in tail:
+        return tail
+    tail = must_sub(r"<!-- The level test's two standing offers.*?</aside>\n", "", tail, re.S)
+    tail = must_sub(r'<div class="dock dock--two">\n<a class="dock__test".*?</a>\n(<a class=")dock__msg(".*?</a>)\n</div>', r"\1dock\2", tail, re.S)
+    return must_sub(r'(\n  )(<span class="dock__v">)',
+                    r'\1<span class="dock__k" data-en="Free trial lesson" data-ru="Бесплатное занятие">Free trial lesson</span>\1\2', tail)
+
+
 # ---------------------------------------------------------------- the frame
 class Frame:
     """The shared parts of one discipline page, cut out on every run: a
@@ -41,7 +62,7 @@ class Frame:
         assert 'class="tool tools__notes" href="/notes/"' in mast, "masthead has no Notes link"
         self.mast = mast.replace('class="tool tools__notes" href="/notes/"', 'class="tool tools__notes" href="/notes/" aria-current="page"')
         self.contact = between(src, '<section class="sec sec--contact" id="contact">', "</section>")
-        self.tail = src[src.index("</main>"):]
+        self.tail = one_link_bar(src[src.index("</main>"):])
         # favicons and the stylesheet, with the page's own cache key
         self.head_shared = between(src, '<link rel="icon" href="/favicon.ico"', '<script src="/theme.js', include_end=False)
         self.theme_tag = re.search(r'<script src="/theme\.js\?v=[^"]+"></script>', src).group(0)
@@ -96,15 +117,6 @@ def strong(t):
         return t
     t = re.sub(r"\{\{(.+?)\}\}", lambda m: w(m.group(1)), t)
     return t.replace("[[", '<strong class="mark">').replace("]]", "</strong>")
-
-
-def must_sub(pattern, repl, text, flags=0):
-    """re.sub that fails the build when the English page no longer has what
-    it cuts, instead of quietly shipping the full section."""
-    out, n = re.subn(pattern, repl, text, count=1, flags=flags)
-    if n != 1:
-        raise SystemExit(f"notes build: english/index.html has no {pattern!r}; update note_contact()")
-    return out
 
 
 def note_contact(html):

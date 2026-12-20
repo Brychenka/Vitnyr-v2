@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Four pages x two languages (discipline pages, Stage 5, 2026-10-31). Each
      language URL lists both alternates plus x-default, as Google asks.
+     Then the English level test (2026-12-20).
      Then the notes (feature/notes, 2026-11-20): the index, then each note,
      newest first, the same pair each. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -52,6 +53,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/climbing/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/climbing/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/climbing/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/english/test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/test/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/test/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/english/test/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/english/test/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/test/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/test/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/english/test/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/</loc>
