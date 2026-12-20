@@ -8863,3 +8863,4 @@ tried it with students whose level he knows. Opening it is SITE-PLAN E8.
   questions; beside a work goal the IT set stays. It used to swap the list of
   goals under the reader as well, because the list followed the track; now it
   follows the role. A sitting saved with one goal still opens.
+  The Telegram message names the goals as well, so Igor can prepare the trial.

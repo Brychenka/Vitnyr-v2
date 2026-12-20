@@ -926,9 +926,12 @@ function resultHTML() {
   const lw = gs.map((g, i) => ({ g, a: S.logAns[i] })).filter(x => !x.a?.ok).map(x => `${x.g.pre}<u>${x.g.alts[0]}</u>`);
   if (lw.length) ms.push(`<li><p class="ctx">${esc(tt('s')[4])}</p><p><b>${esc(lx.right)}:</b> ${lw.join(', ')}</p></li>`);
   const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[r.lv.i <= 1 ? 0 : r.lv.i === 2 ? 1 : r.lv.i === 3 ? 2 : 3][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
+  // Igor prepares the trial lesson from this. "Something else" goes in as the reader typed it.
+  const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const goals = S.goals.map(x => x === 'own' ? (S.goalOwn || '').trim().replace(/[.\s]+$/, '') : low(GOALS.find(g => g[0] === x)[1 + k])).filter(Boolean).join('; ');
   const tgText = lang() === 'ru'
-    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${sub}, тип «${A[0]}». Хочу записаться на бесплатное пробное занятие.`
-    : `Hi! I took your English test. My level is ${sub}, and my type is ${A[0]}. I'd like a free trial lesson.`;
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${sub}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
+    : `Hi! I took your English test. My level is ${sub}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
