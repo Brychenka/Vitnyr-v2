@@ -1650,9 +1650,10 @@
   }
 
   /* ---------- the level test's corner card (English page) ----------
-     There from the first moment. From "Test yourself" down it lies low, only
-     its title showing, so it doesn't cover what the page asks the reader to
-     tick; away only at the footer.
+     There from the first moment. Once the reader scrolls it sinks to its
+     title and stays there, scrolling up included (a card that rose at every
+     look back would be in the way); it opens again at the top of the page.
+     Away only at the footer.
      Never for a reader who closed it, followed it or already has a sitting
      saved. Below 900px style.css hides it: the phone bar carries the link. */
   function initTestCard() {
@@ -1662,21 +1663,24 @@
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
     } catch (e) {}
-    var ear = document.getElementById('ear'), edge = document.querySelector('.foot-edge');
-    var ios = [];
-    // The top margin reaches over the whole page above, so "reached" stays true
-    // below the mark too, even after a jump that never passes it on screen.
-    function reached(el, margin, fn) {
-      if (!el || !('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        fn(entries[entries.length - 1].isIntersecting);
-      }, { rootMargin: '100000px 0px ' + margin + ' 0px' });
-      io.observe(el);
-      ios.push(io);
+    var edge = document.querySelector('.foot-edge'), io = null;
+    // Two lines, not one, so a nudge of the wheel near the top can't flap it.
+    function sink() {
+      var y = window.scrollY;
+      if (y > 80) card.classList.add('is-low');
+      else if (y < 8) card.classList.remove('is-low');
     }
+    sink();
     card.classList.add('is-on');
-    reached(ear, '0px', function (on) { card.classList.toggle('is-low', on); });
-    reached(edge, '-64px', function (on) { card.classList.toggle('is-on', !on); });   // the footer's own links are in that corner
+    window.addEventListener('scroll', sink, { passive: true });
+    if (edge && 'IntersectionObserver' in window) {
+      // The footer's own links are in that corner. The top margin reaches over
+      // the whole page above, so a jump past the edge counts too.
+      io = new IntersectionObserver(function (entries) {
+        card.classList.toggle('is-on', !entries[entries.length - 1].isIntersecting);
+      }, { rootMargin: '100000px 0px -64px 0px' });
+      io.observe(edge);
+    }
     function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
     card.querySelector('.more-link').addEventListener('click', done);
     // Lying low with no pointer to hover it, a tap on the title brings it up.
@@ -1685,7 +1689,7 @@
     });
     card.querySelector('.test-card__x').addEventListener('click', function () {
       done();
-      ios.forEach(function (io) { io.disconnect(); });
+      if (io) io.disconnect();
       card.classList.remove('is-on');
     });
   }

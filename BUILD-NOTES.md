@@ -8896,10 +8896,12 @@ I coach." stays, and so does the story of the name under the doors.
 Igor on the live card: it comes up and leaves at a certain point; make it stick
 from the start. And the test page had neither the site's scroll nor its cursor.
 
-- **The card is up from the first moment** and no longer comes and goes. From
-  "Test yourself" down it slides to its title (64px) and stays, because at full
-  size it covers the tick boxes and the reviews; the pointer, Tab or a tap on
-  the title brings it up. Under 1100px wide or 660px tall it starts that way:
+- **The card is up from the first moment** and no longer comes and goes. At the
+  first real scroll (80px) it sinks to its title (64px) and stays, because at
+  full size it covers what is being read; the pointer, Tab, a tap on the title
+  or the top of the page brings it up. Igor asked about rising on every scroll
+  up, or leaving sideways; he took this instead, since people scroll up a little
+  all the time to reread. Under 1100px wide or 660px tall it starts that way:
   full size it covered the Russian "message me" link. Away only over the footer,
   whose own links are in that corner.
 - **The test page loads `main.js`** (with GSAP and Lenis), so it has the smooth

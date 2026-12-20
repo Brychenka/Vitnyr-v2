@@ -289,14 +289,15 @@ def scroll_to(page, selector, offset=0):
 SHOWING = "() => Math.round(innerHeight - document.querySelector('.test-card').getBoundingClientRect().top)"
 
 
-def test_the_card_is_there_from_the_start_and_lies_low_where_it_would_cover(open_site, console_guard):
+def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open_site, console_guard):
     page, _ = open_site(path="english/", reduced_motion=True)
     console_guard.watch(page)
     page.locator(".test-card").wait_for()                     # nobody has scrolled
     assert page.evaluate(SHOWING) > 150
-    for place, low in (("#specimen", False), ("#ear", True), ("#method", True), ("#who", True), ("#contact", True), ("#specimen", False)):
-        scroll_to(page, place, 0)
-        page.wait_for_function(f"({SHOWING})() {'== 64' if low else '> 150'}")
+    for y, low in ((40, False), (300, True), (2000, True), (1500, True), (40, True), (0, False), (300, True)):   # up again is not a reason to rise, the top is
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_timeout(120)
+        assert (page.evaluate(SHOWING) == 64) is low, y
         assert page.evaluate(CARD_ON)
     scroll_to(page, "#who", 0)
     page.wait_for_function(f"({SHOWING})() == 64")
@@ -331,6 +332,7 @@ def test_the_card_is_done_once_closed_or_followed(open_site, how):
         page.wait_for_function(f"!{CARD_ON}")
         page.reload()
     else:
+        page.locator(".test-card__title").hover()             # folded by now; the pointer opens it
         page.locator(".test-card a").click()
         page.wait_for_url("**/english/test/*")
         page.go_back()

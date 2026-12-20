@@ -2573,9 +2573,9 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
     opacity: 1; visibility: visible;
     transition: opacity var(--t) var(--e), transform var(--t) var(--e), visibility 0s 0s;
   }
-  /* From "Test yourself" down the page has things to tick in that corner, so
-     the card slides down to its title and stays there. The pointer, the Tab key
-     or a tap on the title brings the rest up. */
+  /* Once the reader scrolls, the card sinks to its title and stays there, out
+     of the way of the text and the boxes to tick. The pointer, the Tab key or a
+     tap on the title brings the rest up. */
   html.js .test-card.is-low:not(:hover, :focus-within) { transform: translateY(calc(100% - 64px)); }
 }
 /* A narrow or short window has no free corner in the hero either (the card
