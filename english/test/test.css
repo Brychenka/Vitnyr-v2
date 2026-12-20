@@ -81,6 +81,7 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 }
 .chips + .small { margin-top: 14px; }
 .test .chip.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.test .chip:disabled { color: var(--fg2); cursor: default; }
 .test .chips--num .chip { min-width: 52px; text-align: center; font-family: var(--mono); font-size: var(--fs-body); }
 .own { display: grid; gap: 6px; margin-top: 22px; max-width: 480px; font-size: var(--fs-small); color: var(--fg2); }
 .test .own input { font-size: var(--fs-body); color: var(--fg); background: none; border: 0; border-bottom: 1px solid var(--fg2); padding: 8px 0; min-height: 44px; }
@@ -101,7 +102,7 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 .opt.on b { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .ctx { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); line-height: 1.45; margin-top: 22px; max-width: 38em; }
 @media (hover: hover) {
-  .test .chip:not(.on):hover { border-color: var(--fg); }
+  .test .chip:not(.on, :disabled):hover { border-color: var(--fg); }
   .test .opt:hover b { border-color: var(--fg); }
   .test .opt:not(.on):hover b { color: var(--fg); }
 }

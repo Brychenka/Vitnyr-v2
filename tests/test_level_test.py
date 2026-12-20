@@ -81,6 +81,40 @@ def test_a_russian_sitting_outside_it(open_site, console_guard):
     console_guard.assert_clean()
 
 
+def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="role")
+    tap(page, "[data-role=dev]")
+    offered = page.locator("[data-goal]").all_inner_texts()
+    goals = ["life", "interview", "own"]
+    for goal in goals:
+        tap(page, f"[data-goal={goal}]")
+        assert page.locator("[data-goal]").all_inner_texts() == offered   # "life" used to swap the list for the other track's
+    assert page.locator("[data-goal][aria-pressed=true]").count() == 3
+    assert page.locator("[data-goal=move]").is_disabled()
+    assert page.locator("#nx").is_disabled()          # "Something else" still wants its few words
+    page.locator("#goalOwn").fill("read papers for $& money")
+    tap(page, "[data-goal=interview]")                # a second tap takes one off and frees the rest
+    assert page.locator("[data-goal=move]").is_enabled()
+    tap(page, "[data-goal=interview]")
+    page.reload()
+    assert page.evaluate(STATE)["goals"] == ["life", "own", "interview"]
+    tap(page, "#nx")
+    sit(page)
+    plan = page.locator(".plan li").all_inner_texts()
+    assert len(plan) == 5
+    assert "outside work" in plan[0] and "$& money" in plan[1] and "Mock interviews" in plan[2]
+
+
+def test_a_sitting_saved_with_one_goal_still_opens(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page)
+    plan = page.locator(".plan li").all_inner_texts()
+    page.evaluate("() => { const s = " + STATE + "; s.goal = s.goals[0]; delete s.goals; localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }")
+    page.reload()
+    assert page.locator(".plan li").all_inner_texts() == plan
+
+
 def test_a_double_click_answers_one_word(open_site):
     page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
     sit(page, until="rf")
