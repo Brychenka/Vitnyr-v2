@@ -68,8 +68,8 @@ def research(sid):
             f'<ul class="res__src">{links}</ul></div>')
 
 
-MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока свой набор.')
-MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза свой набор.')
+MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока — свои.')
+MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза — свои.')
 
 
 def chess():

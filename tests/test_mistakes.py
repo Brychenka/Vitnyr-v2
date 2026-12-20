@@ -189,7 +189,7 @@ def test_a_link_to_one_mistake_opens_its_row(open_site, path, ids):
 
 @pytest.mark.parametrize("path", ["chess/", "climbing/"])
 def test_every_name_fits_its_column_at_phone_width_in_russian(open_site, path):
-    """The longest Russian name, "Импровизируете связку на трассе", sits in
+    """The Russian names (the longest word was once "Импровизируете") sit in
     the narrow column beside the wall: its longest word must not run past it."""
     page, _ = open_site(viewport=NARROW, path=path, lang="ru", has_touch=True)
     over = page.evaluate("""() => [...document.querySelectorAll('.rung__name, .dec__name')].map(e => {

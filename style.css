@@ -1475,7 +1475,7 @@ html:not(.js) .dec__answers { display: none; }
 .rung__wall { display: block; position: relative; margin-left: calc(var(--ov) * -1); border-inline: 2px solid var(--fg); background: var(--bg); color: var(--fg); }
 .wall__hatch { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
 .rung__text { position: relative; display: flex; flex-direction: column; gap: 8px; align-self: center; min-width: 0; padding: 14px 0 6px 12px; }
-.rung__name { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; }   /* "Импровизируете" fits the phone's column */
+.rung__name { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; }   /* the longest Russian word fits the phone's column */
 .line-spec.rung__line { display: block; font-size: 15px; }
 /* the other side's sentence stays for screen readers */
 .rungs[data-side="w"] .rung__say--r, .rungs[data-side="r"] .rung__say--w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
