@@ -68,6 +68,9 @@ def research(sid):
             f'<ul class="res__src">{links}</ul></div>')
 
 
+MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока свой набор.')
+
+
 def chess():
     figs = {"quiz": gen.quiz_board, "mem": gen.memory_board, "tilt": gen.tilt_graph}
     rows = []
@@ -93,7 +96,8 @@ def chess():
             f'          <div class="dec__out" aria-live="polite">{results}</div>\n'
             f'          <div class="dec__why"><p class="dec__whyh">{sh(*WHY)}</p>{tw(*it["why"], cls="spec__why")}{research(it["id"])}</div>\n'
             f'        </div>\n      </div>\n    </details>')
-    return '<div class="specs decs">\n    ' + "\n\n    ".join(rows) + "\n  </div>"
+    more = f'<p class="decs__more reveal">{sh(*MORE)}</p>'
+    return '<div class="specs decs">\n    ' + "\n\n    ".join(rows + [more]) + "\n  </div>"
 
 
 HATCH = '<svg class="wall__hatch" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#rock)"/></svg>'
