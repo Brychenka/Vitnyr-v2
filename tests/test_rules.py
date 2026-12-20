@@ -9,8 +9,9 @@ pseudo-elements) and fails on any two consecutive ones with no text and no
 picture between them.
 
 Left out on purpose: a photo's 1px frame (`.collage__slot`), which is a
-picture's edge rather than a rule, and the long arrow inside the notes'
-"pull" figure (`.pull__arrow`), which is a drawing. The footer is outside
+picture's edge rather than a rule, the long arrow inside the notes'
+"pull" figure (`.pull__arrow`), which is a drawing, a button's outline, and
+whatever sits inside a closed <details>. The footer is outside
 <main> and isn't scanned: it sits under the page, so its page position says
 nothing about what a reader sees next to it.
 """
@@ -27,7 +28,10 @@ WIDTHS = [1440, 390]
 
 FIND_DOUBLE_RULES = r"""
 () => {
-  const skip = el => el.closest('.collage__slot, .pull__arrow');
+  // a control's outline frames a button, it isn't a rule; and what a closed
+  // <details> holds is laid out but not on screen (2026-12-21, the chess rows)
+  const skip = el => el.closest('.collage__slot, .pull__arrow, button')
+    || el.closest('details:not([open]) > :not(summary)');
   const name = el => el.tagName.toLowerCase() + '.' + [...el.classList].join('.');
   const rules = [];
   for (const el of document.querySelectorAll('main *')) {

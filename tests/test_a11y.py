@@ -317,7 +317,7 @@ def test_specimen_mistake_comes_before_the_fix(open_site):
     for path in ("english/", "chess/", "climbing/"):
         page, _ = open_site(path=path)
         order = page.eval_on_selector_all(
-            "#specimen .spec__lines > .line-spec:not([data-l=\"ru\"])",
+            "#specimen .spec .line-spec:not([data-l=\"ru\"])",
             "els => els.map(e => e.classList.contains('wrong') ? 'w' : 'r').join('')")
         assert order == "wr" * 3, (path, order)
 
@@ -338,30 +338,6 @@ def test_specimen_marks_are_proofreading_notation(open_site):
     assert ds[0] != ds[4] and ds[1] != ds[5]
 
 
-def test_specimen_permalink_names_the_specimen_not_just_the_hash(open_site):
-    """Spark Order S9A / move 09: the label link's accessible name is the
-    specimen's own wording plus an intent phrase — never a bare "#". The
-    decorative # glyph is hidden from assistive tech. (Chess: the English
-    ledger has no labels since 2026-12-20.)"""
-    page, _ = open_site(path="chess/")
-    a = page.locator("#specimen-chess-tilt .spec__permalink")
-    name = a.evaluate("el => el.textContent.replace('#', '').trim()")
-    label = page.locator("#specimen-chess-tilt .spec__permalink-text").inner_text()
-    assert label and name == f"{label}, link to this specimen"
-    assert a.locator(".spec__permalink-mark").get_attribute("aria-hidden") == "true"
-    # the copy confirmation is inert until a successful copy
-    status = page.locator("#specimen-chess-tilt .spec__permalink-status")
-    assert status.get_attribute("hidden") is not None
-    assert status.evaluate("el => getComputedStyle(el).display") == "none"
-
-
-def test_specimen_permalink_degrades_to_a_plain_anchor_without_js(open_site):
-    """With main.js absent the label is still an ordinary in-page anchor to a
-    real element id — the browser handles the jump, nothing is lost."""
-    page, _ = open_site(java_script_enabled=False, path="chess/")
-    for sid in ("specimen-chess-calculation", "specimen-chess-memory", "specimen-chess-tilt"):
-        a = page.locator(f"#{sid} .spec__permalink")
-        assert a.get_attribute("href") == f"#{sid}"
-        assert page.locator(f"article#{sid}").count() == 1
-    # no JS => no clipboard confirmation shown
-    assert page.locator("#specimen .spec__permalink-status:not([hidden])").count() == 0
+# The specimen label links went with the old layout: the English ledger on
+# 2026-12-20, chess and climbing on 2026-12-21. Their rows are <details> with
+# the id on them; tests/test_mistakes.py covers them with and without JS.

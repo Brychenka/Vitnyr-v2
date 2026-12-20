@@ -204,6 +204,8 @@
   initFigureZoom();       // a note's figures, full screen
   initMethodCards();      // same: no motion, only keyboard reach for the sideways row
   initEarTest();          // an affordance, not motion
+  initDecisions();        // chess §01: answer buttons, a control
+  initWallSwitch();       // climbing §01: the mistake / the fix, a control
 
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
@@ -1770,6 +1772,42 @@
      the English page has no such link and ends on the full level test.
      Nothing is stored. Re-renders on a language switch. Wired before the
      reduced-motion return. */
+  /* Chess §01, "three decisions": each row's two answers set data-state on
+     its <details> (0 at rest, 1 the mistake, 2 the fix); CSS shows that
+     board and result. The reader can switch answers; there is no score.
+     One row open at a time: name="chess-mistakes" does it where the browser
+     knows exclusive accordions, the toggle handler everywhere else. */
+  function initDecisions() {
+    var rows = document.querySelectorAll('.dec[data-state]');
+    rows.forEach(function (row) {
+      var buttons = row.querySelectorAll('[data-go]');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          row.setAttribute('data-state', b.getAttribute('data-go'));
+          buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
+      row.addEventListener('toggle', function () {
+        if (!row.open) return;
+        rows.forEach(function (o) { if (o !== row && o.open) o.open = false; });
+      });
+    });
+  }
+
+  /* Climbing §01, "one wall": one switch over the wall shows every row's
+     mistake or every row's fix. The other sentence stays in the DOM. */
+  function initWallSwitch() {
+    document.querySelectorAll('.rungs[data-side]').forEach(function (wall) {
+      var buttons = wall.querySelectorAll('.flip [data-side]');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          wall.setAttribute('data-side', b.getAttribute('data-side'));
+          buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
+    });
+  }
+
   function initEarTest() {
     var root = document.querySelector('.ear');
     if (!root) return;

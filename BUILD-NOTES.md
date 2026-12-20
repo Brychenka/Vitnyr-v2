@@ -8942,6 +8942,42 @@ from the start. And the test page had neither the site's scroll nor its cursor.
   own animation. If GSAP never arrives `main.js` takes `.js` off, so the Start
   button keys off `.has-test` too.
 
+## Chess and climbing §01: the mistakes, shown (2026-12-21, `feature/mistakes-a`)
+
+The chess and climbing sections told in sentences what happens on a board or in
+a body, under a wide engraving that explained none of the three. Igor chose
+Chess A and Climbing A from the round-5 mock-ups (Dec 20). The plate is gone;
+the list is now about 527px tall on a desktop and 770-790px on a phone for chess
+(was about 1110 and 1600), 651px and 800-890px for climbing (was about 985 and
+1480), at rest.
+
+- **Chess, three decisions.** An exclusive accordion (`<details name=
+  "chess-mistakes">`, plus a toggle handler for browsers without it), the first
+  row open. Each row: a question, a board (or, for the third, a sketched graph,
+  labelled as one), two answers, then the result with an amber or green rule and
+  the existing wrong or right sentence, then the why. No score; the reader can
+  switch. Rows 1 and 2 were checked with python-chess and Stockfish 16 (the
+  handoff's "What was checked"). Each board is described in a hidden sentence.
+- **Climbing, one wall.** One switch, The mistake / The fix, shows every row's
+  drawing and sentence for that side; the other sentence stays for screen
+  readers. The wall is page layout, carried beside an open row on a desktop; on
+  a phone the why opens full width under the row. No rules between the rows, so
+  the wall reads as one.
+- **In your head / In the body**: a short paragraph and its sources under each
+  why. The no-digits rule skips the source labels (they carry years); square
+  names are allowed in the chess copy.
+- Generated: `python3 tools/engraving/mistakes_pages.py` writes both sections
+  between marker comments, from `mistakes_r5.py` (the drawings, a standalone
+  port with its own `pieces.json`) and `mistakes_texts.py` (the copy).
+- The label links (`#` + name, copy on click) are gone from chess and climbing
+  as they went from English on 2026-12-20; no page has one now, so
+  `initSpecimenPermalinks`'s click half has nothing to bind. The ids stay, and a
+  link to one still opens its row.
+- **Waiting on Igor before it ships:** the new wording (the chess rows 2 and 3,
+  the switch labels, the drawings' captions, the head/body notes and the
+  elbow-bend detail in the legs note), and that the climbing body positions
+  look right.
+
 ## The test page's ground runs edge to edge (2026-12-21, `feature/test-page-ground`)
 
 Igor, in a fresh incognito window at 1440 wide: cream bands down both sides
