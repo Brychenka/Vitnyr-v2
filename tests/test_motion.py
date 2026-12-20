@@ -802,7 +802,7 @@ def _masthead_height(page):
 @pytest.mark.parametrize("path,link,target_id", [
     ("index.html", ".masthead .tools__hint", "contact"),
     ("english/", ".masthead .tools__hint", "contact"),
-    ("english/", "a.scrollcue", "specimen"),
+    ("chess/", "a.scrollcue", "specimen"),
 ])
 def test_in_page_jumps_land_clear_of_the_fixed_masthead(open_site, path, link, target_id):
     """DP7: scroll-margin-top computed to 0 on every section against the

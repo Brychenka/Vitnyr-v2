@@ -102,7 +102,7 @@ def test_credential_figures_keep_two_left_edges_on_a_phone(open_site, path, lang
 
 @pytest.mark.parametrize("path,selectors", [
     ("", [".hero .scrollcue", ".foot__base .foot__top"]),
-    ("english/", [".eyebrow__home", ".hero .page-cta", ".hero .scrollcue", ".more-link", ".voices__more", ".ear__check"]),
+    ("english/", [".eyebrow__home", ".hero .page-cta", ".hero .more-link", "#specimen .more-link", ".voices__more", ".ear__check"]),
     ("notes/", [".toc a"]),
     ("notes/agree/", [".eyebrow__home", ".note-pager__all"]),
 ])

@@ -38,6 +38,8 @@ def relink(s):
     s = s.replace('="/assets/', '="assets/').replace(', /assets/', ', assets/')
     # the notes aren't in the bundle: send their links to the live site
     s = s.replace('href="/notes/', 'href="https://vitnyrcoach.com/notes/')
+    # nor is the level test
+    s = s.replace('href="/english/test/', 'href="https://vitnyrcoach.com/english/test/')
     # the host supplies its own favicon
     s = re.sub(r'<link rel="(icon|apple-touch-icon)"[^>]*>\n?', '', s)
     # home's old-hash redirect (#chess -> /chess/)

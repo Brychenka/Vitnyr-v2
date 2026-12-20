@@ -224,15 +224,27 @@ def test_text_contrast_on_every_kind_of_screen(open_site, theme):
     assert page.evaluate(CONTRAST) == []
 
 
-# --- not open yet ----------------------------------------------------------------
+# --- the ways in -------------------------------------------------------------------
 
-def test_hidden_until_igor_opens_it():
-    """He tries it with students whose level he knows first. Opening it means
-    taking out the robots line, adding both addresses to sitemap.xml and the
-    links on /english/; this test goes then."""
-    assert '<meta name="robots" content="noindex">' in HTML
-    assert "/english/test/" not in (REPO_ROOT / "sitemap.xml").read_text()
-    for page in [REPO_ROOT / "index.html", *(p for d in ("english", "chess", "climbing", "notes")
-                                             for p in (REPO_ROOT / d).rglob("index.html"))]:
-        if page.parent.name != "test":
-            assert "/english/test" not in page.read_text(), page
+def test_open_and_linked_from_the_english_pages_only():
+    """Opened 2026-12-20 on Igor's word. Two ways in on /english/ and one at the
+    end of every English note; home, chess and climbing don't offer it."""
+    assert 'name="robots"' not in HTML
+    links = lambda p: len(re.findall(r'href="/english/test/"', p.read_text()))
+    assert links(REPO_ROOT / "english" / "index.html") == 3      # the hero, and one per language under "Test yourself"
+    for d in ("", "chess", "climbing", "notes", "notes/chess", "notes/climbing"):
+        assert links(REPO_ROOT / d / "index.html") == 0, d
+    english = re.findall(r'class="ledger__link" href="/([^"]+)"', (REPO_ROOT / "notes" / "index.html").read_text())
+    assert english
+    for note in (REPO_ROOT / "notes").glob("*/index.html"):
+        if note.parent.name not in ("chess", "climbing"):
+            assert links(note) == (2 if f"notes/{note.parent.name}/" in english else 0), note
+
+
+@pytest.mark.parametrize("path,where", [("english/", "#hero"), ("english/", "#ear"), ("notes/feel/", "main")])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_links_open_the_test(open_site, path, where, lang):
+    page, _ = open_site(path=path, lang=lang, reduced_motion=True, viewport=NARROW, has_touch=True)
+    page.locator(f'{where} a[href^="/english/test/"]:visible').click()
+    page.wait_for_url("**/english/test/*")
+    assert page.locator("#start").is_visible()

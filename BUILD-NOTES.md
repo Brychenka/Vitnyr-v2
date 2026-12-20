@@ -8820,9 +8820,8 @@ under Russian too, and the home snippet read "Where do you want to start?С
 ## The English level test (2026-12-20, `feature/english-test`)
 
 Igor's 12-minute test (level A1 to C2, how fast new words stick, the habit
-behind the plateau) as a page of its own, `/english/test/`. **It is hidden on
-purpose**: `noindex`, not in the sitemap, linked from nowhere, until he has
-tried it with students whose level he knows. Opening it is SITE-PLAN E8.
+behind the plateau) as a page of its own, `/english/test/`. It was
+hidden for its first hours and opened the same day (last point below).
 
 - **Where, and why.** Its own page rather than a block on `/english/`: twelve
   minutes of questions don't fit between a masthead and a contact bar.
@@ -8864,3 +8863,12 @@ tried it with students whose level he knows. Opening it is SITE-PLAN E8.
   goals under the reader as well, because the list followed the track; now it
   follows the role. A sitting saved with one goal still opens.
   The Telegram message names the goals as well, so Igor can prepare the trial.
+- **Opened** (2026-12-20, `feature/open-english-test`, Igor: "add the links to
+  tests in necessary places"). The robots line is gone and both addresses are in
+  `sitemap.xml`. Ways in: the English hero's second link ("Find your level · 12
+  min", which replaced the scroll cue "The mistakes I fix"), a line under "Test
+  yourself", and one at the end of every English note (`TEST_DOOR` in
+  `tools/notes/build.py`). Not in the contact section, which already has the
+  voice message as its smaller step; not on home, chess, climbing or in the
+  masthead. The question difficulties are still estimates: Igor opened it before
+  trying it with students whose level he knows.

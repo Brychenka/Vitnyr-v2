@@ -122,11 +122,19 @@ def card_name(note):
     return f"og-note-{note['slug']}" + (f"-{note['card_v']}" if "card_v" in note else "")
 
 
+# Every English note ends on the way to the level test (2026-12-20); the other
+# shelves' notes are long-form (build_longform) and don't get it.
+TEST_DOOR = """<div class="test-door test-door--note">
+  <p data-l="en">Want to know your level? <a class="lede__link" href="/english/test/">Take my <span class="nobr">12-minute</span> English test</a></p>
+  <p data-l="ru">Хотите узнать свой уровень? <a class="lede__link" href="/english/test/">Пройдите мой тест по английскому, 12 минут</a></p>
+</div>"""
+
+
 def build_note(note, nxt, wrapped):
     path = f"/notes/{note['slug']}/"
     card = card_name(note)
     kind = ("Newest note", "Самая новая заметка") if wrapped else ("Earlier note", "Предыдущая заметка")
-    body = "\n\n".join([hero(note), note["body"](note), pager(nxt, *kind) if nxt else ""])
+    body = "\n\n".join([hero(note), note["body"](note), TEST_DOOR, pager(nxt, *kind) if nxt else ""])
     page(path=path, comment=note["comment"],
          title_en=note["title"], title_ru=note["title_ru_head"],
          desc_en=note["desc_en"], desc_ru=note["desc_ru"],

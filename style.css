@@ -1503,6 +1503,10 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .ear__score { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); color: var(--fg); outline: none; }
 .ear__habit { color: var(--fg2); }
 .ear__send { justify-self: start; }
+/* The way to the full level test (/english/test/): under "Test yourself", and
+   at the end of an English note, above its pager. */
+.test-door { color: var(--fg2); margin-top: clamp(28px, 4vw, 44px); }
+.test-door--note { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut) clamp(32px, 5vh, 56px); }
 
 /* Under each English mistake, faintly, the Russian sentence it comes from,
    so the reader sees where the error starts. --fg2, smaller, the body face,

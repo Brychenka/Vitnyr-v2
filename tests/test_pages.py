@@ -92,7 +92,7 @@ def test_sitemap_lists_every_page_in_two_languages(site_url, open_site):
         shelves += [f"/notes/{d}/"] + re.findall(
             r'class="(?:feature|ledger__link)[^"]*" href="([^"]+)"', (REPO_ROOT / "notes" / d / "index.html").read_text())
     expected = []
-    for p in ["/", "/english/", "/chess/", "/climbing/", "/notes/"] + ledger + shelves:
+    for p in ["/", "/english/", "/chess/", "/climbing/", "/english/test/", "/notes/"] + ledger + shelves:
         expected += [SITE + p, SITE + p + "?lang=ru"]
     assert locs == expected
     for u in root.findall("s:url", ns):
