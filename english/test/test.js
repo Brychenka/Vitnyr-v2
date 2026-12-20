@@ -41,7 +41,7 @@ const SELF = [
   [1, 'I\'m just starting', 'Я только начинаю'],
   [2, 'I understand a little and rarely speak', 'Понимаю немного и почти не говорю'],
   [3, 'I follow the main points and can say simple things', 'Понимаю главное, могу сказать простые вещи'],
-  [4, 'I take part, but I search for words and simplify', 'Участвую, но подбираю слова и упрощаю'],
+  [4, 'I take part, but I search for words and simplify', 'Говорю, но подбираю слова и упрощаю'],
   [5, 'I speak freely and want to sound more precise', 'Говорю свободно, хочу звучать точнее'],
   [5.8, 'English feels almost like my first language', 'Английский для меня почти как родной']
 ];
@@ -330,19 +330,19 @@ const HABITS = [
   { q: ['When do you practise English?', 'Когда вы занимаетесь английским?'], o: [
     [['A little, most days', 'Понемногу почти каждый день'], 'g', 'spacing'],
     [['One or two long sessions a week', 'Один-два раза в неделю, зато долго'], '', ''],
-    [['Mostly right before I need it: a lesson, a call, a trip', 'В основном перед самым делом: уроком, созвоном, поездкой'], 'h', 'cram'],
+    [['Mostly right before I need it: a lesson, a call, a trip', 'В основном перед чем-то важным: уроком, созвоном, поездкой'], 'h', 'cram'],
     [['Only in lessons, or not at all', 'Только на уроках или вообще никак'], 'h', 'noreview']] },
   { q: ['On a call, you\'re not sure your sentence is right. You…', 'На созвоне вы не уверены, что фраза правильная. Вы…'], qg: ['In a conversation, you\'re not sure your sentence is right. You…', 'В разговоре вы не уверены, что фраза правильная. Вы…'], o: [
     [['Say it anyway and fix it if needed', 'Говорю как есть и поправляюсь по ходу'], 'g', 'output'],
     [['Stay quiet and let someone else talk', 'Молчу, пусть скажет кто-то другой'], 'h', 'avoid'],
     [['Write it in the chat instead', 'Пишу это в чат'], '', ''],
     [['Build it in Russian first, then translate', 'Сначала строю по-русски, потом перевожу'], 'h', 'translate']] },
-  { q: ['Someone corrects your English. Afterwards you…', 'Вас поправили. Что вы делаете потом?'], o: [
+  { q: ['Someone corrects your English. Afterwards you…', 'Вас поправили. Что дальше?'], o: [
     [['Note it and use the right form soon', 'Записываю и стараюсь поскорее использовать'], 'g', 'errorlog'],
     [['Feel awkward and avoid that phrase', 'Мне неловко, и я избегаю этой фразы'], 'h', 'avoid'],
     [['Say thanks and move on', 'Говорю спасибо и иду дальше'], 'h', 'forget'],
     [['Ask why it was wrong', 'Спрашиваю, почему так неправильно'], 'g', 'errorlog']] },
-  { q: ['You see a useful new phrase at work. You…', 'Вы видите на работе полезную новую фразу. Вы…'], qg: ['You hear a useful new phrase in a series or a conversation. You…', 'Вы слышите полезную новую фразу в сериале или в разговоре. Вы…'], o: [
+  { q: ['You see a useful new phrase at work. You…', 'На работе вам попалась полезная новая фраза. Вы…'], qg: ['You hear a useful new phrase in a series or a conversation. You…', 'В сериале или в разговоре вам попалась полезная фраза. Вы…'], o: [
     [['Save the whole phrase with its example', 'Сохраняю всю фразу с примером'], 'g', 'chunks'],
     [['Save the word and its translation', 'Сохраняю слово и перевод'], 'h', 'words'],
     [['Look it up and move on', 'Смотрю перевод и иду дальше'], 'h', 'nocapture'],
@@ -367,7 +367,7 @@ const HABITS = [
     [['Nod and hope it becomes clear', 'Киваю и надеюсь, что станет понятно'], 'h', 'pretend'],
     [['Ask someone privately afterwards', 'Потом спрашиваю кого-то наедине'], '', ''],
     [['Wait and hope it gets clearer later', 'Жду, вдруг потом станет понятнее'], 'h', 'pretend']] },
-  { q: ['There\'s a chance to present your work to the whole team in English. You…', 'Есть шанс рассказать о своей работе всей команде на английском. Вы…'], qg: ['There\'s a chance to speak English with a group, like a speaking club or a tour. You…', 'Есть шанс поговорить на английском в группе, например в разговорном клубе или на экскурсии. Вы…'], o: [
+  { q: ['There\'s a chance to present your work to the whole team in English. You…', 'Можно рассказать о своей работе всей команде на английском. Вы…'], qg: ['There\'s a chance to speak English with a group, like a speaking club or a tour. You…', 'Можно поговорить по-английски в группе: в разговорном клубе или на экскурсии. Вы…'], o: [
     [['Volunteer, even if it\'s scary', 'Вызываюсь, даже если страшно'], 'g', 'wtc'],
     [['Do it only if someone asks me', 'Только если меня попросят'], '', ''],
     [['Let someone else do the talking', 'Пусть говорит кто-то другой'], 'h', 'avoid'],
@@ -378,7 +378,7 @@ const HABITS = [
 const HABIT_INFO = {
   reread: { n: ['Rereading instead of remembering', 'Перечитываете, а не вспоминаете'], w: ['Rereading feels like work, but you remember far more when you try to recall (Roediger & Karpicke, 2006).', 'Кажется, что перечитывать полезно, но лучше запоминается то, что вы пытались вспомнить сами (Roediger & Karpicke, 2006).'], f: ['Cover the translation, say the phrase, then check.', 'Закройте перевод, скажите фразу, потом проверьте.'] },
   noreview: { n: ['No regular practice', 'Занимаетесь нерегулярно'], w: ['If you don\'t go back to new words, most are gone in a few days. One lesson a week won\'t save them.', 'Если к новым словам не возвращаться, большинство забудется за несколько дней. Одним уроком в неделю их не спасти.'], f: ['Ten minutes four days a week is better than one long evening.', 'Десять минут четыре раза в неделю лучше, чем один длинный вечер.'] },
-  cram: { n: ['Cramming at the last minute', 'Зубрите в последний момент'], w: ['The same amount of practice stays with you longer if you spread it over several days (Cepeda et al., 2006).', 'Та же практика держится в памяти дольше, если растянуть её на несколько дней (Cepeda et al., 2006).'], f: ['Take the time you already spend and split it into short daily sessions.', 'Возьмите то же время и разбейте его на короткие занятия каждый день.'] },
+  cram: { n: ['Cramming at the last minute', 'Зубрите в последний момент'], w: ['The same amount of practice stays with you longer if you spread it over several days (Cepeda et al., 2006).', 'Выученное держится дольше, если растянуть занятия на несколько дней (Cepeda et al., 2006).'], f: ['Take the time you already spend and split it into short daily sessions.', 'Возьмите то же время и разбейте его на короткие занятия каждый день.'] },
   avoid: { n: ['Going quiet when you\'re not sure', 'Молчите, когда не уверены'], w: ['You learn to speak by speaking and correcting yourself (Swain, 1985). Staying quiet feels safer, but then you don\'t practise.', 'Говорить учатся, когда говорят и поправляют себя (Swain, 1985). Молчать спокойнее, только практики тогда нет.'], f: ['Say it wrong, then correct yourself. That sounds natural.', 'Скажите как получится, потом поправьтесь. Это звучит естественно.'] },
   translate: { n: ['Building sentences in Russian first', 'Сначала строите фразу по-русски'], w: ['You do the work twice, and Russian grammar ends up in your English.', 'Работы вдвое больше, а русская грамматика переезжает в английский.'], f: ['Start from short English phrases you already know.', 'Начинайте с коротких английских фраз, которые уже знаете.'] },
   forget: { n: ['Corrections you don\'t keep', 'Пропускаете исправления мимо ушей'], w: ['A correction you never go back to is easy to lose. Use the right form soon and it has a chance to stick.', 'Если к исправлению не вернуться, его легко забыть. Используйте правильный вариант поскорее, тогда он закрепится.'], f: ['Write your mistakes down and use each fix within a day.', 'Записывайте свои ошибки и в течение дня используйте правильный вариант.'] },
@@ -387,7 +387,7 @@ const HABIT_INFO = {
   passive: { n: ['Mostly watching and reading', 'В основном смотрите и читаете'], w: ['That teaches you to understand, but not to speak. It\'s how you end up with "I understand but can\'t say it".', 'Так вы учитесь понимать, но не говорить. Отсюда и «всё понимаю, а сказать не могу».'], f: ['Take three phrases from whatever you watch or read, and use them.', 'Берите по три фразы из того, что смотрите или читаете, и используйте их.'] },
   offload: { n: ['Someone else writes for you', 'За вас пишет кто-то другой'], w: ['What you come up with yourself stays with you better than what you\'re handed (Slamecka & Graf, 1978).', 'То, что придумали сами, запоминается лучше, чем то, что дали готовым (Slamecka & Graf, 1978).'], f: ['Write it yourself first. Then let AI check it, and read what it changed.', 'Сначала напишите сами. Потом дайте проверить ИИ и прочитайте, что он поменял.'] },
   pretend: { n: ['Nodding along when you\'re lost', 'Киваете, когда потеряли нить'], w: ['Asking again is a speaking skill too (Canale & Swain, 1980). If you just nod, nobody explains and you don\'t learn anything from it.', 'Переспросить — тоже навык (Canale & Swain, 1980). Если просто кивать, никто не объяснит, и вы ничему не научитесь.'], f: ['Learn three phrases: "Sorry, could you say that again?", "So you mean…?", "Just to check…"', 'Выучите три фразы: «Sorry, could you say that again?», «So you mean…?», «Just to check…»'] },
-  vague: { n: ['Nothing specific to work on', 'Не выбрали, над чем работать'], w: ['People improve when they work on one narrow thing and get feedback (Ericsson et al., 1993). "More practice" is too vague.', 'Растут те, кто берёт что-то одно, узкое, и узнаёт, что не так (Ericsson et al., 1993). «Больше практиковаться» слишком расплывчато.'], f: ['Pick one thing for two weeks, like past simple vs present perfect.', 'Выберите что-то одно на две недели, например past simple и present perfect.'] }
+  vague: { n: ['Nothing specific to work on', 'Не выбрали, над чем работать'], w: ['People improve when they work on one narrow thing and get feedback (Ericsson et al., 1993). "More practice" is too vague.', 'Быстрее растут те, кто берёт одну узкую задачу и разбирается, что именно не так (Ericsson et al., 1993). «Больше практиковаться» — слишком размыто.'], f: ['Pick one thing for two weeks, like past simple vs present perfect.', 'Выберите что-то одно на две недели: например, разницу между past simple и present perfect.'] }
 };
 const GOOD_INFO = {
   retrieval: ['You test yourself instead of rereading', 'Вы вспоминаете, а не перечитываете'],
@@ -567,73 +567,73 @@ const T = {
   },
   ru: {
     next: 'Дальше', check: 'Проверить', kb: 'Похоже, у вас русская раскладка. Переключите на английскую.', skip: 'Не знаю', prev: 'Назад', back: 'Начать заново',
-    s: { it: ['Разминка', 'Словесный спринт', 'Слово или фейк?', 'Найдите баг', 'Битое сообщение', 'Ответ сеньора', 'Глорп', 'Словесный спринт: проверка', 'Привычки'],
-         gen: ['Разминка', 'Словесный спринт', 'Слово или фейк?', 'Найдите ошибку', 'Битое сообщение', 'Естественные фразы', 'Глорп', 'Словесный спринт: проверка', 'Привычки'] },
+    s: { it: ['Разминка', 'Словесный спринт', 'Есть такое слово?', 'Найдите баг', 'Битое сообщение', 'Ответ сеньора', 'Глорп', 'Словесный спринт: проверка', 'Привычки'],
+         gen: ['Разминка', 'Словесный спринт', 'Есть такое слово?', 'Найдите ошибку', 'Битое сообщение', 'Естественные фразы', 'Глорп', 'Словесный спринт: проверка', 'Привычки'] },
     of: 'из',
     ownL: 'Ваша цель в двух словах', ownPh: 'например, читать научные статьи, общаться с семьёй партнёра', ownPlan: 'Занятия под вашу цель: «{g}».',
     role: 'Чем вы занимаетесь?', field: 'В какой вы сфере?', fieldP: 'Пара вопросов может быть из вашей сферы. Остальное — обычный английский.', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
     self: 'Когда нужно говорить по-английски, вы…',
     studyH: 'Запомните шесть слов. Проверю позже, без предупреждения.',
-    studyP: 'Отметьте те, что уже знаете, их я не посчитаю. Минуты хватит.',
+    studyP: 'Те, что уже знаете, отметьте — их я считать не буду. Хватит минуты.',
     knew: 'Уже знаю', studied: 'Готово',
-    rfH: 'Это настоящее английское слово?', rfP: 'Часть слов выдумана. Доверьтесь чутью. Но если называть настоящим всё подряд, результат не вырастет.', yes: 'Настоящее', no: 'Фейк',
+    rfH: 'Есть такое слово в английском?', rfP: 'Часть слов выдумана. Доверьтесь чутью, но не отвечайте «Есть такое» на всё подряд: тест это заметит.', yes: 'Есть такое', no: 'Нет такого',
     predBH: { it: 'Дальше шесть рабочих сообщений, в каждом одна ошибка. Сколько найдёте?', gen: 'Дальше шесть коротких предложений, в каждом одна ошибка. Сколько найдёте?' },
     predCH: 'Теперь одно сообщение, где пропали буквы. Сколько слов восстановите?',
     bugH: 'Нажмите на ошибку.', found: 'Нашли.', missed: { it: 'Ошибка была здесь.', gen: 'Ошибка была здесь.' }, fix: 'Как правильно',
     logH: 'Часть букв потерялась по дороге. Допишите слова.', logP: 'Одна точка — одна пропущенная буква.',
-    senH: { it: 'Как ответил бы сеньор?', gen: 'Как сказал бы тот, кто свободно говорит по-английски?' },
-    glH: 'Новая команда ведёт заметки на глорпе. Разберётесь, как он устроен?', glP: { it: 'Глорп — выдуманный язык, тут нужно поймать закономерность. Из английского понадобится только found, прошедшее от find.', gen: 'Глорп — выдуманный язык, тут нужно поймать закономерность. Из английского понадобятся только found, sent и wrote, прошедшее от find, send и write.' },
+    senH: { it: 'Как ответил бы сеньор?', gen: 'Как сказал бы человек со свободным английским?' },
+    glH: 'Новая команда ведёт заметки на глорпе. Разберётесь, как он устроен?', glP: { it: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобится только found, прошедшее время от find.', gen: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобятся только found, sent и wrote, прошедшее время от find, send и write.' },
     recH: 'Помните шесть слов из начала?', recP: 'Допишите каждое. Первую букву дарю.',
     habH: 'Последняя часть: как вы учитесь. Отвечайте как есть, а не как надо.',
     rLevel: 'Ваш английский', rRange1: 'Скорее всего', rRange2: 'Скорее всего между', and: 'и',
     rNote: 'Это примерная оценка. Тест вас не слышит, поэтому речь и понимание на слух я проверю на пробном занятии.',
     rMap: 'Ваши навыки', skills: { it: ['Словарный запас', 'Точность', 'Чтение', 'Тон на работе'], gen: ['Словарный запас', 'Точность', 'Чтение', 'Естественность'] },
-    rPlateau: 'Что держит вас на плато', rStart: 'Где вы сейчас', vocabNo: 'Измерить не вышло: слишком много выдуманных слов вы назвали настоящими.',
+    rPlateau: 'Почему вы застряли на плато', rStart: 'Где вы сейчас', vocabNo: 'Посчитать не получилось: вы приняли за настоящие слишком много выдуманных слов.',
     sticks: 'Новые слова', pattern: 'Закономерности', calib: 'Ваш прогноз',
-    rHold: 'Что вас тормозит', rWork: 'Что уже работает', fixIt: 'Попробуйте',
+    rHold: 'Что вас тормозит', rWork: 'Что уже получается', fixIt: 'Попробуйте',
     rBugs: 'Разбор ваших ошибок', right: 'Верно',
     rPlan: 'С чего бы я начал', cta: 'Бесплатное пробное занятие, 30 минут',
     ctaP: 'Послушаю, как вы говорите (тест этого не умеет), и составим план.',
     tg: 'Написать мне в Telegram',                     again: 'Пройти тест ещё раз',
     how: 'Как устроен тест',
-    lv: { it: { A1: 'Вы только начинаете. Первым делом простые фразы о своей работе.', A2: 'Короткий разговор на знакомую тему вам по силам. Созвоны и собеседования пока даются тяжело.', B1: 'Вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но это стоит сил. Дальше — быстрые созвоны и собеседования.', B2: 'Вы можете работать на английском почти с любой темой. Осталось делать это быстрее, точнее и естественнее.', C1: 'На работе вы пользуетесь английским свободно. Остались тонкости: тон и разговоры, где на вас давят.', C2: 'По этому тесту вы близки к носителю. Дальше с преподавателем есть смысл работать над тем, как вы говорите.' },
-         gen: { A1: 'Вы только начинаете. Первым делом простые фразы о своей жизни.', A2: 'С простыми знакомыми ситуациями вы справляетесь. Долгий разговор пока даётся тяжело.', B1: 'В быту вы почти всегда справляетесь, но это стоит сил. Дальше — говорить быстрее и свободнее.', B2: 'Вы можете говорить почти на любую тему. Осталось делать это точнее и естественнее.', C1: 'Вы пользуетесь английским свободно. Остались тонкости: тон, идиомы и спокойствие, когда на вас давят.', C2: 'По этому тесту вы близки к носителю. Дальше с преподавателем есть смысл работать над тем, как вы говорите.' } },
+    lv: { it: { A1: 'Вы только начинаете. Первым делом — простые фразы о своей работе.', A2: 'Короткий разговор на знакомую тему вам по силам. Созвоны и собеседования пока даются тяжело.', B1: 'Вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На английском вы справляетесь почти с любой рабочей темой. Осталось говорить быстрее, точнее и естественнее.', C1: 'На работе вы пользуетесь английским свободно. Остались тонкости: тон и разговоры под давлением.', C2: 'По этому тесту вы почти на уровне носителя. Дальше с преподавателем стоит работать над тем, как вы говорите.' },
+         gen: { A1: 'Вы только начинаете. Первым делом — простые фразы о своей жизни.', A2: 'С простыми знакомыми ситуациями вы справляетесь. Долгий разговор пока даётся тяжело.', B1: 'В быту вы почти всегда справляетесь, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'Вы можете говорить почти на любую тему. Осталось говорить точнее и естественнее.', C1: 'Вы пользуетесь английским свободно. Остались тонкости: тон, идиомы и спокойствие под давлением.', C2: 'По этому тесту вы почти на уровне носителя. Дальше с преподавателем стоит работать над тем, как вы говорите.' } },
     sub: { start: 'начало A1', low: 'ближе к', mid: 'уверенный', high: 'ближе к' },
-    stick: ['Запоминаются быстро', 'Запоминаются, но с усилием', 'Быстро забываются', 'Вы знали почти все, измерить не вышло'],
-    patt: ['Вы разгадали всё', 'Вы разгадали почти всё', 'Тут было трудно. Помогло бы больше примеров.'],
+    stick: ['Запоминаются быстро', 'Запоминаются, но с усилием', 'Быстро забываются', 'Вы знали почти все слова — измерить не получилось'],
+    patt: ['Вы разгадали всё', 'Вы разгадали почти всё', 'Тут было непросто. С примерами было бы легче.'],
     cal: ['Вы почти угадали', 'Вышло лучше, чем вы ждали', 'Вышло хуже, чем вы ждали'],
-    selfHi: 'Тест поставил вас ниже, чем вы сами. Может, говорите вы лучше, чем знаете грамматику, но услышать это тест не может. Проверим на пробном занятии.',
-    selfLo: 'Вы знаете больше, чем думаете: тест поставил вас выше, чем вы сами. Если говорить всё равно тяжело, на пробном занятии разберёмся почему.',
+    selfHi: 'Тест оценил вас ниже, чем вы себя. Возможно, говорите вы лучше, чем знаете грамматику, — но этого тест не слышит. Проверим на пробном занятии.',
+    selfLo: 'Вы знаете больше, чем думаете: тест оценил вас выше, чем вы себя. Если говорить всё равно тяжело, на пробном занятии разберёмся почему.',
     noBugs: 'Ошибок нет. Исправлять нечего.',
-    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m} верно, и правил вам никто не объяснял', rCan: { it: 'На работе с этим уровнем обычно могут', gen: 'С этим уровнем обычно могут' }, rNext: 'Что дальше',
+    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m}, а правил вам никто не объяснял', rCan: { it: 'На работе с этим уровнем обычно могут', gen: 'С этим уровнем обычно могут' }, rNext: 'Что дальше',
   }
 };
 const ARCH = {
   starter: [['The Beginner', 'You\'re still building the base, so it\'s too early to talk about a plateau. For now, just do a little every day.'], ['Новичок', 'Вы ещё собираете базу, про плато говорить рано. Пока просто занимайтесь понемногу каждый день.']],
-  engineer: [['The Engineer', 'Your system works. To keep moving you need harder targets and some pressure, like speaking against the clock and getting feedback.'], ['Инженер', 'Ваша система работает. Чтобы расти дальше, нужны цели посложнее и немного давления. Например, говорить на время, а потом разбирать.']],
+  engineer: [['The Engineer', 'Your system works. To keep moving you need harder targets and some pressure, like speaking against the clock and getting feedback.'], ['Инженер', 'Ваша система работает. Чтобы расти дальше, нужны задачи посложнее и немного давления: например, говорить на время и потом разбирать, что получилось.']],
   silent: [['The Silent Expert', 'You know more than you say. Under pressure it just doesn\'t come out.'], ['Молчаливый эксперт', 'Вы знаете больше, чем говорите. Под давлением всё куда-то пропадает.']],
   collector: [['The Collector', 'A lot of English goes in and not much comes out. So you understand more than you can say.'], ['Коллекционер', 'Английского заходит много, а выходит мало. Поэтому понимаете вы больше, чем можете сказать.']],
-  sprinter: [['The Sprinter', 'You study in bursts and forget in between. Shorter and more often would fix most of that.'], ['Спринтер', 'Вы занимаетесь рывками, а в перерывах всё забывается. Занимайтесь короче и чаще, и большая часть проблемы уйдёт.']],
+  sprinter: [['The Sprinter', 'You study in bursts and forget in between. Shorter and more often would fix most of that.'], ['Спринтер', 'Вы занимаетесь рывками, а в перерывах всё забывается. Занимайтесь чаще и понемногу, и большая часть проблемы уйдёт.']],
   autopilot: [['The Autopilot', 'A translator, AI or a colleague writes for you, so they get the practice. Write it yourself first, then let them check it.'], ['Автопилот', 'За вас пишет переводчик, ИИ или коллега, и практика достаётся им. Сначала напишите сами, а они пусть проверяют.']],
   wanderer: [['The Wanderer', 'You practise, but you haven\'t picked what to work on. So it\'s hard to see if anything is changing.'], ['Странник', 'Вы занимаетесь, но не выбрали, над чем именно. Поэтому и не видно, меняется ли что-то.']]
 };
 const GROUP = { pretend: 'silent', passive: 'collector', nocapture: 'collector', words: 'collector', avoid: 'silent', translate: 'silent', reread: 'sprinter', noreview: 'sprinter', cram: 'sprinter', offload: 'autopilot', vague: 'wanderer', forget: 'wanderer' };
 const GOALLINE = {
   interview: ['Mock interviews in English. We go through every answer.', 'Пробные собеседования на английском. Разбираем каждый ответ.'],
-  meetings: ['Phrases for getting a word in, asking what someone meant and disagreeing on calls, until you don\'t have to think about them.', 'Фразы, чтобы вклиниться, переспросить и не согласиться на созвоне. Пока не начнут вылетать сами.'],
+  meetings: ['Phrases for getting a word in, asking what someone meant and disagreeing on calls, until you don\'t have to think about them.', 'Фразы, чтобы вклиниться в разговор, переспросить и возразить на созвоне, — пока не начнут слетать с языка сами.'],
   writing: ['Slack messages, PRs and emails that people get the first time.', 'Сообщения в Slack, описания PR и письма, понятные с первого раза.'],
   move: ['English for the move: phone calls, paperwork, small talk.', 'Английский для переезда: звонки, документы, small talk.'],
   work: ['English for the job you have, using your own calls and emails.', 'Английский под вашу работу, на ваших же звонках и письмах.'],
   travel: ['Travel situations, until you can handle them without thinking.', 'Ситуации из поездок, пока не начнёте справляться не задумываясь.'],
   exam: ['Every part of the exam, one by one: how to approach it, then practice with feedback.', 'Каждая часть экзамена по очереди: сначала стратегия, потом практика с разбором.'],
   life: ['English for life outside work (trips, small talk, sorting things out), plus a bit of work English.', 'Английский для жизни (поездки, small talk, бытовые вопросы) и немного рабочего.'],
-  talk: ['Conversations about things you care about. We fix what you say most often.', 'Разговоры на темы, которые вам интересны. Правим то, что вы говорите чаще всего.'],
+  talk: ['Conversations about things you care about. We fix what you say most often.', 'Разговоры на темы, которые вам интересны. Исправляем ошибки, которые вы делаете чаще всего.'],
   confidence: ['We talk until English stops feeling like an exam.', 'Разговариваем, пока английский не перестанет быть экзаменом.']
 };
 const LEVELLINE = [
   ['The grammar you need to start talking: present, past, questions.', 'Грамматика, без которой не заговорить: настоящее, прошедшее, вопросы.'],
   ['The mistakes that make you sound unsure. Start with the ones above.', 'Ошибки, из-за которых вы звучите неуверенно. Начните с тех, что выше.'],
-  ['Speed. Answering without translating in your head first.', 'Скорость. Отвечать сразу, без перевода в голове.'],
+  ['Speed. Answering without translating in your head first.', 'Скорость: отвечать сразу, не переводя в голове.'],
   ['Tone in difficult conversations: saying no, negotiating, giving feedback.', 'Тон в сложных разговорах: как возразить, договориться, дать фидбэк.']
 ];
 const SKILLLINE = [
@@ -974,9 +974,9 @@ function howHTML() {
     ['Limits', 'It\'s a short test, so take the level as an estimate. You can\'t use it as a certificate, and it doesn\'t check speaking or listening.']
   ];
   const ru = [
-    ['Слово или фейк?', 'Вы решаете, какие слова настоящие, а какие выдуманы. Называть настоящим всё подряд невыгодно. Идея взята из LexTALE (Lemhöfer & Broersma, 2012), список слов другой.'],
+    ['Есть такое слово?', 'Вы решаете, какие слова настоящие, а какие выдуманы. Отвечать «Есть такое» на всё подряд бессмысленно: выдуманные слова это выдадут. Идея взята из LexTALE (Lemhöfer & Broersma, 2012), но слова свои.'],
     ['Уровни', 'У каждого вопроса по грамматике и лексике есть уровень CEFR. Уровни взяты по Core Inventory for General English (British Council/EAQUALS), English Grammar и Vocabulary Profile и English File. Список «что вы можете» составлен по описаниям уровней CEFR.'],
-    ['Ошибки и естественные фразы', 'Вопросы меняются по ходу. Начинаете чуть ниже уровня, который сами себе поставили. Ответили верно — следующий труднее, ошиблись — легче. Так работают многие компьютерные тесты на уровень. Если вы не в IT, ситуации будут бытовые и общерабочие, без техники.'],
+    ['Ошибки и естественные фразы', 'Вопросы меняются по ходу. Начинаете чуть ниже уровня, который сами себе поставили. Ответили верно — следующий труднее, ошиблись — легче. Так работают многие компьютерные тесты на уровень. Если вы не в IT, ситуации будут бытовые и общерабочие, без технических тем.'],
     ['Битое сообщение', 'Это называется C-тест. Чтобы восстановить слова, нужны сразу и грамматика, и лексика, и чтение, поэтому так можно быстро прикинуть общий уровень. Метод хорошо изучен (Klein-Braley; Eckes & Grotjahn, 2006).'],
     ['Словесный спринт и Глорп', 'Примерно показывает, как быстро вы учитесь. Идея из тестов на способности к языкам (MLAT Кэрролла, LLAMA Миары): сначала учите новые слова, потом разгадываете правила выдуманного языка.'],
     ['Привычки', 'Эта часть опирается на исследования о том, как люди учатся. Вспоминать полезнее, чем перечитывать, а заниматься понемногу полезнее, чем зубрить (Dunlosky et al., 2013). А говорить учатся, когда говорят.'],
@@ -1051,7 +1051,7 @@ addEventListener('keydown', e => {
 });
 async function shareResult() {
   const r = compute(); const A = ARCH[r.arch][li()][0];
-  const text = lang() === 'ru' ? `У меня ${r.lv.code} в этом тесте по английскому, тип «${A}». Он на 12 минут:` : `I got ${r.lv.code} on this English test, and my type is ${A}. It takes 12 minutes:`;
+  const text = lang() === 'ru' ? `Мой результат в тесте по английскому: ${r.lv.code}, тип «${A}». Тест на 12 минут:` : `I got ${r.lv.code} on this English test, and my type is ${A}. It takes 12 minutes:`;
   const url = location.origin + location.pathname + (lang() === 'ru' ? '?lang=ru' : '');
   try {
     if (navigator.share) { await navigator.share({ text, url }); return; }
