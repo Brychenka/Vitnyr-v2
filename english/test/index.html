@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- /english/test/: the English level test. A page for one job, so it loads
+     style.css and theme.js but not main.js, like 404.html: no smooth scroll,
+     pointer dot or contact bar between a reader and a question. Its own
+     rules are test.css; its questions, scoring and result are test.js. The
+     masthead is the other pages' (tests/test_seams.py compares it).
+     NOINDEX, and linked from nowhere, until Igor has tried it with students
+     whose level he knows. To open it: take the robots line out, add both
+     addresses to sitemap.xml, add the links on /english/. -->
+<meta name="robots" content="noindex">
+<title data-head-ru="Тест на уровень английского, от A1 до C2 — Igor Shatsev">English Level Test, A1 to C2 — Igor Shatsev</title>
+<meta name="description" content="A free 12-minute English test that adjusts to your level and your job. See your level from A1 to C2, how fast you pick up new words and which habit keeps you on a plateau." data-head-ru="Бесплатный тест по английскому на 12 минут, подстраивается под ваш уровень и работу. Покажет уровень от A1 до C2, как быстро вы запоминаете слова и какая привычка держит вас на плато.">
+<meta name="theme-color" content="#EFEBE3">
+
+<meta property="og:title" content="English level test, A1 to C2 — Igor Shatsev">
+<meta property="og:description" content="Free, 12 minutes. Find out your level and which habit keeps you on a plateau.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitnyr">
+<meta property="og:url" content="https://vitnyrcoach.com/english/test/">
+<meta property="og:image" content="https://vitnyrcoach.com/assets/share/og-english.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vitnyr — Igor Shatsev, English coach in Yerevan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="English level test, A1 to C2 — Igor Shatsev">
+<meta name="twitter:description" content="Free, 12 minutes. Find out your level and which habit keeps you on a plateau.">
+<meta name="twitter:image" content="https://vitnyrcoach.com/assets/share/og-english.png">
+
+<link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/test/">
+<link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/test/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/english/test/">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=20261219b">
+<link rel="stylesheet" href="/english/test/test.css?v=20261220a">
+<script src="/theme.js?v=20261219b"></script>
+</head>
+<body>
+<a class="skip" href="#app" data-en="Skip to content" data-ru="К содержанию">Skip to content</a>
+
+<header class="masthead">
+  <a class="lockup" href="/" aria-label="Vitnyr — home">
+    <svg viewBox="0 0 705.9 195" role="img" aria-label="Vitnyr">
+      <defs>
+        <path id="lockV" d="M 18.1109 25.8891 L 46.1109 53.8891 A 5.5 5.5 0 0 0 53.8891 53.8891 L 81.8891 25.8891 A 5.5 5.5 0 0 0 74.1109 18.1109 L 50 42.2218 L 25.8891 18.1109 A 5.5 5.5 0 0 0 18.1109 25.8891 Z"/>
+        <clipPath id="lockClipLeft"  clipPathUnits="userSpaceOnUse"><rect x="0"  y="15" width="50" height="42"/></clipPath>
+        <clipPath id="lockClipRight" clipPathUnits="userSpaceOnUse"><rect x="50" y="15" width="50" height="42"/></clipPath>
+        <clipPath id="lockClipStem"  clipPathUnits="userSpaceOnUse"><rect x="38" y="42" width="24" height="44"/></clipPath>
+      </defs>
+      <g transform="translate(0.4851 0.4851) scale(1.9403)">
+        <path class="lockmark__part lockmark__part--stem" d="M 44.5 50 A 5.5 5.5 0 0 1 55.5 50 L 55.5 78 A 5.5 5.5 0 0 1 44.5 78 Z" fill="var(--green)" clip-path="url(#lockClipStem)"/>
+        <use class="lockmark__part lockmark__part--left"  href="#lockV" fill="var(--amber)" clip-path="url(#lockClipLeft)"/>
+        <use class="lockmark__part lockmark__part--right" href="#lockV" fill="var(--amber)" clip-path="url(#lockClipRight)"/>
+      </g>
+      <g class="wm" transform="translate(195 132.665)" font-family="Lora" font-size="100">
+        <text x="-0.33" y="0" font-weight="600" fill="var(--amber)">V</text>
+        <text x="87.17" y="0" font-weight="500" fill="var(--fg)">I</text>
+        <text x="145.87" y="0" font-weight="500" fill="var(--fg)">T</text>
+        <text x="232.17" y="0" font-weight="500" fill="var(--fg)">N</text>
+        <text x="327.77" y="0" font-weight="600" fill="var(--green)">Y</text>
+        <text x="412.87" y="0" font-weight="500" fill="var(--fg)">R</text>
+      </g>
+    </svg>
+  </a>
+
+  <nav class="tools" aria-label="Site">
+    <div class="tools__group tools__group--util">
+      <button class="tool tool--icon themeswitch" type="button" aria-label="Switch to the dark theme" title="Theme" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.25"/>
+          <path d="M12 3.75a8.25 8.25 0 0 0 0 16.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="tool langswitch" type="button" data-magnetic>RU</button>
+    </div>
+    <span class="tools__rule" aria-hidden="true"></span>
+    <div class="tools__group tools__group--nav tools__group--disciplines">
+      <span class="tools__label"><span class="tools__name is-rest" data-en="Coaching" data-ru="Направления">Coaching</span><span class="tools__name" data-for="/english/" aria-hidden="true" data-en="English" data-ru="Английский">English</span><span class="tools__name" data-for="/chess/" aria-hidden="true" data-en="Chess" data-ru="Шахматы">Chess</span><span class="tools__name" data-for="/climbing/" aria-hidden="true" data-en="Climbing" data-ru="Скалолазание">Climbing</span></span>
+      <a class="tool tool--icon" href="/english/" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 5.5c2-1 4.5-1 6.8 0v13.2c-2.3-1-4.8-1-6.8 0z"/>
+          <path d="M19.5 5.5c-2-1-4.5-1-6.8 0v13.2c2.3-1 4.8-1 6.8 0z"/>
+        </svg>
+        <span class="vh" data-en="English" data-ru="Английский">English</span>
+        <span class="tool__now" aria-hidden="true"></span>
+      </a>
+      <a class="tool tool--icon" href="/chess/" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.75" y="3.75" width="7.5" height="7.5" fill="currentColor"/>
+          <rect x="12.75" y="3.75" width="7.5" height="7.5" fill="none" stroke="currentColor"/>
+          <rect x="3.75" y="12.75" width="7.5" height="7.5" fill="none" stroke="currentColor"/>
+          <rect x="12.75" y="12.75" width="7.5" height="7.5" fill="currentColor"/>
+        </svg>
+        <span class="vh" data-en="Chess" data-ru="Шахматы">Chess</span>
+        <span class="tool__now" aria-hidden="true"></span>
+      </a>
+      <a class="tool tool--icon" href="/climbing/" data-magnetic>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16.9 8.4C17.7 5.7 16.1 3.6 13.3 3 10.7 2.4 7.7 3.2 6.3 5.4 5 7.5 4.8 10.4 5 13.2 5.2 16.4 6.1 19 7.9 20.5 9.4 21.8 11.5 21.6 12.7 20.1 13.3 19.4 13.6 18.9 13.9 18.4"/>
+          <path d="M16.9 8.4 16.42 10"/>
+          <path d="M14.74 15.6 13.9 18.4"/>
+          <path d="M14.95 10.21 17.53 10.99 16.21 15.39 13.63 14.61Z" stroke-linejoin="miter"/>
+        </svg>
+        <span class="vh" data-en="Climbing" data-ru="Скалолазание">Climbing</span>
+        <span class="tool__now" aria-hidden="true"></span>
+      </a>
+      <a class="tool tools__photos" href="/#collage" data-magnetic><span data-en="Photos" data-ru="Фото">Photos</span><span class="tool__now" aria-hidden="true"></span></a>
+      <a class="tool tools__notes" href="/notes/" data-magnetic><span data-en="Notes" data-ru="Заметки">Notes</span><span class="tool__now" aria-hidden="true"></span></a>
+    </div>
+    <span class="tools__rule tools__rule--hint" aria-hidden="true"></span>
+    <a class="tools__hint" href="/english/#contact" data-magnetic><span class="tools__hint-text" data-en="message me" data-ru="напишите мне">message me</span></a>
+  </nav>
+
+  <div class="progress" aria-hidden="true">
+    <span class="progress__fill progress__fill--specimen"></span>
+    <span class="progress__fill progress__fill--target"></span>
+  </div>
+</header>
+
+<main class="test" id="app">
+  <section class="tintro">
+    <p class="eyebrow"><a class="eyebrow__home" href="/">Igor Shatsev</a><span class="sep" aria-hidden="true">/</span><a class="eyebrow__home" href="/english/"><span data-l="en">English</span><span data-l="ru">Английский</span></a><span class="sep" aria-hidden="true">/</span><span><span data-l="en">Level test</span><span data-l="ru">Тест на уровень</span></span></p>
+    <h1 class="hero__title"><span data-l="en">Every plateau is a habit. <em>Find yours.</em></span><span data-l="ru">Каждое плато — это привычка. <em>Найдите свою.</em></span></h1>
+    <p class="tlede"><span data-l="en">A 12-minute English test. It adjusts to your level and your job, in IT or not. At the end you’ll know:</span><span data-l="ru">Тест по английскому на 12 минут. Подстраивается под ваш уровень и работу, в IT или нет. В конце вы узнаете:</span></p>
+    <ol class="parts">
+      <li><span data-l="en">Your level, A1 to C2</span><span data-l="ru">Свой уровень, от A1 до C2</span></li>
+      <li><span data-l="en">How fast you pick up new words</span><span data-l="ru">Как быстро вы запоминаете слова</span></li>
+      <li><span data-l="en">Which habit keeps you on a plateau</span><span data-l="ru">Какая привычка держит вас на плато</span></li>
+    </ol>
+    <button class="page-cta go" id="start" type="button"><span data-l="en">Start the test</span><span data-l="ru">Начать тест</span> <svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+    <p class="muted small"><span data-l="en">It’s free and you don’t have to sign up. Nine short parts, and your answers stay in this browser.</span><span data-l="ru">Бесплатно и без регистрации. Девять коротких частей, ответы остаются в этом браузере.</span></p>
+    <!-- not <noscript>: the edge function takes its inside as plain text and would leave both languages in -->
+    <p class="aside nojs"><span data-l="en">The test needs JavaScript, and it is off in this browser.</span><span data-l="ru">Для теста нужен JavaScript, а в этом браузере он выключен.</span></p>
+  </section>
+</main>
+
+<footer class="tfoot">
+  <p>Igor Shatsev · Vitnyr · © 2026</p>
+  <p><a href="/english/" data-en="English coaching" data-ru="Занятия английским">English coaching</a><a href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a></p>
+</footer>
+
+<script src="/english/test/test.js?v=20261220b"></script>
+</body>
+</html>

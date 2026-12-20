@@ -1,0 +1,198 @@
+"""The English level test, /english/test/ (2026-12-20).
+
+A sitting from the opening screen to the result, and the promises the page
+makes: the saved answers survive a reload and a language switch, a double
+click answers one question, the menu is away during the questions, nothing is
+fetched from or sent to anyone else, and the page keeps the site's rules on
+colour, corners and contrast."""
+
+import re
+
+import pytest
+
+from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow
+
+PATH = "english/test/"
+HTML = (REPO_ROOT / PATH / "index.html").read_text()
+CSS = re.sub(r"/\*.*?\*/", "", (REPO_ROOT / PATH / "test.css").read_text(), flags=re.S)
+STATE = "JSON.parse(localStorage.getItem('vitnyr-test-v2'))"
+LOCK = 430   # an answer ignores taps for 400ms, so a double click can't answer two
+
+
+def tap(page, selector):
+    page.wait_for_timeout(LOCK)
+    page.locator(selector).first.click()
+
+
+def sit(page, until="result", role="dev", goal="interview", level="4"):
+    """Answers everything right up to a screen (or to the end)."""
+    def at():
+        return page.evaluate(STATE)["sc"] if page.evaluate(STATE) else "intro"
+    steps = {
+        "intro": lambda: tap(page, "#start"),
+        "role": lambda: (tap(page, f"[data-role={role}]"), role == "nonit" and tap(page, "[data-field=health]"),
+                         tap(page, f"[data-goal={goal}]"), tap(page, "#nx")),
+        "self": lambda: tap(page, f"[data-self='{level}']"),
+        "study": lambda: tap(page, "#nx"),
+        "rf": lambda: tap(page, "[data-rf='%d']" % page.evaluate(
+            "RF.find(r => r[0] === document.querySelector('.word').textContent)[1]")),
+        "predB": lambda: tap(page, "[data-pred=predB][data-v='5']"),
+        "bug": lambda: tap(page, "#nx" if page.locator("#nx").count() else "[data-bug='1']"),
+        "predC": lambda: tap(page, "[data-pred=predC][data-v='5']"),
+        "log": lambda: (page.evaluate("document.querySelectorAll('.cw input').length"),
+                        tap(page, "#chk"), tap(page, "#nx")),
+        "sen": lambda: tap(page, "[data-sen='0']"),
+        "glorp": lambda: ([tap(page, f"[data-gl{q}='0']") for q in range(4)], tap(page, "#nx")),
+        "recall": lambda: (tap(page, "#rchk"), tap(page, "#nx")),
+        "hab": lambda: tap(page, "[data-hab='0']"),
+    }
+    for _ in range(120):
+        if at() == until:
+            return
+        steps[at()]()
+    raise AssertionError(f"never reached {until}, stuck at {at()}")
+
+
+# --- a sitting ---------------------------------------------------------------
+
+def test_a_sitting_ends_in_a_result_and_one_way_to_message_igor(open_site, console_guard):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    console_guard.watch(page)
+    asked = []
+    # a face the page first needs mid-test is the one thing it may still fetch
+    page.on("request", lambda r: (r.method, r.resource_type) == ("GET", "font") and r.url.startswith(page.url.split("/english/")[0])
+            or asked.append(r.url))
+    sit(page)
+    assert re.fullmatch(r"[ABC][12]", page.locator(".big span").inner_text())
+    links = page.locator('#app a[href^="https://t.me/vitnyr"]')
+    assert links.count() == 1
+    assert "My%20level%20is" in links.get_attribute("href")
+    # the answers stay in the browser, as the opening screen promises
+    assert asked == [], asked
+    console_guard.assert_clean()
+
+
+def test_a_russian_sitting_outside_it(open_site, console_guard):
+    page, _ = open_site(path=PATH, lang="ru", reduced_motion=True, viewport=NARROW, has_touch=True)
+    console_guard.watch(page)
+    sit(page, role="nonit", goal="travel", level="2")
+    assert "Ваши навыки" in page.locator("#app").inner_text()
+    assert not horizontal_overflow(page)
+    console_guard.assert_clean()
+
+
+def test_a_double_click_answers_one_word(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="rf")
+    page.wait_for_timeout(LOCK)
+    page.locator("[data-rf='1']").dblclick()
+    assert len(page.evaluate(STATE)["rf"]) == 1
+
+
+def test_answers_survive_a_reload_and_a_language_switch(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="log")
+    page.locator("#g0").fill("x")
+    page.reload()
+    assert page.locator("#g0").input_value() == "x"
+    page.locator(".langswitch").click()
+    assert page.locator("#chk").inner_text() == "Проверить"
+    assert page.locator("#g0").input_value() == "x"
+
+
+def test_each_gap_takes_the_whole_word_and_cyrillic_lookalikes(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="log")
+    gaps = page.evaluate("[...LOGS.find(l => l.id === " + STATE + ".log).t.matchAll(/\\{([^|}]*)\\|([^}]*)\\}/g)]"
+                         ".map(m => [m[1], m[2].split('/')[0]])")
+    to_cyrillic = str.maketrans("aeopcyx", "аеорсух")
+    for i, (start, end) in enumerate(gaps):
+        page.locator(f"#g{i}").focus()
+        page.keyboard.type(start + end if i % 2 else end.translate(to_cyrillic))
+    tap(page, "#chk")
+    assert page.locator(".cw.no").count() == 0
+
+
+# --- the frame ---------------------------------------------------------------
+
+def test_the_menu_is_away_during_the_questions_and_back_with_the_result(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    notes, switch, hint = (page.locator(s) for s in (".masthead .tools__notes", ".langswitch", ".tools__hint"))
+    assert notes.is_visible() and hint.get_attribute("href") == "/english/#contact"
+    sit(page, until="self")
+    assert not notes.is_visible() and not hint.is_visible() and switch.is_visible()
+    assert page.locator(".lockup").is_visible()
+    sit(page)
+    assert notes.is_visible() and hint.get_attribute("href") == "#contact"
+    assert page.locator("#contact").count() == 1
+
+
+def test_the_mark_shows_without_main_js(open_site):
+    page, _ = open_site(path=PATH)
+    heights = page.evaluate("[...document.querySelectorAll('.lockup clipPath rect')].map(r => parseFloat(getComputedStyle(r).height))")
+    assert heights == [42, 42, 44]
+
+
+@pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
+@pytest.mark.parametrize("viewport", [WIDE, NARROW])
+def test_the_opening_screen(open_site, lang, start, viewport):
+    page, _ = open_site(path=PATH, lang=lang, viewport=viewport, has_touch=viewport is NARROW)
+    assert page.locator("h1").inner_text().startswith(start)
+    assert not horizontal_overflow(page)
+    assert page.evaluate("[...document.querySelectorAll('main *')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)")
+
+
+def test_the_opening_screen_reads_without_scripts(open_site):
+    page, _ = open_site(path=PATH, java_script_enabled=False)
+    assert page.locator("h1").inner_text().startswith("Every plateau")
+    assert "needs JavaScript" in page.locator("main").inner_text()
+
+
+# --- the site's rules ----------------------------------------------------------
+
+def test_colours_come_from_the_sites_tokens_and_corners_are_square():
+    assert not re.search(r"#[0-9a-f]{3,8}\b|rgba?\(|hsl", CSS, re.I)
+    assert not re.search(r"gradient|box-shadow|text-shadow", CSS)
+    assert set(re.findall(r"border-radius:\s*([^;}]+)", CSS)) <= {"0"}
+
+
+CONTRAST = """() => {
+  const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const rgb = s => s.match(/[\\d.]+/g).map(Number);
+  const ground = el => { for (; el; el = el.parentElement) { const c = rgb(getComputedStyle(el).backgroundColor); if (c.length < 4 || c[3] > 0) return c.slice(0, 3); } };
+  const bad = [];
+  for (const el of document.querySelectorAll('main *')) {
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || !el.getClientRects().length || el.closest('.vh, :disabled.go')) continue;
+    const cs = getComputedStyle(el), a = lum(rgb(cs.color).slice(0, 3)), b = lum(ground(el));
+    const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), need = parseFloat(cs.fontSize) >= 24 ? 3 : 4.49;
+    if (ratio < need) bad.push(`${el.tagName}.${el.className} "${el.textContent.trim().slice(0, 30)}" ${ratio.toFixed(2)}`);
+  }
+  return bad;
+}"""
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_text_contrast_on_every_kind_of_screen(open_site, theme):
+    page, _ = open_site(path=PATH, lang="en", theme=theme, reduced_motion=True)
+    assert page.evaluate(CONTRAST) == []
+    for screen in ("role", "self", "study", "rf", "bug", "log", "sen", "glorp", "recall", "hab", "result"):
+        sit(page, until=screen)
+        if screen == "bug":
+            tap(page, "#nofind")          # a miss: the mistake in amber, the fix beside it
+        assert page.evaluate(CONTRAST) == [], screen
+    page.locator("summary").click()
+    assert page.evaluate(CONTRAST) == []
+
+
+# --- not open yet ----------------------------------------------------------------
+
+def test_hidden_until_igor_opens_it():
+    """He tries it with students whose level he knows first. Opening it means
+    taking out the robots line, adding both addresses to sitemap.xml and the
+    links on /english/; this test goes then."""
+    assert '<meta name="robots" content="noindex">' in HTML
+    assert "/english/test/" not in (REPO_ROOT / "sitemap.xml").read_text()
+    for page in [REPO_ROOT / "index.html", *(p for d in ("english", "chess", "climbing", "notes")
+                                             for p in (REPO_ROOT / d).rglob("index.html"))]:
+        if page.parent.name != "test":
+            assert "/english/test" not in page.read_text(), page

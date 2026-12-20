@@ -19,7 +19,8 @@ from conftest import NARROW, REPO_ROOT, _wait_for_port
 WRANGLER = os.environ.get("WRANGLER") or shutil.which("wrangler")
 pytestmark = pytest.mark.skipif(not WRANGLER, reason="wrangler not installed (set WRANGLER)")
 
-PAGES = ["/", "/english/", "/chess/", "/climbing/", "/notes/", "/notes/feel/", "/notes/overgrip/", "/notes/climbing/"]
+PAGES = ["/", "/english/", "/chess/", "/climbing/", "/notes/", "/notes/feel/", "/notes/overgrip/", "/notes/climbing/",
+         "/english/test/"]
 
 
 @pytest.fixture(scope="module")
@@ -151,3 +152,19 @@ def test_without_scripts_each_address_still_reads_in_its_language(edge, reader):
     page = reader(edge + "/english/?lang=ru", java_script_enabled=False)
     text = page.locator("main").inner_text()
     assert "Вы знаете английский" in text and "You know English" not in text
+
+
+def test_the_level_test_keeps_its_answers_across_the_switch(edge, reader):
+    page = reader(edge + "/english/test/", reduced_motion="reduce")
+    page.locator("#start").click()
+    page.wait_for_timeout(450)
+    page.locator("[data-role=dev]").click()
+    page.locator(".langswitch").click()
+    page.wait_for_url("**/english/test/?lang=ru")
+    assert page.locator("[data-role=dev]").get_attribute("aria-pressed") == "true"
+    assert page.locator("h2").first.inner_text() == "Чем вы занимаетесь?"
+    page.evaluate("localStorage.removeItem('vitnyr-test-v2')")
+    page.reload()
+    assert page.locator("h1").inner_text().startswith("Каждое плато")
+    assert page.locator(".tools__hint").get_attribute("href") == "/english/?lang=ru#contact"
+    assert not page.errors

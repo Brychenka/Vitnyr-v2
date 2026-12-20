@@ -18,7 +18,7 @@ rm -f dist/assets/share/share-card.html
 minify() {
   if [ -n "$ESBUILD" ]; then "$ESBUILD" "$@"; else npx --yes esbuild@0.24.0 "$@"; fi
 }
-for f in style.css main.js theme.js; do
+for f in style.css main.js theme.js english/test/test.css english/test/test.js; do
   minify "dist/$f" --minify --allow-overwrite --outfile="dist/$f" --log-level=warning \
     || echo "build.sh: minifying $f failed; shipping it unminified"
 done
