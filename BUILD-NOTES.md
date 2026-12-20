@@ -8941,3 +8941,22 @@ from the start. And the test page had neither the site's scroll nor its cursor.
   language event theme.js fires on load, which would redraw the title under its
   own animation. If GSAP never arrives `main.js` takes `.js` off, so the Start
   button keys off `.has-test` too.
+
+## The test page's ground runs edge to edge (2026-12-21, `feature/test-page-ground`)
+
+Igor, in a fresh incognito window at 1440 wide: cream bands down both sides
+of the test's opening screen, in the dark theme. They were the footer. Since
+the test page took the site's footer (2026-12-20), its `<main>` is the
+curtain over a footer pinned behind it (`html.js main`, style.css), and a
+curtain only hides what it covers: `.test` made its column with
+`max-width` and auto margins, so wider than `--maxw` (1320px) the footer's
+inverted ground showed beside it. His own browser never showed it because a
+saved sitting opens mid-test, where the footer is hidden.
+
+`.test` now spans the page and makes the same column with padding:
+`max(var(--gut), (100% - var(--col)) / 2 + var(--gut))`, with `--col` the old
+`max-width` (`--maxw`, or `760px + 2 * --gut` during the questions). The
+text measured at the same x and width as before at 1600, 1440, 1000, 760
+and 375. The rule for any page with the shared footer: `<main>`'s box is
+full width; narrow the content inside it. New test: the page has no footer
+down its sides (fails on the old CSS at 1440).

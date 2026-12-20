@@ -209,6 +209,22 @@ def test_the_opening_screen(open_site, lang, start, viewport):
     assert page.evaluate("[...document.querySelectorAll('main *')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)")
 
 
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("viewport", [{"width": 1440, "height": 800}, WIDE, NARROW])
+def test_the_page_has_no_footer_down_its_sides(open_site, theme, viewport):
+    """<main> is the curtain over the pinned footer: if its ground were only
+    the text column wide, the footer's inverted ground showed down both
+    sides of the first screen (2026-12-21, a fresh browser, 1440 wide)."""
+    page, _ = open_site(path=PATH, lang="en", theme=theme, viewport=viewport, reduced_motion=True)
+    edges = """() => [4, innerWidth - 4].every(x => document.elementFromPoint(x, innerHeight * .6).closest('main'))"""
+    for screen in ("intro", "role"):
+        if screen == "role":
+            sit(page, until="role")
+        width = page.evaluate("document.querySelector('main').getBoundingClientRect().width")
+        assert abs(width - page.evaluate("innerWidth")) < 1, screen
+        assert page.evaluate(edges), screen
+
+
 def test_the_opening_screen_reads_without_scripts(open_site):
     page, _ = open_site(path=PATH, java_script_enabled=False)
     assert page.locator("h1").inner_text().startswith("Every plateau")
