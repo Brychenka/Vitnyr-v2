@@ -229,3 +229,13 @@ def rule_contrast(page) -> float:
         bg["b"] + rule["a"] * (rule["b"] - bg["b"]),
     )
     return contrast_ratio(flattened, (bg["r"], bg["g"], bg["b"]))
+
+
+def bring_who_row(page, i):
+    """§03 is a chain on every discipline page (2026-12-22): only the row at
+    the front can be ticked, so turn the chain to row i first (its numbered
+    button), and wait until that row is the one on show."""
+    page.locator(".chain__dots button").nth(i).click()
+    page.wait_for_function(
+        "i => document.querySelectorAll('#who .rows > li:not(.rows__kid)')[i].classList.contains('is-front')",
+        arg=i, timeout=3000)

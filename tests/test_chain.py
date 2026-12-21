@@ -1,6 +1,6 @@
-"""English and chess §03 as a chain (2026-12-21, chess 2026-12-22): the who-rows stood in one place under a
+"""§03 as a chain on all three discipline pages (English 2026-12-21, chess and climbing 2026-12-22): the who-rows stood in one place under a
 drawn ring of links, one at the front at a time. The rows, their ticks and the
-Telegram message are initWhoRows()'s, tested in test_layout.py on chess."""
+Telegram message are initWhoRows()'s, tested in test_layout.py through the chain."""
 
 import pytest
 
@@ -27,7 +27,7 @@ def _amber(page):
         return k; }""")
 
 
-@pytest.mark.parametrize("path", ["english/", "chess/"])
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("width", [320, 375, 900, 1280])
 def test_one_row_shows_and_everything_fits(open_site, path, lang, width):
@@ -114,8 +114,9 @@ def test_the_chain_follows_the_language_switch(open_site):
     assert front.get_attribute("data-prefill-ru") in _message(page)
 
 
-def test_without_js_the_rows_are_a_plain_list(open_site):
-    page, _ = open_site(java_script_enabled=False, path="english/")
+@pytest.mark.parametrize("path", ["english/", "climbing/"])
+def test_without_js_the_rows_are_a_plain_list(open_site, path):
+    page, _ = open_site(java_script_enabled=False, path=path)
     assert page.locator(".chain").count() == 0
     rows = page.locator("#who .rows > li")
     assert all(rows.nth(i).locator("h3").is_visible() for i in range(rows.count()))
