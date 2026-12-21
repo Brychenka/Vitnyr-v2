@@ -4027,6 +4027,20 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   font-family: var(--hand); font-size: 20px; fill: var(--fg2);
   stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke;
 }
+/* The English notebook (vignettes.py notebook): writing on a page, so no
+   halo (it would rub out the ruled lines) and in --fg, with the left page's
+   lesson held back in lighter ink as in the other two books. The sizes are
+   set in the drawing. */
+.vig__hand--page { font-size: inherit; fill: var(--fg); fill-opacity: .9; stroke: none; white-space: pre; }
+.vig__lesson .vig__hand--page { fill-opacity: .74; }
+.vig__pen { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-opacity: .66; stroke-linecap: round; stroke-linejoin: round; }
+.vig__pen--axis { stroke-width: 1.5; }
+.vig__pen--tick { stroke-width: 1.9; stroke-opacity: .9; }
+.vig__ring { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-opacity: .3; stroke-linecap: round; }
+.vig__ring--faint { stroke-width: .8; stroke-opacity: .28; }
+.vig__slip { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-opacity: .82; stroke-linejoin: round; }
+.vig__type { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .6; }
+.vig__type--total { stroke-width: 2.2; stroke-opacity: .85; }
 /* Fig. 1, the forearm (vignettes.py forearm): two levels of note, the name
    large in --fg and what it does small in --fg2, the Latin initials in the
    page's mono so FDS can't read as JDS in the hand. FDP is green from belly

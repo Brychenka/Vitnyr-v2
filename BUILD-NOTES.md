@@ -9107,3 +9107,30 @@ anything else.
 - Section 03 on chess is about 340px shorter on a desktop and 600-670px on
   a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
   now run on climbing.
+
+## The English notebook, redrawn (2026-12-22, `feature/english-notebook`)
+
+The notes index's opening engraving had squiggles for writing on both pages;
+the chess and climbing books beside it each draw their own discipline. Igor
+asked for it to be more fun and truer to life, and picked this from sketches
+on a design canvas after two rounds.
+
+- **Left page:** the Present Perfect as a teacher draws it: a cross in May, an
+  arc to now, "I've been here since May". In lighter ink, as in the other two.
+- **Right page:** Monday's error log. "the recipe, please", *recipe* struck in
+  amber and *receipt* over it in green (`/notes/recipe/`), then "I agree",
+  ticked (`/notes/agree/`). One gesture per ink, as before.
+- **The bookmark is a till receipt**, and half a coffee ring is left where the
+  cup stood over the edge. A whole ring looked like a circled word.
+- The words are real `<text>` in Marck Script, English on the Russian page
+  too: it is an English lesson. They have no `--bg` halo (`.vig__hand--page`),
+  which would rub out the ruled lines.
+- **The figure is shown at about 455px on a desktop and 319px at 900px**, not
+  its 600 units, so nothing in it is set under 16 units: 12-15px on a
+  desktop, 8.5-10.6px at 900px, where the small words are hard to read.
+- **Bug worth remembering:** SVG text drops a trailing space when measured, so
+  "the " came out short and the strike missed "recipe". Measure a word inside
+  its whole line (`getStartPositionOfChar`), not the pieces.
+- Not shown on phones, as before. Tests: `tests/test_notes_chapters.py`; the
+  opening's test now looks for the word "receipt" instead of the caret, which
+  went, and a new one checks that the strike covers "recipe" and nothing else.
