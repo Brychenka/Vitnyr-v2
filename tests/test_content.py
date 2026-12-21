@@ -69,10 +69,11 @@ def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
     a figure must not inherit an uppercase transform. Each discipline page's
     credential strip sets its label (.creds__v) in caps, so its figure
     (.creds__k) is the one that must keep its case. Rendered text, not
-    source, so a CSS regression is what fails here."""
+    source, so a CSS regression is what fails here. The price is a figure
+    too since 2026-12-21 (Igor: "from $20" in the facts row)."""
     page, _ = open_site(path="english/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
-    assert keys[1:] == ["10 years", "100+"]
+    assert keys[1:] == ["10 years", "100+", "from $20"]
 
 
 def test_reading_chess_and_climbing_placeholders_are_flagged(open_site):
@@ -282,6 +283,7 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
     for path in PAGES:
         for lang in ("en", "ru"):
             page, _ = open_site(lang=lang, path=path)
+            shown = page.locator("#specimen .spec").count()
             prose = page.evaluate(
                 """() => {
                     const sec = document.getElementById('specimen');
@@ -294,6 +296,10 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
             # a hypothetical distance in a specimen's description ("only 2 moves
             # into the attack") is not a statistic — only bare counts are barred
             prose = re.sub(r"\b\d+ (moves?|ход\w*)", "", prose)
+            # counting the examples on the page is no statistic either
+            # (climbing, Igor 2026-12-21: «Приведу 3 примера»), but only the
+            # true count passes: any other number beside "examples" still fails
+            prose = re.sub(rf"\b{shown} (examples?|пример\w*)", "", prose)
             low = prose.lower()
             assert len(low) > 200, "reading the wrong block — specimen prose is missing"
             assert not re.search(r"\d", prose), f"a digit crept into the specimen prose: {prose!r}"
