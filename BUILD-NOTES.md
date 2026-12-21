@@ -9028,20 +9028,22 @@ English goes first, chess and climbing keep their rows until he has seen it.
 Igor asked for the ring on the chess page too, built first and shown before
 anything else.
 
-- **Eight problems in the order a game goes**: no plan after the opening,
+- **Ten problems in the order a game goes**: no plan after the opening,
   seen in analysis but not at the board, calculation that stops after a move
   or two, trading down when it gets sharp, time trouble, losing won games,
-  openings ahead of endgames, a stuck rating. Three are the old rows
-  reworded; the rest come from the page (the lede, the calculation note,
-  the contact text). Drafts for Igor, both languages.
+  openings ahead of endgames, only blitz, worse in tournaments, a stuck
+  rating. Three are the old rows reworded; the rest come from the page (the
+  lede, the calculation note, the contact text) or are a coach's common
+  cases below 1800. None repeats §01 (checking the reply, a familiar
+  picture, going passive after a mistake). Drafts for Igor, both languages.
 - **A child is no weak link.** The old row "You're looking for a coach for
   your child" is marked `.rows__kid` and becomes a For me / For my child
   switch above the ring. Choosing the child ticks that row through its own
   pick button (so its clause leads the message) and swaps every row for the
   `.row__kid` twin inside it: heading, text and clause
   (`data-kid-prefill-*`). Two problems change outright for a child: time
-  trouble becomes moving without thinking, calculation becomes not looking at
-  the reply. `initWhoRows` recomposes on `vitnyr:whochange`.
+  trouble becomes moving without thinking, calculation becomes losing the
+  line halfway. `initWhoRows` recomposes on `vitnyr:whochange`.
 - Without JS the parent row is a plain row and the child twins stay hidden.
 - `html.js .chain .rows > li` outranks a two-class rule, so the parent row's
   `display: none` needs `html.js` too, or the invisible row sets the height

@@ -127,7 +127,7 @@ def test_without_js_the_rows_are_a_plain_list(open_site):
 def test_chess_switch_turns_every_link_to_the_child(open_site):
     page, _ = _open(open_site, "chess/", viewport=WIDE, reduced_motion=True)
     assert page.locator(".chain .rows__kid").is_hidden()
-    assert page.locator(".chain__dots button").count() == 8
+    assert page.locator(".chain__dots button").count() == 10
     page.locator(".chain__dots button").nth(4).click()
     page.locator(FRONT + " .row__pick").click()
     adult = page.locator(FRONT).get_attribute("data-prefill-en")
