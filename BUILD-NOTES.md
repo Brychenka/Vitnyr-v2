@@ -8997,6 +8997,140 @@ and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
 
+## Climbing §01: the wall has two faces (2026-12-21, `feature/two-faced-wall`)
+
+Igor: a lot of empty space right of the climbing mistakes on a desktop. The
+room was empty because the other half of the content, the fix, sat behind the
+switch. From 1100px the wall now stands in the middle of the page: the mistake
+climbs its left face in amber, the fix its right face in green, and each pair
+of sentences starts on one line. With both showing, the switch hides and two
+plain labels name the sides. An open row puts the why on the left and "In the
+body" with its sources on the right, the wall running on between them. Below
+1100px nothing changed: one side at a time, with the switch.
+
+- No new copy. The right-hand figures are the fix drawings mirrored by the
+  generator (`rung(k, True, mirror=True)`): the art flips, the captions only
+  move, so they still read. It is an SVG group, not a CSS transform, so the
+  reveal's channel stays free.
+- All five columns are one grid (`--face`), shared by the labels, the rows, an
+  open row's body and the last line, with `display: contents` on the wrappers.
+- `.line-spec + .line-spec`'s 12px also pushed the Russian sentence down past
+  its hidden English twin, wherever both languages are in the file (not on the
+  live site, which sends one). Zeroed for the chess and climbing rows.
+
+## The name in Cyrillic on the Russian site (2026-12-21, `feature/ru-name-cyrillic`)
+
+Igor's decision: the Russian site gives his name as «Игорь Шацев»; English
+stays "Igor Shatsev". This replaces the old "Latin in both languages" rule
+(CLAUDE.md and SITE-PLAN 0.1 now say so).
+
+- **Changed:** every Russian twin of the name: the `data-head-ru` titles and
+  descriptions (so the edge function's Russian `<title>`, og/twitter title
+  and description follow), the `data-ru` eyebrow and hero spans, the Russian
+  portrait alt, the four pages' and the test page's footer line (it was one
+  plain span in both languages, now a `data-en`/`data-ru` pair), the test
+  page's eyebrow link, the notes' `title_ru_head`/`title_ru`/`desc_ru` fields
+  and shelf by-lines, and the note by-line in `tools/notes/lib.py` (the name
+  is now its own span pair). Notes regenerated with `tools/notes/build.py`.
+- **Kept Latin:** JSON-LD (`Person.name`, breadcrumbs), the English
+  `og:image:alt` (the edge function doesn't rewrite it for Russian), the
+  photo view's alt text (English only in both languages, as before).
+- **Share cards:** `share-card.html` now has the name as a `data-l` pair,
+  but the `-ru` PNGs in `assets/share/` were not re-exported in this branch,
+  so they still show the Latin name until they are.
+- **Tests:** `test_name_is_still_igor_shatsev_in_russian` protected the old
+  spelling; it is now `test_name_is_igor_shatsev_in_cyrillic_in_russian`,
+  and the Russian head test expects Игорь Шацев in the title and description.
+
+## The price, "from $20" (2026-12-21, `feature/price-from-20`)
+
+Igor's call: the site names a price after all, one figure, "from $20" a
+lesson (a session on climbing; "от 20 $ за урок / за занятие" in Russian,
+with a no-break space before the $). It sits in two places on each
+discipline page, chosen from four mocked-up spots: a fourth figure in the
+hero's facts row (`.creds`, same markup as its neighbours) and a clause in
+the contact text, right after the free trial. Home stays price-free.
+`test_contact_says_what_happens_next` changed with the decision: it now
+asks for that one price on the discipline pages and none on home.
+
+## English §03: the rows as a chain (2026-12-21, `feature/weak-link-ring`)
+
+Igor found the who-section too long and asked for a chain that spins, each link
+a problem to tick as the weak one. He chose the ring out of five mock-ups;
+English goes first, chess and climbing keep their rows until he has seen it.
+
+- **The rows stay the content.** `<ul class="rows" data-chain>` is still a plain
+  list in the HTML. `initChain()` runs after `initWhoRows()`, which keeps owning
+  the ticks and the Telegram message; the overlay pick button becomes a visible
+  "That's me". Without JS, or without canvas, it is the plain list.
+- **Drawn, not generated.** The ring is a canvas: every link interlocks at every
+  angle, so it is cut into pieces and painted back to front, and the hatching is
+  worked out per frame against a fixed light. A tube seen end-on has no sides,
+  so those bends are closed with discs. No motion at rest; the turn is `D.hero`
+  on the brand curve, and reduced motion jumps.
+- A ticked link is amber (the specimen ink), and so is its tick: it is the
+  mistake under examination.
+- Four problems became eight, in the order a conversation goes wrong. The new
+  four come from what the page already says (listening, translating from Russian,
+  rules that fail in speech, forgetting after a week). All the Russian was
+  rewritten to sound spoken. **Drafts for Igor to confirm, both languages.**
+- The heading's hidden twin is a grid item, so `gap` in `.sec__head` counts
+  twice in Russian; this section spaces the lede with a margin instead.
+- Tests: `tests/test_chain.py`; the plain-row tests that ran on English now run
+  on chess.
+
+## Chess §03: the same chain, with a switch for parents (2026-12-22, `feature/weak-link-chess`)
+
+Igor asked for the ring on the chess page too, built first and shown before
+anything else.
+
+- **Ten problems in the order a game goes**: no plan after the opening,
+  seen in analysis but not at the board, calculation that stops after a move
+  or two, trading down when it gets sharp, time trouble, losing won games,
+  openings ahead of endgames, only blitz, worse in tournaments, a stuck
+  rating. Three are the old rows reworded; the rest come from the page (the
+  lede, the calculation note, the contact text) or are a coach's common
+  cases below 1800. None repeats §01 (checking the reply, a familiar
+  picture, going passive after a mistake). Drafts for Igor, both languages.
+- **A child is no weak link.** The old row "You're looking for a coach for
+  your child" is marked `.rows__kid` and becomes a For me / For my child
+  switch above the ring. Choosing the child ticks that row through its own
+  pick button (so its clause leads the message) and swaps every row for the
+  `.row__kid` twin inside it: heading, text and clause
+  (`data-kid-prefill-*`). Two problems change outright for a child: time
+  trouble becomes moving without thinking, calculation becomes losing the
+  line halfway. `initWhoRows` recomposes on `vitnyr:whochange`.
+- Without JS the parent row is a plain row and the child twins stay hidden.
+- `html.js .chain .rows > li` outranks a two-class rule, so the parent row's
+  `display: none` needs `html.js` too, or the invisible row sets the height
+  of the stack and leaves a gap above every button.
+- Section 03 on chess is about 340px shorter on a desktop and 600-670px on
+  a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
+  now run on climbing.
+
+## Climbing §03: the same chain, ten problems (2026-12-22, `feature/weak-link-climbing`)
+
+Igor asked for the chain on climbing after chess, with the same checks: Russian
+that reads natively, the page's positioning, and more problems if four were too few.
+
+- **Ten problems in the order a session goes**: feet placed without looking,
+  overhangs but not slabs, everything static, no rests on the route, the crux
+  that won't go on lead, grabbing the draw, boulders but not routes, only what
+  goes first try, the same injury again, seasons at the same grade. Four are
+  the old rows; "Strong fingers, lazy feet" became foot placement, because §01
+  already has climbing on the arms. None repeats §01 (overgripping, the arms,
+  improvising the sequence). Drafts for Igor, both languages.
+- **Positioning:** the injury problem promises a plan back to load (as the
+  rest-alone note says), never a cure: Igor coaches, he isn't a physio. No
+  child switch: the climbing page doesn't offer children's coaching.
+- Russian lede rewritten without its three «которые»; climbers' own words
+  (нижняя, оттяжка, мелочь, на блоке, проект).
+- Every Russian problem is five lines at 375px or fewer, so the tick button
+  doesn't move. §03 is about 270px shorter on a desktop and 590px on a phone.
+- Climbing was the last page with plain rows, and the tick and message tests
+  ran on it: they now turn the chain first (`bring_who_row` in conftest). The
+  plain rows' hint test went with the last plain list.
+
 ## The passive note (2026-12-21, `feature/note-passive`)
 
 `/notes/passive/`, from Igor's December post, expanded at his ask. The post
@@ -9011,3 +9145,15 @@ Was born and is located don't answer to the check, and the footnote says so.
 - Research on this error (overpassivisation) covers Mandarin, Japanese, Korean,
   Spanish and Turkish speakers, but the papers couldn't be opened, so the page
   makes no research claim; its German, Italian and Spanish are plain grammar.
+
+**Second pass (2026-12-22), read as a teacher.** What changed and why:
+
+- The questions are now "can you say somebody ___ it?" and "did it just happen,
+  or did somebody do it?". The old ones were circular in Russian, and "by
+  itself" failed on the note's own test (a shop doesn't close by itself).
+- The note says when to ask: only when the sentence starts with the thing. With
+  the doer first (I finished the report) it's active.
+- The why names the clue Russian does give: украли, доделали, открыли, with
+  nobody named, usually asks for a passive. -ся gives none.
+- Same-subject pairs (film, door) instead of plans and password. Out: have and
+  cost, the start button joke, two test sentences that taught something else.

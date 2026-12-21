@@ -4,7 +4,10 @@
 
 Chess A, "Three decisions": an exclusive accordion, each row a question on a
 board (or a sketched graph) with two answers. Climbing A, "One wall, mistake or
-fix": three rows along one wall, one switch for the whole wall.
+fix": three rows along one wall, one switch for the whole wall. From 1100px
+the wall stands in the middle with the mistake on its left and the fix on its
+right, both showing, so the switch hides; the fix is drawn a second time,
+mirrored, for that side.
 
 The drawings come from mistakes_r5.py, the copy from mistakes_texts.py. The
 section's list is replaced between the two marker comments below (the first
@@ -69,7 +72,7 @@ def research(sid):
 
 
 MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока — свои.')
-MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза — свои.')
+MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза\u00a0— свои.')
 
 
 def chess():
@@ -114,7 +117,8 @@ def climbing():
             f'<details class="spec rung reveal" id="{it["id"]}">\n'
             f'      <summary class="rung__row">'
             f'<span class="rung__fig" aria-hidden="true"><span class="vig rung__w">{gen.rung(k, False)}</span>'
-            f'<span class="vig rung__r">{gen.rung(k, True)}</span></span>'
+            f'<span class="vig rung__r">{gen.rung(k, True)}</span>'
+            f'<span class="vig rung__m">{gen.rung(k, True, mirror=True)}</span></span>'
             f'<span class="rung__wall" aria-hidden="true">{HATCH}</span>\n'
             f'        <span class="rung__text">{sh(*it["name"], cls="rung__name")}'
             f'<span class="rung__say rung__say--w">{line("wrong", it["wrong"], tag="span", extra="rung__line")}</span>'
@@ -130,8 +134,14 @@ def climbing():
             f'<button type="button" data-side="r" aria-pressed="false">{sh("The fix", "Как правильно")}</button></div>')
     rows.append(f'<p class="rungs__more reveal"><span aria-hidden="true"></span><span class="rung__wall" aria-hidden="true">{HATCH}</span>'
                 f'{sh(*MORE_CLIMB, cls="rungs__moretext")}</p>')
+    # the two sides' names on a wide screen; each sentence already carries
+    # its own "Incorrect:" / "Correct:" for a screen reader
+    heads = ('<div class="rungs__heads" aria-hidden="true">'
+             f'{sh("The mistake", "Ошибка", cls="rungs__head rungs__head--w")}'
+             f'<span class="rung__wall">{HATCH}</span>'
+             f'{sh("The fix", "Как правильно", cls="rungs__head rungs__head--r")}</div>')
     return (f'<div class="specs rungs" data-side="w">{ROCK}\n'
-            f'    <div class="rungs__top">{flip}</div>\n    ' + "\n\n    ".join(rows) + "\n  </div>")
+            f'    <div class="rungs__top">{flip}</div>{heads}\n    ' + "\n\n    ".join(rows) + "\n  </div>")
 
 
 def write(page, block):

@@ -219,9 +219,10 @@ def test_footer_clock_stands_on_the_colophon_rule(open_site, path, viewport):
 
 
 # --- SITE-PLAN E1 (2026-11-20): every contact section says what happens after
-# the message (message, a free 30-minute trial, then a plan), no prices, in
-# both languages. Since 2026-11-24 it is said once, in the contact text; the
-# separate three-step strip repeated it and was cut. ---
+# the message (message, a free 30-minute trial, then a plan), in both
+# languages. Since 2026-11-24 it is said once, in the contact text; the
+# separate three-step strip repeated it and was cut. Prices (2026-12-21): a
+# discipline page's contact text names one, "from $20"; home names none. ---
 
 @pytest.mark.parametrize("path", ["index.html"] + [f"{s}/" for s in PAGES])
 def test_contact_says_what_happens_next(open_site, path):
@@ -231,7 +232,12 @@ def test_contact_says_what_happens_next(open_site, path):
         text = page.locator("#contact").inner_text()
         assert trial in text and plan in text, (path, lang)
         assert page.locator("#contact .steps").count() == 0
-        assert not re.search(r"[$€₽֏]|AMD|USD|руб|драм", text, re.I), "no prices"
+        prices = re.findall(r"[$€₽֏]|AMD|USD|руб|драм", text, re.I)
+        if path == "index.html":
+            assert not prices, "no prices on home"
+        else:
+            assert re.search(r"from \$20" if lang == "en" else r"от 20\s\$", text), (path, lang)
+            assert prices == ["$"], (path, lang, prices)
 
 
 # --- SITE-PLAN G3/G4 (2026-11-20): GSAP, Lenis and the fonts are served from

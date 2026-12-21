@@ -16,12 +16,13 @@ def test_name_is_igor_shatsev_in_english(open_site):
     assert "Igor Shatsev" in visible_text(page)
 
 
-def test_name_is_still_igor_shatsev_in_russian(open_site):
+def test_name_is_igor_shatsev_in_cyrillic_in_russian(open_site):
+    # Igor, 2026-12-21: the Russian site gives the person's name in Cyrillic,
+    # not the Latin spelling, and not replaced by the umbrella brand
     page, _ = open_site(lang="ru")
     text = visible_text(page)
-    assert "Igor Shatsev" in text
-    # not transliterated, not replaced by the umbrella brand as the person
-    assert "Игорь Шацев" not in text
+    assert "Игорь Шацев" in text
+    assert "Igor Shatsev" not in text
 
 
 PAGES = ("english/", "chess/", "climbing/")
@@ -68,10 +69,11 @@ def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
     a figure must not inherit an uppercase transform. Each discipline page's
     credential strip sets its label (.creds__v) in caps, so its figure
     (.creds__k) is the one that must keep its case. Rendered text, not
-    source, so a CSS regression is what fails here."""
+    source, so a CSS regression is what fails here. The price is a figure
+    too since 2026-12-21 (Igor: "from $20" in the facts row)."""
     page, _ = open_site(path="english/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
-    assert keys[1:] == ["10 years", "100+"]
+    assert keys[1:] == ["10 years", "100+", "from $20"]
 
 
 def test_reading_chess_and_climbing_placeholders_are_flagged(open_site):
@@ -166,9 +168,9 @@ def test_russian_url_is_its_own_canonical_with_russian_head(open_site):
     assert page.locator('link[rel="canonical"]').count() == 1
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/?lang=ru"
     assert page.locator("html").get_attribute("lang") == "ru"
-    assert page.title() == "Igor Shatsev — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
+    assert page.title() == "Игорь Шацев — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
     desc = page.locator('meta[name="description"]').get_attribute("content")
-    assert "коуч" in desc and "Igor Shatsev" in desc
+    assert "коуч" in desc and "Игорь Шацев" in desc
     assert page.locator('meta[name="description"]').evaluate("el => el.textContent") == ""
     page.locator(".masthead .langswitch").click()
     page.wait_for_function("document.documentElement.lang === 'en'")
@@ -281,6 +283,7 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
     for path in PAGES:
         for lang in ("en", "ru"):
             page, _ = open_site(lang=lang, path=path)
+            shown = page.locator("#specimen .spec").count()
             prose = page.evaluate(
                 """() => {
                     const sec = document.getElementById('specimen');
@@ -293,6 +296,10 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
             # a hypothetical distance in a specimen's description ("only 2 moves
             # into the attack") is not a statistic — only bare counts are barred
             prose = re.sub(r"\b\d+ (moves?|ход\w*)", "", prose)
+            # counting the examples on the page is no statistic either
+            # (climbing, Igor 2026-12-21: «Приведу 3 примера»), but only the
+            # true count passes: any other number beside "examples" still fails
+            prose = re.sub(rf"\b{shown} (examples?|пример\w*)", "", prose)
             low = prose.lower()
             assert len(low) > 200, "reading the wrong block — specimen prose is missing"
             assert not re.search(r"\d", prose), f"a digit crept into the specimen prose: {prose!r}"

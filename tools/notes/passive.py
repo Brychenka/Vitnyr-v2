@@ -8,6 +8,10 @@ sentences, the why, the test and the English.
 The Russian was written in Russian, not translated from the English, then
 edited in three passes (Igor's editor brief, 2026-12-21). His "случить" is
 left out: it is a real verb, for mating animals.
+
+Second pass (2026-12-22, at his ask): the questions reworded so they work on
+every sentence here, "неважно, кто её начал" (his) as the second one's test,
+and the clue in украли / доделали / открыли added to the why.
 """
 from lib import both, ear_test, head2, hit, ladder, pull, register, section, tg
 
@@ -20,22 +24,28 @@ def R(sentence, word):
     return f'<span lang="ru">{sentence.replace(word, hit(word, word), 1)}</span>'
 
 
+def paras(*ps, lang):
+    """A lede of several paragraphs: head2 opens the first <p> and closes the
+    last."""
+    return f'</p>\n      <p class="reveal" data-l="{lang}">'.join(ps)
+
+
 # (heading en, ru, rule en, ru, caption en, ru, rows)
 GROUPS = [
-    ("Never passive", "Пассива не бывает", "nobody does it", "никто этого не делает",
+    ("Never passive", "Пассива не бывает", "question 1 says no", "первый вопрос: нет",
      "Three verbs with no passive", "Три глагола, у которых не бывает пассива", [
          (R("Кнопка исчезла.", "исчезла"), f"The button {I('disappeared')}."),
          (R("Появилась новая ошибка.", "Появилась"), f"A new error {I('appeared')}."),
          (R("Команда состоит из пяти человек.", "состоит"), f"The team {I('consists')} of five people."),
      ]),
-    ("Sometimes passive", "Бывает, но не всегда", "by itself, or somebody did it?", "само или кто-то сделал?",
+    ("Sometimes passive", "Бывает, но не всегда", "question 2 decides", "решает второй вопрос",
      "The same verbs, active and passive", "Одни и те же глаголы в активе и в пассиве", [
          (R("Фильм закончился в десять.", "закончился"), f"The film {I('finished')} at ten."),
-         (R("Фильм доделали только в 2019-м.", "доделали"), f"The film {I('was')} only {I('finished')} in 2019."),
-         (R("Планы изменились.", "изменились"), f"The plans {I('changed')}."),
-         (R("Пароль сменили.", "сменили"), f"The password {I('was changed')}."),
+         (R("Фильм доделали в 2019-м.", "доделали"), f"The film {I('was finished')} in 2019."),
+         (R("Дверь открылась.", "открылась"), f"The door {I('opened')}."),
+         (R("Дверь открыли ключом.", "открыли"), f"The door {I('was opened')} with a key."),
      ]),
-    ("Passive needed", "Без пассива никак", "and it gets forgotten", "а его забывают",
+    ("Passive needed", "Без пассива никак", "easy to forget", "о нём часто забывают",
      "Five sentences that need the passive", "Пять фраз, где нужен пассив", [
          (R("Я родился в 1995 году.", "родился"), f"I {I('was born')} in 1995."),
          (R("Как это называется?", "называется"), f"What {I('is')} it {I('called')}?"),
@@ -53,22 +63,22 @@ def group(en, ru, rule_en, rule_ru, cap_en, cap_ru, rows):
                        [[r, ("register__w", e)] for r, e in rows], cls=" register--pairs"))
 
 
-# Which would a native speaker say? Five wrong, three right, all DRAFT. None
-# repeats the hero, the tables or the level test.
+# Which would a native speaker say? Five wrong, three right, all DRAFT. Only
+# consist comes back from the tables, in a new sentence.
 TEST = [
     (f"The train {CUT('was arrived')} late.", False, "«поезд прибыл»", "«поезд прибыл»",
      f"The train {I('arrived')} late."),
     ("The file won’t open.", True, "", "", ""),
     (f"Our gym {CUT('locates')} near the station.", False, "«зал находится»", "«зал находится»",
      f"Our gym {I('is located')} near the station."),
-    ("The shop closes at nine.", True, "", "", ""),
-    (f"It {CUT('is depended')} on the price.", False, "«зависит от цены»", "«зависит от цены»",
-     f"It {I('depends')} on the price."),
+    ("The lesson starts at nine.", True, "", "", ""),
+    (f"The course {CUT('is consisted')} of ten lessons.", False, "«курс состоит»", "«курс состоит»",
+     f"The course {I('consists')} of ten lessons."),
     (f"The app {CUT('is developing')} by two people.", False, "«приложение разрабатывают»", "«приложение разрабатывают»",
      f"The app {I('is being developed')} by two people."),
-    ("The tickets were sold in an hour.", True, "", "", ""),
+    ("This photo was taken in 2019.", True, "", "", ""),
     (f"Prices {CUT('were risen')} again.", False, "«цены выросли»", "«цены выросли»",
-     f"Prices {I('have risen')} again."),
+     f"Prices {I('rose')} again."),
 ]
 
 FIGURE = ladder([
@@ -84,25 +94,29 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 
 def body(note):
     words = section("words", "\n".join([
-        head2("Ask the verb two questions.", "Задайте глаголу два вопроса.",
-              "First: can somebody do it to something? Try {{somebody ___ it}}. {{Somebody happened it}} is nonsense, so happen has no passive. {{Somebody wrote it}} is fine, so write can have one. Then the second question: does it happen by itself? A meeting will end without any help: {{the meeting ended}}. [[A report won’t finish itself: {{the report was finished}}.]]",
-              "Первый: бывает ли у него пассив вообще? Подставьте глагол в {{somebody ___ it}}. {{Somebody happened it}}, «кто-то произошёл это», — бессмыслица: пассива у happen нет. {{Somebody wrote it}}, «кто-то это написал», — нормальная фраза: пассив возможен. Тогда второй вопрос: это происходит само? Встреча закончится сама: {{the meeting ended}}. [[А отчёт сам себя не допишет: {{the report was finished}}.]]"),
+        head2("Two questions for the verb.", "Два вопроса к глаголу.",
+              paras("If the sentence starts with whoever does it, there’s nothing to decide: {{I finished the report}} is active. Ask when it starts with the thing: the report, the meeting, the phone.",
+                    "[[1. Can you say {{somebody ___ it}}?]] {{Somebody happened it}} is nonsense, so happen has no passive. {{Somebody finished it}} is fine, so go to question two.",
+                    "[[2. Did it just happen, or did somebody do it?]] A meeting starts, and it doesn’t matter who started it: {{the meeting started}}. But a report won’t finish itself: {{the report was finished}}.", lang="en"),
+              paras("Если фраза начинается с того, кто делает, думать не о чем: {{I finished the report}} — актив. Вопросы нужны, когда на первом месте сам отчёт, встреча или телефон.",
+                    "[[1. Можно ли сказать {{somebody ___ it}}?]] {{Somebody happened it}}, «кто-то случился это», — бессмыслица, пассива у happen нет. {{Somebody finished it}} — нормальная фраза, идём ко второму вопросу.",
+                    "[[2. Это просто произошло или это кто‑то сделал?]] Встреча началась и началась, неважно, кто её начал: {{the meeting started}}. А отчёт сам себя не допишет: {{the report was finished}}.", lang="ru")),
         *[group(*g) for g in GROUPS],
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">The two questions won’t give you was born and is located, so learn those whole. Have and cost pass the first question, but in their usual sense they stay active: The ticket cost $20. And The meeting was started at ten isn’t a mistake. It just sounds as if the meeting had a start button.</span>'
-        '<span data-l="ru">Was born и is located проще запомнить целиком: вопросы тут не помогут. У have и cost в обычном значении пассива нет, хотя первый вопрос они проходят: The ticket cost $20. А The meeting was started at ten — не ошибка, просто звучит так, будто у встречи есть кнопка «Пуск».</span></p>',
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Was born and is located don’t come out of the two questions, so learn them whole. In conversation people often just say “The office is in the centre”. “The meeting was started at ten” isn’t a mistake either, but it draws attention to whoever started it.</span>'
+        '<span data-l="ru">Was born и is located этими вопросами не вычислить, их запоминают целиком. В разговоре вместо is located часто хватает is: The office is in the centre. А The meeting was started at ten — не ошибка, но так вы подчёркиваете, что встречу кто-то начал.</span></p>',
     ]))
     why = section("why", "\n".join([
-        head2("One ending, different English.", "По-русски всё на «-ся».",
-              "Happen, be called, be tested: in Russian all three simply end in {{-ся}} ({{случиться}}, {{называться}}, {{тестироваться}}). English needs a different form each time, and the Russian verb doesn’t tell you which. Sometimes Russian gives no hint at all. «У меня украли телефон» doesn’t look passive, so it comes out as {{my phone stole}}. [[Now the phone is the thief.]]",
-              "«Случиться», «называться», «тестироваться» — просто глаголы на «-ся». В английском каждому нужна своя форма, и по русскому глаголу её не угадать. А иногда подсказки нет совсем: во фразе «у меня украли телефон» пассива не видно, вот и выходит {{my phone stole}}. [[То есть телефон сам что‑то украл.]]"),
+        head2("Don’t trust \u2011ся.", "На «\u2011ся» не надейтесь.",
+              "Случиться, “to happen”, and называться, “to be called”, both end in {{-ся}}, yet in English the first is active and the second is passive. The ending won’t tell you which. But Russian does have a clue: украли, “stole”, with nobody named. That usually means a passive in English: {{my phone was stolen}}. [[{{My phone stole}} makes the phone the thief.]]",
+              "«Случиться» и «называться» — глаголы на «\u2011ся», но в английском первый стоит в активе, {{happen}}, а второй в пассиве, {{be called}}. По «\u2011ся» этого не понять. Зато есть другая подсказка: «украли», «доделали», «открыли». Что сделали, сказано, а кто — нет. В английском здесь обычно нужен пассив: {{my phone was stolen}}. [[А {{my phone stole}} значит, что телефон сам что\u2011то украл.]]"),
         pull([
-            ("случилось", "happened", both("by itself: active", "происходит само: актив")),
+            ("случилось", "happened", both("it just happened: active", "просто произошло: актив")),
             ("называется", "is called", both("people call it that: passive", "так называют люди: пассив")),
             ("тестируется", "is being tested", both("somebody is testing it: passive", "кто-то тестирует: пассив")),
-            ("родился", "was born", both("learn it whole", "запомнить целиком")),
+            ("украли", "was stolen", both("nobody is named: passive", "не сказано кто: пассив")),
         ]),
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">It isn’t only Russian. German Was ist passiert? and Italian Che cosa è successo? are built with “is”, and out comes What is happened? Spanish nací, “I was born”, is one active verb, and out comes I born.</span>'
-        '<span data-l="ru">Спотыкаются на этом не только русскоязычные. В немецком Was ist passiert? и в итальянском Che cosa è successo? есть глагол «быть», отсюда What is happened? А испанское nací, «я родился», — просто глагол в активе, отсюда I born.</span></p>',
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">It isn’t only Russian. German “Was ist passiert?” and Italian “Che cosa è successo?” are built with is, which gives “What is happened?”. Spanish “nací”, I was born, is active, which gives “I born”.</span>'
+        '<span data-l="ru">Ошибаются не только русскоязычные. В немецком Was ist passiert? и в итальянском Che cosa è successo? есть глагол «быть», отсюда What is happened? А испанское nací, «я родился», — актив, отсюда I born.</span></p>',
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
@@ -130,11 +144,11 @@ NOTE = dict(
     card_spec='What <span class="x">was</span> happened?<span class="to">→</span>What <span class="ok">happened</span>?',
     h1_en=["The report won’t", "finish itself."], h1_ru=["Отчёт сам себя", "не допишет."],
     stand_en="On paper everyone understands the passive. In practice people struggle with it, or don’t notice they need it. I’ve spent years polishing explanations and exercises to make it a habit. [[When instinct fails, two questions help.]]",
-    stand_ru="На бумаге пассив понимают все, а на практике с ним мучаются или не замечают, что он нужен. Я много лет шлифовал объяснения и упражнения, чтобы он получался сам собой. [[А когда чутьё подводит, выручают два вопроса.]]",
+    stand_ru="На бумаге пассив понимают все, а на практике с ним мучаются или не замечают, что он нужен. Я много лет шлифовал объяснения и упражнения, чтобы он получался сам собой. [[А когда интуиция подводит, выручают два вопроса.]]",
     figure=FIGURE,
     comment="/notes/passive/: Igor's LinkedIn post on the passive, set as a note and expanded. The groups and several examples are his; the rest is a draft for Igor to confirm.",
     title="“What was happened?” When to use the passive — Igor Shatsev",
-    title_ru_head="Пассив в английском: когда нужен, а когда нет — Igor Shatsev",
+    title_ru_head="Пассив в английском: когда нужен, а когда нет — Игорь Шацев",
     desc_en="“What was happened?” and “I born in 1995”: the passive turns up where it can’t exist and goes missing where it’s needed. Two questions to decide, twelve sentences and a quick test.",
     desc_ru="«What was happened?» и «I born in 1995»: пассив ставят туда, где его не бывает, и забывают там, где он нужен. Два вопроса для проверки, 12 фраз и короткий тест.",
     og_title="The report won’t finish itself: when to use the passive — Igor Shatsev",
