@@ -8996,3 +8996,14 @@ text measured at the same x and width as before at 1600, 1440, 1000, 760
 and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
+
+## The price, "from $20" (2026-12-21, `feature/price-from-20`)
+
+Igor's call: the site names a price after all, one figure, "from $20" a
+lesson (a session on climbing; "от 20 $ за урок / за занятие" in Russian,
+with a no-break space before the $). It sits in two places on each
+discipline page, chosen from four mocked-up spots: a fourth figure in the
+hero's facts row (`.creds`, same markup as its neighbours) and a clause in
+the contact text, right after the free trial. Home stays price-free.
+`test_contact_says_what_happens_next` changed with the decision: it now
+asks for that one price on the discipline pages and none on home.
