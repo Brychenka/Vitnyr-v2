@@ -255,7 +255,7 @@ def test_language_swap_degrades_to_instant_without_gsap(open_site):
 
 def test_row_selection_and_language_compose(open_site):
     # the who-rows live on the discipline pages since 2026-10-31
-    page, _ = open_site(path="english/")
+    page, _ = open_site(path="chess/")
     row = page.locator(".rows > li").nth(1)
     row.locator(".row__pick").click()
 

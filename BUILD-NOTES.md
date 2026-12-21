@@ -8996,3 +8996,29 @@ text measured at the same x and width as before at 1600, 1440, 1000, 760
 and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
+
+## English §03: the rows as a chain (2026-12-21, `feature/weak-link-ring`)
+
+Igor found the who-section too long and asked for a chain that spins, each link
+a problem to tick as the weak one. He chose the ring out of five mock-ups;
+English goes first, chess and climbing keep their rows until he has seen it.
+
+- **The rows stay the content.** `<ul class="rows" data-chain>` is still a plain
+  list in the HTML. `initChain()` runs after `initWhoRows()`, which keeps owning
+  the ticks and the Telegram message; the overlay pick button becomes a visible
+  "That's me". Without JS, or without canvas, it is the plain list.
+- **Drawn, not generated.** The ring is a canvas: every link interlocks at every
+  angle, so it is cut into pieces and painted back to front, and the hatching is
+  worked out per frame against a fixed light. A tube seen end-on has no sides,
+  so those bends are closed with discs. No motion at rest; the turn is `D.hero`
+  on the brand curve, and reduced motion jumps.
+- A ticked link is amber (the specimen ink), and so is its tick: it is the
+  mistake under examination.
+- Four problems became eight, in the order a conversation goes wrong. The new
+  four come from what the page already says (listening, translating from Russian,
+  rules that fail in speech, forgetting after a week). All the Russian was
+  rewritten to sound spoken. **Drafts for Igor to confirm, both languages.**
+- The heading's hidden twin is a grid item, so `gap` in `.sec__head` counts
+  twice in Russian; this section spaces the lede with a margin instead.
+- Tests: `tests/test_chain.py`; the plain-row tests that ran on English now run
+  on chess.

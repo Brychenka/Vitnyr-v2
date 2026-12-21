@@ -197,6 +197,7 @@
      reduced-motion path returns. */
   initCollageView();
   initWhoRows();
+  initChain();            // English §03: the rows as a ring of links, a control
   initDock();
   initTestCard();
   initFoot();             // a clock and a focus fix, not motion
@@ -1623,6 +1624,270 @@
     // A language switch resets the default href and fires this; the one writer
     // recomposes a live pick in the new language.
     document.addEventListener('vitnyr:langchange', updateCta);
+  }
+
+  /* ---------- who, as a chain (English) ----------
+     A list marked data-chain becomes a ring of links seen from just above:
+     one upright link per row, joined by links lying flat. The row at the
+     front is the one on show; ticking it (initWhoRows owns the tick and the
+     message) turns its link amber and breaks it. Drag, the arrows, the
+     numbers or a click on a link turn the ring.
+     Drawn on a canvas because every link has to interlock at every angle:
+     each is cut into short pieces and painted back to front, and the shading
+     is worked out against a light that stays put while the chain turns.
+     A control, so it is wired before the reduced-motion return: there it
+     jumps instead of turning. */
+  function initChain() {
+    var list = document.querySelector('.rows[data-chain]');
+    if (!list || !list.querySelector('.row__pick')) return;
+    var rows = Array.prototype.slice.call(list.children);
+    var n = rows.length, LINKS = n * 2, TAU = Math.PI * 2, PIECES = 72;
+    function lang() { return root.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }
+    function words(en, ru, cls) {
+      var s = document.createElement('span');
+      if (cls) s.className = cls;
+      s.setAttribute('data-en', en); s.setAttribute('data-ru', ru);
+      s.textContent = lang() === 'ru' ? ru : en;
+      return s;
+    }
+    function button(cls) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      if (cls) b.className = cls;
+      return b;
+    }
+
+    /* ----- the parts ----- */
+    var wrap = document.createElement('div'), ring = document.createElement('div');
+    var stage = document.createElement('div'), dots = document.createElement('div');
+    var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    wrap.className = 'chain'; ring.className = 'chain__ring reveal';
+    stage.className = 'chain__stage reveal'; dots.className = 'chain__dots';
+    canvas.setAttribute('aria-hidden', 'true');
+    ring.appendChild(canvas);
+    list.parentNode.insertBefore(wrap, list);
+    function arrow(step, en, ru, d) {
+      var b = button('chain__nav');
+      b.appendChild(words(en, ru, 'vh'));
+      b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 26 12" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>');
+      b.addEventListener('click', function () { turnTo(front + step); });
+      return b;
+    }
+    stage.appendChild(arrow(-1, 'Previous link', 'Предыдущее звено', 'M26 6H2M7 1 2 6l5 5'));
+    stage.appendChild(list);
+    stage.appendChild(arrow(1, 'Next link', 'Следующее звено', 'M0 6h24M19 1l5 5-5 5'));
+    rows.forEach(function (li, i) {
+      li.classList.remove('reveal');           // the stage rises as one; the row's own opacity is the turn's
+      li.querySelector('.row__pick').appendChild(words('That’s me', 'Это про меня'));
+      var h3 = li.querySelector('h3'), b = button();
+      b.appendChild(words(h3.dataset.en || h3.textContent, h3.dataset.ru || h3.textContent, 'vh'));
+      b.insertAdjacentHTML('beforeend', '<span aria-hidden="true">' + (i + 1) + '</span>');
+      b.addEventListener('click', function () { turnTo(i); });
+      dots.appendChild(b);
+    });
+    wrap.appendChild(ring); wrap.appendChild(stage); wrap.appendChild(dots);
+
+    /* ----- the ring's geometry: world radius 1, `size` px to the unit ----- */
+    var chord = 2 * Math.sin(Math.PI / LINKS), tube = chord * 0.082, half = chord / 2 + tube, tall = chord * 0.29;
+    var TILT = 0.17, EYE = 3.6, ct = Math.cos(TILT), st = Math.sin(TILT);
+    var LIGHT = [-0.421, 0.803, 0.421];
+    // one link's centre line, a stadium walked in even steps: [x, y, normal x, normal y]
+    var path = (function () {
+      var s = half - tall, arc = Math.PI * tall, L = 4 * s + 2 * arc, out = [];
+      for (var i = 0; i < PIECES; i++) {
+        var d = i / PIECES * L, t;
+        if (d < s) out.push([d, tall, 0, 1]);
+        else if ((d -= s) < arc) { t = d / tall; out.push([s + tall * Math.sin(t), tall * Math.cos(t), Math.sin(t), Math.cos(t)]); }
+        else if ((d -= arc) < 2 * s) out.push([s - d, -tall, 0, -1]);
+        else if ((d -= 2 * s) < arc) { t = d / tall; out.push([-s - tall * Math.sin(t), -tall * Math.cos(t), -Math.sin(t), -Math.cos(t)]); }
+        else out.push([-s + d - arc, tall, 0, 1]);
+      }
+      return out;
+    })();
+    var W = 0, H = 0, size = 0, mid = 0;
+    function cam(p) { return [p[0], p[1] * ct - p[2] * st, p[2] * ct + p[1] * st]; }
+    function flat(p) { var k = EYE / (EYE - p[2]); return [W / 2 + p[0] * k * size, mid - p[1] * k * size]; }
+    function mix(a, x, b, y) { return [a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y]; }
+    function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+    // a fixed scatter, so the hatching sits on its link instead of flickering
+    function noise(i, j) { var x = Math.sin(i * 127.1 + j * 311.7) * 43758.5; return x - Math.floor(x); }
+
+    var pos = 0, front = 0, broken = rows.map(function () { return 0; });
+    function centre(i) { var a = (i - pos) * TAU / n; return flat(cam([Math.sin(a), 0, Math.cos(a)])); }
+
+    function pieces() {
+      var out = [];
+      for (var k = 0; k < LINKS; k++) {
+        var a = (k / 2 - pos) * TAU / n, s = Math.sin(a), c = Math.cos(a), up = k % 2 === 0;
+        var O = cam([s, 0, c]), T = cam([c, 0, -s]);
+        var Q = cam(up ? [0, 1, 0] : [s, 0, c]), B = cam(up ? [s, 0, c] : [0, -1, 0]);
+        var w = up ? broken[k / 2] : 0, pts = [];
+        for (var i = 0; i < PIECES; i++) {
+          var x = path[i][0], y = path[i][1];
+          if (w && y > 0) y -= w * tall * 0.17 * (1 - Math.min(1, Math.abs(x) / half));   // the broken bar sags
+          var p = add(O, mix(T, x, Q, y)), N = mix(T, path[i][2], Q, path[i][3]);
+          var m = Math.hypot(N[2], B[2]) || 1;
+          var edge = mix(N, B[2] / m, B, -N[2] / m), face = mix(N, N[2] / m, B, B[2] / m);
+          pts.push({ p: p, edge: edge, face: face, a: flat(add(p, mix(edge, tube, edge, 0))), z: flat(add(p, mix(edge, -tube, edge, 0))) });
+        }
+        for (i = 0; i < PIECES; i++) {
+          if (w > 0.3 && (i < 2 || i > PIECES - 3)) continue;                             // the gap
+          var q = pts[i], r = pts[(i + 1) % PIECES], dz = r.p[2] - q.p[2];
+          var run = Math.hypot(r.p[0] - q.p[0], r.p[1] - q.p[1], dz) || 1;
+          if (Math.abs(dz) / run > 0.72) {
+            // seen end-on a tube has no sides: close it with a disc, its outline laid in behind
+            var at = flat(q.p), rad = tube * size * EYE / (EYE - q.p[2]);
+            out.push({ depth: q.p[2] - tube * 2.6, z: q.p[2], w: w, at: at, rad: rad, ink: true });
+            out.push({ depth: q.p[2] - tube * 0.02, z: q.p[2], w: w, at: at, rad: rad });
+          }
+          var d = (q.p[2] + r.p[2]) / 2;
+          out.push({ depth: d, z: d, w: w, k: k, i: i, q: q, r: r, tear: w > 0.3 ? (i === 2 ? q : i === PIECES - 3 ? r : null) : null });
+        }
+      }
+      return out.sort(function (a, b) { return a.depth - b.depth; });
+    }
+
+    function draw() {
+      if (!W) return;
+      var css = getComputedStyle(root);
+      var paper = css.getPropertyValue('--bg').trim(), ink = css.getPropertyValue('--fg').trim(), amber = css.getPropertyValue('--amber').trim();
+      var i, t, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      // the plates' sky: a few hairlines that stay still
+      ctx.strokeStyle = ink; ctx.lineWidth = 0.6; ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      for (i = 0; i < Math.round(H * W / (W < 600 ? 2600 : 6600)); i++) {
+        var sy = 10 + Math.round(noise(i, 1) * (H - 20) / 6) * 6, sx = W * (0.02 + noise(i, 2) * 0.9);
+        ctx.moveTo(sx, sy); ctx.lineTo(Math.min(sx + 30 + noise(i, 3) * W * 0.13, W * 0.98), sy);
+      }
+      ctx.stroke();
+      pieces().forEach(function (s) {
+        var near = Math.max(0, Math.min(1, (s.z + 1) / 2)), alpha = 0.24 + 0.72 * near * near;
+        var line = 0.8 + 0.9 * near, color = s.w > 0.02 ? amber : ink;
+        if (s.w > 0.02) alpha = Math.max(alpha, 0.62);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = ctx.strokeStyle = paper;
+        if (s.at) {
+          ctx.beginPath(); ctx.arc(s.at[0], s.at[1], s.rad + (s.ink ? line / 2 : -line / 2), 0, TAU); ctx.fill();
+          if (s.ink) { ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(); }
+          return;
+        }
+        var q = s.q, r = s.r;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(r.a[0], r.a[1]); ctx.lineTo(r.z[0], r.z[1]); ctx.lineTo(q.z[0], q.z[1]); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = color; ctx.globalAlpha = alpha;
+        // the hatching: arcs round the tube, on its dark side only
+        var width = Math.hypot(q.a[0] - q.z[0], q.a[1] - q.z[1]) || 1;
+        var step = Math.abs((r.a[0] - q.a[0]) * (q.z[1] - q.a[1]) - (r.a[1] - q.a[1]) * (q.z[0] - q.a[0])) / width;
+        if (step > 0.9) {
+          var limit = (s.i % 2 ? 0.02 : 0.42) + (noise(s.k, s.i) - 0.5) * 0.3, down = false;
+          ctx.lineWidth = 0.6 + 0.45 * near;
+          ctx.beginPath();
+          for (t = 0; t <= 10; t++) {
+            var v = mix(q.edge, Math.cos(Math.PI * t / 10), q.face, Math.sin(Math.PI * t / 10));
+            if (v[0] * LIGHT[0] + v[1] * LIGHT[1] + v[2] * LIGHT[2] >= limit) { down = false; continue; }
+            var pt = flat(add(q.p, mix(v, tube * 0.97, v, 0)));
+            if (down) ctx.lineTo(pt[0], pt[1]); else ctx.moveTo(pt[0], pt[1]);
+            down = true;
+          }
+          ctx.stroke();
+        }
+        ctx.lineWidth = line;
+        ctx.beginPath(); ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(r.a[0], r.a[1]); ctx.moveTo(q.z[0], q.z[1]); ctx.lineTo(r.z[0], r.z[1]); ctx.stroke();
+        if (s.tear) {
+          var A = s.tear.a, Z = s.tear.z, ux = Z[0] - A[0], uy = Z[1] - A[1];
+          ctx.beginPath(); ctx.moveTo(A[0], A[1]);
+          [[0.3, 0.26], [0.55, -0.09], [0.78, 0.21]].forEach(function (z) { ctx.lineTo(A[0] + ux * z[0] + uy * z[1], A[1] + uy * z[0] - ux * z[1]); });
+          ctx.lineTo(Z[0], Z[1]); ctx.stroke();
+        }
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    /* ----- turning and breaking ----- */
+    var spin = null, queued = false;
+    function redraw() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; draw(); });
+    }
+    function show(i) {
+      front = ((i % n) + n) % n;
+      rows.forEach(function (li, j) { li.classList.toggle('is-front', j === front); });
+      Array.prototype.forEach.call(dots.children, function (b, j) {
+        b.classList.toggle('is-front', j === front);
+        if (j === front) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    }
+    function turnTo(i) {
+      var to = i + n * Math.round((pos - i) / n), o = { v: pos };   // the short way round
+      if (spin) spin.kill();
+      show(i);
+      if (reduce) { pos = to; redraw(); return; }
+      spin = gsap.to(o, { v: to, duration: D.hero, ease: EASE, onUpdate: function () { pos = o.v; draw(); } });
+    }
+    list.addEventListener('click', function (e) {
+      if (!e.target.closest('.row__pick')) return;
+      var i = front, on = rows[i].classList.contains('is-picked'), o = { v: broken[i] };
+      dots.children[i].classList.toggle('is-picked', on);
+      if (reduce) { broken[i] = on ? 1 : 0; redraw(); return; }
+      gsap.to(o, { v: on ? 1 : 0, duration: D.micro, ease: EASE, onUpdate: function () { broken[i] = o.v; redraw(); } });
+    });
+
+    var grip = null;
+    ring.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      if (spin) spin.kill();
+      grip = { x: e.clientX, pos: pos, moved: false };
+      ring.setPointerCapture(e.pointerId);
+    });
+    ring.addEventListener('pointermove', function (e) {
+      if (!grip) return;
+      var dx = e.clientX - grip.x;
+      if (Math.abs(dx) > 5) { grip.moved = true; ring.classList.add('is-dragging'); }
+      if (!grip.moved) return;
+      pos = grip.pos - dx / (size * 1.25 * TAU / n);
+      if ((((Math.round(pos) % n) + n) % n) !== front) show(Math.round(pos));
+      redraw();
+    });
+    function letGo(e) {
+      if (!grip) return;
+      var g = grip, went = pos - g.pos, i, best = -1, near = 80;
+      grip = null;
+      ring.classList.remove('is-dragging');
+      if (g.moved || e.type === 'pointercancel') {
+        // a short pull still moves on by one
+        turnTo(g.moved && Math.abs(went) > 0.08 && Math.abs(went) < 0.5 ? front + (went > 0 ? 1 : -1) : front);
+        return;
+      }
+      var box = ring.getBoundingClientRect();
+      for (i = 0; i < n; i++) {
+        var c = centre(i), d = Math.hypot(c[0] - e.clientX + box.left, c[1] - e.clientY + box.top);
+        if (d < near) { near = d; best = i; }
+      }
+      if (best === front) rows[front].querySelector('.row__pick').click();
+      else turnTo(best < 0 ? front : best);
+    }
+    ring.addEventListener('pointerup', letGo);
+    ring.addEventListener('pointercancel', letGo);
+
+    function measure() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = ring.clientWidth; H = ring.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      size = W < 600 ? 212 : Math.min(W * 0.25, 312);
+      var f = EYE / (EYE - ct), b = EYE / (EYE + ct);          // centred between the far link's top and the front one's foot
+      mid = H / 2 + (b * (st + tall) - f * (st + tall)) * size / 2;
+      draw();
+    }
+    show(0);
+    measure();
+    window.addEventListener('resize', measure);
+    new MutationObserver(redraw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
   /* ---------- phone contact bar ----------
