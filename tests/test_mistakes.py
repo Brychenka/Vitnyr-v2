@@ -125,7 +125,8 @@ def test_square_names_are_the_only_digits_in_the_chess_copy(open_site):
 # ---------- climbing ----------
 
 def test_one_switch_shows_every_rows_mistake_or_fix(open_site):
-    page, _ = open_site(viewport=WIDE, path="climbing/")
+    """Below 1100px, where only one side fits."""
+    page, _ = open_site(viewport={"width": 1000, "height": 900}, path="climbing/")
     wall = page.locator(".rungs")
     assert wall.get_attribute("data-side") == "w"
     for side, shown, hidden in (("r", "rung__r", "rung__w"), ("w", "rung__w", "rung__r")):
@@ -143,6 +144,28 @@ def test_one_switch_shows_every_rows_mistake_or_fix(open_site):
         assert page.locator(f"{say_shown}").first.bounding_box()["width"] > 100
         assert page.locator(f"{say_hidden}").first.bounding_box()["width"] <= 1
         assert page.locator(f"{say_hidden} .line-spec:not([data-l='ru'])").first.text_content().strip()
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [1100, 1440])
+def test_the_wall_has_two_faces_on_a_wide_screen(open_site, width, lang):
+    """From 1100px the mistake stands left of the wall and the fix right of
+    it, both drawn and both in words, and the switch is gone."""
+    page, _ = open_site(viewport={"width": width, "height": 900}, path="climbing/", lang=lang)
+    assert page.locator(".flip").is_hidden()
+    assert page.locator(".rungs__head:visible").count() == 2
+    assert page.locator(".rung__r:visible").count() == 0
+    for sid in CLIMB_IDS:
+        row = page.locator(f"#{sid}")
+        box = lambda sel: row.locator(sel).first.bounding_box()  # noqa: E731
+        wall = box(".rung__row .rung__wall")
+        order = [box(".line-spec.wrong:visible"), box(".rung__w"), wall, box(".rung__m"), box(".line-spec.right:visible")]
+        assert abs(wall["x"] + wall["width"] / 2 - width / 2) < 1, "the wall stands in the middle"
+        for a, b in zip(order, order[1:]):
+            assert a["x"] + a["width"] <= b["x"] + 7, (sid, a, b)   # 7: the holds reach under the wall's edge
+        assert abs(order[0]["y"] - order[-1]["y"]) < 1, "the two sentences start on one line"
+        assert order[-1]["width"] > 200
+    assert not horizontal_overflow(page)
 
 
 def test_climbing_reads_without_js(open_site):
