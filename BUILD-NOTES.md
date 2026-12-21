@@ -9107,3 +9107,21 @@ anything else.
 - Section 03 on chess is about 340px shorter on a desktop and 600-670px on
   a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
   now run on climbing.
+
+## Copy: the four errors from the native-editor audit (2026-12-22, `feature/copy-must-fixes`)
+
+The audit of every line on the site (`reference/copy-audit-2026-12-22.md`,
+checked a second time by a fresh reviewer) found four outright errors;
+everything else in it is stiffness or taste and waits on Igor's picks.
+
+- Level test, B2 "next": «не останавливаясь на перевод» was wrong
+  government; now «не переводя в уме».
+- Calculation note: «форсированные ходы» means forced moves; the term is
+  «форсирующие», as the chess card already says.
+- Chess §02, load card (EN): "it costs you a losing streak" said you lose
+  a losing streak; now "you're in for a losing streak".
+- Climbing §02, load card (RU): «заплатите связкой» translated "tendon" as
+  ligament (settled as «сухожилие» on 2026-11-28) and clashed with
+  «связка» as a move sequence on the same page; now «заплатите пальцами».
+
+`test.js` is `?v=20261222a`.
