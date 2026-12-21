@@ -54,15 +54,15 @@ SHELVES = [
      "stand_ru": "То, что я вижу в партиях, своих и учеников, разобрано по одной привычке: из-за чего они проигрываются, откуда это и что делать.",
      "all_en": "All chess notes", "all_ru": "Все заметки о шахматах",
      "title_en": "Chess notes: calculation and the habits that cost games — Igor Shatsev",
-     "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Igor Shatsev",
+     "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Игорь Шацев",
      "desc_en": "Notes from a chess coach in Yerevan: the habits that keep a rating where it is, taken apart one at a time. By Igor Shatsev.",
-     "desc_ru": "Заметки тренера по шахматам из Еревана: привычки, из-за которых рейтинг стоит на месте, разобранные по одной. Igor Shatsev.",
+     "desc_ru": "Заметки тренера по шахматам из Еревана: привычки, из-за которых рейтинг стоит на месте, разобранные по одной. Игорь Шацев.",
      "og_desc": "The habits that keep a rating where it is, taken apart one at a time.",
      "og_alt": "Notes from the board. Igor Shatsev, chess coach in Yerevan.",
      "tg_en": "Hi! I came from your chess notes. I’d like to book a free trial chess lesson.",
      "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на бесплатное занятие по шахматам.",
      "plate": ("vig--scorebook", vignettes.scorebook),
-     "byline": [("Igor Shatsev, chess coach", "Igor Shatsev, тренер по шахматам"),
+     "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
                 ("30 students to 1800+", "30 учеников до 1800+")]},
     {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/"),
@@ -73,15 +73,15 @@ SHELVES = [
      "stand_ru": "То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.",
      "all_en": "All climbing notes", "all_ru": "Все заметки о скалолазании",
      "title_en": "Climbing notes: technique, grip and fear — Igor Shatsev",
-     "title_ru": "Заметки о скалолазании: техника, хват и страх — Igor Shatsev",
+     "title_ru": "Заметки о скалолазании: техника, хват и страх — Игорь Шацев",
      "desc_en": "Notes from a climbing coach in Yerevan: the habits that hold climbers at one grade, taken apart one at a time. By Igor Shatsev.",
-     "desc_ru": "Заметки тренера по скалолазанию из Еревана: привычки, которые держат на одной категории, разобранные по одной. Igor Shatsev.",
+     "desc_ru": "Заметки тренера по скалолазанию из Еревана: привычки, которые держат на одной категории, разобранные по одной. Игорь Шацев.",
      "og_desc": "The habits that hold climbers at one grade, taken apart one at a time.",
      "og_alt": "Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
      "tg_en": "Hi! I came from your climbing notes. I’d like to book a free trial climbing session.",
      "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию.",
      "plate": ("vig--route", vignettes.route_notebook),
-     "byline": [("Igor Shatsev, climbing coach", "Igor Shatsev, тренер по скалолазанию"),
+     "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
                 "7c redpoint · 7C Kilter",
                 ("13 climbers to 7a in a year", "13 скалолазов до 7a за год")]},
 ]
@@ -185,7 +185,7 @@ def build_longform(note, nxt):
     date = f'<time datetime="{note["iso"]}" data-en="{note["date_long_en"]}" data-ru="{note["date_long_ru"]}">{note["date_long_en"]}</time>'
     hero_html = f"""<section class="hero hero--page hero--note hero--essay" id="hero">
   <p class="eyebrow">
-    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Игорь Шацев">Igor Shatsev</a>
     <span class="sep">/</span>
     <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
     <span class="sep">/</span>
@@ -383,7 +383,7 @@ def build_index(notes, every):
     origin_ru = ' <strong class="mark">Каждая сначала выходит постом в LinkedIn.</strong>' if every_post else ""
     body = f"""<section class="hero hero--page hero--notes" id="hero">
   <p class="eyebrow">
-    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Игорь Шацев">Igor Shatsev</a>
     <span class="sep">/</span>
     <span data-en="Notes" data-ru="Заметки">Notes</span>
     <span class="sep">/</span>
@@ -423,9 +423,9 @@ def build_index(notes, every):
     page(path="/notes/",
          comment="/notes/: the library of mistakes, one real mistake per note. Not a blog.",
          title_en="Notes on English for Russian speakers — Igor Shatsev",
-         title_ru="Заметки об английском для русскоязычных — Igor Shatsev",
+         title_ru="Заметки об английском для русскоязычных — Игорь Шацев",
          desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why Russian pulls them in and how it should sound. By Igor Shatsev, English coach.",
-         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Igor Shatsev, коуч по английскому.",
+         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, коуч по английскому.",
          og_title="Notes from the lessons — Igor Shatsev",
          og_desc="The English mistakes Russian speakers make, taken apart one at a time.",
          og_image="og-notes", og_alt="Notes from the lessons. Igor Shatsev, English coach in Yerevan.",
@@ -648,7 +648,7 @@ def build_shelf(every, sid):
              f'{sh["plate"][1]()}</figure>')
     body = f"""<section class="hero hero--page hero--notes hero--shelf" id="hero">
   <p class="eyebrow">
-    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Игорь Шацев">Igor Shatsev</a>
     <span class="sep">/</span>
     <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
     <span class="sep">/</span>

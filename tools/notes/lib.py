@@ -266,7 +266,7 @@ def byline():
     to the English page in the words people search for (Igor, 2026-12-19);
     the Russian keeps "коуч": "репетитор" stays off the visible page."""
     return """      <p class="note-byline">
-        <span>Igor Shatsev, <a class="note-source__link" href="/english/" data-magnetic><span data-en="English tutor in Yerevan" data-ru="коуч по английскому в Ереване">English tutor in Yerevan</span></a></span>
+        <span><span data-en="Igor Shatsev" data-ru="Игорь Шацев">Igor Shatsev</span>, <a class="note-source__link" href="/english/" data-magnetic><span data-en="English tutor in Yerevan" data-ru="коуч по английскому в Ереване">English tutor in Yerevan</span></a></span>
         <span class="sep" aria-hidden="true">·</span>
         <span>C2 · IELTS 9</span>
         <span class="sep" aria-hidden="true">·</span>
@@ -315,7 +315,7 @@ def hero_lines(ls):
 def hero(note):
     return f"""<section class="hero hero--page hero--note" id="hero">
   <p class="eyebrow">
-    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Igor Shatsev">Igor Shatsev</a>
+    <a class="eyebrow__home" href="/" data-en="Igor Shatsev" data-ru="Игорь Шацев">Igor Shatsev</a>
     <span class="sep">/</span>
     <a class="eyebrow__home" href="/notes/" data-en="Notes" data-ru="Заметки">Notes</a>
     <span class="sep">/</span>
