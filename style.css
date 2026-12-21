@@ -1461,8 +1461,10 @@ html:not(.js) .dec__answers { display: none; }
 }
 
 /* climbing: one wall, the mistake or the fix. The wall overlaps each
-   drawing by fw * 6 / 220, the drawing's own margin, so the holds touch it. */
-.rungs { --fw: 150px; --ww: 20px; --ov: calc(var(--fw) * 6 / 220); }
+   drawing by fw * 6 / 220, the drawing's own margin, so the holds touch it.
+   Below 360px the drawing gives way (118px at 320), or «Придумываете» and
+   «придумываете» overflow the text column and the page scrolls sideways. */
+.rungs { --fw: clamp(118px, calc(100vw - 202px), 150px); --ww: 20px; --ov: calc(var(--fw) * 6 / 220); }
 .rungs__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .rungs__top { display: flex; justify-content: flex-end; padding: 16px 0; }
 .flip { display: inline-flex; }
@@ -1487,6 +1489,13 @@ html:not(.js) .dec__answers { display: none; }
 /* after the last row: the wall goes on, the three are examples */
 .rungs__more { display: grid; grid-template-columns: var(--fw) var(--ww) minmax(0, 1fr); min-height: 64px; margin: 0; }
 .rungs__moretext { align-self: center; padding: 12px 0 12px 12px; font: 500 18px/1.25 var(--serif); color: var(--fg2); }
+@media (max-width: 359.98px) {
+  .rung__text { padding-left: 8px; }
+  .rungs__moretext { padding-left: 8px; }
+  .line-spec.rung__line { padding-left: 10px; }
+  /* FDP and its pointer: 8px at this size, and the open row names the muscle */
+  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M176 45H198"] { display: none; }
+}
 html:not(.js) .flip { display: none; }
 html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
 @media (min-width: 700px) {
