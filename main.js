@@ -197,7 +197,7 @@
      reduced-motion path returns. */
   initCollageView();
   initWhoRows();
-  initChain();            // English and chess §03: the rows as a ring of links, a control
+  initChain();            // §03 on English, chess and climbing: the rows as a ring of links, a control
   initDock();
   initTestCard();
   initFoot();             // a clock and a focus fix, not motion
@@ -1628,7 +1628,7 @@
     document.addEventListener('vitnyr:whochange', updateCta);
   }
 
-  /* ---------- who, as a chain (English, chess) ----------
+  /* ---------- who, as a chain (English, chess, climbing) ----------
      A list marked data-chain becomes a ring of links seen from just above:
      one upright link per row, joined by links lying flat. The row at the
      front is the one on show; ticking it (initWhoRows owns the tick and the

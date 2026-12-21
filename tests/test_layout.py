@@ -5,7 +5,7 @@ import itertools
 
 import pytest
 
-from conftest import NARROW, WIDE, horizontal_overflow
+from conftest import NARROW, WIDE, horizontal_overflow, bring_who_row
 
 VIEWPORTS = [("narrow", NARROW), ("wide", WIDE)]
 LANGS = ["en", "ru"]
@@ -141,7 +141,8 @@ def test_a_link_to_one_english_mistake_opens_its_row(open_site, reduced):
 
 @pytest.mark.parametrize("container,path", [
     ('#specimen .specimens-group[data-discipline-group="english"] .specs', "english/"),
-    ("#who .rows", "climbing/"), ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
+    # ("#who .rows" left 2026-12-22: §03 is a chain with no row dividers on every page)
+    ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
     ("#method .mechanisms", "chess/"), ("#contact .channels", "climbing/"),
 ])
 def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, container, path):
@@ -473,6 +474,7 @@ def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
     page, _ = open_site(path="climbing/")
     default_href = page.locator(_CTA).get_attribute("href")
     row = page.locator(".rows > li").nth(1)
+    bring_who_row(page, 1)
     row.locator(".row__pick").click()
 
     assert row.locator(".row__pick").get_attribute("aria-pressed") == "true"
@@ -505,12 +507,15 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     rows = page.locator(".rows > li")
     text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
     c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
+    bring_who_row(page, 2)
     rows.nth(2).locator(".row__pick").click()
+    bring_who_row(page, 0)
     rows.nth(0).locator(".row__pick").click()
     assert page.locator(".rows > li.is-picked").count() == 2
     assert text().endswith(f" — {c[0]} {c[2]}")
     assert c[1] not in text()
     assert page.locator(".rows__status a").inner_text().strip() == "Added to your message: 2"
+    bring_who_row(page, 2)
     rows.nth(2).locator(".row__pick").click()
     assert rows.nth(2).locator(".row__pick").get_attribute("aria-pressed") == "false"
     assert text().endswith(f" — {c[0]}")
@@ -518,27 +523,9 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     assert "Removed from your message" in page.locator(".rows__status .vh").text_content()
 
 
-# English and chess show their rows as a chain since 2026-12-21: tests/test_chain.py
-@pytest.mark.parametrize("path", ["climbing/"])
-@pytest.mark.parametrize("lang", ["en", "ru"])
-@pytest.mark.parametrize("width", [320, 375, 900, 1280])
-def test_who_rows_say_they_can_be_ticked(open_site, path, lang, width):
-    """A line above the rows and a box on each: until 2026-12-15 the rows built
-    the best message on the site and nothing at rest said so. The box never
-    sits on the row's text."""
-    page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang, reduced_motion=True)
-    hint = page.locator(".rows__hint")
-    assert hint.is_visible()
-    assert hint.inner_text().strip() == {
-        "en": "Tick what’s true, and it goes into your message to me.",
-        "ru": "Отметьте, что про вас, — это попадёт в ваше сообщение мне."}[lang]
-    hits = page.evaluate("""() => [...document.querySelectorAll('.rows > li')].map(li => {
-        const b = li.querySelector('.row__box').getBoundingClientRect(); let hit = b.right > innerWidth || b.width !== 18;
-        for (const el of li.querySelectorAll('h3, p')) { if (!el.offsetParent) continue;
-            const r = document.createRange(); r.selectNodeContents(el);
-            for (const t of r.getClientRects()) if (t.right > b.left - 8) hit = true; }
-        return hit; })""")
-    assert hits and not any(hits), hits
+# The plain rows' hint and boxes (2026-12-15) went with the last plain list:
+# all three discipline pages show §03 as a chain since 2026-12-22, and its
+# hint and button are tested in tests/test_chain.py.
 
 
 def test_home_does_not_repeat_the_offer(open_site):
@@ -755,6 +742,7 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     page, _ = open_site(viewport=WIDE, path="climbing/", reduced_motion=True)
     nxt = page.locator("#contact")
     before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
+    bring_who_row(page, page.locator("#who .rows > li").count() - 1)
     page.locator("#who .rows > li").last.locator(".row__pick").click()
     page.wait_for_timeout(300)
     assert page.locator("#who .rows__status a").is_visible()

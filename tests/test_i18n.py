@@ -5,6 +5,8 @@ import re
 
 import pytest
 
+from conftest import bring_who_row
+
 
 def test_default_language_is_english(open_site):
     page, _ = open_site()
@@ -257,6 +259,7 @@ def test_row_selection_and_language_compose(open_site):
     # the who-rows live on the discipline pages since 2026-10-31
     page, _ = open_site(path="climbing/")
     row = page.locator(".rows > li").nth(1)
+    bring_who_row(page, 1)
     row.locator(".row__pick").click()
 
     page.locator(".masthead .langswitch").click()
