@@ -197,7 +197,7 @@
      reduced-motion path returns. */
   initCollageView();
   initWhoRows();
-  initChain();            // English §03: the rows as a ring of links, a control
+  initChain();            // English and chess §03: the rows as a ring of links, a control
   initDock();
   initTestCard();
   initFoot();             // a clock and a focus fix, not motion
@@ -1624,9 +1624,11 @@
     // A language switch resets the default href and fires this; the one writer
     // recomposes a live pick in the new language.
     document.addEventListener('vitnyr:langchange', updateCta);
+    // initChain's For me / For my child switch rewrites the rows' clauses
+    document.addEventListener('vitnyr:whochange', updateCta);
   }
 
-  /* ---------- who, as a chain (English) ----------
+  /* ---------- who, as a chain (English, chess) ----------
      A list marked data-chain becomes a ring of links seen from just above:
      one upright link per row, joined by links lying flat. The row at the
      front is the one on show; ticking it (initWhoRows owns the tick and the
@@ -1635,12 +1637,17 @@
      Drawn on a canvas because every link has to interlock at every angle:
      each is cut into short pieces and painted back to front, and the shading
      is worked out against a light that stays put while the chain turns.
+     A row marked .rows__kid (chess: a parent looking for a coach) is no
+     link: it becomes a For me / For my child switch above the ring, ticked
+     through its own pick button so its clause leads the message, and it
+     swaps every row for the .row__kid twin inside it, clauses included.
      A control, so it is wired before the reduced-motion return: there it
      jumps instead of turning. */
   function initChain() {
     var list = document.querySelector('.rows[data-chain]');
     if (!list || !list.querySelector('.row__pick')) return;
-    var rows = Array.prototype.slice.call(list.children);
+    var kid = list.querySelector(':scope > .rows__kid');
+    var rows = Array.prototype.slice.call(list.children).filter(function (li) { return li !== kid; });
     var n = rows.length, LINKS = n * 2, TAU = Math.PI * 2, PIECES = 72;
     function lang() { return root.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }
     function words(en, ru, cls) {
@@ -1679,14 +1686,57 @@
     stage.appendChild(arrow(1, 'Next link', 'Следующее звено', 'M0 6h24M19 1l5 5-5 5'));
     rows.forEach(function (li, i) {
       li.classList.remove('reveal');           // the stage rises as one; the row's own opacity is the turn's
-      li.querySelector('.row__pick').appendChild(words('That’s me', 'Это про меня'));
+      var pick = li.querySelector('.row__pick');
+      pick.appendChild(words('That’s me', 'Это про меня', 'chain__me'));
+      if (kid) pick.appendChild(words('That’s my child', 'Это про ребёнка', 'chain__them'));
       var h3 = li.querySelector('h3'), b = button();
       b.appendChild(words(h3.dataset.en || h3.textContent, h3.dataset.ru || h3.textContent, 'vh'));
       b.insertAdjacentHTML('beforeend', '<span aria-hidden="true">' + (i + 1) + '</span>');
       b.addEventListener('click', function () { turnTo(i); });
       dots.appendChild(b);
     });
+    if (kid) wrap.appendChild(forWhom());
     wrap.appendChild(ring); wrap.appendChild(stage); wrap.appendChild(dots);
+
+    function forWhom() {
+      var group = document.createElement('div'), kidPick = kid.querySelector('.row__pick');
+      group.className = 'chain__for';
+      group.setAttribute('role', 'group');
+      group.appendChild(words('Who the lessons are for', 'Для кого занятия', 'vh'));
+      [['For me', 'Для себя'], ['For my child', 'Для ребёнка']].forEach(function (w, i) {
+        var b = button();
+        b.setAttribute('aria-pressed', i ? 'false' : 'true');
+        b.appendChild(words(w[0], w[1]));
+        b.addEventListener('click', function () {
+          var on = !!i;
+          if (on === wrap.classList.contains('is-kid')) return;
+          wrap.classList.toggle('is-kid', on);
+          Array.prototype.forEach.call(group.querySelectorAll('button'), function (x, j) { x.setAttribute('aria-pressed', (j === 1) === on ? 'true' : 'false'); });
+          rows.forEach(function (li) {
+            var twin = li.querySelector('.row__kid'), name = li.querySelector('.row__pick .vh');
+            if (!twin) return;
+            Array.prototype.forEach.call(li.children, function (el) { if (el.matches('h3, p')) el.hidden = on; });
+            twin.hidden = !on;
+            ['en', 'ru'].forEach(function (l) {
+              if (!li.hasAttribute('data-self-prefill-' + l)) li.setAttribute('data-self-prefill-' + l, li.getAttribute('data-prefill-' + l));
+              li.setAttribute('data-prefill-' + l, li.getAttribute((on ? 'data-kid-prefill-' : 'data-self-prefill-') + l));
+            });
+            var h3 = (on ? twin : li).querySelector('h3');
+            name.setAttribute('data-en', h3.dataset.en); name.setAttribute('data-ru', h3.dataset.ru);
+            name.textContent = h3.dataset[lang()];
+          });
+          Array.prototype.forEach.call(dots.children, function (d, j) {
+            var h3 = (on ? rows[j].querySelector('.row__kid') : rows[j]).querySelector('h3'), name = d.querySelector('.vh');
+            name.setAttribute('data-en', h3.dataset.en); name.setAttribute('data-ru', h3.dataset.ru);
+            name.textContent = h3.dataset[lang()];
+          });
+          if (kidPick.getAttribute('aria-pressed') !== String(on)) kidPick.click();   // its clause, and the message, follow
+          else document.dispatchEvent(new CustomEvent('vitnyr:whochange'));
+        });
+        group.appendChild(b);
+      });
+      return group;
+    }
 
     /* ----- the ring's geometry: world radius 1, `size` px to the unit ----- */
     var chord = 2 * Math.sin(Math.PI / LINKS), tube = chord * 0.082, half = chord / 2 + tube, tall = chord * 0.29;
@@ -1831,7 +1881,7 @@
       spin = gsap.to(o, { v: to, duration: D.hero, ease: EASE, onUpdate: function () { pos = o.v; draw(); } });
     }
     list.addEventListener('click', function (e) {
-      if (!e.target.closest('.row__pick')) return;
+      if (!e.target.closest('.row__pick') || e.target.closest('li') !== rows[front]) return;
       var i = front, on = rows[i].classList.contains('is-picked'), o = { v: broken[i] };
       dots.children[i].classList.toggle('is-picked', on);
       if (reduce) { broken[i] = on ? 1 : 0; redraw(); return; }

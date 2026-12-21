@@ -1856,6 +1856,22 @@ html.js .chain .rows > li {
 }
 html.js .chain .rows > li.is-front { opacity: 1; visibility: visible; transition: opacity var(--t) var(--e) .1s; }
 .chain .rows > li::before { content: none; }
+html.js .chain .rows > li.rows__kid { display: none; }   /* the switch above the ring */
+.row__kid:not([hidden]) { display: contents; }
+.chain:not(.is-kid) .chain__them, .chain.is-kid .chain__me { display: none; }
+.chain__for { display: flex; justify-content: center; margin-top: 10px; }
+.chain__for button {
+  position: relative; margin: 0; padding: 0 14px; min-height: 44px; border: 0; background: none;
+  font: inherit; font-size: var(--fs-aside); color: var(--fg2); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: color var(--t) var(--e);
+}
+.chain__for button::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 8px; height: 1px;
+  background: transparent; transition: background-color var(--t) var(--e);
+}
+.chain__for button:hover, .chain__for [aria-pressed="true"] { color: var(--fg); }
+.chain__for [aria-pressed="true"]::after { background: var(--fg); }
+.chain__for button:focus-visible { outline: 2px solid var(--ink-target); outline-offset: -2px; }
 .chain .rows h3 { font-size: var(--fs-serif-m); padding-top: 6px; text-wrap: balance; }
 .chain .rows p { font-size: var(--fs-aside); text-wrap: balance; }
 .chain .row__pick {
@@ -1864,7 +1880,7 @@ html.js .chain .rows > li.is-front { opacity: 1; visibility: visible; transition
   min-height: 48px; padding: 0 22px; border: 1px solid var(--rule);
   font-weight: 500; transition: border-color var(--t) var(--e);
 }
-.chain .rows > li > p:not([hidden]) { margin-bottom: 8px; }
+.chain .rows p { margin-bottom: 8px; }
 .chain .row__pick:hover, .chain .is-picked .row__pick { border-color: var(--fg); }
 .chain .row__box { position: static; flex: none; }
 /* a weak link is a mistake under examination: the specimen ink, as on the ring */
@@ -1879,7 +1895,7 @@ html.js .chain .rows > li.is-front { opacity: 1; visibility: visible; transition
 .chain__dots .is-front::after { background: var(--fg); }
 .chain__dots .is-picked::after { background: var(--ink-specimen); }
 .chain + .rows__status { margin-top: 8px; text-align: center; }
-.sec:has(> .chain) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 27px); }   /* the status: 8px margin + 1.6em of 12px */
+.sec:has(> .chain + .rows__status:last-child) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 27px); }   /* the status: 8px margin + 1.6em of 12px */
 @media (max-width: 600px) {
   .chain__ring { height: 186px; margin-top: 4px; }
 }

@@ -1,4 +1,4 @@
-"""English §03 as a chain (2026-12-21): the who-rows stood in one place under a
+"""English and chess §03 as a chain (2026-12-21, chess 2026-12-22): the who-rows stood in one place under a
 drawn ring of links, one at the front at a time. The rows, their ticks and the
 Telegram message are initWhoRows()'s, tested in test_layout.py on chess."""
 
@@ -9,8 +9,8 @@ from conftest import NARROW, WIDE
 FRONT = ".chain .rows > li.is-front"
 
 
-def _open(open_site, **kw):
-    page, guard = open_site(path="english/", **kw)
+def _open(open_site, path="english/", **kw):
+    page, guard = open_site(path=path, **kw)
     page.locator(".chain").scroll_into_view_if_needed()
     return page, guard
 
@@ -27,19 +27,20 @@ def _amber(page):
         return k; }""")
 
 
+@pytest.mark.parametrize("path", ["english/", "chess/"])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("width", [320, 375, 900, 1280])
-def test_one_row_shows_and_everything_fits(open_site, lang, width):
-    page, _ = _open(open_site, lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
-    n = page.locator(".chain .rows > li").count()
+def test_one_row_shows_and_everything_fits(open_site, path, lang, width):
+    page, _ = _open(open_site, path, lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    n = page.locator(".chain__dots button").count()
     tops = set()
     for i in range(n):
         page.locator(".chain__dots button").nth(i).click()
-        page.wait_for_function("""i => { const on = [...document.querySelectorAll('.chain .rows > li')]
+        page.wait_for_function("""i => { const on = [...document.querySelectorAll('.chain .rows > li:not(.rows__kid)')]
             .map((li, k) => getComputedStyle(li).visibility === 'visible' ? k : -1).filter(k => k >= 0);
             return on.length === 1 && on[0] === i; }""", arg=i, timeout=2000)   # the old one has faded out
         front = page.locator(FRONT)
-        assert front.locator("h3").is_visible() and front.locator("p:visible").count() == 1
+        assert front.locator("h3:visible").count() == 1 and front.locator("p:visible").count() == 1
         box = front.locator(".row__pick").bounding_box()
         text = front.locator("p:visible").bounding_box()
         assert box["height"] >= 44 and text["y"] + text["height"] <= box["y"]
@@ -118,3 +119,48 @@ def test_without_js_the_rows_are_a_plain_list(open_site):
     assert page.locator(".chain").count() == 0
     rows = page.locator("#who .rows > li")
     assert all(rows.nth(i).locator("h3").is_visible() for i in range(rows.count()))
+
+
+# --- chess: a parent is no weak link. The row "You're looking for a coach for
+# your child" becomes a For me / For my child switch above the ring. ---
+
+def test_chess_switch_turns_every_link_to_the_child(open_site):
+    page, _ = _open(open_site, "chess/", viewport=WIDE, reduced_motion=True)
+    assert page.locator(".chain .rows__kid").is_hidden()
+    assert page.locator(".chain__dots button").count() == 8
+    page.locator(".chain__dots button").nth(4).click()
+    page.locator(FRONT + " .row__pick").click()
+    adult = page.locator(FRONT).get_attribute("data-prefill-en")
+    assert _message(page).endswith(" — " + adult)
+    page.locator(".chain__for button", has_text="For my child").click()
+    assert page.locator(".chain__for button", has_text="For my child").get_attribute("aria-pressed") == "true"
+    assert page.locator(".chain__for button", has_text="For me").get_attribute("aria-pressed") == "false"
+    front = page.locator(FRONT)
+    child = front.get_attribute("data-kid-prefill-en")
+    assert front.locator("h3:visible").inner_text() == front.locator(".row__kid h3").inner_text()
+    assert "That’s my child" in front.locator(".row__pick").inner_text()
+    lead = page.locator(".rows__kid").get_attribute("data-prefill-en")
+    assert _message(page).endswith(f" — {lead} {child}"), "the child's clause leads, the tick moves with it"
+    page.locator(".chain__for button", has_text="For me").click()
+    assert _message(page).endswith(" — " + adult)
+    assert front.locator("h3:visible").inner_text() != front.locator(".row__kid h3").inner_text()
+
+
+def test_chess_child_rows_follow_the_language(open_site):
+    page, _ = _open(open_site, "chess/", viewport=NARROW, has_touch=True, reduced_motion=True)
+    page.locator(".chain__for button", has_text="For my child").click()
+    page.locator(FRONT + " .row__pick").click()
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.wait_for_timeout(200)
+    front = page.locator(FRONT)
+    assert front.locator("h3:visible").inner_text() == front.locator(".row__kid h3").get_attribute("data-ru")
+    msg = _message(page)
+    assert page.locator(".rows__kid").get_attribute("data-prefill-ru") in msg
+    assert front.get_attribute("data-kid-prefill-ru") in msg
+
+
+def test_chess_without_js_keeps_the_parent_row(open_site):
+    page, _ = open_site(java_script_enabled=False, path="chess/")
+    assert page.locator(".chain").count() == 0
+    assert page.locator("#who .rows__kid h3").is_visible()
+    assert page.locator("#who .row__kid").first.is_hidden()

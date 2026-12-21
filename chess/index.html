@@ -86,7 +86,7 @@
 <link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="/style.css?v=20261221e">
+<link rel="stylesheet" href="/style.css?v=20261222a">
 <script src="/theme.js?v=20261219b"></script>
 </head>
 <body>
@@ -376,52 +376,143 @@
   </div>
 </section>
 
-<section class="sec" id="who">
+<!-- The rows as a chain (2026-12-22), as on the English page: with JS each
+     problem is one link of the ring initChain() draws, in the order a game
+     goes, and the first row (a parent looking for a coach) becomes the
+     For me / For my child switch above it, which swaps every row for its
+     .row__kid twin. Without JS they are the plain rows. The words, both
+     languages: drafts for Igor to confirm. -->
+<section class="sec sec--chain" id="who">
   <p class="label reveal"><span class="num">03</span><span data-en="Who this is for" data-ru="Для кого это">Who this is for</span></p>
   <div class="sec__head">
-    <h2 class="reveal" data-l="en">Which of these is you?</h2>
-    <h2 class="reveal" data-l="ru">Какой из этих случаев — про вас?</h2>
+    <h2 class="reveal" data-l="en">Where’s the weak link?</h2>
+    <h2 class="reveal" data-l="ru">Где слабое звено?</h2>
     <div class="sec__lede">
       <p class="reveal" data-l="en">For kids and adults under 1800 who’ve plateaued: intuition that walks you into mistakes, thin opening prep, winning positions that turn losing within a few moves.</p>
       <p class="reveal" data-l="ru">Для детей и взрослых с рейтингом до 1800, которые упёрлись в плато: интуиция подводит, дебютная подготовка тонкая, выигранные позиции за пару ходов становятся проигранными.</p>
     </div>
   </div>
-  <p class="rows__hint reveal"><span data-en="Tick what’s true, and it goes into your message to me." data-ru="Отметьте, что про вас, — это попадёт в ваше сообщение мне.">Tick what’s true, and it goes into your message to me.</span></p>
-  <ul class="rows">
-    <li class="reveal"
-        data-prefill-en="I've played hundreds of games and my rating won't move."
-        data-prefill-ru="Сотни сыгранных партий, а рейтинг стоит.">
-      <h3 data-en="Hundreds of games, and the rating won’t move" data-ru="Сотни партий, а рейтинг стоит">Hundreds of games, and the rating won’t move</h3>
-      <p data-l="en">Years of rated games, and the rating’s flat. <strong class="mark">Each new game repeats the same few mistakes</strong>.</p>
-      <p data-l="ru">Годы рейтинговых партий — а рейтинг стоит на месте. <strong class="mark">Каждая новая партия повторяет те же несколько ошибок</strong>.</p>
-    </li>
-    <li class="reveal"
-        data-prefill-en="I see the right moves in analysis, but not over the board."
-        data-prefill-ru="В анализе я вижу правильные ходы, а за доской — нет.">
-      <h3 data-en="You see it in analysis, not over the board" data-ru="В анализе видите, а за доской — нет">You see it in analysis, not over the board</h3>
-      <p data-l="en">Afterwards the engine shows the move and you think: I knew that. In the game, with the clock running, <strong class="mark">you never looked for it</strong>.</p>
-      <p data-l="ru">После партии движок показывает ход, и вы думаете: я же это знал. А в партии, под тиканье часов, <strong class="mark">вы его даже не искали</strong>.</p>
-    </li>
-    <li class="reveal"
-        data-prefill-en="My openings are far ahead of my endgames, and I want to fix that."
-        data-prefill-ru="Дебюты у меня гораздо сильнее эндшпиля, и я хочу это исправить.">
-      <h3 data-en="Your openings are ahead of your endgames" data-ru="Дебюты сильнее эндшпиля">Your openings are ahead of your endgames</h3>
-      <p data-l="en">Your openings are <strong class="mark">far ahead of your endgames</strong>. Openings are more fun to study, so that’s where the hours go.</p>
-      <p data-l="ru">Дебюты у вас <strong class="mark">гораздо сильнее эндшпиля</strong>. Дебюты учить интереснее, поэтому все часы уходят туда.</p>
-    </li>
-    <li class="reveal"
-        data-prefill-en="When the position gets sharp, I head for a safe trade."
-        data-prefill-ru="Когда позиция обостряется, я ухожу в размены.">
-      <h3 data-en="You trade down the moment it gets sharp" data-ru="В острой позиции вы сразу идёте на размены">You trade down the moment it gets sharp</h3>
-      <p data-l="en">The position gets sharp and you head for a safe trade. <strong class="mark">In lessons we play those positions out on purpose</strong>.</p>
-      <p data-l="ru">Позиция обостряется — и вы идёте на безопасный размен. <strong class="mark">На занятиях мы специально разыгрываем такие позиции</strong>.</p>
-    </li>
-    <li class="reveal"
+  <p class="rows__hint reveal"><span data-en="Spin the chain and tick what you recognise: I’ll see it in your message." data-ru="Покрутите цепь и отметьте, что узнали: я увижу это в вашем сообщении.">Spin the chain and tick what you recognise: I’ll see it in your message.</span></p>
+  <ul class="rows" data-chain>
+    <li class="reveal rows__kid"
         data-prefill-en="I'm looking for a chess coach for my child."
         data-prefill-ru="Ищу тренера по шахматам для ребёнка.">
       <h3 data-en="You’re looking for a coach for your child" data-ru="Вы ищете тренера для ребёнка">You’re looking for a coach for your child</h3>
       <p data-l="en">Your child plays in tournaments or online and has stopped improving. We go through their own games the same way: <strong class="mark">name the pattern, then train it out</strong>.</p>
       <p data-l="ru">Ребёнок играет в турнирах или онлайн и перестал расти. Его партии мы разбираем так же: <strong class="mark">называем паттерн и отрабатываем, пока он не уйдёт</strong>.</p>
+    </li>
+
+    <li class="reveal"
+        data-prefill-en="When the opening ends, I don't know what to do next."
+        data-prefill-ru="Когда дебют заканчивается, я не знаю, что делать дальше."
+        data-kid-prefill-en="After the opening my child doesn't know what to do next."
+        data-kid-prefill-ru="После дебюта ребёнок не знает, что делать дальше.">
+      <h3 data-en="The opening ends, and there’s no plan" data-ru="Дебют кончился, а плана нет">The opening ends, and there’s no plan</h3>
+      <p data-l="en">Once the moves you know run out, you play on guesswork: <strong class="mark">a move, but no reason for it</strong>.</p>
+      <p data-l="ru">Знакомые ходы закончились, и дальше вы играете наугад: <strong class="mark">ход сделан, а зачем — непонятно</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="The opening ends, and there’s no plan" data-ru="Дебют кончился, а плана нет">The opening ends, and there’s no plan</h3>
+        <p data-l="en">Your child remembers the first moves, then <strong class="mark">just moves pieces around</strong>.</p>
+        <p data-l="ru">Первые ходы ребёнок помнит, а дальше <strong class="mark">просто двигает фигуры</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="I see the right moves in analysis, but not over the board."
+        data-prefill-ru="В анализе я вижу правильные ходы, а за доской — нет."
+        data-kid-prefill-en="My child finds the moves in review, but not in the game."
+        data-kid-prefill-ru="На разборе ребёнок находит ходы, а в партии — нет.">
+      <h3 data-en="You see it in analysis, not over the board" data-ru="В анализе видите, а за доской — нет">You see it in analysis, not over the board</h3>
+      <p data-l="en">The engine shows the move and you think: I knew that. In the game <strong class="mark">you never looked for it</strong>.</p>
+      <p data-l="ru">Движок показывает ход, и вы думаете: я же это знал. А в партии <strong class="mark">вы его даже не искали</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Finds it in review, not in the game" data-ru="На разборе находит, в партии — нет">Finds it in review, not in the game</h3>
+        <p data-l="en">Going over the game, your child spots the move at once. In the game <strong class="mark">they never looked for it</strong>.</p>
+        <p data-l="ru">На разборе ребёнок сразу находит ход. А в партии <strong class="mark">он его даже не искал</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="I can only calculate a move or two ahead."
+        data-prefill-ru="Я считаю варианты только на ход-два вперёд."
+        data-kid-prefill-en="My child doesn't look at what the opponent will reply."
+        data-kid-prefill-ru="Ребёнок не смотрит, что ответит соперник.">
+      <h3 data-en="Your calculation stops after a move or two" data-ru="Расчёт обрывается через ход-два">Your calculation stops after a move or two</h3>
+      <p data-l="en">You see your own move, and sometimes the reply. <strong class="mark">After that it’s fog</strong>, and you play on hope.</p>
+      <p data-l="ru">Свой ход вы видите, ответ соперника — иногда. <strong class="mark">Дальше туман</strong>, и вы играете на удачу.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Doesn’t look at the reply" data-ru="Не смотрит, что ответит соперник">Doesn’t look at the reply</h3>
+        <p data-l="en">Your child sees their own move, and <strong class="mark">the opponent’s reply is a surprise every time</strong>.</p>
+        <p data-l="ru">Свой ход ребёнок видит, а <strong class="mark">ответ соперника каждый раз застаёт его врасплох</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="When the position gets sharp, I head for a safe trade."
+        data-prefill-ru="Когда позиция обостряется, я ухожу в размены."
+        data-kid-prefill-en="When the position gets sharp, my child trades everything off."
+        data-kid-prefill-ru="Когда позиция обостряется, ребёнок всё меняет.">
+      <h3 data-en="You trade down the moment it gets sharp" data-ru="Стало остро — и вы всё меняете">You trade down the moment it gets sharp</h3>
+      <p data-l="en">A trade feels safer, but it won’t win the game. <strong class="mark">We play those positions out in lessons</strong>.</p>
+      <p data-l="ru">Размен спокойнее, но партию так не выиграть. <strong class="mark">Такие позиции мы разыгрываем на занятиях</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Trades everything once it gets sharp" data-ru="Стало остро — и всё меняет">Trades everything once it gets sharp</h3>
+        <p data-l="en">It gets scary, so your child trades everything. <strong class="mark">We play those positions out in lessons</strong>.</p>
+        <p data-l="ru">Ребёнку страшно, и он меняет всё подряд. <strong class="mark">Такие позиции мы разыгрываем на занятиях</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="I'm always short on time."
+        data-prefill-ru="Я постоянно попадаю в цейтнот."
+        data-kid-prefill-en="My child moves without thinking."
+        data-kid-prefill-ru="Ребёнок ходит сразу, не подумав.">
+      <h3 data-en="Always short on time" data-ru="Вечный цейтнот">Always short on time</h3>
+      <p data-l="en">You play half the game well, then <strong class="mark">make the key moves in the last seconds</strong>.</p>
+      <p data-l="ru">Полпартии вы играете хорошо, а <strong class="mark">решающие ходы делаете на последних секундах</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Moves without thinking" data-ru="Ходит сразу, не подумав">Moves without thinking</h3>
+        <p data-l="en">Plenty of time on the clock, and the move is already made. <strong class="mark">We learn to look first and move second</strong>.</p>
+        <p data-l="ru">На часах полно времени, а ход уже сделан. <strong class="mark">Учимся сначала смотреть, потом ходить</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="I often lose winning positions."
+        data-prefill-ru="Я часто проигрываю выигранные позиции."
+        data-kid-prefill-en="My child often loses winning positions."
+        data-kid-prefill-ru="Ребёнок часто проигрывает выигранные позиции.">
+      <h3 data-en="You were winning, then you lost" data-ru="Выигрывали — и проиграли">You were winning, then you lost</h3>
+      <p data-l="en">You had the advantage, and a few moves later it was gone. <strong class="mark">Converting a won game is a skill of its own</strong>.</p>
+      <p data-l="ru">Перевес был, а через пару ходов его нет. <strong class="mark">Довести партию до победы — отдельный навык</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Was winning, then lost" data-ru="Выигрывал — и проиграл">Was winning, then lost</h3>
+        <p data-l="en">Your child had the advantage, and a few moves later it was gone. <strong class="mark">Converting a won game is a skill of its own</strong>.</p>
+        <p data-l="ru">Перевес был, а через пару ходов его нет. <strong class="mark">Довести партию до победы — отдельный навык</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="My openings are far ahead of my endgames, and I want to fix that."
+        data-prefill-ru="Дебюты у меня гораздо сильнее эндшпиля, и я хочу это исправить."
+        data-kid-prefill-en="My child knows the openings but can't win a simple endgame."
+        data-kid-prefill-ru="Дебюты ребёнок знает, а простой эндшпиль не выигрывает.">
+      <h3 data-en="Your openings are ahead of your endgames" data-ru="Дебюты сильнее эндшпиля">Your openings are ahead of your endgames</h3>
+      <p data-l="en">Openings are more fun to study, so that’s where the hours go. <strong class="mark">But games are decided at the end too</strong>.</p>
+      <p data-l="ru">Дебюты учить интереснее, поэтому все часы уходят туда. <strong class="mark">А партии решаются и в конце</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Openings ahead of endgames" data-ru="Дебюты сильнее эндшпиля">Openings ahead of endgames</h3>
+        <p data-l="en">Your child knows the openings, but <strong class="mark">can’t win a simple endgame</strong>.</p>
+        <p data-l="ru">Дебюты ребёнок выучил, а <strong class="mark">простой эндшпиль до победы не доводит</strong>.</p>
+      </div>
+    </li>
+    <li class="reveal"
+        data-prefill-en="I've played hundreds of games and my rating won't move."
+        data-prefill-ru="Сотни сыгранных партий, а рейтинг стоит."
+        data-kid-prefill-en="My child plays a lot but has stopped improving."
+        data-kid-prefill-ru="Ребёнок много играет, но перестал расти.">
+      <h3 data-en="Your rating’s stuck, and you can’t say why" data-ru="Рейтинг стоит, а почему — непонятно">Your rating’s stuck, and you can’t say why</h3>
+      <p data-l="en">Hundreds of games, and the rating stays put. <strong class="mark">We’ll go through your games and find what repeats</strong>.</p>
+      <p data-l="ru">Партий сотни, а рейтинг на месте. <strong class="mark">Разберём ваши партии и найдём, что в них повторяется</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Plays a lot, but stopped improving" data-ru="Играет много, а расти перестал">Plays a lot, but stopped improving</h3>
+        <p data-l="en">Neither of you can see why. <strong class="mark">We’ll go through their games and find what repeats</strong>.</p>
+        <p data-l="ru">Причину не видно ни вам, ни ему. <strong class="mark">Разберём его партии и найдём, что в них повторяется</strong>.</p>
+      </div>
     </li>
   </ul>
   <!-- The chess notes, as cards: written by tools/notes/build.py between
@@ -611,6 +702,6 @@
 <script src="/assets/vendor/gsap-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/CustomEase-3.12.5.min.js" defer></script>
 <script src="/assets/vendor/lenis-1.1.14.min.js" defer></script>
-<script src="/main.js?v=20261221e" defer></script>
+<script src="/main.js?v=20261222a" defer></script>
 </body>
 </html>

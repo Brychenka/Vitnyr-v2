@@ -9022,3 +9022,30 @@ English goes first, chess and climbing keep their rows until he has seen it.
   twice in Russian; this section spaces the lede with a margin instead.
 - Tests: `tests/test_chain.py`; the plain-row tests that ran on English now run
   on chess.
+
+## Chess §03: the same chain, with a switch for parents (2026-12-22, `feature/weak-link-chess`)
+
+Igor asked for the ring on the chess page too, built first and shown before
+anything else.
+
+- **Eight problems in the order a game goes**: no plan after the opening,
+  seen in analysis but not at the board, calculation that stops after a move
+  or two, trading down when it gets sharp, time trouble, losing won games,
+  openings ahead of endgames, a stuck rating. Three are the old rows
+  reworded; the rest come from the page (the lede, the calculation note,
+  the contact text). Drafts for Igor, both languages.
+- **A child is no weak link.** The old row "You're looking for a coach for
+  your child" is marked `.rows__kid` and becomes a For me / For my child
+  switch above the ring. Choosing the child ticks that row through its own
+  pick button (so its clause leads the message) and swaps every row for the
+  `.row__kid` twin inside it: heading, text and clause
+  (`data-kid-prefill-*`). Two problems change outright for a child: time
+  trouble becomes moving without thinking, calculation becomes not looking at
+  the reply. `initWhoRows` recomposes on `vitnyr:whochange`.
+- Without JS the parent row is a plain row and the child twins stay hidden.
+- `html.js .chain .rows > li` outranks a two-class rule, so the parent row's
+  `display: none` needs `html.js` too, or the invisible row sets the height
+  of the stack and leaves a gap above every button.
+- Section 03 on chess is about 340px shorter on a desktop and 600-670px on
+  a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
+  now run on climbing.
