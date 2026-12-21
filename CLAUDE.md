@@ -270,8 +270,11 @@ These came from Igor directly, so nothing in the code says them:
   pages as everywhere (Igor, 2026-12-15). The way back is "Igor Shatsev /"
   above the title; the three group links sit beside the count. Three groups,
   **English, then chess, then climbing**, unnumbered.
-- **Contact channels: Telegram, LinkedIn, Instagram, in that order.** No
-  prices on the site. Home doesn't repeat the offer: none in its hero or at
+- **Contact channels: Telegram, LinkedIn, Instagram, in that order.**
+  **One price, "from $20"** ("от 20 $"; per session on climbing), in two
+  places on each discipline page: a fourth figure in the hero's facts row
+  and a clause in the contact text (Igor, 2026-12-21). No other prices, and
+  none on home. Home doesn't repeat the offer: none in its hero or at
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).
   Every contact section says what happens next (message,
   30-minute trial, a plan).

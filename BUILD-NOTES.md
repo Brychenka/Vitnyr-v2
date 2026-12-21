@@ -9042,3 +9042,13 @@ stays "Igor Shatsev". This replaces the old "Latin in both languages" rule
   spelling; it is now `test_name_is_igor_shatsev_in_cyrillic_in_russian`,
   and the Russian head test expects Игорь Шацев in the title and description.
 
+## The price, "from $20" (2026-12-21, `feature/price-from-20`)
+
+Igor's call: the site names a price after all, one figure, "from $20" a
+lesson (a session on climbing; "от 20 $ за урок / за занятие" in Russian,
+with a no-break space before the $). It sits in two places on each
+discipline page, chosen from four mocked-up spots: a fourth figure in the
+hero's facts row (`.creds`, same markup as its neighbours) and a clause in
+the contact text, right after the free trial. Home stays price-free.
+`test_contact_says_what_happens_next` changed with the decision: it now
+asks for that one price on the discipline pages and none on home.
