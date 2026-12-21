@@ -141,7 +141,7 @@ def test_a_link_to_one_english_mistake_opens_its_row(open_site, reduced):
 
 @pytest.mark.parametrize("container,path", [
     ('#specimen .specimens-group[data-discipline-group="english"] .specs', "english/"),
-    ("#who .rows", "english/"), ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
+    ("#who .rows", "climbing/"), ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
     ("#method .mechanisms", "chess/"), ("#contact .channels", "climbing/"),
 ])
 def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, container, path):
@@ -470,7 +470,7 @@ def _decoded_text(page, href):
 
 
 def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
-    page, _ = open_site(path="english/")
+    page, _ = open_site(path="climbing/")
     default_href = page.locator(_CTA).get_attribute("href")
     row = page.locator(".rows > li").nth(1)
     row.locator(".row__pick").click()
@@ -483,7 +483,7 @@ def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
     clause = row.get_attribute("data-prefill-en")
     assert clause and clause in text
     # 2026-09-12: base offer text updated, see test_contact_cta_prefill_text_is_localized
-    assert text.startswith("Hi! I'd like to book a free trial English lesson. — ")
+    assert text.startswith("Hi! I'd like to book a free trial climbing session. — ")
 
 
 def test_deselecting_restores_the_default_prefill(open_site):
@@ -501,7 +501,7 @@ def test_deselecting_restores_the_default_prefill(open_site):
 def test_ticked_rows_add_up_in_page_order(open_site):
     """Every ticked row goes into the message, in the page's order whatever
     the order of the ticks; unticking one takes only its own clause out."""
-    page, _ = open_site(path="english/")
+    page, _ = open_site(path="climbing/")
     rows = page.locator(".rows > li")
     text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
     c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
@@ -518,7 +518,8 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     assert "Removed from your message" in page.locator(".rows__status .vh").text_content()
 
 
-@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+# English and chess show their rows as a chain since 2026-12-21: tests/test_chain.py
+@pytest.mark.parametrize("path", ["climbing/"])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("width", [320, 375, 900, 1280])
 def test_who_rows_say_they_can_be_ticked(open_site, path, lang, width):
@@ -590,7 +591,7 @@ def test_who_rows_show_a_mark_only_when_picked(open_site):
     """2026-11-24 (Igor, "one edge"): the resting hairline at each row's left
     was a third edge beside the full-width rules; it is gone, and the ink
     rule shows only on the picked row."""
-    page, _ = open_site(path="english/")
+    page, _ = open_site(path="climbing/")
     row = page.locator(".rows > li").first
     assert _before_style(page, row)["opacity"] == "0"
     row.locator(".row__pick").click()
@@ -751,8 +752,8 @@ def test_a_section_ends_on_one_gap_after_its_last_row(open_site, path, section, 
 
 
 def test_picking_the_last_who_row_never_shifts_the_page(open_site):
-    page, _ = open_site(viewport=WIDE, path="english/", reduced_motion=True)
-    nxt = page.locator("#voices")
+    page, _ = open_site(viewport=WIDE, path="climbing/", reduced_motion=True)
+    nxt = page.locator("#contact")
     before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
     page.locator("#who .rows > li").last.locator(".row__pick").click()
     page.wait_for_timeout(300)

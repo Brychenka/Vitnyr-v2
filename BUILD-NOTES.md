@@ -9052,3 +9052,58 @@ hero's facts row (`.creds`, same markup as its neighbours) and a clause in
 the contact text, right after the free trial. Home stays price-free.
 `test_contact_says_what_happens_next` changed with the decision: it now
 asks for that one price on the discipline pages and none on home.
+
+## English §03: the rows as a chain (2026-12-21, `feature/weak-link-ring`)
+
+Igor found the who-section too long and asked for a chain that spins, each link
+a problem to tick as the weak one. He chose the ring out of five mock-ups;
+English goes first, chess and climbing keep their rows until he has seen it.
+
+- **The rows stay the content.** `<ul class="rows" data-chain>` is still a plain
+  list in the HTML. `initChain()` runs after `initWhoRows()`, which keeps owning
+  the ticks and the Telegram message; the overlay pick button becomes a visible
+  "That's me". Without JS, or without canvas, it is the plain list.
+- **Drawn, not generated.** The ring is a canvas: every link interlocks at every
+  angle, so it is cut into pieces and painted back to front, and the hatching is
+  worked out per frame against a fixed light. A tube seen end-on has no sides,
+  so those bends are closed with discs. No motion at rest; the turn is `D.hero`
+  on the brand curve, and reduced motion jumps.
+- A ticked link is amber (the specimen ink), and so is its tick: it is the
+  mistake under examination.
+- Four problems became eight, in the order a conversation goes wrong. The new
+  four come from what the page already says (listening, translating from Russian,
+  rules that fail in speech, forgetting after a week). All the Russian was
+  rewritten to sound spoken. **Drafts for Igor to confirm, both languages.**
+- The heading's hidden twin is a grid item, so `gap` in `.sec__head` counts
+  twice in Russian; this section spaces the lede with a margin instead.
+- Tests: `tests/test_chain.py`; the plain-row tests that ran on English now run
+  on chess.
+
+## Chess §03: the same chain, with a switch for parents (2026-12-22, `feature/weak-link-chess`)
+
+Igor asked for the ring on the chess page too, built first and shown before
+anything else.
+
+- **Ten problems in the order a game goes**: no plan after the opening,
+  seen in analysis but not at the board, calculation that stops after a move
+  or two, trading down when it gets sharp, time trouble, losing won games,
+  openings ahead of endgames, only blitz, worse in tournaments, a stuck
+  rating. Three are the old rows reworded; the rest come from the page (the
+  lede, the calculation note, the contact text) or are a coach's common
+  cases below 1800. None repeats §01 (checking the reply, a familiar
+  picture, going passive after a mistake). Drafts for Igor, both languages.
+- **A child is no weak link.** The old row "You're looking for a coach for
+  your child" is marked `.rows__kid` and becomes a For me / For my child
+  switch above the ring. Choosing the child ticks that row through its own
+  pick button (so its clause leads the message) and swaps every row for the
+  `.row__kid` twin inside it: heading, text and clause
+  (`data-kid-prefill-*`). Two problems change outright for a child: time
+  trouble becomes moving without thinking, calculation becomes losing the
+  line halfway. `initWhoRows` recomposes on `vitnyr:whochange`.
+- Without JS the parent row is a plain row and the child twins stay hidden.
+- `html.js .chain .rows > li` outranks a two-class rule, so the parent row's
+  `display: none` needs `html.js` too, or the invisible row sets the height
+  of the stack and leaves a gap above every button.
+- Section 03 on chess is about 340px shorter on a desktop and 600-670px on
+  a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
+  now run on climbing.
