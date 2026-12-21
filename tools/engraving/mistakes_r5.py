@@ -1,18 +1,26 @@
 """Drawings for the mistakes-section mockups, in the site's engraved line style.
 Own code (the repo's vignettes.py is not reachable here). Classes match the site CSS."""
-import json, math, chess
+import json, math, re, chess
 PIECE_KEYS={'r':'M11 9H16V12.6H19.6V9H24.','p':'M22 8.4A5.6 5.6 0 0 1 25','n':'M14.4 38C14.4 30.4 17.4 ',
             'k':'M20.6 4H23.4V6.8H26.2V9.','b':'M22 4.6A2.6 2.6 0 0 1 23','q':'M6.6 11.4A2.1 2.1 0 1 1 '}
 _P=json.load(open('pieces.json')); PIECES={k:_P[v] for k,v in PIECE_KEYS.items()}
 F=lambda v:f'{v:.1f}'.rstrip('0').rstrip('.')
 
 class Plate:
-    def __init__(s,w,h,vb=None): s.w,s.h=w,h; s.vb=vb or f'0 0 {w} {h}'; s.paper=[]; s.hatch=[]; s.line=[]; s.faint=[]; s.mid=[]; s.top=[]; s.text=[]
+    def __init__(s,w,h,vb=None): s.w,s.h=w,h; s.vb=vb or f'0 0 {w} {h}'; s.paper=[]; s.hatch=[]; s.line=[]; s.faint=[]; s.mid=[]; s.top=[]; s.text=[]; s.flip=False
+    def mirror(s):
+        """Turn the drawing to face the other way; the captions move but stay readable."""
+        s.flip=True
+        swap={'start':'end','end':'start','middle':'middle'}
+        s.text=[re.sub(r'text-anchor="(\w+)"',lambda m:f'text-anchor="{swap[m[1]]}"',
+                       re.sub(r' x="([\d.]+)"',lambda m:f' x="{F(s.w-float(m[1]))}"',t)) for t in s.text]
     def svg(s,cls='vig__svg'):
         ink=(f'<g class="plate__ink"><path class="eng eng--1" d="{"".join(s.faint)}"/><path class="plate__paper" stroke="none" d="{"".join(s.paper)}"/>'
              f'<path class="eng eng--2" d="{"".join(s.hatch)}"/><path class="eng eng--3" d="{"".join(s.line)}"/>{"".join(s.mid)}</g>')
+        art=f'{ink}<g class="plate__figure">{"".join(s.top)}</g>'
+        if s.flip: art=f'<g transform="translate({F(s.w)} 0) scale(-1 1)">{art}</g>'
         return (f'<svg class="{cls}" viewBox="{s.vb}" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" '
-                f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ink}<g class="plate__figure">{"".join(s.top)}</g>{"".join(s.text)}</svg>')
+                f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{art}{"".join(s.text)}</svg>')
 def rect_d(x0,y0,x1,y1): return f'M{F(x0)} {F(y0)}H{F(x1)}V{F(y1)}H{F(x0)}Z'
 def poly_d(pts,close=True): return 'M'+'L'.join(f'{F(x)} {F(y)}' for x,y in pts)+('Z' if close else '')
 def line_d(*pts): return poly_d(pts,False)
@@ -217,13 +225,13 @@ def beta_ground(X,g):
     return sight+man((X-102,g-142),(X-103,g-86),[(X-72,g-182),(X-78,g-122)],[(X-112,g-1),(X-94,g-1)],es=[1,-1],ks=-1)
 # rung figures for climbing option A: 220 wide x 220 tall, wall edge at X=214 (holds stick out left of it)
 RW,RH,RX=220,220,214
-def rung(k,fix):
+def rung(k,fix,mirror=False):   # mirror: the fix on the wall's far side (wide screens)
     p=Plate(RW,RH)
     if k==0:   # overgripping: same pose, force gauge differs
         for y in (32,180): hold(p,RX,y)
         p.top.append(man(**straight(RX,mus=[('fore',0,'target' if fix else 'specimen')])))
         p.top.append(f'<path class="vig__lead" style="stroke-opacity:1" d="M176 45H198"/>'); anat(p,172,50,'FDP')
-        if fix: gauge(p,40,152,'target'); label(p,30,30,'just enough','сколько нужно','target',size=24,anchor='start')
+        if fix: gauge(p,40,152,'target'); label(p,30,24 if mirror else 30,'just enough','сколько нужно','target',size=24,anchor='start')
         else:   gauge(p,40,44,'specimen'); p.top.append(strain(RX)); label(p,30,30,'all you’ve got','изо всех сил','specimen',size=24,anchor='start')
     if k==1:
         for y in (32,180): hold(p,RX,y)
@@ -241,10 +249,11 @@ def rung(k,fix):
             g=212; p.line.append(line_d((0,g),(RW,g)))
             p.top.append(beta_ground(RX,g))
             p.top.append(way([(RX-22,182),(RX-22,24)],'target',2.4,head=9,dot=False)+''.join(f'<circle class="vig__way-dot" style="fill:var(--ink-target)" cx="{RX-22}" cy="{y}" r="3.6"/>' for y in (182,142,102,62)))
-            label(p,6,164,'read it|from here','читаете|с земли','target',size=24,lh=24,anchor='start')
+            label(p,1 if mirror else 6,164,'read it|from here','читаете|с земли','target',size=24,lh=24,anchor='start')
         else:
             p.top.append(beta_wall(RX))
             label(p,6,164,'where|now?','и куда|теперь?','specimen',size=24,lh=24,anchor='start')
+    if mirror: p.mirror()
     return p.svg()
 
 # pairs for climbing option B: 400x240, wall at 168 and 368 (wrong left, fix right)
