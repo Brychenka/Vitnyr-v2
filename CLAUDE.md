@@ -239,8 +239,12 @@ These came from Igor directly, so nothing in the code says them:
   students to 1800+** (chess), **2 years / 13 climbers to 7a in a year**
   (climbing), **5,000+ analysed games** (the chess pattern bank). Nothing
   beyond these is asserted about outcomes.
-- **"Igor Shatsev" everywhere, including in Russian.** Vitnyr is the
-  umbrella brand, Igor Shatsev is the person; both stay visible.
+- **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
+  (Igor, 2026-12-21; it was Latin in both before). Every Russian twin
+  (`data-ru`, `data-head-ru`, the Russian alt text, the notes' `*_ru`
+  fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
+  Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
+  visible.
 - **Positioning: Framing B (broad), not Framing A (IT-first).**
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the

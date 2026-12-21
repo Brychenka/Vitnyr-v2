@@ -9018,6 +9018,30 @@ body" with its sources on the right, the wall running on between them. Below
   its hidden English twin, wherever both languages are in the file (not on the
   live site, which sends one). Zeroed for the chess and climbing rows.
 
+## The name in Cyrillic on the Russian site (2026-12-21, `feature/ru-name-cyrillic`)
+
+Igor's decision: the Russian site gives his name as «Игорь Шацев»; English
+stays "Igor Shatsev". This replaces the old "Latin in both languages" rule
+(CLAUDE.md and SITE-PLAN 0.1 now say so).
+
+- **Changed:** every Russian twin of the name: the `data-head-ru` titles and
+  descriptions (so the edge function's Russian `<title>`, og/twitter title
+  and description follow), the `data-ru` eyebrow and hero spans, the Russian
+  portrait alt, the four pages' and the test page's footer line (it was one
+  plain span in both languages, now a `data-en`/`data-ru` pair), the test
+  page's eyebrow link, the notes' `title_ru_head`/`title_ru`/`desc_ru` fields
+  and shelf by-lines, and the note by-line in `tools/notes/lib.py` (the name
+  is now its own span pair). Notes regenerated with `tools/notes/build.py`.
+- **Kept Latin:** JSON-LD (`Person.name`, breadcrumbs), the English
+  `og:image:alt` (the edge function doesn't rewrite it for Russian), the
+  photo view's alt text (English only in both languages, as before).
+- **Share cards:** `share-card.html` now has the name as a `data-l` pair,
+  but the `-ru` PNGs in `assets/share/` were not re-exported in this branch,
+  so they still show the Latin name until they are.
+- **Tests:** `test_name_is_still_igor_shatsev_in_russian` protected the old
+  spelling; it is now `test_name_is_igor_shatsev_in_cyrillic_in_russian`,
+  and the Russian head test expects Игорь Шацев in the title and description.
+
 ## The price, "from $20" (2026-12-21, `feature/price-from-20`)
 
 Igor's call: the site names a price after all, one figure, "from $20" a
