@@ -9107,3 +9107,26 @@ anything else.
 - Section 03 on chess is about 340px shorter on a desktop and 600-670px on
   a phone. Tests: `tests/test_chain.py` covers both pages; the plain-row tests
   now run on climbing.
+
+## Climbing §03: the same chain, ten problems (2026-12-22, `feature/weak-link-climbing`)
+
+Igor asked for the chain on climbing after chess, with the same checks: Russian
+that reads natively, the page's positioning, and more problems if four were too few.
+
+- **Ten problems in the order a session goes**: feet placed without looking,
+  overhangs but not slabs, everything static, no rests on the route, the crux
+  that won't go on lead, grabbing the draw, boulders but not routes, only what
+  goes first try, the same injury again, seasons at the same grade. Four are
+  the old rows; "Strong fingers, lazy feet" became foot placement, because §01
+  already has climbing on the arms. None repeats §01 (overgripping, the arms,
+  improvising the sequence). Drafts for Igor, both languages.
+- **Positioning:** the injury problem promises a plan back to load (as the
+  rest-alone note says), never a cure: Igor coaches, he isn't a physio. No
+  child switch: the climbing page doesn't offer children's coaching.
+- Russian lede rewritten without its three «которые»; climbers' own words
+  (нижняя, оттяжка, мелочь, на блоке, проект).
+- Every Russian problem is five lines at 375px or fewer, so the tick button
+  doesn't move. §03 is about 270px shorter on a desktop and 590px on a phone.
+- Climbing was the last page with plain rows, and the tick and message tests
+  ran on it: they now turn the chain first (`bring_who_row` in conftest). The
+  plain rows' hint test went with the last plain list.
