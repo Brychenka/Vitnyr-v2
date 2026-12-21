@@ -72,7 +72,7 @@ def research(sid):
 
 
 MORE = ('And many more. Each player has their own set.', 'И ещё много других. У каждого игрока — свои.')
-MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза — свои.')
+MORE_CLIMB = ('And many more. Each climber has their own set.', 'И ещё много других. У каждого скалолаза\u00a0— свои.')
 
 
 def chess():
