@@ -1461,8 +1461,10 @@ html:not(.js) .dec__answers { display: none; }
 }
 
 /* climbing: one wall, the mistake or the fix. The wall overlaps each
-   drawing by fw * 6 / 220, the drawing's own margin, so the holds touch it. */
-.rungs { --fw: 150px; --ww: 20px; --ov: calc(var(--fw) * 6 / 220); }
+   drawing by fw * 6 / 220, the drawing's own margin, so the holds touch it.
+   Below 360px the drawing gives way (110px at 320), or «Придумываете» and
+   «придумываете» overflow the text column and the page scrolls sideways. */
+.rungs { --fw: clamp(110px, calc(100vw - 210px), 150px); --ww: 20px; --ov: calc(var(--fw) * 6 / 220); }
 .rungs__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .rungs__top { display: flex; justify-content: flex-end; padding: 16px 0; }
 .flip { display: inline-flex; }
