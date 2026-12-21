@@ -8997,6 +8997,27 @@ and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
 
+## Climbing §01: the wall has two faces (2026-12-21, `feature/two-faced-wall`)
+
+Igor: a lot of empty space right of the climbing mistakes on a desktop. The
+room was empty because the other half of the content, the fix, sat behind the
+switch. From 1100px the wall now stands in the middle of the page: the mistake
+climbs its left face in amber, the fix its right face in green, and each pair
+of sentences starts on one line. With both showing, the switch hides and two
+plain labels name the sides. An open row puts the why on the left and "In the
+body" with its sources on the right, the wall running on between them. Below
+1100px nothing changed: one side at a time, with the switch.
+
+- No new copy. The right-hand figures are the fix drawings mirrored by the
+  generator (`rung(k, True, mirror=True)`): the art flips, the captions only
+  move, so they still read. It is an SVG group, not a CSS transform, so the
+  reveal's channel stays free.
+- All five columns are one grid (`--face`), shared by the labels, the rows, an
+  open row's body and the last line, with `display: contents` on the wrappers.
+- `.line-spec + .line-spec`'s 12px also pushed the Russian sentence down past
+  its hidden English twin, wherever both languages are in the file (not on the
+  live site, which sends one). Zeroed for the chess and climbing rows.
+
 ## The price, "from $20" (2026-12-21, `feature/price-from-20`)
 
 Igor's call: the site names a price after all, one figure, "from $20" a
