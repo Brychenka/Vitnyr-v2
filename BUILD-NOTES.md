@@ -8996,3 +8996,18 @@ text measured at the same x and width as before at 1600, 1440, 1000, 760
 and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
+
+## The passive note (2026-12-21, `feature/note-passive`)
+
+`/notes/passive/`, from Igor's December post, expanded at his ask. The post
+sorts verbs into three groups; the note keeps the groups and adds a check that
+covers verbs outside them: somebody ___ it, then does it happen by itself?
+Was born and is located don't answer to the check, and the footnote says so.
+
+- Three short tables, a `.practice__h` heading over each, instead of one long
+  one; `.register + .practice__h` is the only new CSS.
+- The Russian was written from the thought, not from the English, and edited
+  in three passes to Igor's editor brief.
+- Research on this error (overpassivisation) covers Mandarin, Japanese, Korean,
+  Spanish and Turkish speakers, but the papers couldn't be opened, so the page
+  makes no research claim; its German, Italian and Spanish are plain grammar.
