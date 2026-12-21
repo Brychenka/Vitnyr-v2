@@ -1418,6 +1418,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 /* the sentence under a name, in sans: the row's own rule carries the colour */
 .line-spec.dec__line, .line-spec.rung__line { font-family: var(--sans); font-size: 16px; line-height: 1.55; gap: 0; margin: 0; padding: 3px 0 3px 14px; }
 .line-spec.dec__line .sig, .line-spec.rung__line .sig { display: none; }
+.line-spec + .line-spec.dec__line, .line-spec + .line-spec.rung__line { margin-top: 0; }   /* the twin above is the hidden language */
 .dec__answers button, .flip button {
   min-height: 46px; padding: 12px 18px; border: 1px solid var(--fg); background: none; color: var(--fg);
   font: 500 15px/1.3 var(--sans); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent;
@@ -1471,7 +1472,7 @@ html:not(.js) .dec__answers { display: none; }
 .rung__fig { display: block; align-self: center; }
 .rung__fig .vig { display: block; }
 .rung__fig .vig__svg { display: block; width: 100%; height: auto; }
-.rungs[data-side="w"] .rung__r, .rungs[data-side="r"] .rung__w { display: none; }
+.rungs[data-side="w"] .rung__r, .rungs[data-side="r"] .rung__w, .rungs .rung__m, .rungs__heads { display: none; }
 .rung__wall { display: block; position: relative; margin-left: calc(var(--ov) * -1); border-inline: 2px solid var(--fg); background: var(--bg); color: var(--fg); }
 .wall__hatch { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
 .rung__text { position: relative; display: flex; flex-direction: column; gap: 8px; align-self: center; min-width: 0; padding: 14px 0 6px 12px; }
@@ -1499,6 +1500,41 @@ html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto
   .rung__body .rung__gap, .rung__body .rung__wall { display: block; }
   .rung__body .rung__wall { margin-left: 0; }
   .rung__copy { border: 0; padding: 0 0 24px 36px; }
+}
+/* Wide: the wall has two faces. It stands in the middle, the mistake on its
+   left and the fix on its right, both showing, so the switch has nothing to
+   do. Every row, the names, an open why and the last line share one grid. */
+@media (min-width: 1100px) {
+  .rungs { --fw: 200px; --face: minmax(0, 1fr) var(--fw) var(--ww) var(--fw) minmax(0, 1fr); }
+  .rungs__top { display: none; }
+  .rungs__heads, .rung__row, .rung__body, .rungs__more { display: grid; grid-template-columns: var(--face); }
+  .rungs .rung__wall { grid-column: 3; margin-inline: calc(var(--ov) * -1); }
+  .rungs__heads { min-height: 84px; }
+  .rungs__heads .rung__wall { grid-row: 1; }
+  .rungs__head { grid-row: 1; align-self: center; justify-self: start; padding-bottom: 6px; border-bottom: 2px solid; font: 500 15px/1.3 var(--sans); }
+  .rungs__head--w { grid-column: 1; border-color: var(--ink-specimen); }
+  .rungs__head--r { grid-column: 5; margin-left: 36px; border-color: var(--ink-target); }
+  .rung__row { grid-template-rows: 1fr auto auto auto 1fr; }
+  .rung__fig, .rung__text { display: contents; }
+  .rung__row .rung__wall { grid-row: 1 / -1; }
+  .rungs .rung__w, .rungs .rung__m { display: block; grid-row: 1 / -1; align-self: center; }
+  .rungs .rung__w { grid-column: 2; }
+  .rungs .rung__m { grid-column: 4; }
+  .rungs .rung__r { display: none; }
+  .rung__name { grid-column: 1; grid-row: 2; padding-bottom: 8px; }
+  .rungs[data-side] .rung__say { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-row: 3; }
+  .rungs .rung__say--w { grid-column: 1; }
+  .rungs[data-side] .rung__say--r { grid-column: 5; grid-row: 3 / -1; margin-left: 36px; }   /* a longer fix runs on down, not pushing the why */
+  .rung__more { grid-column: 1; grid-row: 4; justify-content: flex-start; gap: 14px; margin-top: 8px; }
+  /* open: the why under the mistake, the body and its sources under the fix;
+     no figure stands here, so each takes the figure's column too */
+  .rung__body .rung__gap { display: none; }
+  .rung__body .rung__wall { grid-row: 1; }
+  .rung__copy { display: contents; }
+  .rung__copy .spec__why { grid-column: 1 / span 2; grid-row: 1; max-width: 52ch; padding: 0 36px 32px 0; }
+  .rung__copy .res { grid-column: 4 / span 2; grid-row: 1; margin: 0 0 32px 36px; padding: 0; border: 0; }
+  .rungs__more > :first-child { display: none; }
+  .rungs__moretext { grid-column: 1; grid-row: 1; padding-left: 0; }
 }
 .vig__anat { font-family: var(--mono); font-size: 16px; letter-spacing: .04em; fill: var(--fg); stroke: var(--bg); stroke-width: 4px; paint-order: stroke; }
 

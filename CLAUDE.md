@@ -239,8 +239,12 @@ These came from Igor directly, so nothing in the code says them:
   students to 1800+** (chess), **2 years / 13 climbers to 7a in a year**
   (climbing), **5,000+ analysed games** (the chess pattern bank). Nothing
   beyond these is asserted about outcomes.
-- **"Igor Shatsev" everywhere, including in Russian.** Vitnyr is the
-  umbrella brand, Igor Shatsev is the person; both stay visible.
+- **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
+  (Igor, 2026-12-21; it was Latin in both before). Every Russian twin
+  (`data-ru`, `data-head-ru`, the Russian alt text, the notes' `*_ru`
+  fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
+  Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
+  visible.
 - **Positioning: Framing B (broad), not Framing A (IT-first).**
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
@@ -266,8 +270,11 @@ These came from Igor directly, so nothing in the code says them:
   pages as everywhere (Igor, 2026-12-15). The way back is "Igor Shatsev /"
   above the title; the three group links sit beside the count. Three groups,
   **English, then chess, then climbing**, unnumbered.
-- **Contact channels: Telegram, LinkedIn, Instagram, in that order.** No
-  prices on the site. Home doesn't repeat the offer: none in its hero or at
+- **Contact channels: Telegram, LinkedIn, Instagram, in that order.**
+  **One price, "from $20"** ("от 20 $"; per session on climbing), in two
+  places on each discipline page: a fourth figure in the hero's facts row
+  and a clause in the contact text (Igor, 2026-12-21). No other prices, and
+  none on home. Home doesn't repeat the offer: none in its hero or at
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).
   Every contact section says what happens next (message,
   30-minute trial, a plan).

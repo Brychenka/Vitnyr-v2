@@ -16,12 +16,13 @@ def test_name_is_igor_shatsev_in_english(open_site):
     assert "Igor Shatsev" in visible_text(page)
 
 
-def test_name_is_still_igor_shatsev_in_russian(open_site):
+def test_name_is_igor_shatsev_in_cyrillic_in_russian(open_site):
+    # Igor, 2026-12-21: the Russian site gives the person's name in Cyrillic,
+    # not the Latin spelling, and not replaced by the umbrella brand
     page, _ = open_site(lang="ru")
     text = visible_text(page)
-    assert "Igor Shatsev" in text
-    # not transliterated, not replaced by the umbrella brand as the person
-    assert "Игорь Шацев" not in text
+    assert "Игорь Шацев" in text
+    assert "Igor Shatsev" not in text
 
 
 PAGES = ("english/", "chess/", "climbing/")
@@ -166,9 +167,9 @@ def test_russian_url_is_its_own_canonical_with_russian_head(open_site):
     assert page.locator('link[rel="canonical"]').count() == 1
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/?lang=ru"
     assert page.locator("html").get_attribute("lang") == "ru"
-    assert page.title() == "Igor Shatsev — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
+    assert page.title() == "Игорь Шацев — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
     desc = page.locator('meta[name="description"]').get_attribute("content")
-    assert "коуч" in desc and "Igor Shatsev" in desc
+    assert "коуч" in desc and "Игорь Шацев" in desc
     assert page.locator('meta[name="description"]').evaluate("el => el.textContent") == ""
     page.locator(".masthead .langswitch").click()
     page.wait_for_function("document.documentElement.lang === 'en'")

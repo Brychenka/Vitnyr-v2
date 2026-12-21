@@ -8997,6 +8997,62 @@ and 375. The rule for any page with the shared footer: `<main>`'s box is
 full width; narrow the content inside it. New test: the page has no footer
 down its sides (fails on the old CSS at 1440).
 
+## Climbing §01: the wall has two faces (2026-12-21, `feature/two-faced-wall`)
+
+Igor: a lot of empty space right of the climbing mistakes on a desktop. The
+room was empty because the other half of the content, the fix, sat behind the
+switch. From 1100px the wall now stands in the middle of the page: the mistake
+climbs its left face in amber, the fix its right face in green, and each pair
+of sentences starts on one line. With both showing, the switch hides and two
+plain labels name the sides. An open row puts the why on the left and "In the
+body" with its sources on the right, the wall running on between them. Below
+1100px nothing changed: one side at a time, with the switch.
+
+- No new copy. The right-hand figures are the fix drawings mirrored by the
+  generator (`rung(k, True, mirror=True)`): the art flips, the captions only
+  move, so they still read. It is an SVG group, not a CSS transform, so the
+  reveal's channel stays free.
+- All five columns are one grid (`--face`), shared by the labels, the rows, an
+  open row's body and the last line, with `display: contents` on the wrappers.
+- `.line-spec + .line-spec`'s 12px also pushed the Russian sentence down past
+  its hidden English twin, wherever both languages are in the file (not on the
+  live site, which sends one). Zeroed for the chess and climbing rows.
+
+## The name in Cyrillic on the Russian site (2026-12-21, `feature/ru-name-cyrillic`)
+
+Igor's decision: the Russian site gives his name as «Игорь Шацев»; English
+stays "Igor Shatsev". This replaces the old "Latin in both languages" rule
+(CLAUDE.md and SITE-PLAN 0.1 now say so).
+
+- **Changed:** every Russian twin of the name: the `data-head-ru` titles and
+  descriptions (so the edge function's Russian `<title>`, og/twitter title
+  and description follow), the `data-ru` eyebrow and hero spans, the Russian
+  portrait alt, the four pages' and the test page's footer line (it was one
+  plain span in both languages, now a `data-en`/`data-ru` pair), the test
+  page's eyebrow link, the notes' `title_ru_head`/`title_ru`/`desc_ru` fields
+  and shelf by-lines, and the note by-line in `tools/notes/lib.py` (the name
+  is now its own span pair). Notes regenerated with `tools/notes/build.py`.
+- **Kept Latin:** JSON-LD (`Person.name`, breadcrumbs), the English
+  `og:image:alt` (the edge function doesn't rewrite it for Russian), the
+  photo view's alt text (English only in both languages, as before).
+- **Share cards:** `share-card.html` now has the name as a `data-l` pair,
+  but the `-ru` PNGs in `assets/share/` were not re-exported in this branch,
+  so they still show the Latin name until they are.
+- **Tests:** `test_name_is_still_igor_shatsev_in_russian` protected the old
+  spelling; it is now `test_name_is_igor_shatsev_in_cyrillic_in_russian`,
+  and the Russian head test expects Игорь Шацев in the title and description.
+
+## The price, "from $20" (2026-12-21, `feature/price-from-20`)
+
+Igor's call: the site names a price after all, one figure, "from $20" a
+lesson (a session on climbing; "от 20 $ за урок / за занятие" in Russian,
+with a no-break space before the $). It sits in two places on each
+discipline page, chosen from four mocked-up spots: a fourth figure in the
+hero's facts row (`.creds`, same markup as its neighbours) and a clause in
+the contact text, right after the free trial. Home stays price-free.
+`test_contact_says_what_happens_next` changed with the decision: it now
+asks for that one price on the discipline pages and none on home.
+
 ## English §03: the rows as a chain (2026-12-21, `feature/weak-link-ring`)
 
 Igor found the who-section too long and asked for a chain that spins, each link
