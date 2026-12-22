@@ -83,15 +83,6 @@ answer is in this file.
 
 ## Open steps
 
-### B6. "Rehab principles" on the English and chess pages · S · waits (Q4)
-
-**Why:** "I combine neuroscience, rehab principles and the psychology of
-learning" is never explained outside climbing.
-
-**Do:** when Igor gives his story (Q4), add one sentence that explains it,
-in the method intro of each page. If he'd rather not, remove "rehab
-principles" from the English and chess pages only. Until then, leave it.
-
 ### D3. About block [FT2.1] · M · waits (Q4)
 
 Three true sentences from Igor (why these three disciplines; whether rehab
@@ -318,7 +309,7 @@ until you do.
 | N7 | Link each reviewer to their LinkedIn? Send the URLs. | E4 |
 | N8 | Photo of the IELTS certificate (details blurred)? Kilter send video or logbook? | E5 |
 | N10 | Does the English club run on a fixed day? | H3 |
-| Q4 | Your story: three true sentences, or skip. | B6, D3 |
+| Q4 | Your story: three true sentences, or skip. | D3 |
 | Q7 | FAQ answers per discipline. | E6 |
 | Q8 | Two or three chess positions (PGN or Lichess link). | F3 |
 | Q9 | Real chess and climbing reviews, whenever they come. | H2 |
