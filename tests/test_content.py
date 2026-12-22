@@ -466,3 +466,15 @@ def test_the_404_loads_the_same_css_as_home(open_site):
     home, _ = open_site()
     lost, _ = open_site(path="404.html")
     assert home.evaluate(get) == lost.evaluate(get)
+
+
+@pytest.mark.parametrize("lang,interview", [("en", "interview"), ("ru", "собеседовани")])
+def test_english_page_offers_interview_and_exam_prep_in_its_own_words(open_site, lang, interview):
+    # Igor, 2026-12-22: only two reviews said it. The §03 intro and the contact
+    # text say it without a click; two links of the chain say how it's done.
+    page, _ = open_site(path="english/", lang=lang)
+    for section in ("#who", "#contact"):
+        lede = page.locator(f"{section} .sec__lede p[data-l={lang}]").inner_text()
+        assert interview in lede and "IELTS" in lede and "TOEFL" in lede, section
+    said = page.locator("#who .rows > li").evaluate_all(f"els => els.map(e => e.getAttribute('data-prefill-{lang}'))")
+    assert any(interview in s for s in said) and any("IELTS" in s for s in said)

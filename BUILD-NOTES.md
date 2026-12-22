@@ -9243,3 +9243,23 @@ subject filled in per language (`data-href-en/ru`).
   Dech and Kittel, 2026, which covers bent arms, hips close to the wall and
   the legs. The line on locked elbows rests on the UKClimbing article, which
   couldn't be opened to check.
+
+## Interview and exam prep on the English page (2026-12-22, `feature/interview-exam-prep`)
+
+Two reviews mentioned mock interviews and the level test lists interviews and
+exams as goals, but the page itself never said either (F-07 in the December
+audit). Igor chose three of six spots, none of which adds a block:
+
+- **§03's intro**, a sentence visible without a click: "Got an interview coming
+  up, or IELTS or TOEFL? We'll prepare for that."
+- **Two more links in the chain**, now ten as on chess and climbing: "You go
+  blank in interviews" and "Your exam score won't move". Both are worded as a
+  weak link, not as a service, and the way of working is the level test's
+  (`GOALLINE` in `test.js`). They come last, after the eight in conversation
+  order.
+- **The contact text**: "Or what you're preparing for: an interview, IELTS,
+  TOEFL."
+
+No score or job is promised anywhere. Left out: a line in the hero (it pushed
+the button down 28px and blurred the headline) and a section of its own. The
+Russian and English lines are drafts for Igor.
