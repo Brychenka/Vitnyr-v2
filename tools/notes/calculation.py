@@ -129,7 +129,7 @@ SECTIONS += [
     ("calculate", "The method", "Метод", "How to calculate without drowning", "Как считать и не утонуть", "\n".join([
         P("Here’s what I took from grandmaster Jacob Aagaard and other coaches:", "Вот что я взял у гроссмейстера Якоба Огора и других тренеров:"),
         UL([("Forcing moves first. Checks, captures, threats. A check usually leaves your opponent only a few replies. A quiet move can leave thirty or more. " + fix("Start where the tree is small."),
-             "Сначала форсированные ходы. Шахи, взятия, угрозы. На шах у соперника обычно всего несколько ответов. На тихий ход может быть тридцать и больше. " + fix("Начинай там, где дерево маленькое.")),
+             "Сначала форсирующие ходы. Шахи, взятия, угрозы. На шах у соперника обычно всего несколько ответов. На тихий ход может быть тридцать и больше. " + fix("Начинай там, где дерево маленькое.")),
             ("Compare your lines. You don’t have to see a line through to the end. Just go far enough to know it’s worse than another one. Then drop it.",
              "Сравнивай свои цепочки. Не обязательно видеть вариант до конца. Нужно досчитать его до момента, когда ясно, что он хуже другого. И выкинуть."),
             ("Stop when things cool down. In the middle of a trade, with a piece hanging, the position is noisy and hard to judge. Once nothing is forced, stop and ask yourself: who’s better? Engines do something similar: they play out the captures before they judge a position.",
