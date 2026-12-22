@@ -9403,3 +9403,14 @@ audit). Igor chose three of six spots, none of which adds a block:
 No score or job is promised anywhere. Left out: a line in the hero (it pushed
 the button down 28px and blurred the headline) and a section of its own. The
 Russian and English lines are drafts for Igor.
+
+## Three failing tests on main (2026-12-22, `feature/fix-failing-tests`)
+
+- **The first note under the phone bar, by 4px.** The passive note took first
+  place in Grammar, and its mistake runs to two lines on a phone. The notes
+  hero's bottom padding is 20px there now (was 31), the same as under the
+  chapter's rule. A first mistake of three lines would fail the test again.
+- **The footer link's 44px check failed on some runs.** The message bar fades
+  out over the link for under a second when a reader lands on the footer, and
+  the test measured during the fade. It now measures again, for up to three
+  seconds, until the bar has gone; the page is unchanged.
