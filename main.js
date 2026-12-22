@@ -353,13 +353,15 @@
     }
     // The hero is on screen at load, so it gets its own observer against the
     // true viewport; the -20% margin is for everything below it (on the hero it
-    // cut a dead band where .scrollcue lives).
+    // cut a dead band where .scrollcue lives). A notes shelf's list starts on
+    // the first screen too, so it goes with the hero: against the -20% line its
+    // first rows stayed blank until a scroll.
     var hero = [], rest = [];
     items.forEach(function (el) {
       // The mark stays in `items` (so a no-IO browser force-shows it), but its
       // .is-in is sequenced after the hero by initOrigin(), not fired here.
       if (el.classList.contains('origin__mark')) return;
-      (el.closest('.hero') ? hero : rest).push(el);
+      (el.closest('.hero, .sec--ledger') ? hero : rest).push(el);
     });
 
     var io = new IntersectionObserver(function (entries) { fireReveals(entries, io); },

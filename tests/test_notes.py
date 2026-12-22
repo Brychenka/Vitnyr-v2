@@ -284,6 +284,19 @@ def test_the_first_note_is_on_the_first_screen(open_site, lang, phone, still):
     assert bottom <= limit, (bottom, limit)
 
 
+@pytest.mark.parametrize("path", ["notes/", "notes/chess/", "notes/climbing/"])
+@pytest.mark.parametrize("w,h", [(375, 780), (393, 852), (1280, 800), (1440, 900), (1920, 1080)])
+def test_no_shelf_leaves_a_blank_on_the_first_screen(open_site, path, w, h):
+    """Motion on, nothing scrolled: whatever part of the list is on screen shows."""
+    page, _ = open_site(path=path, viewport={"width": w, "height": h}, has_touch=w < 900)
+    page.wait_for_timeout(1800)
+    blank = page.evaluate("""() => [...document.querySelectorAll('.sec--ledger .reveal')]
+        .filter(e => e.getClientRects().length && e.getBoundingClientRect().top < innerHeight - 1
+                     && getComputedStyle(e).opacity !== '1')
+        .map(e => e.textContent.trim().slice(0, 40))""")
+    assert not blank, blank
+
+
 def test_the_index_asks_for_nothing_above_the_notes(open_site):
     page, _ = open_site(path="notes/")
     assert page.locator('#hero a[href*="t.me"], #hero .page-cta, #hero .scrollcue').count() == 0

@@ -309,11 +309,9 @@ def keyword(count):
     return " · ".join(head) or count
 
 
-def ledger_row(n, chapter, first=False):
-    # The shelf's first row is on the first screen but below the line where
-    # the entrance fires, so with .reveal it stayed blank until a scroll.
+def ledger_row(n, chapter):
     kw_en, kw_ru = keyword(n["count_en"]), keyword(n["count_ru"])
-    return f"""      <li class="ledger__item{'' if first else ' reveal'}">
+    return f"""      <li class="ledger__item reveal">
         <a class="ledger__link" href="/notes/{n['slug']}/">
           <span class="ledger__main">
             <span class="ledger__spec">{ledger_spec(n)}</span>
@@ -346,7 +344,7 @@ def build_index(notes, every):
       <p class="ledger-ch__lede reveal" data-en="{c['lede_en']}" data-ru="{c['lede_ru']}">{c['lede_en']}</p>
     </div>
     <ol class="ledger">
-{chr(10).join(ledger_row(n, c, n is order[0]) for n in ns)}
+{chr(10).join(ledger_row(n, c) for n in ns)}
     </ol>
   </section>""" for c, ns in groups)
     items_ld = ",\n".join(
