@@ -9439,3 +9439,20 @@ missed it because it never looked at the caption.
   its column: `--face-w` also sets the Russian title's size.
 - Tried and dropped: keeping the card open and shrinking the photo to clear it
   (258px wide at 1280x720, and the caption, on two lines, was still caught).
+
+## Three failing tests on main (2026-12-22, `feature/fix-failing-tests`)
+
+- **The first note under the phone bar, by 4px.** The passive note took first
+  place in Grammar, and its mistake runs to two lines on a phone. The notes
+  hero's bottom padding is 20px there now (was 31), the same as under the
+  chapter's rule. A first mistake of three lines would fail the test again.
+- **The first note was invisible until a scroll, on phones and desktop.** Its
+  row is on the first screen but below the line where the entrance fires (the
+  bottom 20% of the window), and the tests ran with motion off. On desktop the
+  "Grammar" heading was blank too, and on some phones the second climbing
+  note. All of `.sec--ledger` now goes with the hero's observer, which fires
+  against the whole window, so it still rises but never waits for a scroll.
+- **The footer link's 44px check failed on some runs.** The message bar fades
+  out over the link for under a second when a reader lands on the footer, and
+  the test measured during the fade. It now measures again, for up to three
+  seconds, until the bar has gone; the page is unchanged.

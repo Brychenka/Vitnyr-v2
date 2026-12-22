@@ -4005,6 +4005,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    breadcrumb goes, and the first note stays on the first screen above the
    message bar (tests/test_notes.py). */
 @media (max-width: 599px) {
+  .hero.hero--notes { padding-bottom: 20px; }   /* as much as under the chapter's rule: a first mistake two lines long still clears the bar */
   .hero--notes .eyebrow { display: none; }
   .hero--notes .page-hero__text { row-gap: 14px; }
   /* one row in Russian too ("Английский 29  Скалолазание 1") */

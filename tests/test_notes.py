@@ -268,17 +268,33 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("phone", [False, True])
-def test_the_first_note_is_on_the_first_screen(open_site, lang, phone):
+@pytest.mark.parametrize("still", [False, True])
+def test_the_first_note_is_on_the_first_screen(open_site, lang, phone, still):
     """No booking ask or second heading above the list: the first row's
     mistake line is fully visible without scrolling, above the phone's
-    fixed message bar."""
+    fixed message bar. With motion on too: until 2026-12-22 the row waited,
+    invisible, for a scroll, and this ran with motion off only."""
     kw = dict(viewport=NARROW, has_touch=True) if phone else dict(viewport={"width": 1280, "height": 800})
-    page, _ = open_site(path="notes/", lang=lang, reduced_motion=True, **kw)
-    page.wait_for_timeout(300)
+    page, _ = open_site(path="notes/", lang=lang, reduced_motion=still, **kw)
+    page.wait_for_timeout(300 if still else 1500)
+    assert page.evaluate("getComputedStyle(document.querySelector('.ledger__item')).opacity") == "1"
     bottom = page.evaluate("document.querySelector('.ledger__spec').getBoundingClientRect().bottom")
     limit = page.evaluate("""(() => { const d = document.querySelector('.dock');
         return d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect().top : innerHeight })()""")
     assert bottom <= limit, (bottom, limit)
+
+
+@pytest.mark.parametrize("path", ["notes/", "notes/chess/", "notes/climbing/"])
+@pytest.mark.parametrize("w,h", [(375, 780), (393, 852), (1280, 800), (1440, 900), (1920, 1080)])
+def test_no_shelf_leaves_a_blank_on_the_first_screen(open_site, path, w, h):
+    """Motion on, nothing scrolled: whatever part of the list is on screen shows."""
+    page, _ = open_site(path=path, viewport={"width": w, "height": h}, has_touch=w < 900)
+    page.wait_for_timeout(1800)
+    blank = page.evaluate("""() => [...document.querySelectorAll('.sec--ledger .reveal')]
+        .filter(e => e.getClientRects().length && e.getBoundingClientRect().top < innerHeight - 1
+                     && getComputedStyle(e).opacity !== '1')
+        .map(e => e.textContent.trim().slice(0, 40))""")
+    assert not blank, blank
 
 
 def test_the_index_asks_for_nothing_above_the_notes(open_site):
