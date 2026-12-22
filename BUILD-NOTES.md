@@ -9317,6 +9317,73 @@ later one wins; only the screenshot showed it.
 
 test.js `?v=20261222c`, test.css `?v=20261222b`.
 
+## The reviews in Russian (2026-12-22, `feature/reviews-in-russian`)
+
+Seven of the nine reviews on the Russian pages were in English, which is the
+reader's stated problem. They are now translated there (home and `/english/`),
+each marked «Перевод с английского». This replaces the older rule that a review
+is never translated: what made that a fabrication was the missing mark. The
+English pages are unchanged, and the originals stay one link away, on LinkedIn.
+
+- **The mark** (`.voice__tr`) is the job title's mono, on the quote mark's own
+  line at the card's right edge, away from the job title it would blur into.
+- **The words** keep to what each review says, cuts ("…") included. They avoid
+  forms that give the student's gender, since LinkedIn doesn't state it.
+- Vitalii's card never shows in English, so its original is kept in a comment.
+- The Russian lines are drafts for Igor.
+- **A clash git can't see:** this branch and the email one both took the key
+  `?v=20261222g` for different versions of `style.css`, so the merge raised no
+  conflict, and readers would have kept the old file under the new page.
+
+`style.css` is `?v=20261222i`.
+
+## 2026-12-22: the hero's offer is a message button (`feature/message-button`)
+
+"Message me for a free trial lesson" was a line of serif text about as loud as
+the facts above it. Igor asked for a solid button and chose from three rounds
+of mock-ups: five blocks (the ink one with a green arrow square was "too
+screaming"), five quieter ones (he took the sage), then eight sage forms
+without the arrow. He chose the speech bubble in the medium sage.
+
+- `.page-cta--msg`, on `/english/`, `/chess/` and `/climbing/` only. The quiz,
+  the level test and the 404 keep `.page-cta` as a line of text; so does the
+  contact headline.
+- Sage is `--green` mixed into the ground: 17% on cream (27% under the
+  pointer), 30% and 42% on charcoal, where the same share hardly shows. Solid
+  tokens, `--sage` and `--sage-on`. `--fg` on them is 9.2:1 or better.
+- The shape is a `clip-path` on `::before`, not on the link: clipping the link
+  would cut off its focus outline. The touch block also uses `.page-cta::before`
+  for its 44px area; the button takes that pseudo-element over, and is 54px tall.
+- The tail hangs 11px below the box (14px on hover), so the row gap of
+  `.page-hero__actions` went from 18 to 30px: it only shows where the second
+  link wraps under the button.
+
+style.css `?v=20261222j`. New test:
+`test_layout.py::test_the_hero_offer_is_a_message_button`.
+
+## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
+
+From the design pass; Igor picked it from before-and-after pictures. (The
+closer crop of the English club photo, shown with it, he turned down.)
+
+- **From 900px** the portrait is 25vw, up to 340px (was 21vw, 277px). It
+  stands beside the title and the pitch and ends about level with the pitch;
+  "Where to start" moved from under the portrait to under the pitch. The title
+  gives up the width: 90px at 1440, was 97.
+- **On phones** it sits straight under the title, the full column wide and 5:4,
+  so the face is on the first screen. This reverses dce5005 (2026-11-23), which
+  put it after the pitch at 220px, where the first screen cut it at the hair.
+  The eyebrow moved closer to the title (16px): a phone's browser shows ~180px
+  less than the 844 or 740 a mock-up uses, and the dock takes 56 more.
+  A phone on its side caps it at 80% of the screen's height.
+- **Tablets (681-899px)** are unchanged.
+- **A 720px file** (`igor-720`, resized from `igor@2x.jpg`), home only: a
+  retina laptop's 340px box needs 680px and Chrome took the 600.
+
+Tests: the phone-order test now asserts the new order, the sharpness test the
+new file, and there is one for the pitch beside the portrait.
+`style.css?v=20261222m`.
+
 ## Interview and exam prep on the English page (2026-12-22, `feature/interview-exam-prep`)
 
 Two reviews mentioned mock interviews and the level test lists interviews and

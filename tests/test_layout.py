@@ -339,17 +339,41 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
     assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01)
 
 
-def test_hero_portrait_follows_the_pitch_on_a_phone(open_site):
-    """dce5005 (2026-11-23): on a phone the first screen is the title, the
-    pitch and "Where to start"; the portrait comes after them (it used
-    to sit between the title and the pitch, and had to fit the first screen)."""
-    page, _ = open_site(viewport=NARROW)
-    page.wait_for_timeout(1500)
+@pytest.mark.parametrize("vp", [(1024, 768), (1280, 800), (1440, 900), (1920, 1080)])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
+    """2026-12-22: the bigger portrait spans the title and the pitch and ends
+    about level with it; "Where to start" is under the pitch."""
+    page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
     s = page.locator(".hero--home .stand:visible").bounding_box()
-    assert f["y"] > t["y"] + t["height"], "on a phone the title comes first"
-    assert f["y"] >= s["y"] + s["height"], "the pitch comes before the portrait"
+    c = page.locator(".hero--home .scrollcue").bounding_box()
+    assert s["x"] + s["width"] < f["x"]
+    assert abs(s["y"] - (t["y"] + t["height"]) - 28) < 2, "the pitch follows straight after the title"
+    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 8 or vp[0] < 1100
+    assert c["x"] == pytest.approx(s["x"], abs=1) and c["y"] > s["y"] + s["height"]
+    assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
+
+
+@pytest.mark.parametrize("vp", [(360, 640), (390, 664), (430, 745)])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_whole_face_is_on_a_phones_first_screen(open_site, vp, lang):
+    """Igor, 2026-12-22, reversing dce5005 (2026-11-23), which put it after the
+    pitch: the first screen then cut it at the hair. Straight under the title,
+    the full column wide. The heights are what a phone's browser leaves with its
+    bars out; the chin is 58% down the crop, and the dock must not cover it."""
+    page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, has_touch=True, reduced_motion=True)
+    f = page.locator(".hero__portrait").bounding_box()
+    t = page.locator(".hero__title").bounding_box()
+    s = page.locator(".hero--home .stand:visible").bounding_box()
+    assert 0 < f["y"] - (t["y"] + t["height"]) < 40
+    assert s["y"] >= f["y"] + f["height"]
+    assert f["width"] == pytest.approx(s["width"], abs=1)
+    assert f["width"] / f["height"] == pytest.approx(1.25, abs=0.01)
+    bar = page.locator(".dock").evaluate("e => e.offsetHeight")
+    assert bar > 0
+    assert f["y"] + 0.6 * f["height"] <= vp[1] - bar
 
 
 def test_home_contact_no_longer_repeats_the_portrait(open_site):
@@ -765,3 +789,32 @@ def test_name_story_sits_right_under_the_doors(open_site, width):
     stone = page.locator("#origin .vig--runestone").bounding_box()
     mark = page.locator("#origin .origin__mark").bounding_box()
     assert stone["height"] < mark["height"] or width < 900
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 1280])
+def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width):
+    """Igor, 2026-12-22: a sage message bubble, no arrow, where the offer was
+    a line of text. Its words clear 4.5:1 at rest and under the pointer, and
+    its tail, drawn below the box, never touches the link after it."""
+    page, _ = open_site(path=path, theme=theme, lang=lang, viewport={"width": width, "height": 812},
+                        has_touch=width < 600, reduced_motion=True)
+    b = page.locator("#hero .page-cta--msg")
+    assert b.count() == 1 and b.locator("svg").count() == 0
+    look = """e => { const lum = c => { const [r, g, b] = c.match(/[\\d.]+/g).slice(0, 3).map(v => { v /= 255;
+            return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+        const ground = getComputedStyle(e, '::before').backgroundColor, a = lum(getComputedStyle(e).color), g = lum(ground);
+        return {ground, page: getComputedStyle(document.body).backgroundColor,
+                ratio: (Math.max(a, g) + .05) / (Math.min(a, g) + .05)}; }"""
+    rest = b.evaluate(look)
+    assert rest["ground"] != rest["page"] and rest["ratio"] >= 4.5, rest
+    b.focus()
+    on = b.evaluate(look)
+    assert on["ground"] != rest["ground"] and on["ratio"] >= 4.5, on
+    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions > a").nth(1).bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= width
+    assert box["height"] >= 44
+    beside = after["x"] >= box["x"] + box["width"]
+    assert beside or after["y"] >= box["y"] + box["height"] + 14 + 8, (box, after)
