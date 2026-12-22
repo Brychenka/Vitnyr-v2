@@ -9236,17 +9236,18 @@ with no speaking or listening. The result is now as rough as the test is.
   C2 with. The C2 texts are gone; the way in says "A1 to C1", the corner card
   ends on "C1+".
 - **When two levels are both likely, the big letters show both**: "B1–B2,
-  closer to B2". One level stands alone only when it holds 65% of the weight,
+  could be either". One level stands alone only when it holds 65% of the weight,
   and then it reads "B2, or close to it". The pin on the scale is gone: a band
   is as finely as the test can point.
 - **"How sure is this?"** stands right under the letters at body size, in three
   lines: how far out it can be, what it didn't check, what not to use it for.
   It was one small grey line. The message to Igor and the shared line carry the
-  same wording ("about B2").
+  same wording ("about B2", "about B1–B2").
 - **No level per skill.** Weaker, about the same or stronger than the reader's
-  own whole. Most people get "about the same" four times, and that is right: in
-  simulation 16-33% of takers with no real difference still showed a gap of half
-  a level, so only 0.7 and over is called one (`APART`).
+  own whole. Most people have no clear gap (63% in the likely world) and get one
+  sentence saying so, not four equal rows. In simulation 16-33% of takers with
+  no real difference still showed a gap of half a level, so only 0.7 and over is
+  called one (`APART`).
 - New words: "Most of them stuck", what happened, not "They stick fast".
 
 **What changed in the scoring**, each checked with simulated takers in three
@@ -9273,8 +9274,25 @@ That is the length of the test, and why the headline had to change: what it
 shows now holds the true level about 86% of the time. All of it assumes the
 difficulties are roughly right, which only real students can show (SITE-PLAN E8).
 
+**Second look, the same day.** Reread cold, the first version still said more
+than it knew:
+
+- "B1–B2, closer to B2", then only B2 described. The likelier of the two is
+  right 50-61% of the time, about a coin toss. Now neither is favoured, each
+  has its list of what people can do there, and the reader is asked which
+  sounds more like them.
+- The bar on the scale had no label; it has one.
+- The doubt promised a listening check in the trial lesson, which nobody had
+  agreed. It now says speaking and listening can be at a different level.
+- "Some of them stuck" showed for 4 words of 6. From 60% it is "most".
+- Taken twice by the same person, the likeliest level is the same 67% of the
+  time and the headlines share a level 88-89% (likely world). Of those shown "C1
+  or above", 5-7% are really B2.
+- **A longer test isn't worth it:** 10 mistakes and 6 phrasings in place of 6
+  and 4 left all of this where it was, within the noise of the simulation.
+
 **Bug worth remembering:** the new text was first keyed `sure`, which `T`
 already had for "Start again?". A repeated key in an object is silent and the
 later one wins; only the screenshot showed it.
 
-test.js `?v=20261222b`, test.css `?v=20261222a`.
+test.js `?v=20261222c`, test.css `?v=20261222b`.

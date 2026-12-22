@@ -186,22 +186,37 @@ def test_the_headline_shows_two_levels_when_both_are_likely(open_site):
         assert level in LEVELS
         seen.add(level)
         if "–" in level:
-            assert small.startswith("closer to ") and small[-2:] in level
-            assert f"It puts me at {level}, {small}," in unquote(page.locator("#contact .tcta").get_attribute("href"))
+            # neither is favoured, and each has its own list: the likelier one is right little more than half the time
+            assert small == "could be either"
+            assert [h[-len("B1 can usually"):][:2] for h in page.locator(".cando h3").all_inner_texts()][:1] == [level[:2]]
+            assert page.locator(".cando h3").last.inner_text() == f"People around {level[-2:]} can also"
+            assert page.locator(".cando ul").count() == 2
+            assert f"It puts me at about {level}," in unquote(page.locator("#contact .tcta").get_attribute("href"))
         else:
             assert small == ("or above" if level == "C1" else "or close to it")
+            assert page.locator(".cando ul").count() == 1
         assert page.locator(".sure li").count() == 3
     assert any("–" in x for x in seen) and any("–" not in x for x in seen), seen
 
 
-@pytest.mark.parametrize("lang,words", [("en", {"Looks weaker", "About the same", "Looks stronger"}),
-                                        ("ru", {"Похоже, слабее", "Примерно наравне", "Похоже, сильнее"})])
-def test_no_skill_gets_a_level_of_its_own(open_site, lang, words):
+@pytest.mark.parametrize("lang,same,weaker,even", [("en", "About the same", "Looks weaker", "No clear gaps"),
+                                                   ("ru", "Примерно наравне", "Похоже, слабее", "Явных перекосов нет")])
+def test_no_skill_gets_a_level_of_its_own(open_site, lang, same, weaker, even):
+    """A clear gap shows as weaker or stronger; when there is none, one sentence says so instead of four equal rows."""
     page, _ = open_site(path=PATH, lang=lang, reduced_motion=True, viewport=NARROW, has_touch=True)
     sit(page)
-    assert page.locator(".srow").count() == 4
-    assert not re.search(r"[ABC][12]", " ".join(page.locator(".srow").all_inner_texts()))
-    assert set(page.locator(".srow strong").all_inner_texts()) <= words
+    box, found = page.locator(".res").nth(1), {}
+    for name, right in [("even", "x => x.b < 4"), ("uneven", "(x, k) => k === 'sen' ? false : x.b < 5.5")]:
+        page.evaluate("""([right]) => { const f = eval(right), s = %s;
+          s.rfOrder.forEach(i => { s.rf[i] = RF[i][1] && RF[i][2] < 4.6 ? 1 : 0; });
+          for (const [k, bank] of [['bugs', BUGS], ['sen', SENIOR]]) s[k].forEach(x => { x.ok = !!f(bank.find(y => y.id === x.id), k); });
+          LOGS.find(l => l.id === s.log).bs.forEach((b, i) => { s.logAns[i] = { v: '', ok: !!f({ b }, 'log') }; });
+          localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [right])
+        page.reload()
+        found[name] = (page.locator(".srow").count(), box.inner_text())
+        assert not re.search(r"[ABC][12]", box.inner_text())
+    assert found["even"][0] == 0 and even in found["even"][1]
+    assert found["uneven"][0] == 4 and weaker in found["uneven"][1] and same in found["uneven"][1]
 
 
 def test_nothing_on_the_way_in_promises_c2():

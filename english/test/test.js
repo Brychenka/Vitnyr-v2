@@ -544,10 +544,13 @@ const T = {
     recH: 'Remember the six words from the start?', recP: 'Type the rest of each word. You get the first letter for free.',
     habH: 'Last part, how you learn. Pick what you really do, even if you know you shouldn\'t.',
     rLevel: 'Your English, roughly', sureH: 'How sure is this?',
+    bar: 'The bar shows where you most likely are.',
+    sureLow: 'It\'s a rough estimate from 12 minutes. A full exam could put you a level higher.',
     sureMid: 'It\'s a rough estimate from 12 minutes. A full exam could put you a level higher or lower.',
-    sureTop: 'This is as high as the test goes, and it\'s still a rough estimate. It can\'t tell C1 from C2: that takes speaking, listening and longer writing.',
-    sureAll: ['It didn\'t hear you speak and didn\'t check your listening. I do both in the trial lesson.', 'Use it to decide what to work on. For a CV or a visa you need a real exam.'],
-    rMap: 'Your skills, side by side', rel: ['Looks weaker', 'About the same', 'Looks stronger'], rMapP: 'Each one is compared with your own overall result, not with other people. It\'s only a few questions per skill, so take it as a hint.', skills: { it: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Tone at work'], gen: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Natural phrasing'] },
+    sureTop: 'This is as high as the test goes, and it\'s still a rough estimate. It can\'t tell C1 from C2.',
+    sureAll: ['It didn\'t hear you speak or check your listening. Those can be at a different level.', 'Use it to decide what to work on. For a CV or a visa you need a real exam.'],
+    rMap: 'Your skills, side by side', rel: ['Looks weaker', 'About the same', 'Looks stronger'], rMapP: 'Each one is compared with your own overall result, not with other people. Some rest on just four questions, so take it as a hint.',
+    even: { it: 'No clear gaps. Your vocabulary, accuracy, reading and tone at work all came out about the same.', gen: 'No clear gaps. Your vocabulary, accuracy, reading and phrasing all came out about the same.' }, evenP: 'It\'s a short test, so a small gap wouldn\'t show.', skills: { it: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Tone at work'], gen: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Natural phrasing'] },
     rPlateau: 'Your plateau habit', rStart: 'Where you are now', vocabNo: 'Couldn\'t measure it: you called too many made-up words real.',
     sticks: 'New words', pattern: 'Spotting patterns', calib: 'Guessing your score',
     rHold: 'What holds you back', rWork: 'What already works', fixIt: 'Try this',
@@ -558,14 +561,15 @@ const T = {
     how: 'How this test works',
     lv: { it: { A1: 'A1 is the very start. Begin with simple sentences about your work.', A2: 'At A2 you can manage short, familiar exchanges. Meetings and interviews in English are still hard.', B1: 'At B1 you follow work topics you know and get your point across, but it takes effort. Fast meetings and interviews come next.', B2: 'At B2 you can work in English on most topics. Next you get faster and more exact, and sound natural.', C1: 'From C1 up, English at work is comfortable. What\'s left is the fine stuff: tone, and talking under pressure.' },
          gen: { A1: 'A1 is the very start. Begin with simple sentences about your life.', A2: 'At A2 you can manage simple, familiar situations. Longer conversations are still hard.', B1: 'At B1 you get by in most everyday situations, but it takes effort. Talking faster and more freely comes next.', B2: 'At B2 you can talk about most things. Next you get more exact and sound natural.', C1: 'From C1 up, English is comfortable. What\'s left is the fine stuff: tone, idioms, and staying relaxed under pressure.' } },
-    sub: { near: 'or close to it', lean: 'closer to {l}', top: 'or above', about: 'about' },
+    sub: { near: 'or close to it', pair: 'could be either', top: 'or above', about: 'about' },
     stick: ['Most of them stuck', 'Some of them stuck', 'Most of them slipped away', 'You knew most of the words, so I couldn\'t measure this'],
     patt: ['You got the whole pattern', 'You got most of it', 'This one was hard. More examples would help.'],
     cal: ['You guessed about right', 'You did better than you expected', 'You did worse than you expected'],
     selfHi: 'The test puts you lower than you put yourself. Maybe your speaking is ahead of your grammar, and the test can\'t hear you speak. We\'ll find out in the trial lesson.',
     selfLo: 'You may know more than you think: the test puts you higher than you put yourself. If speaking still feels hard, we\'ll find out why in the trial lesson.',
     noBugs: 'No mistakes. Nothing for me to fix.',
-    left: 'about {m} min left', sure: 'Start again? You\'ll lose your answers so far.', share: 'Share my result', copied: 'Copied.',     nofind: 'I can\'t find it', stickD: 'You remembered {n} of {m} after {t} min. You studied them for {s} seconds.', pattD: '{n} of {m} right, and nobody told you the rules', rCan: { it: 'At work, people around {l} can usually', gen: 'People around {l} can usually' }, rNext: 'What comes next',
+    left: 'about {m} min left', sure: 'Start again? You\'ll lose your answers so far.', share: 'Share my result', copied: 'Copied.',     nofind: 'I can\'t find it', stickD: 'You remembered {n} of {m} after {t} min. You studied them for {s} seconds.', pattD: '{n} of {m} right, and nobody told you the rules', rCan: { it: 'At work, people around {l} can usually', gen: 'People around {l} can usually' }, rAlso: 'People around {l} can also',
+    both: 'Your answers fit both {a} and {b}, and the test can\'t pick one. Read the two lists and see which sounds more like you.', rNext: 'What comes next',
   },
   ru: {
     next: 'Дальше', check: 'Проверить', kb: 'Похоже, у вас русская раскладка. Переключите на английскую.', skip: 'Не знаю', prev: 'Назад', back: 'Начать заново',
@@ -588,10 +592,13 @@ const T = {
     recH: 'Помните шесть слов из начала?', recP: 'Допишите каждое. Первую букву дарю.',
     habH: 'Последняя часть: как вы учитесь. Отвечайте как есть, а не как надо.',
     rLevel: 'Ваш английский, примерно', sureH: 'Насколько это точно?',
+    bar: 'Полоса показывает, где вы скорее всего.',
+    sureLow: 'Это грубая прикидка за 12 минут. Полноценный экзамен может показать на уровень выше.',
     sureMid: 'Это грубая прикидка за 12 минут. Полноценный экзамен может показать на уровень выше или ниже.',
-    sureTop: 'Выше этот тест не измеряет, да и это лишь грубая прикидка. Отличить C1 от C2 он не может: для этого нужно проверить речь, понимание на слух и длинные тексты.',
-    sureAll: ['Тест не слышал, как вы говорите, и не проверял понимание на слух. И то и другое я проверю на пробном занятии.', 'По результату удобно решать, над чем работать. Для резюме или визы нужен настоящий экзамен.'],
-    rMap: 'Ваши навыки в сравнении', rel: ['Похоже, слабее', 'Примерно наравне', 'Похоже, сильнее'], rMapP: 'Каждый навык сравнивается с вашим же общим результатом, а не с другими людьми. Вопросов на каждый совсем немного, так что это только подсказка.', skills: { it: ['Словарный запас', 'Точность', 'Чтение', 'Тон на работе'], gen: ['Словарный запас', 'Точность', 'Чтение', 'Естественность'] },
+    sureTop: 'Выше этот тест не измеряет, да и это лишь грубая прикидка. Отличить C1 от C2 он не может.',
+    sureAll: ['Тест не слышал, как вы говорите, и не проверял понимание на слух. Там уровень может быть другим.', 'По результату удобно решать, над чем работать. Для резюме или визы нужен настоящий экзамен.'],
+    rMap: 'Ваши навыки в сравнении', rel: ['Похоже, слабее', 'Примерно наравне', 'Похоже, сильнее'], rMapP: 'Каждый навык сравнивается с вашим же общим результатом, а не с другими людьми. На некоторые приходится всего четыре вопроса, так что это только подсказка.',
+    even: { it: 'Явных перекосов нет. Словарный запас, точность, чтение и тон на работе примерно на одном уровне.', gen: 'Явных перекосов нет. Словарный запас, точность, чтение и естественность речи примерно на одном уровне.' }, evenP: 'Тест короткий, небольшую разницу он бы не заметил.', skills: { it: ['Словарный запас', 'Точность', 'Чтение', 'Тон на работе'], gen: ['Словарный запас', 'Точность', 'Чтение', 'Естественность'] },
     rPlateau: 'Почему вы застряли на плато', rStart: 'Где вы сейчас', vocabNo: 'Посчитать не получилось: вы приняли за настоящие слишком много выдуманных слов.',
     sticks: 'Новые слова', pattern: 'Закономерности', calib: 'Ваш прогноз',
     rHold: 'Что вас тормозит', rWork: 'Что уже получается', fixIt: 'Попробуйте',
@@ -602,14 +609,15 @@ const T = {
     how: 'Как устроен тест',
     lv: { it: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей работе.', A2: 'На A2 по силам короткий разговор на знакомую тему. Созвоны и собеседования пока даются тяжело.', B1: 'На B1 вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На B2 по-английски можно обсудить почти любую рабочую тему. Дальше — говорить быстрее, точнее и естественнее.', C1: 'Начиная с C1 английским на работе пользуются свободно. Остаются тонкости: тон и разговоры под давлением.' },
          gen: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей жизни.', A2: 'На A2 по силам простые знакомые ситуации. Долгий разговор пока даётся тяжело.', B1: 'На B1 вы почти всегда справляетесь в быту, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'На B2 можно говорить почти на любую тему. Дальше — говорить точнее и естественнее.', C1: 'Начиная с C1 английским пользуются свободно. Остаются тонкости: тон, идиомы и спокойствие под давлением.' } },
-    sub: { near: 'или около того', lean: 'ближе к {l}', top: 'или выше', about: 'примерно' },
+    sub: { near: 'или около того', pair: 'любой из двух', top: 'или выше', about: 'примерно' },
     stick: ['Большинство запомнилось', 'Часть запомнилась', 'Большинство забылось', 'Вы знали почти все слова — измерить не получилось'],
     patt: ['Вы разгадали всё', 'Вы разгадали почти всё', 'Тут было непросто. С примерами было бы легче.'],
     cal: ['Вы почти угадали', 'Вышло лучше, чем вы ждали', 'Вышло хуже, чем вы ждали'],
     selfHi: 'Тест оценил вас ниже, чем вы себя. Возможно, говорите вы лучше, чем знаете грамматику, — но этого тест не слышит. Проверим на пробном занятии.',
     selfLo: 'Возможно, вы знаете больше, чем думаете: тест оценил вас выше, чем вы себя. Если говорить всё равно тяжело, на пробном занятии разберёмся почему.',
     noBugs: 'Ошибок нет. Исправлять нечего.',
-    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m}, а правил вам никто не объяснял', rCan: { it: 'На работе люди с уровнем около {l} обычно могут', gen: 'Люди с уровнем около {l} обычно могут' }, rNext: 'Что дальше',
+    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m}, а правил вам никто не объяснял', rCan: { it: 'На работе люди с уровнем около {l} обычно могут', gen: 'Люди с уровнем около {l} обычно могут' }, rAlso: 'Люди с уровнем около {l} могут ещё и',
+    both: 'Ваши ответы подходят и под {a}, и под {b}, а выбрать один уровень тест не может. Прочитайте оба списка и посмотрите, какой больше похож на вас.', rNext: 'Что дальше',
   }
 };
 const ARCH = {
@@ -721,8 +729,9 @@ function logObs() { const p = LOGS.find(l => l.id === S.log); if (!p || !S.logDo
 function senObs() { return S.sen.map(x => ({ b: SENIOR.find(s => s.id === x.id).b, c: 0.25, ok: x.ok })); }
 function prior() { const v = vocab(); return S.self ? 0.65 * v.th + 0.35 * S.self : v.th; }
 function overall() { return post([...bugObs(), ...logObs(), ...senObs()], prior(), 1.15); }
-function levelOf(th) { const i = Math.min(TOP, Math.max(0, Math.round(th) - 1)); return { i, code: L[i], frac: th - (i + 1) }; }
-/* The level as it is shown: on its own only when it is clearly the likeliest, otherwise with the neighbour it leans to (B1–B2). */
+function levelOf(th) { const i = Math.min(TOP, Math.max(0, Math.round(th) - 1)); return { i, frac: th - (i + 1) }; }
+/* The level as it is shown: on its own only when it is clearly the likeliest, otherwise with the nearer neighbour (B1–B2).
+   Which of the two is never said: the likelier one is right little more than half the time (BUILD-NOTES.md, 2026-12-22). */
 function shown(o) {
   const lv = levelOf(o.mean), near = lv.i + (lv.frac < 0 ? -1 : 1);
   return o.at[lv.i] >= 0.65 || !L[near] ? [lv.i] : [Math.min(lv.i, near), Math.max(lv.i, near)];
@@ -902,7 +911,7 @@ function compute() {
   // learning
   const unknown = SP().map((w, i) => i).filter(i => !S.known[i]);
   const rec = unknown.filter(i => S.recAns[i]?.ok).length;
-  const stick = unknown.length < 2 ? 3 : rec / unknown.length >= 0.67 ? 0 : rec / unknown.length >= 0.34 ? 1 : 2;
+  const stick = unknown.length < 2 ? 3 : rec / unknown.length >= 0.6 ? 0 : rec / unknown.length >= 0.34 ? 1 : 2;
   const gl = GL().q.filter((q, i) => S.glorp[i] === 0).length;
   const patt = gl === GL().q.length ? 0 : gl >= GL().q.length - 1 ? 1 : 2;
   const bOk = S.bugs.filter(x => x.ok).length; const p = LOGS.find(l => l.id === S.log); const ng = gaps(p).length;
@@ -929,20 +938,33 @@ function compute() {
 }
 /* The fix as shown: "or" between two right answers follows the page language. */
 const fixOf = b => (lang() === 'ru' ? b.f.replace('(or ', '(или ') : b.f);
+/* What people can do at the level shown, and what comes next; for two levels, what they can do at each. */
+function cando(r) {
+  const lx = t(), k = li(), C = CANDOS[TRK()], [a, b] = r.show.map(i => L[i]);
+  const list = (h, l) => `<div><h3>${esc(h.replace('{l}', l))}</h3><ul class="plain">${C[l].can.map(c => `<li>${esc(c[k])}</li>`).join('')}</ul></div>`;
+  return `<div class="cando">${list(tt('rCan'), a)}${b ? list(lx.rAlso, b) : `<div><h3>${esc(lx.rNext)}</h3><p class="aside aside--target">${esc(C[a].next[k])}</p></div>`}</div>`;
+}
 /* A gap between skills smaller than this part of a level is often plain luck, so it isn't called one (BUILD-NOTES.md, 2026-12-22). */
 const APART = 0.7;
+function skillMap(r) {
+  const lx = t();
+  // Four rows that all say "about the same" are one sentence.
+  if (r.v.ok && r.skills.every(d => d != null && Math.abs(d) < APART)) return `<p>${esc(tt('even'))}</p><p class="muted small even">${esc(lx.evenP)}</p>`;
+  return r.skills.map((d, i) => i === 0 && !r.v.ok ? `<div class="srow"><span>${esc(tt('skills')[0])}</span><em>${esc(lx.vocabNo)}</em></div>` : skillRow(tt('skills')[i], d)).join('') + `<p class="muted small">${esc(lx.rMapP)}</p>`;
+}
 function skillRow(label, d) {
   if (d == null) return '';
   const k = d >= APART ? 2 : d <= -APART ? 0 : 1;
   return `<div class="srow"><span>${esc(label)}</span><div class="sline" aria-hidden="true">${[0, 1, 2].map(i => `<i${i === k ? ` class="on on--${k}"` : ''}></i>`).join('')}</div><strong>${esc(t().rel[k])}</strong></div>`;
 }
-/* The level in words, for the message to Igor and the shared line: "about B2", "B1–B2, closer to B2", "C1 or above". */
-function said(r) { return r.show.length > 1 ? `${codeOf(r)}, ${t().sub.lean.replace('{l}', r.lv.code)}` : r.lv.i === TOP ? `${r.lv.code} ${t().sub.top}` : `${t().sub.about} ${r.lv.code}`; }
+/* The level in words, for the message to Igor and the shared line: "about B2", "about B1–B2", "C1 or above". */
+function said(r) { return atTop(r) ? `${codeOf(r)} ${t().sub.top}` : `${t().sub.about} ${codeOf(r)}`; }
 const codeOf = r => r.show.map(i => L[i]).join('–');
+const atTop = r => r.show[0] === TOP;
 function resultHTML() {
   const r = compute(); const lx = t(); const k = li();
-  const code = r.lv.code, top = r.lv.i === TOP && r.show.length === 1;
-  const sub = top ? lx.sub.top : r.show.length > 1 ? lx.sub.lean.replace('{l}', code) : lx.sub.near;
+  const [a, b] = r.show.map(i => L[i]), top = atTop(r);
+  const sub = top ? lx.sub.top : b ? lx.sub.pair : lx.sub.near;
   const at = th => Math.min(100, Math.max(0, (th - 0.5) / L.length * 100)), loP = Math.min(at(r.o.lo), 100 * TOP / L.length), hiP = Math.max(at(r.o.hi), 100 / L.length);   // off either end of the scale, the band fills the last level
   const selfLine = r.selfGap >= 1 && r.lv.i < TOP ? lx.selfHi : r.selfGap <= -1 ? lx.selfLo : '';
   const A = ARCH[r.arch][k];
@@ -955,7 +977,7 @@ function resultHTML() {
   const p = LOGS.find(l => l.id === S.log); const gs = gaps(p);
   const lw = gs.map((g, i) => ({ g, a: S.logAns[i] })).filter(x => !x.a?.ok).map(x => `${x.g.pre}<u>${x.g.alts[0]}</u>`);
   if (lw.length) ms.push(`<li><p class="ctx">${esc(tt('s')[4])}</p><p><b>${esc(lx.right)}:</b> ${lw.join(', ')}</p></li>`);
-  const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[Math.max(0, r.lv.i - 1)][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
+  const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[Math.max(0, r.show[0] - 1)][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
   // Igor prepares the trial lesson from this. "Something else" goes in as the reader typed it.
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const goals = S.goals.map(x => x === 'own' ? (S.goalOwn || '').trim().replace(/[.\s]+$/, '') : low(GOALS.find(g => g[0] === x)[1 + k])).filter(Boolean).join('; ');
@@ -966,16 +988,16 @@ function resultHTML() {
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
     <div class="res__body">
-    <h1 class="big${r.show.length > 1 ? ' big--two' : ''}"><span>${codeOf(r)}</span> <small>${esc(sub)}</small></h1>
+    <h1 class="big${b ? ' big--two' : ''}"><span>${codeOf(r)}</span> <small>${esc(sub)}</small></h1>
     <div class="track" aria-hidden="true"><div class="band" style="left:${loP.toFixed(1)}%;width:${(hiP - loP).toFixed(1)}%"></div>${L.map((l, i) => `<i>${l}${i === TOP ? '+' : ''}</i>`).join('')}</div>
-    <div class="sure"><h2>${esc(lx.sureH)}</h2><ul class="plain">${[top ? lx.sureTop : lx.sureMid, ...lx.sureAll].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <p class="tlede">${esc(tt('lv')[code])}</p>
+    <p class="muted small track__key" aria-hidden="true">${esc(lx.bar)}</p>
+    <div class="sure"><h2>${esc(lx.sureH)}</h2><ul class="plain">${[top ? lx.sureTop : !b && a === L[0] ? lx.sureLow : lx.sureMid, ...lx.sureAll].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <p class="tlede">${esc(b ? lx.both.replace('{a}', a).replace('{b}', b) : tt('lv')[a])}</p>
     ${selfLine ? `<p class="aside">${esc(selfLine)}</p>` : ''}
-    <div class="cando"><div><h3>${esc(tt('rCan').replace('{l}', code))}</h3><ul class="plain">${CANDOS[TRK()][code].can.map(c => `<li>${esc(c[k])}</li>`).join('')}</ul></div>
-    <div><h3>${esc(lx.rNext)}</h3><p class="aside aside--target">${esc(CANDOS[TRK()][code].next[k])}</p></div></div>
+    ${cando(r)}
     </div>
   </section>
-  <section class="res"><h2>${esc(lx.rMap)}</h2><div class="res__body">${r.skills.map((th, i) => i === 0 && !r.v.ok ? `<div class="srow"><span>${esc(tt('skills')[0])}</span><em>${esc(lx.vocabNo)}</em></div>` : skillRow(tt('skills')[i], th)).join('')}<p class="muted small">${esc(lx.rMapP)}</p></div></section>
+  <section class="res"><h2>${esc(lx.rMap)}</h2><div class="res__body">${skillMap(r)}</div></section>
   <section class="res"><p class="label">${esc(r.arch === 'starter' ? lx.rStart : lx.rPlateau)}</p><div class="res__body"><h2 class="aname${r.arch === 'starter' || r.arch === 'engineer' ? ' aname--target' : ''}">${esc(A[0])}</h2><p class="tlede">${esc(A[1])}</p>
     <div class="trio"><div><span>${esc(lx.sticks)}</span><b>${esc(lx.stick[r.stick])}</b>${r.stick < 3 ? `<small>${esc(lx.stickD.replace('{n}', r.rec).replace('{m}', r.nUnknown).replace('{s}', Math.max(5, Math.round(S.studyMs / 1000))).replace('{t}', S.recMin || 1))}</small>` : ''}</div><div><span>${esc(lx.pattern)}</span><b>${esc(lx.patt[r.patt])}</b><small>${esc(lx.pattD.replace('{n}', GL().q.filter((q, i) => S.glorp[i] === 0).length).replace('{m}', GL().q.length))}</small></div><div><span>${esc(lx.calib)}</span><b>${esc(lx.cal[r.cal])}</b></div></div>
     ${holds ? `<h3 class="mt">${esc(lx.rHold)}</h3><ol class="holds">${holds}</ol>` : ''}

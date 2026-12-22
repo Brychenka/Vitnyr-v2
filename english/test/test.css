@@ -173,6 +173,7 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 .track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--fg2); margin: 40px 0 0; padding-top: 14px; }
 .track i { text-align: center; font-style: normal; font-family: var(--mono); font-size: var(--fs-small); line-height: 1; color: var(--fg2); }
 .track .band { position: absolute; top: -4px; height: 7px; background: var(--ink-target); }
+.test .track__key, .test .even { margin: 12px 0 0; }
 .sure { margin: clamp(28px, 4vw, 40px) 0; max-width: var(--measure); }
 .test .sure h2 { font-size: var(--fs-serif-m); margin-bottom: 12px; }
 .test .sure li { font-size: var(--fs-body); }
