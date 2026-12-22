@@ -204,6 +204,11 @@ Accents are non-text ink only (rules, underlines, glyphs, display numerals),
 charcoal. The one exception, `.mark--specimen` / `.mark--target`, uses the
 text-safe `--amber-text` / `--green-text`.
 
+`--sage` / `--sage-on` are green thinned into the page: the ground of one
+thing, the message button in a discipline page's hero (`.page-cta--msg`, a
+square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
+reads on them; don't spread them to other blocks.
+
 No gradients, no shadows, no rounded corners anywhere except the cursor dot
 (`border-radius: 50%` on `.cursor__dot`), a deliberate exception.
 

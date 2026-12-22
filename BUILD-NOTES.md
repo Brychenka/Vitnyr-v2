@@ -9316,3 +9316,27 @@ already had for "Start again?". A repeated key in an object is silent and the
 later one wins; only the screenshot showed it.
 
 test.js `?v=20261222c`, test.css `?v=20261222b`.
+
+## 2026-12-22: the hero's offer is a message button (`feature/message-button`)
+
+"Message me for a free trial lesson" was a line of serif text about as loud as
+the facts above it. Igor asked for a solid button and chose from three rounds
+of mock-ups: five blocks (the ink one with a green arrow square was "too
+screaming"), five quieter ones (he took the sage), then eight sage forms
+without the arrow. He chose the speech bubble in the medium sage.
+
+- `.page-cta--msg`, on `/english/`, `/chess/` and `/climbing/` only. The quiz,
+  the level test and the 404 keep `.page-cta` as a line of text; so does the
+  contact headline.
+- Sage is `--green` mixed into the ground: 17% on cream (27% under the
+  pointer), 30% and 42% on charcoal, where the same share hardly shows. Solid
+  tokens, `--sage` and `--sage-on`. `--fg` on them is 9.2:1 or better.
+- The shape is a `clip-path` on `::before`, not on the link: clipping the link
+  would cut off its focus outline. The touch block also uses `.page-cta::before`
+  for its 44px area; the button takes that pseudo-element over, and is 54px tall.
+- The tail hangs 11px below the box (14px on hover), so the row gap of
+  `.page-hero__actions` went from 18 to 30px: it only shows where the second
+  link wraps under the button.
+
+style.css `?v=20261222h`. New test:
+`test_layout.py::test_the_hero_offer_is_a_message_button`.
