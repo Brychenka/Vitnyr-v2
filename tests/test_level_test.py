@@ -17,6 +17,7 @@ PATH = "english/test/"
 HTML = (REPO_ROOT / PATH / "index.html").read_text()
 CSS = re.sub(r"/\*.*?\*/", "", (REPO_ROOT / PATH / "test.css").read_text(), flags=re.S)
 STATE = "JSON.parse(localStorage.getItem('vitnyr-test-v2'))"
+LEVELS = ["A1", "A2", "B1", "B2", "C1", "A1–A2", "A2–B1", "B1–B2", "B2–C1"]   # C1 is "C1 or above"; there is no C2
 LOCK = 430   # an answer ignores taps for 400ms, so a double click can't answer two
 
 
@@ -64,10 +65,10 @@ def test_a_sitting_ends_in_a_result_and_one_way_to_message_igor(open_site, conso
     page.on("request", lambda r: (r.method, r.resource_type) == ("GET", "font") and r.url.startswith(page.url.split("/english/")[0])
             or asked.append(r.url))
     sit(page)
-    assert re.fullmatch(r"[ABC][12]", page.locator(".big span").inner_text())
+    assert page.locator(".big span").inner_text() in LEVELS
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
     assert links.count() == 1
-    assert "My%20level%20is" in links.get_attribute("href")
+    assert "It puts me at " in unquote(links.get_attribute("href"))
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
     console_guard.assert_clean()
@@ -151,6 +152,95 @@ def test_each_gap_takes_the_whole_word_and_cyrillic_lookalikes(open_site):
         page.keyboard.type(start + end if i % 2 else end.translate(to_cyrillic))
     tap(page, "#chk")
     assert page.locator(".cw.no").count() == 0
+
+
+# --- how sure the result sounds (2026-12-22) ---------------------------------------
+
+@pytest.mark.parametrize("lang,top", [("en", "C1 or above"), ("ru", "C1 или выше")])
+def test_a_perfect_run_stops_at_c1_or_above(open_site, lang, top):
+    """Twelve minutes with no speaking or listening used to end in "a solid C2"."""
+    page, _ = open_site(path=PATH, lang=lang, reduced_motion=True)
+    sit(page, until="log", level="5.8")
+    ends = page.evaluate("[...LOGS.find(l => l.id === " + STATE + ".log).t.matchAll(/\\|([^}\\/]*)/g)].map(m => m[1])")
+    for i, end in enumerate(ends):
+        page.locator(f"#g{i}").fill(end)
+    tap(page, "#chk")
+    assert page.locator(".cw.no").count() == 0
+    tap(page, "#nx")
+    sit(page)
+    assert " ".join(page.locator(".big").inner_text().split()) == top
+    assert top in unquote(page.locator("#contact .tcta").get_attribute("href"))
+    assert "C2" in page.locator(".sure li").first.inner_text()      # it says what it can't tell apart
+    band = page.evaluate("(() => { const b = document.querySelector('.band').getBoundingClientRect(), t = document.querySelector('.track').getBoundingClientRect(); return [(b.left - t.left) / t.width, (b.right - t.left) / t.width] })()")
+    assert band == pytest.approx([.8, 1], abs=.01)
+
+
+def test_the_headline_shows_two_levels_when_both_are_likely(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page)
+    seen = set()
+    for wrong in range(7):
+        page.evaluate("n => { const s = " + STATE + "; s.bugs.forEach((b, i) => { b.ok = i >= n; }); localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }", wrong)
+        page.reload()
+        level, small = page.locator(".big span").inner_text(), page.locator(".big small").inner_text()
+        assert level in LEVELS
+        seen.add(level)
+        if "–" in level:
+            # neither is favoured, and each has its own list: the likelier one is right little more than half the time
+            assert small == "could be either"
+            assert [h[-len("B1 can usually"):][:2] for h in page.locator(".cando h3").all_inner_texts()][:1] == [level[:2]]
+            assert page.locator(".cando h3").last.inner_text() == f"People around {level[-2:]} can also"
+            assert page.locator(".cando ul").count() == 2
+            assert f"It puts me at about {level}," in unquote(page.locator("#contact .tcta").get_attribute("href"))
+        else:
+            assert small == ("or above" if level == "C1" else "or close to it")
+            assert page.locator(".cando ul").count() == 1
+        assert page.locator(".sure li").count() == 3
+    assert any("–" in x for x in seen) and any("–" not in x for x in seen), seen
+
+
+@pytest.mark.parametrize("lang,same,weaker,even", [("en", "About the same", "Looks weaker", "No clear gaps"),
+                                                   ("ru", "Примерно наравне", "Похоже, слабее", "Явных перекосов нет")])
+def test_no_skill_gets_a_level_of_its_own(open_site, lang, same, weaker, even):
+    """A clear gap shows as weaker or stronger; when there is none, one sentence says so instead of four equal rows."""
+    page, _ = open_site(path=PATH, lang=lang, reduced_motion=True, viewport=NARROW, has_touch=True)
+    sit(page)
+    box, found = page.locator(".res").nth(1), {}
+    for name, right, words in [("even", "x => true", 7), ("uneven", "(x, k) => k === 'sen' ? false : x.b < 5.5", 4.6)]:
+        page.evaluate("""([right, words]) => { const f = eval(right), s = %s;
+          s.rfOrder.forEach(i => { s.rf[i] = RF[i][1] && RF[i][2] < words ? 1 : 0; });
+          for (const [k, bank] of [['bugs', BUGS], ['sen', SENIOR]]) s[k].forEach(x => { x.ok = !!f(bank.find(y => y.id === x.id), k); });
+          LOGS.find(l => l.id === s.log).bs.forEach((b, i) => { s.logAns[i] = { v: '', ok: !!f({ b }, 'log') }; });
+          localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [right, words])
+        page.reload()
+        found[name] = (page.locator(".srow").count(), box.inner_text())
+        assert not re.search(r"[ABC][12]", box.inner_text())
+    assert found["even"][0] == 0 and even in found["even"][1]
+    assert found["uneven"][0] == 4 and weaker in found["uneven"][1] and same in found["uneven"][1]
+
+
+def test_nothing_on_the_way_in_promises_c2():
+    words = re.sub(r'<svg.*?</svg>|(?:data-)?href[\w-]*="[^"]*"', "", HTML, flags=re.S)     # a path or an encoded link may hold the letters
+    assert "C1" in words and "C2" not in words
+    scale = re.search(r'class="test-card__scale".*?</ol>', (REPO_ROOT / "english" / "index.html").read_text()).group(0)
+    assert re.findall(r"<li>(.*?)</li>", scale) == ["A1", "A2", "B1", "B2", "C1+"]
+
+
+def test_every_question_can_be_scored(open_site):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    assert page.evaluate("""() => {
+      const bad = [], ids = [...BUGS, ...SENIOR, ...LOGS].map(x => x.id);
+      if (new Set(ids).size !== ids.length) bad.push('an id is used twice');
+      for (const b of BUGS) {
+        if ((b.t.match(/\\[\\[.+?\\]\\]/g) || []).length !== 1) bad.push(b.id + ': one marked mistake');
+        const words = b.t.replace(/[\\[\\]]/g, '').split(' ').map(w => w.replace(/[.,;:?!]+$/, ''));
+        for (const w of b.also || []) if (!words.includes(w)) bad.push(b.id + ': no word ' + w);
+      }
+      for (const s of SENIOR) if (s.o.length !== 4 || new Set(s.o).size !== 4) bad.push(s.id + ': four different answers');
+      for (const l of LOGS) if (l.bs.length !== l.t.match(/\\{/g).length) bad.push(l.id + ': a difficulty per gap');
+      for (const x of [...BUGS, ...SENIOR]) if (!(x.b >= 1 && x.b <= 6)) bad.push(x.id + ': difficulty');
+      return bad;
+    }""") == []
 
 
 # --- the frame ---------------------------------------------------------------

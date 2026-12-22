@@ -204,6 +204,11 @@ Accents are non-text ink only (rules, underlines, glyphs, display numerals),
 charcoal. The one exception, `.mark--specimen` / `.mark--target`, uses the
 text-safe `--amber-text` / `--green-text`.
 
+`--sage` / `--sage-on` are green thinned into the page: the ground of one
+thing, the message button in a discipline page's hero (`.page-cta--msg`, a
+square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
+reads on them; don't spread them to other blocks.
+
 No gradients, no shadows, no rounded corners anywhere except the cursor dot
 (`border-radius: 50%` on `.cursor__dot`), a deliberate exception.
 
@@ -248,7 +253,9 @@ These came from Igor directly, so nothing in the code says them:
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   only page with testimonials (all real, from Igor's LinkedIn
-  recommendations; the two in Russian show only on the Russian page).
+  recommendations; the two in Russian show only on the Russian page, and
+  the seven in English are translated there, each marked «Перевод с
+  английского»: never a translation without the mark, Igor, 2026-12-22).
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a
   habit." / "Каждое плато — / это привычка."), §01 the mark with three

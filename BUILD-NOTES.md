@@ -9244,6 +9244,166 @@ subject filled in per language (`data-href-en/ru`).
   the legs. The line on locked elbows rests on the UKClimbing article, which
   couldn't be opened to check.
 
+## The level test says less than it used to (2026-12-22, `feature/test-less-certain`)
+
+Igor, after the site review: a perfect run said "a solid C2" after 12 minutes
+with no speaking or listening. The result is now as rough as the test is.
+
+**What a reader sees**
+
+- **The scale stops at C1, read as "C1 or above".** Each track has two mistakes
+  to find at C2 and no phrasing question, so there was nothing to tell C1 from
+  C2 with. The C2 texts are gone; the way in says "A1 to C1", the corner card
+  ends on "C1+".
+- **When two levels are both likely, the big letters show both**: "B1–B2,
+  could be either". One level stands alone only when it holds 65% of the weight,
+  and then it reads "B2, or close to it". The pin on the scale is gone: a band
+  is as finely as the test can point.
+- **"How sure is this?"** stands right under the letters at body size, in three
+  lines: how far out it can be, what it didn't check, what not to use it for.
+  It was one small grey line. The message to Igor and the shared line carry the
+  same wording ("about B2", "about B1–B2").
+- **No level per skill.** Weaker, about the same or stronger than the reader's
+  own whole. Most people have no clear gap (63% in the likely world) and get one
+  sentence saying so, not four equal rows. In simulation 16-33% of takers with
+  no real difference still showed a gap of half a level, so only 0.7 and over is
+  called one (`APART`).
+- New words: "Most of them stuck", what happened, not "They stick fast".
+
+**What changed in the scoring**, each checked with simulated takers in three
+worlds (the scoring's own assumptions; a likely one, with difficulties off by
+half a level, slips and lucky taps; a harsh one):
+
+- A lucky tap counted as 5%. By the share of words that count as right it is
+  22% on average and 50% on three questions; now it is set per question.
+- The gaps of the corrupted message counted as eight separate questions. They
+  share one text, so together they weigh half as much.
+- One answer moves the level less (`SLOPE` 1.4, was 1.7), and a slip on an easy
+  question is allowed for (`SLIP`).
+- The range was meant to hold the truth 70% of the time and held it 53% in the
+  likely world. It now aims at 80% and gets 79-80%.
+- Eight tone questions were rated up to C1 though their wrong options have B1
+  mistakes or are rude. They are at B1-B2 now. **A judgement, for Igor to check.**
+- Fair answers that were marked wrong now count: tapping "yesterday" in "I have
+  finished the task yesterday" (and five like it), "webpage" for "website".
+  "Fluvent" was a real word (a soil), so it's no longer among the fakes.
+
+**What no scoring can fix:** the likeliest single level is right about 72% of
+the time in the likely world, before and after, and within one level over 99%.
+That is the length of the test, and why the headline had to change: what it
+shows now holds the true level about 86% of the time. All of it assumes the
+difficulties are roughly right, which only real students can show (SITE-PLAN E8).
+
+**Second look, the same day.** Reread cold, the first version still said more
+than it knew:
+
+- "B1–B2, closer to B2", then only B2 described. The likelier of the two is
+  right 50-65% of the time, not far from a coin toss. Now neither is favoured, each
+  has its list of what people can do there, and the reader is asked which
+  sounds more like them.
+- The bar on the scale had no label; it has one.
+- The doubt promised a listening check in the trial lesson, which nobody had
+  agreed. It now says speaking and listening can be at a different level.
+- "Some of them stuck" showed for 4 words of 6. From 60% it is "most".
+- Taken twice by the same person, the likeliest level is the same 66-67% of the
+  time and the headlines share a level 88-89% (likely world). Of those shown "C1
+  or above", 4-7% are really B2.
+- **A longer test isn't worth it:** 10 mistakes and 6 phrasings in place of 6
+  and 4 left all of this where it was, within the noise of the simulation.
+
+**Bug worth remembering:** the new text was first keyed `sure`, which `T`
+already had for "Start again?". A repeated key in an object is silent and the
+later one wins; only the screenshot showed it.
+
+test.js `?v=20261222c`, test.css `?v=20261222b`.
+
+## The reviews in Russian (2026-12-22, `feature/reviews-in-russian`)
+
+Seven of the nine reviews on the Russian pages were in English, which is the
+reader's stated problem. They are now translated there (home and `/english/`),
+each marked «Перевод с английского». This replaces the older rule that a review
+is never translated: what made that a fabrication was the missing mark. The
+English pages are unchanged, and the originals stay one link away, on LinkedIn.
+
+- **The mark** (`.voice__tr`) is the job title's mono, on the quote mark's own
+  line at the card's right edge, away from the job title it would blur into.
+- **The words** keep to what each review says, cuts ("…") included. They avoid
+  forms that give the student's gender, since LinkedIn doesn't state it.
+- Vitalii's card never shows in English, so its original is kept in a comment.
+- The Russian lines are drafts for Igor.
+- **A clash git can't see:** this branch and the email one both took the key
+  `?v=20261222g` for different versions of `style.css`, so the merge raised no
+  conflict, and readers would have kept the old file under the new page.
+
+`style.css` is `?v=20261222i`.
+
+## 2026-12-22: the hero's offer is a message button (`feature/message-button`)
+
+"Message me for a free trial lesson" was a line of serif text about as loud as
+the facts above it. Igor asked for a solid button and chose from three rounds
+of mock-ups: five blocks (the ink one with a green arrow square was "too
+screaming"), five quieter ones (he took the sage), then eight sage forms
+without the arrow. He chose the speech bubble in the medium sage.
+
+- `.page-cta--msg`, on `/english/`, `/chess/` and `/climbing/` only. The quiz,
+  the level test and the 404 keep `.page-cta` as a line of text; so does the
+  contact headline.
+- Sage is `--green` mixed into the ground: 17% on cream (27% under the
+  pointer), 30% and 42% on charcoal, where the same share hardly shows. Solid
+  tokens, `--sage` and `--sage-on`. `--fg` on them is 9.2:1 or better.
+- The shape is a `clip-path` on `::before`, not on the link: clipping the link
+  would cut off its focus outline. The touch block also uses `.page-cta::before`
+  for its 44px area; the button takes that pseudo-element over, and is 54px tall.
+- The tail hangs 11px below the box (14px on hover), so the row gap of
+  `.page-hero__actions` went from 18 to 30px: it only shows where the second
+  link wraps under the button.
+
+style.css `?v=20261222j`. New test:
+`test_layout.py::test_the_hero_offer_is_a_message_button`.
+
+## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
+
+From the design pass; Igor picked it from before-and-after pictures. (The
+closer crop of the English club photo, shown with it, he turned down.)
+
+- **From 900px** the portrait is 25vw, up to 340px (was 21vw, 277px). It
+  stands beside the title and the pitch and ends about level with the pitch;
+  "Where to start" moved from under the portrait to under the pitch. The title
+  gives up the width: 90px at 1440, was 97.
+- **On phones** it sits straight under the title, the full column wide and 5:4,
+  so the face is on the first screen. This reverses dce5005 (2026-11-23), which
+  put it after the pitch at 220px, where the first screen cut it at the hair.
+  The eyebrow moved closer to the title (16px): a phone's browser shows ~180px
+  less than the 844 or 740 a mock-up uses, and the dock takes 56 more.
+  A phone on its side caps it at 80% of the screen's height.
+- **Tablets (681-899px)** are unchanged.
+- **A 720px file** (`igor-720`, resized from `igor@2x.jpg`), home only: a
+  retina laptop's 340px box needs 680px and Chrome took the 600.
+
+Tests: the phone-order test now asserts the new order, the sharpness test the
+new file, and there is one for the pitch beside the portrait.
+`style.css?v=20261222m`.
+
+## Interview and exam prep on the English page (2026-12-22, `feature/interview-exam-prep`)
+
+Two reviews mentioned mock interviews and the level test lists interviews and
+exams as goals, but the page itself never said either (F-07 in the December
+audit). Igor chose three of six spots, none of which adds a block:
+
+- **§03's intro**, a sentence visible without a click: "Got an interview coming
+  up, or IELTS or TOEFL? We'll prepare for that."
+- **Two more links in the chain**, now ten as on chess and climbing: "You go
+  blank in interviews" and "Your exam score won't move". Both are worded as a
+  weak link, not as a service, and the way of working is the level test's
+  (`GOALLINE` in `test.js`). They come last, after the eight in conversation
+  order.
+- **The contact text**: "Or what you're preparing for: an interview, IELTS,
+  TOEFL."
+
+No score or job is promised anywhere. Left out: a line in the hero (it pushed
+the button down 28px and blurred the headline) and a section of its own. The
+Russian and English lines are drafts for Igor.
+
 ## The level-test card clears the photo's caption (2026-12-22, `feature/card-clears-caption`)
 
 On load the open card hid the English hero photo's caption: 89% of it in
@@ -9258,7 +9418,5 @@ missed it because it never looked at the caption.
   1280x720 screen leaves the page about that much, or less). There the photo
   narrows, on this page only: 320px to 257px at 1280x585. Only the figure, not
   its column: `--face-w` also sets the Russian title's size.
-- **Under 1100px wide the card is 336px**, not 356: at 900px it caught the tip
-  of the arrow on «Написать мне».
 - Tried and dropped: keeping the card open and shrinking the photo to clear it
   (258px wide at 1280x720, and the caption, on two lines, was still caught).
