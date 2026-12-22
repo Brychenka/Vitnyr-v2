@@ -418,11 +418,17 @@ def test_a_notes_text_starts_level_with_its_figure(open_site, slug):
 def test_section_labels_are_wayfinding_and_never_repeat_their_heading(open_site, slug):
     page, _ = open_site(path=f"notes/{slug}/")
     labels, heads = [], []
-    for sid in ("words", "why", "practice"):
+    # Igor took the why out of the passive note (2026-12-22).
+    want = {"words": "the fix", "why": "why it happens", "practice": "practice"}
+    if slug == "passive":
+        del want["why"]
+    nums = [n.strip() for n in page.locator(":is(#words, #why, #practice) > .label .num").all_inner_texts()]
+    assert nums == [f"{i + 1:02d}" for i in range(len(want))], nums
+    for sid in want:
         sec = page.locator(f"#{sid}")
         labels.append(sec.locator(".label").inner_text().split("\n")[-1].strip().lower())
         heads.append(sec.locator('.sec__head h2[data-l="en"]').inner_text().strip().lower().rstrip("."))
-    assert labels == ["the fix", "why it happens", "practice"], labels
+    assert labels == list(want.values()), labels
     assert all(l != h for l, h in zip(labels, heads)), list(zip(labels, heads))
 
 

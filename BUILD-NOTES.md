@@ -9175,3 +9175,34 @@ everything else in it is stiffness or taste and waits on Igor's picks.
   «связка» as a move sequence on the same page; now «заплатите пальцами».
 
 `test.js` is `?v=20261222a`.
+
+## The passive note (2026-12-21, `feature/note-passive`)
+
+`/notes/passive/`, from Igor's December post, expanded at his ask. The post
+sorts verbs into three groups; the note keeps the groups and adds a check that
+covers verbs outside them: somebody ___ it, then does it happen by itself?
+Was born and is located don't answer to the check, and the footnote says so.
+
+- Three short tables, a `.practice__h` heading over each, instead of one long
+  one; `.register + .practice__h` is the only new CSS.
+- The Russian was written from the thought, not from the English, and edited
+  in three passes to Igor's editor brief.
+- Research on this error (overpassivisation) covers Mandarin, Japanese, Korean,
+  Spanish and Turkish speakers, but the papers couldn't be opened, so the page
+  makes no research claim; its German, Italian and Spanish are plain grammar.
+
+**Second pass (2026-12-22), read as a teacher.** What changed and why:
+
+- The questions are now "can you say somebody ___ it?" and "did it just happen,
+  or did somebody do it?". The old ones were circular in Russian, and "by
+  itself" failed on the note's own test (a shop doesn't close by itself).
+- The note says when to ask: only when the sentence starts with the thing. With
+  the doer first (I finished the report) it's active.
+- The why names the clue Russian does give: украли, доделали, открыли, with
+  nobody named, usually asks for a passive. -ся gives none.
+- Same-subject pairs (film, door) instead of plans and password. Out: have and
+  cost, the start button joke, two test sentences that taught something else.
+
+**The why came out (2026-12-22, Igor).** The note is the fix and the practice,
+numbered 01 and 02 (`section(..., num="02")`); it is the one note without a
+"Why it happens", and `test_section_labels_are_wayfinding...` lists it by name.

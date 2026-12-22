@@ -372,8 +372,10 @@ PARTS = {
 }
 
 
-def section(sec_id, inner, cls=""):
-    num, en, ru = PARTS[sec_id]
+def section(sec_id, inner, cls="", num=None):
+    """num: for a note without all three parts (the passive has no why)."""
+    n, en, ru = PARTS[sec_id]
+    num = num or n
     return f"""<section class="sec{cls}" id="{sec_id}">
 {label(num, en, ru)}
 {inner}
