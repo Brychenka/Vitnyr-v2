@@ -362,12 +362,14 @@ def test_home_contact_no_longer_repeats_the_portrait(open_site):
 # right at 13px mono, up to 950px from the platform name it belongs to. ---
 
 def test_contact_handle_sits_close_behind_its_platform_name(open_site):
-    page, _ = open_site(viewport=WIDE)
-    first = page.locator("#contact .channels li").first
-    k_box = first.locator(".ch__k").bounding_box()
-    v_box = first.locator(".ch__v").bounding_box()
-    gap = v_box["x"] - (k_box["x"] + k_box["width"])
-    assert 0 <= gap < 40, f"{gap}px between the platform name and its handle"
+    """Under its name from 1100px (four columns, 2026-12-22), beside it below."""
+    for viewport, side, size in ((WIDE, "y", "height"), (NARROW, "x", "width")):
+        page, _ = open_site(viewport=viewport)
+        first = page.locator("#contact .channels li").first
+        k_box = first.locator(".ch__k").bounding_box()
+        v_box = first.locator(".ch__v").bounding_box()
+        gap = v_box[side] - (k_box[side] + k_box[size])
+        assert 0 <= gap < 40, f"{gap}px between the platform name and its handle"
 
 
 # --- J3 (Jury Pass II, 2026-09-12): C9 above gave the channels row the same
@@ -680,16 +682,18 @@ CHANNEL_PAGES = ["index.html", "english/", "chess/", "climbing/", "notes/agree/"
 @pytest.mark.parametrize("path", CHANNEL_PAGES)
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_channels_share_one_row_from_1100px(open_site, path, lang):
-    """The contact channels: one ruled row of three from 1100px on every page
+    """The contact channels: one ruled row of four from 1100px on every page
     (the notes' ending had it first), the names at the pull-line size."""
     for width in (1100, 1280):
         page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang)
         items = page.locator("#contact .channels > li")
-        tops = {round(items.nth(k).bounding_box()["y"]) for k in range(3)}
+        tops = {round(items.nth(k).bounding_box()["y"]) for k in range(4)}
         assert len(tops) == 1, (width, tops)
-        for k in range(3):
+        for k in range(4):
             box = items.nth(k).locator("a").bounding_box()
             assert box["x"] + box["width"] <= width, "a channel runs off the screen"
+            handle = items.nth(k).locator(".ch__v").bounding_box()
+            assert handle["width"] <= box["width"], "a handle is wider than its column"
         size = page.locator("#contact .ch__k").first.evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
         assert 21 <= size <= 29, size
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
@@ -699,8 +703,8 @@ def test_channels_share_one_row_from_1100px(open_site, path, lang):
 def test_channels_stack_below_1100px(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 900}, path="chess/")
     items = page.locator("#contact .channels > li")
-    ys = [items.nth(k).bounding_box()["y"] for k in range(3)]
-    assert ys[0] < ys[1] < ys[2]
+    ys = [items.nth(k).bounding_box()["y"] for k in range(4)]
+    assert ys == sorted(set(ys))
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
