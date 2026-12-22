@@ -929,15 +929,18 @@
     }
 
     // The resting place nearest to where the row is now: the x that puts one
-    // card's left edge on the band's left edge. Clone cards count too, so a
-    // stop near the wrap point never needs a jump; only places inside one
-    // loop (-loopW, 0] are kept, the same range x lives in.
+    // card's left edge on the screen's left edge. The band is 100vw wide, so
+    // with a desktop scrollbar it starts a few px left of the screen; `edge`
+    // makes up for that. Clone cards count too, so a stop near the wrap point
+    // never needs a jump; only places inside one loop (-loopW, 0] are kept,
+    // the same range x lives in.
     function restAt() {
       if (!loopW) return null;
       var best = null;
+      var edge = Math.max(0, -band.getBoundingClientRect().left);
       track.querySelectorAll('.voice').forEach(function (card) {
         if (!card.offsetWidth) return;           // the other language's twin
-        var t = -(card.offsetLeft - list.offsetLeft);
+        var t = edge - (card.offsetLeft - list.offsetLeft);
         if (t > 0 || t <= -loopW) return;
         if (best === null || Math.abs(t - x) < Math.abs(best - x)) best = t;
       });

@@ -9464,13 +9464,15 @@ both edges, and (the review said) is read twice by screen readers. It stays a
 marquee (see "Motion batch", 2026-12-05: no swipe row).
 
 - **Pause rests on whole quotes.** Pausing eases the row the short way until a
-  card's left edge sits on the band's left edge (`restAt()` in `initVoices`),
+  card's left edge sits on the screen's left edge (`restAt()` in `initVoices`),
   so a stopped row shows whole quotes: one on a phone, about three at 1280px.
   Hover still holds the row where it is, so nothing slides under the pointer.
 - **A tap holds it on a touch screen.** No hover there, so a tap on the row
   does what Pause does, and the button's label follows. A drag still scrolls
   and steers.
 - **Read twice:** not changed. The clone was already `aria-hidden` and
-  `inert`; checked in the preview's accessibility tree.
-- `main.js?v=20261222p` on the five hand-written pages; notes regenerated for
+  `inert` in the code. The browser snapshot the review was read from lists
+  `aria-hidden` content too (it also shows the footer's "our mo e."), which
+  is likely where that finding came from.
+- `main.js?v=20261222q` on the five hand-written pages; notes regenerated for
   the same bump. Tests not run (no Playwright in this environment).
