@@ -9439,3 +9439,18 @@ missed it because it never looked at the caption.
   its column: `--face-w` also sets the Russian title's size.
 - Tried and dropped: keeping the card open and shrinking the photo to clear it
   (258px wide at 1280x720, and the caption, on two lines, was still caught).
+
+## Footer in plain letters, each page's own channels (2026-12-22, `feature/footer-and-channels`)
+
+- **"Your move" is plain letters, then the mark.** The English Y and v were
+  drawings, so anything that takes only the text (copying, a crawler, a page
+  whose icons fail) got "our mo e.". The Russian line already ended on the mark,
+  so the English one now does the same; the mark still turns on its own hover.
+- **Each page lists only its own channels.** Lichess on chess, Instagram on
+  climbing, neither on home or English, where Instagram was a climbing link in
+  front of someone who came for English. Notes follow their shelf through the
+  generator's frames. The row is three or four columns by content. Home's
+  JSON-LD keeps all the profiles: that list is for search engines.
+- **"I usually reply within a day"** replaces "Messages, any time" beside
+  Telegram. The Russian line, and "My own games" / «Мои партии» beside Lichess,
+  are drafts for Igor.
