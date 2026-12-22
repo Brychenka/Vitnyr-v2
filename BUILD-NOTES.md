@@ -9456,3 +9456,21 @@ missed it because it never looked at the caption.
   out over the link for under a second when a reader lands on the footer, and
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
+
+## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
+
+From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
+both edges, and (the review said) is read twice by screen readers. It stays a
+marquee (see "Motion batch", 2026-12-05: no swipe row).
+
+- **Pause rests on whole quotes.** Pausing eases the row the short way until a
+  card's left edge sits on the band's left edge (`restAt()` in `initVoices`),
+  so a stopped row shows whole quotes: one on a phone, about three at 1280px.
+  Hover still holds the row where it is, so nothing slides under the pointer.
+- **A tap holds it on a touch screen.** No hover there, so a tap on the row
+  does what Pause does, and the button's label follows. A drag still scrolls
+  and steers.
+- **Read twice:** not changed. The clone was already `aria-hidden` and
+  `inert`; checked in the preview's accessibility tree.
+- `main.js?v=20261222p` on the five hand-written pages; notes regenerated for
+  the same bump. Tests not run (no Playwright in this environment).

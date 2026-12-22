@@ -893,7 +893,12 @@
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
-     it, Pause stops it, and it idles while off screen. */
+     it, Pause stops it, and it idles while off screen. On a touch screen,
+     where there is no hover, a tap on the row does what Pause does. A stop
+     by Pause or tap eases the row the short way until one card's left edge
+     sits on the band's left edge, so it rests on whole quotes, never on one
+     cut at the screen edge; hover doesn't, so nothing moves under the
+     pointer. */
   function initVoices() {
     var band = document.querySelector('.voices__band');
     var track = band && band.querySelector('.voices__track');
@@ -914,11 +919,38 @@
     var BASE = 38;          // px per second at rest
     var loopW = 0, x = 0, dir = -1, speed = 1;
     var held = false, paused = false, visible = false;
+    var rest = null;        // where a Pause or tap stop settles, or null
     var lastY = scrollPos();
 
     function measure() {
       loopW = clone.offsetLeft - list.offsetLeft;
       if (loopW > 0) x = x % loopW;
+      if (paused) rest = restAt();
+    }
+
+    // The resting place nearest to where the row is now: the x that puts one
+    // card's left edge on the band's left edge. Clone cards count too, so a
+    // stop near the wrap point never needs a jump; only places inside one
+    // loop (-loopW, 0] are kept, the same range x lives in.
+    function restAt() {
+      if (!loopW) return null;
+      var best = null;
+      track.querySelectorAll('.voice').forEach(function (card) {
+        if (!card.offsetWidth) return;           // the other language's twin
+        var t = -(card.offsetLeft - list.offsetLeft);
+        if (t > 0 || t <= -loopW) return;
+        if (best === null || Math.abs(t - x) < Math.abs(best - x)) best = t;
+      });
+      return best;
+    }
+
+    function setPaused(p) {
+      paused = p;
+      rest = paused ? restAt() : null;
+      if (!toggle) return;
+      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggle.querySelector('.voices__toggle-pause').hidden = paused;
+      toggle.querySelector('.voices__toggle-play').hidden = !paused;
     }
 
     gsap.ticker.add(function (time, dtMs) {
@@ -931,7 +963,8 @@
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
       var want = (held || paused) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
       speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
-      x += dir * BASE * speed * dt;
+      if (rest !== null) x += (rest - x) * Math.min(1, dt * 6);
+      else x += dir * BASE * speed * dt;
       x = x % loopW;
       if (x > 0) x -= loopW;
       // Only while the scroll is pushing it: the row leans into its own
@@ -952,14 +985,13 @@
     }
 
     if (toggle) {
-      var pauseLbl = toggle.querySelector('.voices__toggle-pause');
-      var playLbl = toggle.querySelector('.voices__toggle-play');
-      toggle.addEventListener('click', function () {
-        paused = !paused;
-        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        pauseLbl.hidden = paused;
-        playLbl.hidden = !paused;
-      });
+      toggle.addEventListener('click', function () { setPaused(!paused); });
+    }
+    // No hover on a touch screen, so a tap holds the row (and a second tap
+    // lets it go), kept in step with the Pause button. A drag is a scroll,
+    // not a tap, so it still steers.
+    if (!finePointer) {
+      band.addEventListener('click', function () { setPaused(!paused); });
     }
 
     measure();
