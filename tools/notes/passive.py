@@ -3,17 +3,17 @@ in chat on 2026-12-21). His: the three groups and their order, What was
 happened, the meeting and the report ("сам себя не допишет", the headline),
 I born, is called, is located, and Russian hiding the passive. Everything
 else is a DRAFT for Igor (SITE-PLAN.md NQ42): the two questions, the other
-sentences, the why, the test and the English.
+sentences, the test and the English.
 
 The Russian was written in Russian, not translated from the English, then
 edited in three passes (Igor's editor brief, 2026-12-21). His "случить" is
 left out: it is a real verb, for mating animals.
 
 Second pass (2026-12-22, at his ask): the questions reworded so they work on
-every sentence here, "неважно, кто её начал" (his) as the second one's test,
-and the clue in украли / доделали / открыли added to the why.
+every sentence here, "неважно, кто её начал" (his) as the second one's test.
+He then took the "Why it happens" section out: this note is 01 and 02 only.
 """
-from lib import both, ear_test, head2, hit, ladder, pull, register, section, tg
+from lib import ear_test, head2, hit, ladder, register, section, tg
 
 D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
@@ -105,27 +105,14 @@ def body(note):
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Was born and is located don’t come out of the two questions, so learn them whole. In conversation people often just say “The office is in the centre”. “The meeting was started at ten” isn’t a mistake either, but it draws attention to whoever started it.</span>'
         '<span data-l="ru">Was born и is located этими вопросами не вычислить, их запоминают целиком. В разговоре вместо is located часто хватает is: The office is in the centre. А The meeting was started at ten — не ошибка, но так вы подчёркиваете, что встречу кто-то начал.</span></p>',
     ]))
-    why = section("why", "\n".join([
-        head2("Don’t trust \u2011ся.", "На «\u2011ся» не надейтесь.",
-              "Случиться, “to happen”, and называться, “to be called”, both end in {{-ся}}, yet in English the first is active and the second is passive. The ending won’t tell you which. But Russian does have a clue: украли, “stole”, with nobody named. That usually means a passive in English: {{my phone was stolen}}. [[{{My phone stole}} makes the phone the thief.]]",
-              "«Случиться» и «называться» — глаголы на «\u2011ся», но в английском первый стоит в активе, {{happen}}, а второй в пассиве, {{be called}}. По «\u2011ся» этого не понять. Зато есть другая подсказка: «украли», «доделали», «открыли». Что сделали, сказано, а кто — нет. В английском здесь обычно нужен пассив: {{my phone was stolen}}. [[А {{my phone stole}} значит, что телефон сам что\u2011то украл.]]"),
-        pull([
-            ("случилось", "happened", both("it just happened: active", "просто произошло: актив")),
-            ("называется", "is called", both("people call it that: passive", "так называют люди: пассив")),
-            ("тестируется", "is being tested", both("somebody is testing it: passive", "кто-то тестирует: пассив")),
-            ("украли", "was stolen", both("nobody is named: passive", "не сказано кто: пассив")),
-        ]),
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">It isn’t only Russian. German “Was ist passiert?” and Italian “Che cosa è successo?” are built with is, which gives “What is happened?”. Spanish “nací”, I was born, is active, which gives “I born”.</span>'
-        '<span data-l="ru">Ошибаются не только русскоязычные. В немецком Was ist passiert? и в итальянском Che cosa è successo? есть глагол «быть», отсюда What is happened? А испанское nací, «я родился», — актив, отсюда I born.</span></p>',
-    ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
               "Pick every sentence that sounds right to you, then check. [[Some are fine, most are not]].",
               "Отметьте все фразы, которые звучат правильно, и проверьте. [[Какие-то в порядке, большинство — нет]]."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ42): the test sentences. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
-    ]), cls=" sec--ear")
-    return "\n\n".join([words, why, test])
+    ]), cls=" sec--ear", num="02")
+    return "\n\n".join([words, test])
 
 
 NOTE = dict(

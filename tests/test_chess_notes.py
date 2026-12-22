@@ -194,5 +194,5 @@ def test_the_note_has_its_own_share_card():
 def test_the_byline_says_only_what_the_chess_page_says(open_site):
     page, _ = open_site(path=NOTE, reduced_motion=True)
     by = page.locator(".note-byline").inner_text()
-    assert "2100 peak rating on Lichess" in by and "30 students to 1800+" in by
+    assert "2100 peak rating on Lichess" in by and "30+ students to 1800+" in by
     assert not re.search("fide", page.content(), re.I)

@@ -649,117 +649,133 @@ def training_board():
 
 
 # ---------------------------------------------------------------- notebook (the notes index)
+# Marck Script's advances in em, measured in Chromium, to place the strike,
+# the correction and the underline against the words
+HAND = {"Present Perfect": 6.027, "Monday": 3.081, "receipt": 2.575, "I agree": 3.101, "now": 1.392, "May": 1.727}
+RECIPE = (1.624, 3.869)                       # "recipe" inside "the recipe, please"
+
+
 def notebook():
-    """An open exercise book on the table with a pencil. On the right page
-    one written word is struck through in the specimen ink, with a caret and
-    the correction above it in the target ink: the notes in one picture. The
-    writing is strokes, not letters."""
+    """An open exercise book on the table with a pencil: what an English
+    teacher's really has in it. The left page, in lighter ink, draws the
+    Present Perfect as a teacher does (a cross in May, an arc up to now, the
+    sentence it explains), as the chess book has its board and the climbing
+    book its route. The right page is Monday's error log: "the recipe,
+    please", one word struck in the specimen ink and the right one written
+    over it in the target ink (/notes/recipe/), and "I agree", an old mistake
+    now right, ticked (/notes/agree/). A till receipt is the bookmark, and
+    half a coffee ring is left where the cup stood over the page's edge.
+    The words are real text in Marck Script, English on both languages'
+    pages; it is drawn at about three quarters of its units, so nothing in
+    it is set under 16."""
     p = Plate(600, 250, 11)
-    GY = 226
+    GY, SX = 226, 300
     p.ruled(6, GY - 4, p.vignette(300, 140, 330, 120, .55))
     p.ground(GY, 40, 580)
-    SX = 300                                  # the spine
-
-    def near(x):                              # the page's near edge
+    def near(x):
         t = abs(x - SX) / 230
         return GY - 12 + 6 * t - 16 * math.sin(math.pi * min(t, 1) * .5) ** .6 * (1 - t)
-    def far(x):                               # the far edge, foreshortened
+    def far(x):
         t = abs(x - SX) / 190
         return 72 + 8 * t - 10 * (1 - t) ** 2
-    def page(side):
-        x0 = SX + side * 230; x1 = SX + side * 190
-        n = 40
-        nearpts = [(SX + side * 230 * k / n, near(SX + side * 230 * k / n)) for k in range(n + 1)]
-        farpts = [(SX + side * 190 * k / n, far(SX + side * 190 * k / n)) for k in range(n + 1)]
-        return nearpts, farpts
     def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-    def on_page(nearpts, farpts, u, t):
-        """u across the page from the spine (0..1), t from near (0) to far (1)."""
-        k = u * (len(nearpts) - 1); i = min(int(k), len(nearpts) - 2); fr = k - i
-        a = lerp(nearpts[i], nearpts[i + 1], fr); b = lerp(farpts[i], farpts[i + 1], fr)
-        return lerp(a, b, t)
+    def pt(side, s, t):
+        """s: left to right across one page, 0..1; t: near edge (0) to far (1)."""
+        u = s if side > 0 else 1 - s
+        xn, xf = SX + side * 230 * u, SX + side * 190 * u
+        return lerp((xn, near(xn)), (xf, far(xf)), t)
+    def pl(pts): return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    def wide(t): return 230 - 40 * t       # a line's length in units
+    def hand(side, s, t, inner, size, run=.1):
+        o, a, b = pt(side, s, t), pt(side, s + run, t), pt(side, s, t - .02)
+        L, M = math.dist(o, a), math.dist(o, b)
+        m = [(a[0]-o[0])/L, (a[1]-o[1])/L, (b[0]-o[0])/M*.86, (b[1]-o[1])/M*.86, *o]
+        return f'<g transform="matrix({" ".join(f"{v:.3f}" for v in m)})" style="font-size:{size}px">{inner}</g>'
+    def word(t, c=""): return f'<text class="vig__hand vig__hand--page{c}">{t}</text>'
 
-    # the page block under the pages and its shadow to the left
-    block = [(SX - 236, GY - 2), (SX, GY + 8), (SX + 236, GY - 2), (SX + 232, GY - 12), (SX, GY - 2), (SX - 232, GY - 12)]
-    p.o["shadow"].append(p.hatch([(SX - 250, GY + 2), (SX + 200, GY + 12), (SX + 160, GY + 18), (SX - 270, GY + 6)], 0, 2.4))
-    p.solid(block, 0, 1.6)
-    p.o["line"].append(line_d((SX, near(SX)), (SX, far(SX))))   # the gutter
+    p.o["shadow"].append(p.hatch([(SX-250, GY+2), (SX+200, GY+12), (SX+160, GY+18), (SX-270, GY+6)], 0, 2.4))
+    p.solid([(SX-236, GY-2), (SX, GY+8), (SX+236, GY-2), (SX+232, GY-12), (SX, GY-2), (SX-232, GY-12)], 0, 1.6)
+    p.o["line"].append(line_d((SX, near(SX)), (SX, far(SX))))
+
+    # the bookmark: a till receipt tucked in behind the right page
+    def rc(a, b):                          # a across 0..1, b up from the page 0..1
+        x = 392 + 31 * a + 5 * b + 2.2 * math.sin(b * 3) - a * b * 2
+        return (x, far(392 + 31 * a) * (1 - b) + 21 * b + 1.5 * a * b)
+    teeth = [rc(k / 10, 1 + (.055 if k % 2 else 0)) for k in range(11)]
+    edge = [rc(0, k / 10) for k in range(11)] + teeth + [rc(1, 1 - k / 10) for k in range(11)]
+    p.o["paper"].append(poly_d(edge))
+    slip = [f'<path class="vig__slip" d="{pl(edge)}"/>', f'<path class="vig__type" d="{pl([rc(.3, .84), rc(.7, .84)])}']
+    for b, l in ((.66, .5), (.52, .38), (.38, .46)):
+        slip.append(pl([rc(.16, b), rc(.16 + l, b)]) + pl([rc(.74, b), rc(.86, b)]))
+    slip.append('"/>')
+    slip.append(f'<path class="vig__type vig__type--total" d="{pl([rc(.16, .17), rc(.4, .17)])}{pl([rc(.62, .17), rc(.86, .17)])}"/>')
+    p.extra.append("".join(slip))
+
     for side in (-1, 1):
-        nearpts, farpts = page(side)
-        outline = nearpts + farpts[::-1]
+        n = 40
+        ne = [(SX + side*230*k/n, near(SX + side*230*k/n)) for k in range(n+1)]
+        fe = [(SX + side*190*k/n, far(SX + side*190*k/n)) for k in range(n+1)]
+        outline = ne + fe[::-1]
         p.o["paper"].append(poly_d(outline))
-        # the page curls down into the gutter: hatch only near the spine
-        p.o["hatch"].append(p.hatch(outline, 90 + side * 10, 3.2,
-                            keep=lambda x, y: abs(x - SX) < 16 + p.rng.uniform(0, 8)))
-        # the ruled lines of the exercise book
-        rules = []
-        for j in range(1, 9):
-            t = j / 9
-            rules.append("M" + "L".join(f"{f(x)} {f(y)}" for x, y in
-                         (on_page(nearpts, farpts, u / 20, t) for u in range(2, 20))))
-        p.o["faint"].append("".join(rules))
-        p.o["line"].append(smooth(nearpts) + smooth(farpts) + line_d(nearpts[-1], farpts[-1]))
-        # writing: words as small loops along a ruled line, gaps between them
-        # the right page is written only in its top half; the pencil lies
-        # on the blank lines below
-        lines = [2, 3, 4, 5, 6, 7] if side < 0 else [5, 7, 8]
-        for j in lines:
-            t = j / 9 + .012
-            u = .12 + p.rng.uniform(0, .05)
-            end = .9 - p.rng.uniform(0, .25) * (j == lines[-1])
-            while u < end:
-                w = p.rng.uniform(.08, .2)
-                if side > 0 and j == 5 and u < .45 <= u + w + .06:
-                    u = .45                   # the struck word's place, drawn below
-                    w = .2
-                    struck = (u, w)
-                else:
-                    struck = None
-                pts = []
-                for q in range(int(w * 70) + 2):
-                    uu = u + w * q / (int(w * 70) + 1)
-                    x, y = on_page(nearpts, farpts, uu, t)
-                    pts.append((x, y - 2.2 - 2.2 * math.sin(q * 1.9 + p.rng.uniform(-.4, .4))))
-                d = smooth(pts)
-                if struck:
-                    p.extra.append(f'<path class="eng eng--2" d="{d}"/>')
-                    a = on_page(nearpts, farpts, u - .015, t); b = on_page(nearpts, farpts, u + w + .015, t)
-                    p.o["weakline"].append(p.ink([(a[0], a[1] - 3), (b[0], b[1] - 2)], .4, 6, 20))
-                    # the caret under the line and the correction above it, in the target ink
-                    c = on_page(nearpts, farpts, u + w / 2, t)
-                    cu = on_page(nearpts, farpts, u + w / 2, t + .085)
-                    caret = f"M{f(c[0] - 5)} {f(c[1] + 4)}L{f(c[0])} {f(c[1] - 3)}L{f(c[0] + 5)} {f(c[1] + 4)}"
-                    corr = []
-                    for q in range(16):
-                        uu = u + .02 + (w - .04) * q / 15
-                        x, y = on_page(nearpts, farpts, uu, t + .085)
-                        corr.append((x, y - 2.4 - 2.4 * math.sin(q * 1.7)))
-                    p.extra.append(f'<path class="vig__handink--s" d="{caret}{smooth(corr)}"/>')
-                else:
-                    p.extra.append(f'<path class="eng eng--2" d="{d}"/>')
-                u += w + p.rng.uniform(.03, .05)
-    # the pencil, lying across the right page toward the viewer
-    a, b = (352, 210), (545, 172)             # eraser end, point
-    ang = math.atan2(b[1] - a[1], b[0] - a[0]); nx, ny = -math.sin(ang), math.cos(ang)
-    def at(t, off): return (a[0] + (b[0] - a[0]) * t + nx * off, a[1] + (b[1] - a[1]) * t + ny * off)
+        p.o["hatch"].append(p.hatch(outline, 90 + side*10, 3.2, keep=lambda x, y: abs(x - SX) < 16 + p.rng.uniform(0, 8)))
+        lo, hi = (.05, .9) if side < 0 else (.1, .95)
+        p.o["faint"].append("".join(pl([pt(side, lo + (hi-lo)*k/20, j/9) for k in range(21)]) for j in range(1, 9)))
+        p.o["line"].append(smooth(ne) + smooth(fe) + line_d(ne[-1], fe[-1]))
+        if side < 0: left = outline
+
+    # left page: the tense, drawn the way a teacher draws it
+    g = []
+    Q = lambda s, t: pt(-1, s, t)
+    t = 7/9 + .012
+    g.append(hand(-1, .09, t, word("Present Perfect"), 18, .5))
+    e = .09 + HAND["Present Perfect"] * 18 / wide(t)
+    g.append(f'<path class="vig__pen" d="{smooth([Q(.085 + (e - .08)*k/10, t - .042 + .004*math.sin(k)) for k in range(11)])}"/>')
+    T, A, N = .43, .24, .66
+    h, h1, h2 = Q(.86, T), Q(.825, T + .035), Q(.825, T - .035)
+    g.append(f'<path class="vig__pen vig__pen--axis" d="{smooth([Q(.09 + .77*k/24, T) for k in range(25)])}{pl([h1, h, h2])}{pl([Q(N, T-.055), Q(N, T+.055)])}{pl([Q(A-.017, T-.032), Q(A+.017, T+.032)])}{pl([Q(A-.017, T+.032), Q(A+.017, T-.032)])}"/>')
+    arc = [Q(A + (N - A)*k/24, T + .06 + .15*math.sin(math.pi*k/24)**.85) for k in range(25)]
+    a1, a2 = Q(N - .042, T + .088), Q(N + .004, T + .125)
+    g.append(f'<path class="vig__pen" d="{smooth(arc)}{pl([a1, arc[-1], a2])}"/>')
+    g.append(hand(-1, A - HAND["May"]*16/2/wide(T), T - .125, word("May"), 16))
+    g.append(hand(-1, N - HAND["now"]*16/2/wide(T), T - .125, word("now"), 16))
+    g.append(hand(-1, .07, 1/9 + .035, word("I’ve been here since May"), 16.5, .72))
+    p.extra.append('<g class="vig__lesson">' + "".join(g) + "</g>")
+
+    # right page: the error log
+    g = []
+    t = 8/9 + .012
+    g.append(hand(1, .93 - HAND["Monday"]*16/wide(t), t, word("Monday"), 16))
+    S, t, s0 = 20, 5/9 + .012, .15
+    g.append(hand(1, s0, t, word("the recipe, please") +
+        f'<path class="vig__weakline" d="M{RECIPE[0]*S-2:.1f} -4Q{(RECIPE[0]+RECIPE[1])/2*S:.1f} -6.4 {RECIPE[1]*S-.5:.1f} -5.2"/>', S))
+    c = s0 + ((RECIPE[0] + RECIPE[1])/2*S - HAND["receipt"]*19/2) / wide(t)
+    g.append(hand(1, c, t + .118, word("receipt", " vig__hand--target"), 19))
+    t = 3/9 + .012; k = HAND["I agree"]*S + 9
+    g.append(hand(1, s0, t, word("I agree") + f'<path class="vig__pen vig__pen--tick" d="M{k:.1f} -6L{k+4.5:.1f} -1L{k+15:.1f} -15"/>', S))
+    p.extra.append("".join(g))
+
+    # half a coffee ring: the cup stood over the page's near edge
+    for rr, a0, a1, c in ((1, 150, 395, ""), (.9, 188, 300, " vig__ring--faint"), (1.05, 262, 385, " vig__ring--faint")):
+        run = []
+        for x, y in ellipse(212, 214, 37*rr, 15*rr, a0, a1, 70, -3) + [(None, None)]:
+            if x is not None and inside(left, x, y): run.append((x, y)); continue
+            if len(run) > 4: p.extra.append(f'<path class="vig__ring{c}" d="{smooth(run)}"/>')
+            run = []
+
+    # the pencil, as it was
+    a, b = (352, 210), (545, 172)
+    ang = math.atan2(b[1]-a[1], b[0]-a[0]); nx, ny = -math.sin(ang), math.cos(ang)
+    def at(t, off): return (a[0]+(b[0]-a[0])*t+nx*off, a[1]+(b[1]-a[1])*t+ny*off)
     r = 5
     body = [at(.1, -r), at(.84, -r), at(.84, r), at(.1, r)]
     cone = [at(.84, -r), at(1, 0), at(.84, r)]
-    tip = [at(.955, -1.4), at(1, 0), at(.955, 1.4)]
-    band = [at(.04, -r), at(.1, -r), at(.1, r), at(.04, r)]
-    eraser = [at(0, -r + .6), at(.04, -r), at(.04, r), at(0, r - .6)]
-    p.o["shadow"].append(p.hatch([at(.05, r + 1), at(1, 2), at(1, 6), at(.05, r + 6)], math.degrees(ang), 1.8))
-    for poly, spacing, keep in [(body, 2.2, lambda x, y: True), (band, 1.1, lambda x, y: True),
-                                (eraser, 3.0, lambda x, y: True)]:
+    p.o["shadow"].append(p.hatch([at(.05, r+1), at(1, 2), at(1, 6), at(.05, r+6)], math.degrees(ang), 1.8))
+    for poly, sp in ((body, 2.2), ([at(.04, -r), at(.1, -r), at(.1, r), at(.04, r)], 1.1), ([at(0, -r+.6), at(.04, -r), at(.04, r), at(0, r-.6)], 3.0)):
         p.o["paper"].append(poly_d(poly))
-        p.o["hatch"].append(p.hatch(poly, math.degrees(ang), spacing,
-                            keep=(lambda x, y: (x - a[0]) * nx + (y - a[1]) * ny > -1.2) if poly is body else keep))
+        p.o["hatch"].append(p.hatch(poly, math.degrees(ang), sp, keep=(lambda x, y: (x-a[0])*nx+(y-a[1])*ny > -1.2) if poly is body else None))
         p.o["line"].append(poly_d(poly))
-    p.o["paper"].append(poly_d(cone))
-    p.o["hatch"].append(p.hatch(cone, math.degrees(ang) + 70, 2.6))
-    p.o["line"].append(poly_d(cone))
-    p.o["dot"].append(poly_d(tip))
-    # the facet line along the pencil's body
+    p.o["paper"].append(poly_d(cone)); p.o["hatch"].append(p.hatch(cone, math.degrees(ang)+70, 2.6)); p.o["line"].append(poly_d(cone))
+    p.o["dot"].append(poly_d([at(.955, -1.4), at(1, 0), at(.955, 1.4)]))
     p.o["eng1"].append(line_d(at(.1, 1), at(.84, 1)))
     return p.svg()
 
