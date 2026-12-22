@@ -139,10 +139,32 @@ def test_the_opening_engraving_marks_a_mistake_and_its_fix(open_site):
     fig = page.locator("#hero .vig--notebook")
     assert fig.get_attribute("aria-hidden") == "true" and fig.is_visible()
     assert fig.locator(".vig__weakline").count() == 1      # the struck word, specimen ink
-    assert fig.locator(".vig__handink--s").count() == 1    # caret and correction, target ink
+    fix = fig.locator(".vig__hand--target")                # the word written over it, target ink
+    assert fix.count() == 1 and fix.text_content() == "receipt"
     # beside the title, not under it: the opening is no taller for it
     fig_box, title_box = fig.bounding_box(), page.locator("#hero .hero__title").bounding_box()
     assert fig_box["x"] >= title_box["x"] + title_box["width"]
+
+
+def test_the_notebooks_strike_covers_the_wrong_word_only(open_site):
+    """The strike is a path placed by Marck Script's measured widths, so it
+    has to be checked against the letters: over all of "recipe", clear of
+    "the" and of "please", with the correction centred above it."""
+    page, _ = open_site(path="notes/", viewport=WIDE, reduced_motion=True)
+    m = page.evaluate("""async () => {
+        await document.fonts.load('20px "Marck Script"');
+        const fig = document.querySelector('#hero .vig--notebook');
+        const strike = fig.querySelector('.vig__weakline'), text = strike.parentNode.querySelector('text');
+        const s = strike.getBBox(), at = text.textContent.indexOf('recipe');
+        const mid = el => { const r = el.getBoundingClientRect(); return r.x + r.width / 2; };
+        return {x0: s.x, x1: s.x + s.width, the: text.getEndPositionOfChar(at - 2).x,
+                r0: text.getStartPositionOfChar(at).x, r1: text.getEndPositionOfChar(at + 5).x,
+                please: text.getStartPositionOfChar(text.textContent.indexOf('please')).x,
+                off: Math.abs(mid(strike) - mid(fig.querySelector('.vig__hand--target'))),
+                width: strike.getBoundingClientRect().width}; }""")
+    assert m["the"] < m["x0"] <= m["r0"] + 1, m
+    assert m["r1"] - 1 <= m["x1"] < m["please"], m
+    assert m["off"] < m["width"] * .15, m
 
 
 def test_the_opening_engraving_is_left_out_on_a_phone(open_site):
