@@ -122,13 +122,33 @@ def test_contact_handles_are_real(open_site):
         "https://t.me/vitnyr",
         "https://www.linkedin.com/in/vitnyrcoach/",
         "https://www.instagram.com/brychenka/",
+        "mailto:igor@vitnyrcoach.com",
     ]
 
 
-def test_contact_channel_order_is_telegram_linkedin_instagram(open_site):
+@pytest.mark.parametrize("lang,word,subject", [
+    ("en", "or by email", "Free trial lesson"),
+    ("ru", "или по почте", "Бесплатное пробное занятие"),
+])
+@pytest.mark.parametrize("path", ["index.html", "english/", "chess/", "climbing/", "notes/agree/"])
+def test_email_is_offered_beside_telegram(open_site, path, lang, word, subject):
+    """The line under the CTA offers email too, with the subject written in
+    the reader's language, and to the address the channels row shows."""
+    from urllib.parse import unquote
+    page, _ = open_site(path=path, lang=lang)
+    link = page.locator(".contact__via a")
+    assert link.inner_text() == word
+    address, _, query = link.get_attribute("href").partition("?")
+    assert unquote(query) == f"subject={subject}"
+    shown = page.locator(".channels a[href^='mailto:']")
+    assert shown.get_attribute("href") == address
+    assert shown.locator(".ch__v").inner_text() == address[len("mailto:"):]
+
+
+def test_contact_channel_order_is_telegram_linkedin_instagram_email(open_site):
     page, _ = open_site()
     order = page.locator(".channels .ch__k").all_inner_texts()
-    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", "Instagram"]
+    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", "Instagram", "Email"]
 
 
 def test_og_url_and_image_use_the_real_domain(open_site):
