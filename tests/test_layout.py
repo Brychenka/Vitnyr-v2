@@ -789,3 +789,32 @@ def test_name_story_sits_right_under_the_doors(open_site, width):
     stone = page.locator("#origin .vig--runestone").bounding_box()
     mark = page.locator("#origin .origin__mark").bounding_box()
     assert stone["height"] < mark["height"] or width < 900
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 1280])
+def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width):
+    """Igor, 2026-12-22: a sage message bubble, no arrow, where the offer was
+    a line of text. Its words clear 4.5:1 at rest and under the pointer, and
+    its tail, drawn below the box, never touches the link after it."""
+    page, _ = open_site(path=path, theme=theme, lang=lang, viewport={"width": width, "height": 812},
+                        has_touch=width < 600, reduced_motion=True)
+    b = page.locator("#hero .page-cta--msg")
+    assert b.count() == 1 and b.locator("svg").count() == 0
+    look = """e => { const lum = c => { const [r, g, b] = c.match(/[\\d.]+/g).slice(0, 3).map(v => { v /= 255;
+            return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+        const ground = getComputedStyle(e, '::before').backgroundColor, a = lum(getComputedStyle(e).color), g = lum(ground);
+        return {ground, page: getComputedStyle(document.body).backgroundColor,
+                ratio: (Math.max(a, g) + .05) / (Math.min(a, g) + .05)}; }"""
+    rest = b.evaluate(look)
+    assert rest["ground"] != rest["page"] and rest["ratio"] >= 4.5, rest
+    b.focus()
+    on = b.evaluate(look)
+    assert on["ground"] != rest["ground"] and on["ratio"] >= 4.5, on
+    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions > a").nth(1).bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= width
+    assert box["height"] >= 44
+    beside = after["x"] >= box["x"] + box["width"]
+    assert beside or after["y"] >= box["y"] + box["height"] + 14 + 8, (box, after)
