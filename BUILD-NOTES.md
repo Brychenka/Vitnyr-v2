@@ -9224,6 +9224,26 @@ subject filled in per language (`data-href-en/ru`).
 - The Russian lines («или по почте», «Если у вас нет Telegram») are drafts for
   Igor.
 
+## Three coaching claims checked against their sources (2026-12-22, `feature/coaching-claims`)
+
+- **Overgrip note:** "you can't breathe out and clench at full power at the
+  same time" is out, in both languages. In a grip test of 30 people (Rodolico
+  et al., 2014, abstract only) forced and voiced exhales gave more force than
+  passive breathing. The advice to breathe out stays, without a reason.
+- **Chess §01, after a mistake:** the line on top players read as part of the
+  million-game study; it is from Adhikari et al. Lesche and Hagemann's full
+  text says stronger players do nearly as well after an error as after a
+  correct move. Its title says "But Not Experts", its abstract "less
+  affected", so the page says "nearly as well as usual". "For a while" went
+  too: the study measures only the next move. The two papers don't clearly
+  disagree: one counts errors of more than two pawns, the other finds the
+  effect mostly after small inaccuracies.
+- **Climbing §01, arms and legs:** the text is unchanged. The Notre Dame post
+  (nothing on bent arms, and an address ending in `__trashed`) gave way to
+  Dech and Kittel, 2026, which covers bent arms, hips close to the wall and
+  the legs. The line on locked elbows rests on the UKClimbing article, which
+  couldn't be opened to check.
+
 ## The level-test card clears the photo's caption (2026-12-22, `feature/card-clears-caption`)
 
 On load the open card hid the English hero photo's caption: 89% of it in
