@@ -137,7 +137,7 @@
 <link rel="icon" href="assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="style.css?v=20261222g">
+<link rel="stylesheet" href="style.css?v=20261222i">
 <script src="theme.js?v=20261219b"></script>
 <script>
 /* Render-blocking, like theme.js: if the URL already points at the collage,
@@ -813,7 +813,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
   <!-- The headline never names the platform it opens, so this does, in the
        channels' quiet tier, glued to the CTA. RU: a first pass, for Igor to
        confirm. -->
-  <p class="contact__via" id="contact-via"><span data-en="Opens Telegram" data-ru="Откроется Telegram">Opens Telegram</span> · @vitnyr</p>
+  <p class="contact__via" id="contact-via"><span data-en="Opens Telegram" data-ru="Откроется Telegram">Opens Telegram</span> · @vitnyr<span class="contact__mail"> · <a href="mailto:igor@vitnyrcoach.com?subject=Free%20trial%20lesson" data-href-en="mailto:igor@vitnyrcoach.com?subject=Free%20trial%20lesson" data-href-ru="mailto:igor@vitnyrcoach.com?subject=%D0%91%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5"><span data-en="or by email" data-ru="или по почте">or by email</span></a></span></p>
   <!-- The composed Telegram message, shown only while a "who" row is picked
        (initWhoRows() writes it beside the CTA's href, so the two can't
        disagree). Hidden without JS. -->
@@ -870,6 +870,12 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
         <span class="ch__text"><span class="ch__k">Instagram</span><span class="ch__v">@brychenka</span></span>
       </a>
       <span class="ch__hint" data-en="Climbing, tendon and nerve rehab" data-ru="Скалолазание, реабилитация сухожилий и нервов">Climbing, tendon and nerve rehab</span>
+    </li>
+    <li class="reveal">
+      <a href="mailto:igor@vitnyrcoach.com" data-magnetic>
+        <span class="ch__text"><span class="ch__k" data-en="Email" data-ru="Почта">Email</span><span class="ch__v">igor@vitnyrcoach.com</span></span>
+      </a>
+      <span class="ch__hint" data-en="If you don’t use Telegram" data-ru="Если у вас нет Telegram">If you don’t use Telegram</span>
     </li>
   </ul>
 </section>

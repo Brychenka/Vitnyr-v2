@@ -28,7 +28,7 @@ change them, unless the step says so in words.
 | **Motion** | One easing curve (`--e` in CSS, `'brand'` in GSAP). One reveal (`.reveal`: 24px rise and fade, 0.9s, 0.08s stagger). Layout never uses `transform`. With JavaScript off or reduced motion on, every word must still be readable. |
 | **Languages** | Every visible string exists in English and Russian: short strings as `data-en` / `data-ru` attributes, long blocks as twin elements with `data-l="en"` / `data-l="ru"`. Don't invent a third way. Russian copy is written for Russian readers, not machine-translated; mark any Russian draft as a draft for Igor. |
 | **Content** | Real material only: no invented clients, results, reviews or numbers. If something real is missing, the step waits. |
-| **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, LinkedIn, Instagram. One price, "from $20", only in each discipline page's facts row and contact text; none on home. The name is "Igor Shatsev" in English and "Игорь Шацев" in Russian (2026-12-21). |
+| **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, LinkedIn, Instagram, email. One price, "from $20", only in each discipline page's facts row and contact text; none on home. The name is "Igor Shatsev" in English and "Игорь Шацев" in Russian (2026-12-21). |
 | **Signature pieces** | The "Your move." footer and its turning glyphs, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .origin__mark` and the masthead "message me"). |
 
 ### 0.2 The four-page rule
@@ -142,6 +142,10 @@ The test is open and linked since 2026-12-20 (`BUILD-NOTES.md`), but its
 question difficulties are estimates. Igor compares the results of about five
 students with the levels he'd give them; if they run high or low, adjust the
 `b` values in `english/test/test.js`.
+
+Since 2026-12-22 the result may show two levels ("B1–B2"), so count it right if
+the student's level is one of them. Also look over the eight tone questions
+re-levelled that day (`Re-levelled 2026-12-22` in `test.js`).
 
 ### F3. Chess positions you can step through [FT4.1] · L · waits (Q8)
 

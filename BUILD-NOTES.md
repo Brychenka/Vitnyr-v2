@@ -9207,6 +9207,116 @@ Was born and is located don't answer to the check, and the footnote says so.
 numbered 01 and 02 (`section(..., num="02")`); it is the one note without a
 "Why it happens", and `test_section_labels_are_wayfinding...` lists it by name.
 
+## An email address (2026-12-22, `feature/contact-email`)
+
+Igor asked for one on the site. Two places, both in the contact section, so
+the four pages and every note have them: a fourth channel after Instagram,
+and "or by email" on the "Opens Telegram" line under the CTA, with the
+subject filled in per language (`data-href-en/ru`).
+
+- **Not in the masthead, the hero, the phone bar or the footer:** those each
+  make one ask, Telegram, and a second one would compete with it.
+- **From 1100px the row is four columns**, and every handle sits under its
+  name: a quarter is too narrow for "LinkedIn /in/vitnyrcoach" on one line.
+- **`igor@vitnyrcoach.com` is a forward,** not a mailbox: Cloudflare Email
+  Routing (dashboard, Email Service) sends it on to Igor's own inbox. Its MX,
+  SPF and DKIM records on the domain have to stay.
+- The Russian lines («или по почте», «Если у вас нет Telegram») are drafts for
+  Igor.
+
+## Three coaching claims checked against their sources (2026-12-22, `feature/coaching-claims`)
+
+- **Overgrip note:** "you can't breathe out and clench at full power at the
+  same time" is out, in both languages. In a grip test of 30 people (Rodolico
+  et al., 2014, abstract only) forced and voiced exhales gave more force than
+  passive breathing. The advice to breathe out stays, without a reason.
+- **Chess §01, after a mistake:** the line on top players read as part of the
+  million-game study; it is from Adhikari et al. Lesche and Hagemann's full
+  text says stronger players do nearly as well after an error as after a
+  correct move. Its title says "But Not Experts", its abstract "less
+  affected", so the page says "nearly as well as usual". "For a while" went
+  too: the study measures only the next move. The two papers don't clearly
+  disagree: one counts errors of more than two pawns, the other finds the
+  effect mostly after small inaccuracies.
+- **Climbing §01, arms and legs:** the text is unchanged. The Notre Dame post
+  (nothing on bent arms, and an address ending in `__trashed`) gave way to
+  Dech and Kittel, 2026, which covers bent arms, hips close to the wall and
+  the legs. The line on locked elbows rests on the UKClimbing article, which
+  couldn't be opened to check.
+
+## The level test says less than it used to (2026-12-22, `feature/test-less-certain`)
+
+Igor, after the site review: a perfect run said "a solid C2" after 12 minutes
+with no speaking or listening. The result is now as rough as the test is.
+
+**What a reader sees**
+
+- **The scale stops at C1, read as "C1 or above".** Each track has two mistakes
+  to find at C2 and no phrasing question, so there was nothing to tell C1 from
+  C2 with. The C2 texts are gone; the way in says "A1 to C1", the corner card
+  ends on "C1+".
+- **When two levels are both likely, the big letters show both**: "B1–B2,
+  could be either". One level stands alone only when it holds 65% of the weight,
+  and then it reads "B2, or close to it". The pin on the scale is gone: a band
+  is as finely as the test can point.
+- **"How sure is this?"** stands right under the letters at body size, in three
+  lines: how far out it can be, what it didn't check, what not to use it for.
+  It was one small grey line. The message to Igor and the shared line carry the
+  same wording ("about B2", "about B1–B2").
+- **No level per skill.** Weaker, about the same or stronger than the reader's
+  own whole. Most people have no clear gap (63% in the likely world) and get one
+  sentence saying so, not four equal rows. In simulation 16-33% of takers with
+  no real difference still showed a gap of half a level, so only 0.7 and over is
+  called one (`APART`).
+- New words: "Most of them stuck", what happened, not "They stick fast".
+
+**What changed in the scoring**, each checked with simulated takers in three
+worlds (the scoring's own assumptions; a likely one, with difficulties off by
+half a level, slips and lucky taps; a harsh one):
+
+- A lucky tap counted as 5%. By the share of words that count as right it is
+  22% on average and 50% on three questions; now it is set per question.
+- The gaps of the corrupted message counted as eight separate questions. They
+  share one text, so together they weigh half as much.
+- One answer moves the level less (`SLOPE` 1.4, was 1.7), and a slip on an easy
+  question is allowed for (`SLIP`).
+- The range was meant to hold the truth 70% of the time and held it 53% in the
+  likely world. It now aims at 80% and gets 79-80%.
+- Eight tone questions were rated up to C1 though their wrong options have B1
+  mistakes or are rude. They are at B1-B2 now. **A judgement, for Igor to check.**
+- Fair answers that were marked wrong now count: tapping "yesterday" in "I have
+  finished the task yesterday" (and five like it), "webpage" for "website".
+  "Fluvent" was a real word (a soil), so it's no longer among the fakes.
+
+**What no scoring can fix:** the likeliest single level is right about 72% of
+the time in the likely world, before and after, and within one level over 99%.
+That is the length of the test, and why the headline had to change: what it
+shows now holds the true level about 86% of the time. All of it assumes the
+difficulties are roughly right, which only real students can show (SITE-PLAN E8).
+
+**Second look, the same day.** Reread cold, the first version still said more
+than it knew:
+
+- "B1–B2, closer to B2", then only B2 described. The likelier of the two is
+  right 50-65% of the time, not far from a coin toss. Now neither is favoured, each
+  has its list of what people can do there, and the reader is asked which
+  sounds more like them.
+- The bar on the scale had no label; it has one.
+- The doubt promised a listening check in the trial lesson, which nobody had
+  agreed. It now says speaking and listening can be at a different level.
+- "Some of them stuck" showed for 4 words of 6. From 60% it is "most".
+- Taken twice by the same person, the likeliest level is the same 66-67% of the
+  time and the headlines share a level 88-89% (likely world). Of those shown "C1
+  or above", 4-7% are really B2.
+- **A longer test isn't worth it:** 10 mistakes and 6 phrasings in place of 6
+  and 4 left all of this where it was, within the noise of the simulation.
+
+**Bug worth remembering:** the new text was first keyed `sure`, which `T`
+already had for "Start again?". A repeated key in an object is silent and the
+later one wins; only the screenshot showed it.
+
+test.js `?v=20261222c`, test.css `?v=20261222b`.
+
 ## The reviews in Russian (2026-12-22, `feature/reviews-in-russian`)
 
 Seven of the nine reviews on the Russian pages were in English, which is the
@@ -9221,5 +9331,8 @@ English pages are unchanged, and the originals stay one link away, on LinkedIn.
   forms that give the student's gender, since LinkedIn doesn't state it.
 - Vitalii's card never shows in English, so its original is kept in a comment.
 - The Russian lines are drafts for Igor.
+- **A clash git can't see:** this branch and the email one both took the key
+  `?v=20261222g` for different versions of `style.css`, so the merge raised no
+  conflict, and readers would have kept the old file under the new page.
 
-`style.css` is `?v=20261222g`.
+`style.css` is `?v=20261222i`.
