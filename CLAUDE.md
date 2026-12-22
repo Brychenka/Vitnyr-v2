@@ -248,7 +248,9 @@ These came from Igor directly, so nothing in the code says them:
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   only page with testimonials (all real, from Igor's LinkedIn
-  recommendations; the two in Russian show only on the Russian page).
+  recommendations; the two in Russian show only on the Russian page, and
+  the seven in English are translated there, each marked «Перевод с
+  английского»: never a translation without the mark, Igor, 2026-12-22).
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a
   habit." / "Каждое плато — / это привычка."), §01 the mark with three

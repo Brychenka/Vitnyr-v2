@@ -9206,3 +9206,20 @@ Was born and is located don't answer to the check, and the footnote says so.
 **The why came out (2026-12-22, Igor).** The note is the fix and the practice,
 numbered 01 and 02 (`section(..., num="02")`); it is the one note without a
 "Why it happens", and `test_section_labels_are_wayfinding...` lists it by name.
+
+## The reviews in Russian (2026-12-22, `feature/reviews-in-russian`)
+
+Seven of the nine reviews on the Russian pages were in English, which is the
+reader's stated problem. They are now translated there (home and `/english/`),
+each marked «Перевод с английского». This replaces the older rule that a review
+is never translated: what made that a fabrication was the missing mark. The
+English pages are unchanged, and the originals stay one link away, on LinkedIn.
+
+- **The mark** (`.voice__tr`) is the job title's mono, on the quote mark's own
+  line at the card's right edge, away from the job title it would blur into.
+- **The words** keep to what each review says, cuts ("…") included. They avoid
+  forms that give the student's gender, since LinkedIn doesn't state it.
+- Vitalii's card never shows in English, so its original is kept in a comment.
+- The Russian lines are drafts for Igor.
+
+`style.css` is `?v=20261222g`.
