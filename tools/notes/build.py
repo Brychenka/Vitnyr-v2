@@ -64,7 +64,7 @@ SHELVES = [
      "plate": ("vig--scorebook", vignettes.scorebook),
      "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
-                ("30 students to 1800+", "30 учеников до 1800+")]},
+                ("30+ students to 1800+", "30+ учеников до 1800+")]},
     {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/"),
      "name": "Notes from the wall",
      "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],

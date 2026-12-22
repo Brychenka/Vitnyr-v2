@@ -235,7 +235,7 @@ These came from Igor directly, so nothing in the code says them:
   the site says "peak" and the number links to his Lichess profile,
   `lichess.org/@/yngvibrychenka`), **7c redpoint indoor** and a **7C Kilter
   boulder** (two grades, never merged into one "7c"). Coaching outcomes, as
-  the pages word them: **C2 · IELTS 9** (Igor's own English), **3 years / 30
+  the pages word them: **C2 · IELTS 9** (Igor's own English), **30+
   students to 1800+** (chess), **2 years / 13 climbers to 7a in a year**
   (climbing), **5,000+ analysed games** (the chess pattern bank). Nothing
   beyond these is asserted about outcomes.
