@@ -9223,3 +9223,22 @@ subject filled in per language (`data-href-en/ru`).
   SPF and DKIM records on the domain have to stay.
 - The Russian lines («или по почте», «Если у вас нет Telegram») are drafts for
   Igor.
+
+## The level-test card clears the photo's caption (2026-12-22, `feature/card-clears-caption`)
+
+On load the open card hid the English hero photo's caption: 89% of it in
+Russian at 1280x720, 79% at 1366x768 (site review, item 6). The overlap test
+missed it because it never looked at the caption.
+
+- **The card starts folded under 820px tall** (was 660), which is most
+  laptops. Its title still shows from the first moment, as Igor asked on Dec
+  20; the review's own fix, showing it only after the hero, would have undone
+  that. Not 800: at that height a wide window left 6px under the caption.
+- **Under about 640px tall the folded bar reached the caption too** (a
+  1280x720 screen leaves the page about that much, or less). There the photo
+  narrows, on this page only: 320px to 257px at 1280x585. Only the figure, not
+  its column: `--face-w` also sets the Russian title's size.
+- **Under 1100px wide the card is 336px**, not 356: at 900px it caught the tip
+  of the arrow on «Написать мне».
+- Tried and dropped: keeping the card open and shrinking the photo to clear it
+  (258px wide at 1280x720, and the caption, on two lines, was still caught).

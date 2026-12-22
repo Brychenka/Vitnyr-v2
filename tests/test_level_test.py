@@ -326,13 +326,13 @@ def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
-@pytest.mark.parametrize("size", [(1000, 700), (1280, 640), (1280, 720), (1440, 900)])
+@pytest.mark.parametrize("size", [(900, 700), (1000, 700), (1280, 500), (1280, 585), (1280, 640), (1280, 720), (1366, 768), (1536, 819), (1536, 820), (1440, 900)])
 def test_the_card_covers_none_of_the_first_screens_words(open_site, lang, size):
     page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})
     page.locator(".test-card").wait_for()
     assert page.evaluate("""() => {
       const c = document.querySelector('.test-card').getBoundingClientRect();
-      return [...document.querySelectorAll('#hero a, #hero .stand, #hero .creds li, #hero .line__inner')].filter(e => {
+      return [...document.querySelectorAll('#hero a, #hero .stand, #hero .creds li, #hero .line__inner, #hero figcaption')].filter(e => {
         const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect();
         return r.width && r.right > c.left && r.bottom > c.top && r.top < c.bottom; }).map(e => e.textContent.trim());
     }""") == []
