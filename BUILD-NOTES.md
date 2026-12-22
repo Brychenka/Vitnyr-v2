@@ -9206,3 +9206,58 @@ Was born and is located don't answer to the check, and the footnote says so.
 **The why came out (2026-12-22, Igor).** The note is the fix and the practice,
 numbered 01 and 02 (`section(..., num="02")`); it is the one note without a
 "Why it happens", and `test_section_labels_are_wayfinding...` lists it by name.
+
+## The level test says less than it used to (2026-12-22, `feature/test-less-certain`)
+
+Igor, after the site review: a perfect run said "a solid C2" after 12 minutes
+with no speaking or listening. The result is now as rough as the test is.
+
+**What a reader sees**
+
+- **The scale stops at C1, read as "C1 or above".** Each track has two mistakes
+  to find at C2 and no phrasing question, so there was nothing to tell C1 from
+  C2 with. The C2 texts are gone; the way in says "A1 to C1", the corner card
+  ends on "C1+".
+- **When two levels are both likely, the big letters show both**: "B1–B2,
+  closer to B2". One level stands alone only when it holds 65% of the weight,
+  and then it reads "B2, or close to it". The pin on the scale is gone: a band
+  is as finely as the test can point.
+- **"How sure is this?"** stands right under the letters at body size, in three
+  lines: how far out it can be, what it didn't check, what not to use it for.
+  It was one small grey line. The message to Igor and the shared line carry the
+  same wording ("about B2").
+- **No level per skill.** Weaker, about the same or stronger than the reader's
+  own whole. Most people get "about the same" four times, and that is right: in
+  simulation 16-33% of takers with no real difference still showed a gap of half
+  a level, so only 0.7 and over is called one (`APART`).
+- New words: "Most of them stuck", what happened, not "They stick fast".
+
+**What changed in the scoring**, each checked with simulated takers in three
+worlds (the scoring's own assumptions; a likely one, with difficulties off by
+half a level, slips and lucky taps; a harsh one):
+
+- A lucky tap counted as 5%. By the share of words that count as right it is
+  22% on average and 50% on three questions; now it is set per question.
+- The gaps of the corrupted message counted as eight separate questions. They
+  share one text, so together they weigh half as much.
+- One answer moves the level less (`SLOPE` 1.4, was 1.7), and a slip on an easy
+  question is allowed for (`SLIP`).
+- The range was meant to hold the truth 70% of the time and held it 53% in the
+  likely world. It now aims at 80% and gets 79-80%.
+- Eight tone questions were rated up to C1 though their wrong options have B1
+  mistakes or are rude. They are at B1-B2 now. **A judgement, for Igor to check.**
+- Fair answers that were marked wrong now count: tapping "yesterday" in "I have
+  finished the task yesterday" (and five like it), "webpage" for "website".
+  "Fluvent" was a real word (a soil), so it's no longer among the fakes.
+
+**What no scoring can fix:** the likeliest single level is right about 72% of
+the time in the likely world, before and after, and within one level over 99%.
+That is the length of the test, and why the headline had to change: what it
+shows now holds the true level about 86% of the time. All of it assumes the
+difficulties are roughly right, which only real students can show (SITE-PLAN E8).
+
+**Bug worth remembering:** the new text was first keyed `sure`, which `T`
+already had for "Start again?". A repeated key in an object is silent and the
+later one wins; only the screenshot showed it.
+
+test.js `?v=20261222b`, test.css `?v=20261222a`.

@@ -143,6 +143,10 @@ question difficulties are estimates. Igor compares the results of about five
 students with the levels he'd give them; if they run high or low, adjust the
 `b` values in `english/test/test.js`.
 
+Since 2026-12-22 the result may show two levels ("B1–B2"), so count it right if
+the student's level is one of them. Also look over the eight tone questions
+re-levelled that day (`Re-levelled 2026-12-22` in `test.js`).
+
 ### F3. Chess positions you can step through [FT4.1] · L · waits (Q8)
 
 Each of the three chess mistakes gets a real board from Igor's games:

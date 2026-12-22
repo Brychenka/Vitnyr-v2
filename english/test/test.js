@@ -162,7 +162,7 @@ const RF = [
   ['tedious', 1, 4.3], ['hinder', 1, 4.5], ['grumble', 1, 4.5], ['scrutiny', 1, 4.6], ['mundane', 1, 4.7], ['meticulous', 1, 4.8],
   ['cumbersome', 1, 5.0], ['ubiquitous', 1, 5.0], ['conundrum', 1, 5.1], ['ephemeral', 1, 5.3], ['quagmire', 1, 5.5],
   ['perfunctory', 1, 5.8], ['recalcitrant', 1, 6.0],
-  ['plontish', 0], ['fluvent', 0], ['rendate', 0], ['skelve', 0], ['obsquire', 0], ['carbulate', 0],
+  ['plontish', 0], ['flumient', 0], ['rendate', 0], ['skelve', 0], ['obsquire', 0], ['carbulate', 0],
   ['trenify', 0], ['gramblet', 0], ['fendolate', 0], ['mastrove', 0], ['gorpish', 0], ['stelf', 0]
 ];
 
@@ -193,15 +193,15 @@ const BUGS = [
   { id: 'g11', tr: 'gen', b: 2.3, t: 'If it [[will rain]] tomorrow, we\'ll stay at home.', f: 'rains', x: ['No will after if: if it rains.', 'После if не ставим will: if it rains.'], k: 'conditionals' },
   { id: 'b9', tr: 'it', b: 2.3, t: 'If the build [[will fail]], the deploy stops automatically.', f: 'fails', x: ['No will after if: if the build fails.', 'После if не ставим will: if the build fails.'], k: 'conditionals' },
   { id: 'g36', tr: 'gen', b: 2.4, t: 'Can you give me some [[advices]]?', f: 'advice', x: ['Advice has no plural: some advice.', 'У advice нет множественного числа: some advice.'], k: 'nouns' },
-  { id: 'g12', tr: 'gen', b: 2.5, t: 'I [[have seen]] that film last week.', f: 'saw', x: ['Last week is finished time: past simple.', 'Last week — законченное время: past simple.'], k: 'perfect' },
-  { id: 'b7', tr: 'it', b: 2.5, t: 'I [[have finished]] the task yesterday, so it\'s ready.', f: 'finished', x: ['Yesterday is finished time: past simple.', 'Yesterday — законченное время: past simple.'], k: 'perfect' },
+  { id: 'g12', tr: 'gen', b: 2.5, t: 'I [[have seen]] that film last week.', f: 'saw', also: ['last', 'week'], x: ['Last week is finished time: past simple.', 'Last week — законченное время: past simple.'], k: 'perfect' },
+  { id: 'b7', tr: 'it', b: 2.5, t: 'I [[have finished]] the task yesterday, so it\'s ready.', f: 'finished', also: ['yesterday'], x: ['Yesterday is finished time: past simple.', 'Yesterday — законченное время: past simple.'], k: 'perfect' },
   /* B1 */
   { id: 'g13', tr: 'gen', b: 2.6, t: 'Can I [[make]] a photo of you?', f: 'take', x: ['You take a photo.', 'Фото take, а не make.'], k: 'vocab' },
   { id: 'g14', tr: 'gen', b: 2.6, t: 'I\'ve lived in this city [[since]] five years.', f: 'for', x: ['For + a period (five years), since + a point (2020).', 'For + период (five years), since + точка (2020).'], k: 'perfect' },
   { id: 'b5', tr: 'it', b: 2.6, t: 'I\'ve been working here [[since]] two years.', f: 'for', x: ['For + a period (two years), since + a point (2023).', 'For + период (two years), since + точка (2023).'], k: 'perfect' },
   { id: 'b10', tr: 'it', b: 2.6, t: 'We need more [[informations]] about the error.', f: 'information', x: ['Information has no plural.', 'У information нет множественного числа.'], k: 'nouns' },
   { id: 'b4', tr: 'both', b: 2.7, t: 'Can you [[explain me]] how this works?', f: 'explain to me', x: ['Explain something to someone. Never "explain me".', 'Explain something to someone. Не «explain me».'], k: 'patterns' },
-  { id: 'g15', tr: 'gen', b: 2.8, t: 'When I was a child, I [[was used to]] play football every day.', f: 'used to', x: ['Past habit: I used to play.', 'Привычка в прошлом: I used to play.'], k: 'usedto' },
+  { id: 'g15', tr: 'gen', b: 2.8, t: 'When I was a child, I [[was used to]] play football every day.', f: 'used to', also: ['play'], x: ['Past habit: I used to play.', 'Привычка в прошлом: I used to play.'], k: 'usedto' },
   { id: 'g16', tr: 'gen', b: 2.8, t: 'My flat is [[enough big]] for two people.', f: 'big enough', x: ['Enough goes after an adjective: big enough.', 'Enough ставится после прилагательного: big enough.'], k: 'basics' },
   { id: 'b26', tr: 'it', b: 2.9, t: 'If I [[would have]] more time, I\'d learn Rust.', f: 'had', x: ['Unreal present: if + past, would + verb. If I had…', 'Нереальное настоящее: if + past, would + глагол. If I had…'], k: 'conditionals' },
   { id: 'g17', tr: 'gen', b: 2.9, t: 'If I [[would have]] more money, I\'d travel more.', f: 'had', x: ['Unreal present: if + past, would + verb. If I had…', 'Нереальное настоящее: if + past, would + глагол. If I had…'], k: 'conditionals' },
@@ -235,7 +235,7 @@ const BUGS = [
   /* C1 */
   { id: 'g29', tr: 'gen', b: 4.5, t: 'He is said [[that he is]] very rich.', f: 'to be', also: ['He'], x: ['He is said to be rich. Or: it is said that he is rich.', 'He is said to be rich. Или: it is said that he is rich.'], k: 'passive' },
   { id: 'b29', tr: 'it', b: 4.6, t: 'It\'s high time we [[update]] this library.', f: 'updated', x: ['It\'s high time + past form: we updated.', 'It\'s high time + прошедшая форма: we updated.'], k: 'advanced' },
-  { id: 'g30', tr: 'gen', b: 4.6, t: 'If I had taken that job, I [[would have been]] rich now.', f: 'would be', x: ['Past condition, present result: would be … now.', 'Условие в прошлом, результат сейчас: would be … now.'], k: 'conditionals' },
+  { id: 'g30', tr: 'gen', b: 4.6, t: 'If I had taken that job, I [[would have been]] rich now.', f: 'would be', also: ['now'], x: ['Past condition, present result: would be … now.', 'Условие в прошлом, результат сейчас: would be … now.'], k: 'conditionals' },
   { id: 'b20', tr: 'it', b: 4.7, t: 'I\'d rather you [[don\'t push]] to main on Fridays.', f: 'didn\'t push', x: ['I\'d rather you + past form: didn\'t push.', 'I\'d rather you + прошедшая форма: didn\'t push.'], k: 'advanced' },
   { id: 'g40', tr: 'gen', b: 4.7, t: 'I\'d rather you [[don\'t tell]] anyone about this.', f: 'didn\'t tell', x: ['I\'d rather you + past form: didn\'t tell.', 'I\'d rather you + прошедшая форма: didn\'t tell.'], k: 'advanced' },
   { id: 'g31', tr: 'gen', b: 4.8, t: 'It\'s high time we [[go]] home.', f: 'went', x: ['It\'s high time + past form: we went.', 'It\'s high time + прошедшая форма: we went.'], k: 'advanced' },
@@ -253,7 +253,7 @@ const BUGS = [
 
 /* Corrupted message (C-test). {pre|rest/alt} is a gap: the visitor types the rest. bs: difficulty per gap. One passage is chosen by the estimate so far. */
 const LOGS = [
-  { id: 'p0', tr: 'it', b: 1.5, t: 'Hi, I\'m Anna. I work in a small IT company. I {wr|ite} code for our {web|site}. Every {mor|ning} I have a short meeting {wi|th} my team. We {ta|lk} about our tasks. I {li|ke} my job {bec|ause} my colleagues {ar|e} very nice.',
+  { id: 'p0', tr: 'it', b: 1.5, t: 'Hi, I\'m Anna. I work in a small IT company. I {wr|ite} code for our {web|site/page}. Every {mor|ning} I have a short meeting {wi|th} my team. We {ta|lk} about our tasks. I {li|ke} my job {bec|ause} my colleagues {ar|e} very nice.',
     bs: [1.4, 1.6, 1.4, 1.1, 1.3, 1.0, 2.0, 1.1] },
   { id: 'p1', tr: 'it', b: 2.4, t: 'Hi team! Our new app is {alm|ost} ready. We {tes|ted} it last week and {fou|nd} three small bugs. Two of them are {alre|ady} fixed. The last one is on the {lo|gin} page. Could you {ch|eck/ase} it {be|fore} Friday? {Tha|nks}!',
     bs: [2.0, 2.1, 2.3, 2.6, 2.2, 2.3, 2.4, 1.8] },
@@ -414,6 +414,7 @@ const KIND = {
   interview: ['Interview answers', 'Ответы на собеседовании'], vocab: ['Word choice and collocations', 'Выбор слов и сочетаемость'], spelling: ['Word building and spelling', 'Словообразование и написание']
 };
 
+/* No C2 here: the scale stops at C1 (see L). */
 /* What each level means, after the CEFR global scale and self-assessment grid (Council of Europe), in everyday words.
    can: three things a person at this level can typically do. next: what the next level adds. */
 const CANDOS = {
@@ -427,9 +428,7 @@ const CANDOS = {
     B2: { can: [['Take part in technical discussions and defend your view', 'Участвовать в технических обсуждениях и отстаивать свою позицию'], ['Pass most interview questions, though you simplify', 'Пройти большую часть собеседования, хоть и простыми словами'], ['Write clear PR descriptions and emails', 'Писать понятные описания PR и письма']],
           next: ['Speaking without simplifying or stopping to translate', 'Говорить, не упрощая и не переводя в уме'] },
     C1: { can: [['Lead meetings and handle disagreement diplomatically', 'Вести встречи и дипломатично спорить'], ['Explain complex trade-offs to non-technical people', 'Объяснять сложные технические решения людям не из IT'], ['Write persuasive proposals and reviews', 'Писать убедительные предложения и ревью']],
-          next: ['Negotiating, joking and sounding like yourself, even under pressure', 'Вести переговоры, шутить и оставаться собой, даже под давлением'] },
-    C2: { can: [['Use English at work as easily as your first language', 'Пользоваться английским на работе так же легко, как родным'], ['Catch tone, irony and what people leave unsaid', 'Улавливать тон, иронию и то, что не сказано прямо'], ['Write and speak precisely when a lot depends on it', 'Писать и говорить точно, когда многое на кону']],
-          next: ['How you speak: accent, rhythm, confidence', 'Как вы говорите: акцент, ритм, уверенность'] }
+          next: ['Negotiating, joking and sounding like yourself, even under pressure', 'Вести переговоры, шутить и оставаться собой, даже под давлением'] }
   },
   gen: {
     A1: { can: [['Introduce yourself and ask simple questions like "Where do you live?"', 'Представиться и задать простые вопросы вроде «Where do you live?»'], ['Understand familiar words and very simple sentences on signs and menus', 'Понимать знакомые слова и очень простые фразы на вывесках и в меню'], ['Fill in a simple form with your name, address and job', 'Заполнить простую анкету: имя, адрес, работа']],
@@ -441,9 +440,7 @@ const CANDOS = {
     B2: { can: [['Talk with native speakers so that it\'s easy for you and for them', 'Свободно общаться с носителями, чтобы было легко и вам, и им'], ['Explain your view on a topic, with the pros and cons', 'Объяснить свою точку зрения, с плюсами и минусами'], ['Follow most films, series and the news', 'Понимать большинство фильмов, сериалов и новостей']],
           next: ['Saying exactly what you mean without searching for words, and hearing what people don\'t say', 'Говорить ровно то, что хотите, не подбирая слова, и слышать подтекст'] },
     C1: { can: [['Speak fluently, hardly ever searching for a word', 'Говорить свободно, почти не подбирая слова'], ['Use English easily with friends, in your studies and at work', 'Свободно пользоваться английским с друзьями, в учёбе и на работе'], ['Understand long, difficult texts and read between the lines', 'Понимать длинные сложные тексты и читать между строк']],
-          next: ['Small differences in meaning, without having to think about them', 'Чувствовать мелкие оттенки смысла, не задумываясь'] },
-    C2: { can: [['Understand almost everything you hear or read', 'Понимать почти всё, что слышите и читаете'], ['Pull several sources together into one clear argument', 'Собрать несколько источников в одну ясную мысль'], ['Say exactly what you mean, down to small shades', 'Точно передавать даже мелкие оттенки смысла']],
-          next: ['How you speak: accent, rhythm, confidence', 'Как вы говорите: акцент, ритм, уверенность'] }
+          next: ['Small differences in meaning, without having to think about them', 'Чувствовать мелкие оттенки смысла, не задумываясь'] }
   }
 };
 
@@ -458,7 +455,7 @@ BUGS.push(
   { id: 'b33', tr: 'it', b: 3.1, t: 'You\'ve pushed the fix, [[isn\'t it]]?', f: 'haven\'t you', x: ['The tag repeats the subject and verb: you\'ve … haven\'t you?', 'Хвостик повторяет подлежащее и глагол: you\'ve … haven\'t you?'], k: 'tags' },
   { id: 'g45', tr: 'gen', b: 3.6, t: 'You [[should told]] me earlier!', f: 'should have told', x: ['Criticising the past: should have + past participle.', 'Упрекаем за прошлое: should have + V3.'], k: 'deduction' },
   /* Top level beyond inversion. Difficulty set by judgement, to be checked on real answers. */
-  { id: 'a3', tr: 'both', b: 5.0, t: 'You needn\'t [[to have worried]]: it all went well.', f: 'have worried', x: ['Needn\'t takes no to: needn\'t have worried.', 'После needn\'t нет to: needn\'t have worried.'], k: 'modals' },
+  { id: 'a3', tr: 'both', b: 5.0, t: 'You needn\'t [[to have worried]]: it all went well.', f: 'have worried', also: ['needn\'t'], x: ['Needn\'t takes no to: needn\'t have worried.', 'После needn\'t нет to: needn\'t have worried.'], k: 'modals' },
   { id: 'b35', tr: 'it', b: 5.1, t: 'We were on the verge [[to roll]] back the release.', f: 'of rolling', x: ['On the verge of + -ing.', 'On the verge of + -ing.'], k: 'patterns' },
   { id: 'g46', tr: 'gen', b: 5.1, t: 'She was on the verge [[to cry]] when I called.', f: 'of crying', x: ['On the verge of + -ing.', 'On the verge of + -ing.'], k: 'patterns' },
   { id: 'b36', tr: 'it', b: 5.3, t: 'The team isn\'t averse [[of]] trying new tools.', f: 'to', x: ['Averse to something.', 'Averse to, а не of.'], k: 'prep' },
@@ -476,7 +473,7 @@ BUGS.push(
   { id: 'fs3', tr: 'gen', fld: 'sales', b: 4.0, t: 'By next June, I [[will work]] in sales for ten years.', f: 'will have worked (or will have been working)', x: ['Counting up to a future point: will have + past participle.', 'Считаем до момента в будущем: will have + V3.'], k: 'future' },
   { id: 'fs4', tr: 'gen', fld: 'sales', b: 5.0, t: 'Only after the demo [[the client agreed]] to sign.', f: 'did the client agree', x: ['Only after … at the start flips the order: did the client agree.', 'Only after … в начале меняет порядок: did the client agree.'], k: 'inversion' },
   { id: 'ff1', tr: 'gen', fld: 'finance', b: 2.1, t: 'How [[many]] money is left in the budget?', f: 'much', x: ['Money is uncountable: how much.', 'Money неисчисляемое: how much.'], k: 'nouns' },
-  { id: 'ff2', tr: 'gen', fld: 'finance', b: 2.9, t: 'The invoice [[has been paid]] last week.', f: 'was paid', x: ['Last week is finished time: past simple, was paid.', 'Last week — законченное время: was paid.'], k: 'perfect' },
+  { id: 'ff2', tr: 'gen', fld: 'finance', b: 2.9, t: 'The invoice [[has been paid]] last week.', f: 'was paid', also: ['last', 'week'], x: ['Last week is finished time: past simple, was paid.', 'Last week — законченное время: was paid.'], k: 'perfect' },
   { id: 'ff3', tr: 'gen', fld: 'finance', b: 3.6, t: 'The contract [[should sign]] by both parties.', f: 'should be signed', x: ['The contract is signed by people: passive, should be signed.', 'Договор подписывают люди: пассив, should be signed.'], k: 'passive' },
   { id: 'ff4', tr: 'gen', fld: 'finance', b: 4.9, t: 'Under no circumstances [[you should share]] your password.', f: 'should you share', x: ['Under no circumstances at the start flips the order: should you share.', 'Under no circumstances в начале меняет порядок: should you share.'], k: 'inversion' },
   { id: 'fh1', tr: 'gen', fld: 'health', b: 1.2, t: 'The patient [[don\'t]] have a fever.', f: 'doesn\'t', x: ['He/she takes does: the patient doesn\'t.', 'С he/she нужен does: the patient doesn\'t.'], k: 'present' },
@@ -515,6 +512,9 @@ SENIOR.push(
 /* Re-levelled after the coursebook check: English File Intermediate (B1) and the Core Inventory teach the third conditional at B1;
    Outcomes Upper-Intermediate (B2) teaches mixed and past conditionals; suggest + -ing sits at B1+. */
 [['g25', 3.4], ['b27', 3.4], ['g30', 4.3], ['b17', 3.6], ['g28', 3.6]].forEach(([id, b]) => { BUGS.find(x => x.id === id).b = b; });
+/* Re-levelled 2026-12-22: in these the other three options have B1 mistakes in them or are plainly rude, so they can be
+   ruled out at B1-B2 however polished the right one is. As C1 questions they lifted people who hadn't shown C1. */
+[['s7', 3.6], ['s9', 3.8], ['gs6', 3.2], ['gs10', 3.9], ['fbs2', 3.7], ['fss2', 3.7], ['ffs1', 3.4], ['fhs2', 3.6]].forEach(([id, b]) => { SENIOR.find(x => x.id === id).b = b; });
 GOALS.splice(3, 0, ['life', 'Everyday life and travel', 'Повседневная жизнь и путешествия', 'it']);
 Object.assign(KIND, { articles: ['Articles (a, the, no article)', 'Артикли (a, the, без артикля)'], tags: ['Question tags', 'Разделительные вопросы'] });
 
@@ -543,9 +543,11 @@ const T = {
     glH: 'A new team writes its notes in Glorp. Can you work it out?', glP: { it: 'Glorp isn\'t a real language. You just have to spot the pattern. The only English you need is "found", the past of "find".', gen: 'Glorp isn\'t a real language. You just have to spot the pattern. The only English you need is "found", "sent" and "wrote", the past of "find", "send" and "write".' },
     recH: 'Remember the six words from the start?', recP: 'Type the rest of each word. You get the first letter for free.',
     habH: 'Last part, how you learn. Pick what you really do, even if you know you shouldn\'t.',
-    rLevel: 'Your English', rRange1: 'Most likely', rRange2: 'Most likely between', and: 'and',
-    rNote: 'It\'s an estimate. The test can\'t hear you, so I check speaking and listening in the trial lesson.',
-    rMap: 'Your skills', skills: { it: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Tone at work'], gen: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Natural phrasing'] },
+    rLevel: 'Your English, roughly', sureH: 'How sure is this?',
+    sureMid: 'It\'s a rough estimate from 12 minutes. A full exam could put you a level higher or lower.',
+    sureTop: 'This is as high as the test goes, and it\'s still a rough estimate. It can\'t tell C1 from C2: that takes speaking, listening and longer writing.',
+    sureAll: ['It didn\'t hear you speak and didn\'t check your listening. I do both in the trial lesson.', 'Use it to decide what to work on. For a CV or a visa you need a real exam.'],
+    rMap: 'Your skills, side by side', rel: ['Looks weaker', 'About the same', 'Looks stronger'], rMapP: 'Each one is compared with your own overall result, not with other people. It\'s only a few questions per skill, so take it as a hint.', skills: { it: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Tone at work'], gen: ['Vocabulary range', 'Accuracy', 'Reading flow', 'Natural phrasing'] },
     rPlateau: 'Your plateau habit', rStart: 'Where you are now', vocabNo: 'Couldn\'t measure it: you called too many made-up words real.',
     sticks: 'New words', pattern: 'Spotting patterns', calib: 'Guessing your score',
     rHold: 'What holds you back', rWork: 'What already works', fixIt: 'Try this',
@@ -554,16 +556,16 @@ const T = {
     ctaP: 'I\'ll listen to how you speak, which this test can\'t do, and we\'ll make a plan from there.',
     tg: 'Message me on Telegram',                     again: 'Take the test again',
     how: 'How this test works',
-    lv: { it: { A1: 'You\'re just starting. Begin with simple sentences about your work.', A2: 'You can manage short, familiar exchanges. Meetings and interviews in English are still hard.', B1: 'You follow work topics you know and get your point across, but it takes effort. Fast meetings and interviews come next.', B2: 'You can work in English on most topics. Now you need to get faster and more exact, and sound natural.', C1: 'You\'re comfortable in English at work. What\'s left is the fine stuff: tone, and talking under pressure.', C2: 'On this test you\'re close to a native speaker. From here a coach helps most with how you speak.' },
-         gen: { A1: 'You\'re just starting. Begin with simple sentences about your life.', A2: 'You can manage simple, familiar situations. Longer conversations are still hard.', B1: 'You get by in most everyday situations, but it takes effort. Talking faster and more freely comes next.', B2: 'You can talk about most things. Now you need to be more exact and sound natural.', C1: 'You\'re comfortable in English. What\'s left is the fine stuff: tone, idioms, and staying relaxed under pressure.', C2: 'On this test you\'re close to a native speaker. From here a coach helps most with how you speak.' } },
-    sub: { start: 'the start of A1', low: 'close to', mid: 'a solid', high: 'close to' },
-    stick: ['They stick fast', 'They stick, with some work', 'You forget them quickly', 'You knew most of the words, so I couldn\'t measure this'],
+    lv: { it: { A1: 'A1 is the very start. Begin with simple sentences about your work.', A2: 'At A2 you can manage short, familiar exchanges. Meetings and interviews in English are still hard.', B1: 'At B1 you follow work topics you know and get your point across, but it takes effort. Fast meetings and interviews come next.', B2: 'At B2 you can work in English on most topics. Next you get faster and more exact, and sound natural.', C1: 'From C1 up, English at work is comfortable. What\'s left is the fine stuff: tone, and talking under pressure.' },
+         gen: { A1: 'A1 is the very start. Begin with simple sentences about your life.', A2: 'At A2 you can manage simple, familiar situations. Longer conversations are still hard.', B1: 'At B1 you get by in most everyday situations, but it takes effort. Talking faster and more freely comes next.', B2: 'At B2 you can talk about most things. Next you get more exact and sound natural.', C1: 'From C1 up, English is comfortable. What\'s left is the fine stuff: tone, idioms, and staying relaxed under pressure.' } },
+    sub: { near: 'or close to it', lean: 'closer to {l}', top: 'or above', about: 'about' },
+    stick: ['Most of them stuck', 'Some of them stuck', 'Most of them slipped away', 'You knew most of the words, so I couldn\'t measure this'],
     patt: ['You got the whole pattern', 'You got most of it', 'This one was hard. More examples would help.'],
     cal: ['You guessed about right', 'You did better than you expected', 'You did worse than you expected'],
     selfHi: 'The test puts you lower than you put yourself. Maybe your speaking is ahead of your grammar, and the test can\'t hear you speak. We\'ll find out in the trial lesson.',
-    selfLo: 'You know more than you think: the test puts you higher than you put yourself. If speaking still feels hard, we\'ll find out why in the trial lesson.',
+    selfLo: 'You may know more than you think: the test puts you higher than you put yourself. If speaking still feels hard, we\'ll find out why in the trial lesson.',
     noBugs: 'No mistakes. Nothing for me to fix.',
-    left: 'about {m} min left', sure: 'Start again? You\'ll lose your answers so far.', share: 'Share my result', copied: 'Copied.',     nofind: 'I can\'t find it', stickD: 'You remembered {n} of {m} after {t} min. You studied them for {s} seconds.', pattD: '{n} of {m} right, and nobody told you the rules', rCan: { it: 'At work, people at this level can usually', gen: 'People at this level can usually' }, rNext: 'What comes next',
+    left: 'about {m} min left', sure: 'Start again? You\'ll lose your answers so far.', share: 'Share my result', copied: 'Copied.',     nofind: 'I can\'t find it', stickD: 'You remembered {n} of {m} after {t} min. You studied them for {s} seconds.', pattD: '{n} of {m} right, and nobody told you the rules', rCan: { it: 'At work, people around {l} can usually', gen: 'People around {l} can usually' }, rNext: 'What comes next',
   },
   ru: {
     next: 'Дальше', check: 'Проверить', kb: 'Похоже, у вас русская раскладка. Переключите на английскую.', skip: 'Не знаю', prev: 'Назад', back: 'Начать заново',
@@ -585,9 +587,11 @@ const T = {
     glH: 'Новая команда ведёт заметки на глорпе. Разберётесь, как он устроен?', glP: { it: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобится только found, прошедшее время от find.', gen: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобятся только found, sent и wrote, прошедшее время от find, send и write.' },
     recH: 'Помните шесть слов из начала?', recP: 'Допишите каждое. Первую букву дарю.',
     habH: 'Последняя часть: как вы учитесь. Отвечайте как есть, а не как надо.',
-    rLevel: 'Ваш английский', rRange1: 'Скорее всего', rRange2: 'Скорее всего между', and: 'и',
-    rNote: 'Это примерная оценка. Тест вас не слышит, поэтому речь и понимание на слух я проверю на пробном занятии.',
-    rMap: 'Ваши навыки', skills: { it: ['Словарный запас', 'Точность', 'Чтение', 'Тон на работе'], gen: ['Словарный запас', 'Точность', 'Чтение', 'Естественность'] },
+    rLevel: 'Ваш английский, примерно', sureH: 'Насколько это точно?',
+    sureMid: 'Это грубая прикидка за 12 минут. Полноценный экзамен может показать на уровень выше или ниже.',
+    sureTop: 'Выше этот тест не измеряет, да и это лишь грубая прикидка. Отличить C1 от C2 он не может: для этого нужно проверить речь, понимание на слух и длинные тексты.',
+    sureAll: ['Тест не слышал, как вы говорите, и не проверял понимание на слух. И то и другое я проверю на пробном занятии.', 'По результату удобно решать, над чем работать. Для резюме или визы нужен настоящий экзамен.'],
+    rMap: 'Ваши навыки в сравнении', rel: ['Похоже, слабее', 'Примерно наравне', 'Похоже, сильнее'], rMapP: 'Каждый навык сравнивается с вашим же общим результатом, а не с другими людьми. Вопросов на каждый совсем немного, так что это только подсказка.', skills: { it: ['Словарный запас', 'Точность', 'Чтение', 'Тон на работе'], gen: ['Словарный запас', 'Точность', 'Чтение', 'Естественность'] },
     rPlateau: 'Почему вы застряли на плато', rStart: 'Где вы сейчас', vocabNo: 'Посчитать не получилось: вы приняли за настоящие слишком много выдуманных слов.',
     sticks: 'Новые слова', pattern: 'Закономерности', calib: 'Ваш прогноз',
     rHold: 'Что вас тормозит', rWork: 'Что уже получается', fixIt: 'Попробуйте',
@@ -596,16 +600,16 @@ const T = {
     ctaP: 'Послушаю, как вы говорите (тест этого не умеет), и составим план.',
     tg: 'Написать мне в Telegram',                     again: 'Пройти тест ещё раз',
     how: 'Как устроен тест',
-    lv: { it: { A1: 'Вы только начинаете. Первым делом — простые фразы о своей работе.', A2: 'Короткий разговор на знакомую тему вам по силам. Созвоны и собеседования пока даются тяжело.', B1: 'Вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На английском вы справляетесь почти с любой рабочей темой. Осталось говорить быстрее, точнее и естественнее.', C1: 'На работе вы пользуетесь английским свободно. Остались тонкости: тон и разговоры под давлением.', C2: 'По этому тесту вы почти на уровне носителя. Дальше с преподавателем стоит работать над тем, как вы говорите.' },
-         gen: { A1: 'Вы только начинаете. Первым делом — простые фразы о своей жизни.', A2: 'С простыми знакомыми ситуациями вы справляетесь. Долгий разговор пока даётся тяжело.', B1: 'В быту вы почти всегда справляетесь, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'Вы можете говорить почти на любую тему. Осталось говорить точнее и естественнее.', C1: 'Вы пользуетесь английским свободно. Остались тонкости: тон, идиомы и спокойствие под давлением.', C2: 'По этому тесту вы почти на уровне носителя. Дальше с преподавателем стоит работать над тем, как вы говорите.' } },
-    sub: { start: 'начало A1', low: 'ближе к', mid: 'уверенный', high: 'ближе к' },
-    stick: ['Запоминаются быстро', 'Запоминаются, но с усилием', 'Быстро забываются', 'Вы знали почти все слова — измерить не получилось'],
+    lv: { it: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей работе.', A2: 'На A2 по силам короткий разговор на знакомую тему. Созвоны и собеседования пока даются тяжело.', B1: 'На B1 вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На B2 по-английски можно обсудить почти любую рабочую тему. Дальше — говорить быстрее, точнее и естественнее.', C1: 'Начиная с C1 английским на работе пользуются свободно. Остаются тонкости: тон и разговоры под давлением.' },
+         gen: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей жизни.', A2: 'На A2 по силам простые знакомые ситуации. Долгий разговор пока даётся тяжело.', B1: 'На B1 вы почти всегда справляетесь в быту, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'На B2 можно говорить почти на любую тему. Дальше — говорить точнее и естественнее.', C1: 'Начиная с C1 английским пользуются свободно. Остаются тонкости: тон, идиомы и спокойствие под давлением.' } },
+    sub: { near: 'или около того', lean: 'ближе к {l}', top: 'или выше', about: 'примерно' },
+    stick: ['Большинство запомнилось', 'Часть запомнилась', 'Большинство забылось', 'Вы знали почти все слова — измерить не получилось'],
     patt: ['Вы разгадали всё', 'Вы разгадали почти всё', 'Тут было непросто. С примерами было бы легче.'],
     cal: ['Вы почти угадали', 'Вышло лучше, чем вы ждали', 'Вышло хуже, чем вы ждали'],
     selfHi: 'Тест оценил вас ниже, чем вы себя. Возможно, говорите вы лучше, чем знаете грамматику, — но этого тест не слышит. Проверим на пробном занятии.',
-    selfLo: 'Вы знаете больше, чем думаете: тест оценил вас выше, чем вы себя. Если говорить всё равно тяжело, на пробном занятии разберёмся почему.',
+    selfLo: 'Возможно, вы знаете больше, чем думаете: тест оценил вас выше, чем вы себя. Если говорить всё равно тяжело, на пробном занятии разберёмся почему.',
     noBugs: 'Ошибок нет. Исправлять нечего.',
-    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m}, а правил вам никто не объяснял', rCan: { it: 'На работе с этим уровнем обычно могут', gen: 'С этим уровнем обычно могут' }, rNext: 'Что дальше',
+    left: 'осталось около {m} мин', sure: 'Начать заново? Ответы пропадут.', share: 'Поделиться результатом', copied: 'Скопировано.',     nofind: 'Не вижу ошибку', stickD: 'Вспомнили {n} из {m} через {t} мин. Учили {s} сек.', pattD: '{n} из {m}, а правил вам никто не объяснял', rCan: { it: 'На работе люди с уровнем около {l} обычно могут', gen: 'Люди с уровнем около {l} обычно могут' }, rNext: 'Что дальше',
   }
 };
 const ARCH = {
@@ -643,7 +647,10 @@ const SKILLLINE = [
   ['Phrases from people whose English you like. Use them the same week.', 'Фразы людей, чей английский вам нравится. Используйте их на той же неделе.']
 ];
 const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
-const L = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/* The scale stops at C1, which here means "C1 or above" (2026-12-22): each track has two mistakes to find at C2 and no phrasing
+   question, and nothing here is speaking or listening, so the test can't tell the two apart. */
+const L = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const TOP = L.length - 1;
 /* ---------- state ---------- */
 const KEY = 'vitnyr-test-v2';
 const fresh = () => ({ v: 2, sc: 'intro', role: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
@@ -673,26 +680,31 @@ const esc = s => raw(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '
 const blank = s => esc(s).replace('___', '<span class="gap">&nbsp;</span>');
 /* ---------- measurement ---------- */
 const GRID = []; for (let x = 0; x <= 7.0001; x += 0.05) GRID.push(x);
-const P = (th, b, c) => c + (1 - c) / (1 + Math.exp(-1.7 * (th - b)));
+/* The chance of a right answer. b is an estimate and people slip, so one answer moves the level less than it could:
+   SLOPE is gentler than the textbook 1.7, and nobody is sure to get even an easy one (SLIP). */
+const SLOPE = 1.4, SLIP = 0.97;
+const P = (th, b, c) => c + (SLIP - c) / (1 + Math.exp(-SLOPE * (th - b)));
 function post(obs, mu, sd) {
-  const w = GRID.map(th => { let p = Math.exp(-0.5 * ((th - mu) / sd) ** 2); for (const o of obs) { const q = P(th, o.b, o.c); p *= o.ok ? q : 1 - q; } return p; });
+  const w = GRID.map(th => { let p = Math.exp(-0.5 * ((th - mu) / sd) ** 2); for (const o of obs) { const q = P(th, o.b, o.c); p *= (o.ok ? q : 1 - q) ** (o.w || 1); } return p; });
   const z = w.reduce((a, b) => a + b, 0) || 1;
   const mean = GRID.reduce((a, th, i) => a + th * w[i], 0) / z;
   const sd2 = Math.sqrt(GRID.reduce((a, th, i) => a + (th - mean) ** 2 * w[i], 0) / z);
   let acc = 0, lo = GRID[0], hi = GRID[GRID.length - 1], gotLo = false;
-  for (let i = 0; i < GRID.length; i++) { acc += w[i] / z; if (!gotLo && acc >= 0.15) { lo = GRID[i]; gotLo = true; } if (acc >= 0.85) { hi = GRID[i]; break; } }
-  return { mean, sd: sd2, lo, hi };
+  for (let i = 0; i < GRID.length; i++) { acc += w[i] / z; if (!gotLo && acc >= 0.1) { lo = GRID[i]; gotLo = true; } if (acc >= 0.9) { hi = GRID[i]; break; } }
+  const at = L.map(() => 0); GRID.forEach((th, i) => { at[levelOf(th).i] += w[i] / z; });   // how likely each level is
+  return { mean, sd: sd2, lo, hi, at };   // lo to hi holds 80%
 }
 function vocab() {
   // LexTALE-style score for the record, and a level from the real words, corrected for saying "real" to fakes.
   let real = 0, realYes = 0, fake = 0, fakeNo = 0; const obs = [];
   RF.forEach((r, i) => { if (!(i in S.rf)) return; if (r[1]) { real++; if (S.rf[i]) realYes++; obs.push({ b: r[2], ok: !!S.rf[i] }); } else { fake++; if (!S.rf[i]) fakeNo++; } });
-  if (!real || !fake) return { score: 0, th: S.self || 3, fa: 0, ok: false };
+  if (!real || !fake) return { score: 0, th: S.self || 3, fa: 0, ok: false, obs: [] };
   const score = 50 * (realYes / real + fakeNo / fake);
   const fa = 1 - fakeNo / fake; const c = Math.min(0.97, 0.03 + fa * 0.97); // the more fakes someone calls real, the less each "real" tells us
-  const th = post(obs.map(o => ({ ...o, c })), 3.2, 1.4).mean - fa * 1.2;
+  const words = obs.map(o => ({ ...o, c }));
+  const th = post(words, 3.2, 1.4).mean - fa * 1.2;
   const top = Math.max(...obs.map(o => o.b)) + 0.8; // can't claim much beyond the hardest word shown
-  return { score, fa, ok: fa < 0.5, th: Math.min(top, 6.2, Math.max(0.8, th)) };
+  return { score, fa, obs: words, ok: fa < 0.5, th: Math.min(top, 6.2, Math.max(0.8, th)) };
 }
 /* Real or fake: real words within about two levels of the self-rating (at least 16), plus half as many fakes, like LexTALE's 2:1. */
 function pickRF() {
@@ -702,12 +714,26 @@ function pickRF() {
   const fakes = shuffle(RF.map((r, i) => i).filter(i => !RF[i][1]), S.t0 + 'f').slice(0, Math.ceil(win.length / 2));
   return shuffle([...win.map(x => x[1]), ...fakes], S.t0 + 'rf');
 }
-function bugObs() { return S.bugs.map(x => ({ b: BUGS.find(b => b.id === x.id).b, c: 0.05, ok: x.ok })); }
-function logObs() { const p = LOGS.find(l => l.id === S.log); if (!p || !S.logDone) return []; return gaps(p).map((g, i) => ({ b: p.bs[i], c: 0.02, ok: !!S.logAns[i]?.ok })); }
+/* A lucky tap: half the share of the words that count as right, since not everyone who is lost taps at random. */
+function bugObs() { return S.bugs.map(x => { const b = BUGS.find(b => b.id === x.id), w = words(b); return { b: b.b, c: 0.02 + 0.5 * w.filter(y => y.ok).length / w.length, ok: x.ok }; }); }
+/* The gaps share one text: someone who follows it gets most of them. Together they count as half as many questions (w). */
+function logObs() { const p = LOGS.find(l => l.id === S.log); if (!p || !S.logDone) return []; return gaps(p).map((g, i) => ({ b: p.bs[i], c: 0.02, w: 0.5, ok: !!S.logAns[i]?.ok })); }
 function senObs() { return S.sen.map(x => ({ b: SENIOR.find(s => s.id === x.id).b, c: 0.25, ok: x.ok })); }
 function prior() { const v = vocab(); return S.self ? 0.65 * v.th + 0.35 * S.self : v.th; }
 function overall() { return post([...bugObs(), ...logObs(), ...senObs()], prior(), 1.15); }
-function levelOf(th) { const i = Math.min(5, Math.max(0, Math.round(th) - 1)); return { i, code: L[i], frac: th - (i + 1) }; }
+function levelOf(th) { const i = Math.min(TOP, Math.max(0, Math.round(th) - 1)); return { i, code: L[i], frac: th - (i + 1) }; }
+/* The level as it is shown: on its own only when it is clearly the likeliest, otherwise with the neighbour it leans to (B1–B2). */
+function shown(o) {
+  const lv = levelOf(o.mean), near = lv.i + (lv.frac < 0 ? -1 : 1);
+  return o.at[lv.i] >= 0.65 || !L[near] ? [lv.i] : [Math.min(lv.i, near), Math.max(lv.i, near)];
+}
+/* The words of a mistake question as the reader taps them. bug: part of the mistake; ok: any tap that counts as finding it. */
+function words(b) {
+  const out = []; b.t.split(/(\[\[.*?\]\])/).forEach(seg => {
+    const bug = seg.startsWith('[[') ? 1 : 0;
+    (bug ? seg.slice(2, -2) : seg).split(' ').filter(Boolean).forEach(w => { if (!bug && out.length && /^[.,;:?!]+$/.test(w)) { out[out.length - 1].w += w; return; } out.push({ w, bug, ok: bug || (b.also || []).includes(w.replace(/[.,;:?!]+$/, '')) ? 1 : 0 }); }); });
+  return out;
+}
 /* Adaptive choice. The first question sits a little below where the self-rating and vocabulary point, so people start with a win.
    After that the target is the running estimate, nudged up after a right answer and down after a wrong one,
    so someone who keeps getting it right climbs fast and someone who struggles drops to their level. */
@@ -811,8 +837,7 @@ const SCREENS = {
   bug() {
     if (!S.bugCur) S.bugCur = nextBug();
     const b = BUGS.find(x => x.id === S.bugCur); const tapped = S.bugTap;
-    const toks = []; b.t.split(/(\[\[.*?\]\])/).forEach(seg => { // Each word is its own button, so spacing never shows which words belong to the mistake. bug: part of the mistake; ok: any tap that counts as finding it.
-      const bug = seg.startsWith('[[') ? 1 : 0; (bug ? seg.slice(2, -2) : seg).split(' ').filter(Boolean).forEach(w => { if (!bug && toks.length && /^[.,;:?!]+$/.test(w)) { toks[toks.length - 1].w += w; return; } toks.push({ w, bug, ok: bug || (b.also || []).includes(w) ? 1 : 0 }); }); });
+    const toks = words(b); // Each word is its own button, so spacing never shows which words belong to the mistake.
     const hit = tapped !== null && tapped >= 0 && !!toks[tapped]?.ok;
     const html = toks.map((x, i) => { let cls = 'tok'; if (tapped !== null) { if (tapped === i) cls += x.ok ? ' good' : ' bad'; else if (x.bug) cls += hit ? ' good' : ' miss'; } return `<button class="${cls}" data-tok="${i}" data-bug="${x.ok}" ${tapped !== null ? 'disabled' : ''}>${esc(x.w)}</button>`; }).join(' ');
     let fb = '';
@@ -871,8 +896,9 @@ function predict(q, max, key) {
 /* ---------- results ---------- */
 function compute() {
   const o = overall(); const lv = levelOf(o.mean); const v = vocab();
-  const flat = obs => obs.length ? post(obs, o.mean, 1.0).mean : null;
-  const skills = [v.th, flat(bugObs()), flat(logObs()), flat(senObs())];
+  // Each skill rests on 4 to 24 answers: too few for a level of its own, so it is only how far it sits from the whole.
+  const off = obs => obs.length ? post(obs, o.mean, 1.0).mean - o.mean : null;
+  const skills = [off(v.obs), off(bugObs()), off(logObs()), off(senObs())];
   // learning
   const unknown = SP().map((w, i) => i).filter(i => !S.known[i]);
   const rec = unknown.filter(i => S.recAns[i]?.ok).length;
@@ -899,24 +925,26 @@ function compute() {
   else if (!solid) { let best = -Infinity; for (const g of ['silent', 'collector', 'sprinter', 'wanderer', 'autopilot']) { const z = stands(g); if (grp[g] && z > best) { best = z; arch = g; } } }
   const cnt = {}; bad.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; });
   const badU = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || PRIORITY.indexOf(a) - PRIORITY.indexOf(b));
-  return { o, lv, v, skills, stick, patt, cal, badU, good: [...good], arch, selfGap, rec, nUnknown: unknown.length };
+  return { o, lv, show: shown(o), v, skills, stick, patt, cal, badU, good: [...good], arch, selfGap, rec, nUnknown: unknown.length };
 }
 /* The fix as shown: "or" between two right answers follows the page language. */
 const fixOf = b => (lang() === 'ru' ? b.f.replace('(or ', '(или ') : b.f);
-function scaleRow(label, th) {
-  if (th == null) return '';
-  const pos = Math.min(100, Math.max(0, (th - 0.5) / 6 * 100));
-  return `<div class="srow"><span>${esc(label)}</span><strong>${levelOf(th).code}</strong><div class="sline" aria-hidden="true">${L.map(l => `<i>${l}</i>`).join('')}<b style="left:${pos.toFixed(1)}%"></b></div></div>`;
+/* A gap between skills smaller than this part of a level is often plain luck, so it isn't called one (BUILD-NOTES.md, 2026-12-22). */
+const APART = 0.7;
+function skillRow(label, d) {
+  if (d == null) return '';
+  const k = d >= APART ? 2 : d <= -APART ? 0 : 1;
+  return `<div class="srow"><span>${esc(label)}</span><div class="sline" aria-hidden="true">${[0, 1, 2].map(i => `<i${i === k ? ` class="on on--${k}"` : ''}></i>`).join('')}</div><strong>${esc(t().rel[k])}</strong></div>`;
 }
+/* The level in words, for the message to Igor and the shared line: "about B2", "B1–B2, closer to B2", "C1 or above". */
+function said(r) { return r.show.length > 1 ? `${codeOf(r)}, ${t().sub.lean.replace('{l}', r.lv.code)}` : r.lv.i === TOP ? `${r.lv.code} ${t().sub.top}` : `${t().sub.about} ${r.lv.code}`; }
+const codeOf = r => r.show.map(i => L[i]).join('–');
 function resultHTML() {
   const r = compute(); const lx = t(); const k = li();
-  const code = r.lv.code; const f = r.lv.frac;
-  const sub = f < -0.17 && r.lv.i === 0 ? lx.sub.start : f < -0.17 ? `${code}, ${lx.sub.low} ${L[r.lv.i - 1]}` : f > 0.17 && r.lv.i < 5 ? `${code}, ${lx.sub.high} ${L[r.lv.i + 1]}` : `${lx.sub.mid} ${code}`;
-  const lo = levelOf(r.o.lo).code, hi = levelOf(r.o.hi).code;
-  const range = lo === hi ? `${lx.rRange1} ${lo}.` : `${lx.rRange2} ${lo} ${lx.and} ${hi}.`;
-  const pos = Math.min(100, Math.max(0, (r.o.mean - 0.5) / 6 * 100));
-  const loP = Math.max(0, (r.o.lo - 0.5) / 6 * 100), hiP = Math.min(100, (r.o.hi - 0.5) / 6 * 100);
-  const selfLine = r.selfGap >= 1 ? lx.selfHi : r.selfGap <= -1 ? lx.selfLo : '';
+  const code = r.lv.code, top = r.lv.i === TOP && r.show.length === 1;
+  const sub = top ? lx.sub.top : r.show.length > 1 ? lx.sub.lean.replace('{l}', code) : lx.sub.near;
+  const at = th => Math.min(100, Math.max(0, (th - 0.5) / L.length * 100)), loP = Math.min(at(r.o.lo), 100 * TOP / L.length), hiP = Math.max(at(r.o.hi), 100 / L.length);   // off either end of the scale, the band fills the last level
+  const selfLine = r.selfGap >= 1 && r.lv.i < TOP ? lx.selfHi : r.selfGap <= -1 ? lx.selfLo : '';
   const A = ARCH[r.arch][k];
   const holds = r.badU.slice(0, 3).map(h => { const x = HABIT_INFO[h]; return `<li><h4>${esc(x.n[k])}</h4><p>${esc(x.w[k])}</p><p class="try"><b>${esc(lx.fixIt)}:</b> ${esc(x.f[k])}</p></li>`; }).join('');
   const works = r.good.map(g => `<li>${esc(GOOD_INFO[g][k])}</li>`).join('');
@@ -927,27 +955,27 @@ function resultHTML() {
   const p = LOGS.find(l => l.id === S.log); const gs = gaps(p);
   const lw = gs.map((g, i) => ({ g, a: S.logAns[i] })).filter(x => !x.a?.ok).map(x => `${x.g.pre}<u>${x.g.alts[0]}</u>`);
   if (lw.length) ms.push(`<li><p class="ctx">${esc(tt('s')[4])}</p><p><b>${esc(lx.right)}:</b> ${lw.join(', ')}</p></li>`);
-  const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[r.lv.i <= 1 ? 0 : r.lv.i === 2 ? 1 : r.lv.i === 3 ? 2 : 3][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
+  const plan = [...S.goals.map(g => GOALLINE[g] ? GOALLINE[g][k] : g === 'own' && (S.goalOwn || '').trim() ? lx.ownPlan.replace('{g}', () => S.goalOwn.trim()) : ''), LEVELLINE[Math.max(0, r.lv.i - 1)][k], r.badU[0] ? HABIT_INFO[r.badU[0]].f[k] : SKILLLINE[r.skills.reduce((m, th, i) => th != null && (i || r.v.ok) && (m < 0 || th < r.skills[m]) ? i : m, -1)]?.[k]].filter(Boolean);
   // Igor prepares the trial lesson from this. "Something else" goes in as the reader typed it.
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const goals = S.goals.map(x => x === 'own' ? (S.goalOwn || '').trim().replace(/[.\s]+$/, '') : low(GOALS.find(g => g[0] === x)[1 + k])).filter(Boolean).join('; ');
   const tgText = lang() === 'ru'
-    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${sub}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
-    : `Hi! I took your English test. My level is ${sub}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
+    : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
     <div class="res__body">
-    <h1 class="big"><span>${code}</span> <small>${esc(sub)}</small></h1>
+    <h1 class="big${r.show.length > 1 ? ' big--two' : ''}"><span>${codeOf(r)}</span> <small>${esc(sub)}</small></h1>
+    <div class="track" aria-hidden="true"><div class="band" style="left:${loP.toFixed(1)}%;width:${(hiP - loP).toFixed(1)}%"></div>${L.map((l, i) => `<i>${l}${i === TOP ? '+' : ''}</i>`).join('')}</div>
+    <div class="sure"><h2>${esc(lx.sureH)}</h2><ul class="plain">${[top ? lx.sureTop : lx.sureMid, ...lx.sureAll].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <p class="tlede">${esc(tt('lv')[code])}</p>
-    <div class="track" aria-hidden="true"><div class="band" style="left:${loP}%;width:${Math.max(2, hiP - loP)}%"></div><b style="left:${pos}%"></b>${L.map(l => `<i>${l}</i>`).join('')}</div>
-    <p class="muted small">${esc(range)} ${esc(lx.rNote)}</p>
     ${selfLine ? `<p class="aside">${esc(selfLine)}</p>` : ''}
-    <div class="cando"><div><h3>${esc(tt('rCan'))}</h3><ul class="plain">${CANDOS[TRK()][code].can.map(c => `<li>${esc(c[k])}</li>`).join('')}</ul></div>
+    <div class="cando"><div><h3>${esc(tt('rCan').replace('{l}', code))}</h3><ul class="plain">${CANDOS[TRK()][code].can.map(c => `<li>${esc(c[k])}</li>`).join('')}</ul></div>
     <div><h3>${esc(lx.rNext)}</h3><p class="aside aside--target">${esc(CANDOS[TRK()][code].next[k])}</p></div></div>
     </div>
   </section>
-  <section class="res"><h2>${esc(lx.rMap)}</h2><div class="res__body">${r.skills.map((th, i) => i === 0 && !r.v.ok ? `<div class="srow"><span>${esc(tt('skills')[0])}</span><em>${esc(lx.vocabNo)}</em></div>` : scaleRow(tt('skills')[i], th)).join('')}</div></section>
+  <section class="res"><h2>${esc(lx.rMap)}</h2><div class="res__body">${r.skills.map((th, i) => i === 0 && !r.v.ok ? `<div class="srow"><span>${esc(tt('skills')[0])}</span><em>${esc(lx.vocabNo)}</em></div>` : skillRow(tt('skills')[i], th)).join('')}<p class="muted small">${esc(lx.rMapP)}</p></div></section>
   <section class="res"><p class="label">${esc(r.arch === 'starter' ? lx.rStart : lx.rPlateau)}</p><div class="res__body"><h2 class="aname${r.arch === 'starter' || r.arch === 'engineer' ? ' aname--target' : ''}">${esc(A[0])}</h2><p class="tlede">${esc(A[1])}</p>
     <div class="trio"><div><span>${esc(lx.sticks)}</span><b>${esc(lx.stick[r.stick])}</b>${r.stick < 3 ? `<small>${esc(lx.stickD.replace('{n}', r.rec).replace('{m}', r.nUnknown).replace('{s}', Math.max(5, Math.round(S.studyMs / 1000))).replace('{t}', S.recMin || 1))}</small>` : ''}</div><div><span>${esc(lx.pattern)}</span><b>${esc(lx.patt[r.patt])}</b><small>${esc(lx.pattD.replace('{n}', GL().q.filter((q, i) => S.glorp[i] === 0).length).replace('{m}', GL().q.length))}</small></div><div><span>${esc(lx.calib)}</span><b>${esc(lx.cal[r.cal])}</b></div></div>
     ${holds ? `<h3 class="mt">${esc(lx.rHold)}</h3><ol class="holds">${holds}</ol>` : ''}
@@ -966,21 +994,23 @@ function resultHTML() {
 function howHTML() {
   const en = [
     ['Real or fake?', 'You say which words are real and which are made up. Calling everything real doesn\'t pay. The idea is from LexTALE (Lemhöfer & Broersma, 2012), with a different word list.'],
-    ['Levels', 'Every grammar and vocabulary question has a CEFR level. The levels follow the British Council/EAQUALS Core Inventory for General English, the English Grammar and Vocabulary Profiles, and English File. The list of what you can do is adapted from the CEFR descriptions.'],
+    ['Levels', 'Every grammar and vocabulary question has a CEFR level. These are estimates that haven\'t been checked on a large group of students. They follow the British Council/EAQUALS Core Inventory for General English, the English Grammar and Vocabulary Profiles, and English File. The list of what you can do is adapted from the CEFR descriptions.'],
     ['Spot the mistake and the phrasing questions', 'The questions change as you go. You start a little below the level you gave yourself. Get one right and the next is harder, get one wrong and it\'s easier. Many computer placement tests work this way. If you\'re not in IT, you get everyday and general work situations with no tech in them.'],
     ['Corrupted message', 'This is called a C-test. To restore the words you need grammar, vocabulary and reading at the same time, so it\'s a quick way to check your overall level. It has been studied a lot (Klein-Braley; Eckes & Grotjahn, 2006).'],
     ['Word sprint and Glorp', 'A rough look at how fast you learn. The idea comes from language aptitude tests (Carroll\'s MLAT, Meara\'s LLAMA): first you learn new words, then you work out the rules of a made-up language.'],
     ['Habits', 'This part comes from research on learning. Recalling works better than rereading, and practice spread over time works better than cramming (Dunlosky et al., 2013). And you learn to speak by speaking.'],
-    ['Limits', 'It\'s a short test, so take the level as an estimate. You can\'t use it as a certificate, and it doesn\'t check speaking or listening.']
+    ['What counts', 'Your level comes from the real or fake words, the mistakes, the corrupted message and the phrasing questions. What you said about your English at the start counts a little. The word sprint, Glorp and the habits don\'t count.'],
+    ['Limits', 'It\'s a short test, so the level is rough: when two levels are both likely, you see both. It stops at C1, because it has too few C2 questions to go higher. You can\'t use it as a certificate, and it doesn\'t check speaking or listening.']
   ];
   const ru = [
     ['Есть такое слово?', 'Вы решаете, какие слова настоящие, а какие выдуманы. Отвечать «Есть такое» на всё подряд бессмысленно: выдуманные слова это выдадут. Идея взята из LexTALE (Lemhöfer & Broersma, 2012), но слова свои.'],
-    ['Уровни', 'У каждого вопроса по грамматике и лексике есть уровень CEFR. Уровни взяты по Core Inventory for General English (British Council/EAQUALS), English Grammar и Vocabulary Profile и English File. Список «что вы можете» составлен по описаниям уровней CEFR.'],
+    ['Уровни', 'У каждого вопроса по грамматике и лексике есть уровень CEFR. Это оценка, на большой группе учеников её пока не проверяли. Она опирается на Core Inventory for General English (British Council/EAQUALS), English Grammar и Vocabulary Profile и English File. Список «что вы можете» составлен по описаниям уровней CEFR.'],
     ['Ошибки и естественные фразы', 'Вопросы меняются по ходу. Начинаете чуть ниже уровня, который сами себе поставили. Ответили верно — следующий труднее, ошиблись — легче. Так работают многие компьютерные тесты на уровень. Если вы не в IT, ситуации будут бытовые и общерабочие, без технических тем.'],
     ['Битое сообщение', 'Это называется C-тест. Чтобы восстановить слова, нужны сразу и грамматика, и лексика, и чтение, поэтому так можно быстро прикинуть общий уровень. Метод хорошо изучен (Klein-Braley; Eckes & Grotjahn, 2006).'],
     ['Словесный спринт и Глорп', 'Примерно показывает, как быстро вы учитесь. Идея из тестов на способности к языкам (MLAT Кэрролла, LLAMA Миары): сначала учите новые слова, потом разгадываете правила выдуманного языка.'],
     ['Привычки', 'Эта часть опирается на исследования о том, как люди учатся. Вспоминать полезнее, чем перечитывать, а заниматься понемногу полезнее, чем зубрить (Dunlosky et al., 2013). А говорить учатся, когда говорят.'],
-    ['Ограничения', 'Тест короткий, поэтому уровень примерный. Сертификат он не заменит, а речь и понимание на слух не проверяет.']
+    ['Что влияет на уровень', 'Настоящие и выдуманные слова, ошибки, битое сообщение и естественные фразы. Немного — то, как вы сами оценили свой английский в начале. Словесный спринт, Глорп и привычки не влияют.'],
+    ['Ограничения', 'Тест короткий, поэтому уровень примерный: если вероятны сразу два, вы увидите оба. Выше C1 он не поднимается: вопросов на C2 слишком мало. Сертификат он не заменит, а речь и понимание на слух не проверяет.']
   ];
   return `<dl class="how">${(lang() === 'ru' ? ru : en).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
 }
@@ -1051,7 +1081,7 @@ addEventListener('keydown', e => {
 });
 async function shareResult() {
   const r = compute(); const A = ARCH[r.arch][li()][0];
-  const text = lang() === 'ru' ? `Мой результат в тесте по английскому: ${r.lv.code}, тип «${A}». Тест на 12 минут:` : `I got ${r.lv.code} on this English test, and my type is ${A}. It takes 12 minutes:`;
+  const text = lang() === 'ru' ? `Мой результат в тесте по английскому: ${said(r)}, тип «${A}». Тест на 12 минут:` : `This English test puts me at ${said(r)}, and my type is ${A}. It takes 12 minutes:`;
   const url = location.origin + location.pathname + (lang() === 'ru' ? '?lang=ru' : '');
   try {
     if (navigator.share) { await navigator.share({ text, url }); return; }
