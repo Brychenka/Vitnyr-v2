@@ -206,12 +206,12 @@ def test_no_skill_gets_a_level_of_its_own(open_site, lang, same, weaker, even):
     page, _ = open_site(path=PATH, lang=lang, reduced_motion=True, viewport=NARROW, has_touch=True)
     sit(page)
     box, found = page.locator(".res").nth(1), {}
-    for name, right in [("even", "x => x.b < 4"), ("uneven", "(x, k) => k === 'sen' ? false : x.b < 5.5")]:
-        page.evaluate("""([right]) => { const f = eval(right), s = %s;
-          s.rfOrder.forEach(i => { s.rf[i] = RF[i][1] && RF[i][2] < 4.6 ? 1 : 0; });
+    for name, right, words in [("even", "x => true", 7), ("uneven", "(x, k) => k === 'sen' ? false : x.b < 5.5", 4.6)]:
+        page.evaluate("""([right, words]) => { const f = eval(right), s = %s;
+          s.rfOrder.forEach(i => { s.rf[i] = RF[i][1] && RF[i][2] < words ? 1 : 0; });
           for (const [k, bank] of [['bugs', BUGS], ['sen', SENIOR]]) s[k].forEach(x => { x.ok = !!f(bank.find(y => y.id === x.id), k); });
           LOGS.find(l => l.id === s.log).bs.forEach((b, i) => { s.logAns[i] = { v: '', ok: !!f({ b }, 'log') }; });
-          localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [right])
+          localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [right, words])
         page.reload()
         found[name] = (page.locator(".srow").count(), box.inner_text())
         assert not re.search(r"[ABC][12]", box.inner_text())

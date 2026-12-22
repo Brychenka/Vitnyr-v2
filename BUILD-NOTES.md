@@ -9298,16 +9298,16 @@ difficulties are roughly right, which only real students can show (SITE-PLAN E8)
 than it knew:
 
 - "B1–B2, closer to B2", then only B2 described. The likelier of the two is
-  right 50-61% of the time, about a coin toss. Now neither is favoured, each
+  right 50-65% of the time, not far from a coin toss. Now neither is favoured, each
   has its list of what people can do there, and the reader is asked which
   sounds more like them.
 - The bar on the scale had no label; it has one.
 - The doubt promised a listening check in the trial lesson, which nobody had
   agreed. It now says speaking and listening can be at a different level.
 - "Some of them stuck" showed for 4 words of 6. From 60% it is "most".
-- Taken twice by the same person, the likeliest level is the same 67% of the
+- Taken twice by the same person, the likeliest level is the same 66-67% of the
   time and the headlines share a level 88-89% (likely world). Of those shown "C1
-  or above", 5-7% are really B2.
+  or above", 4-7% are really B2.
 - **A longer test isn't worth it:** 10 mistakes and 6 phrasings in place of 6
   and 4 left all of this where it was, within the noise of the simulation.
 
