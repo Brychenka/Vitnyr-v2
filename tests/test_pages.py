@@ -257,3 +257,24 @@ def test_pages_load_nothing_from_third_parties(open_site, site_url, path, lang):
     assert any(f.startswith("lora-latin") for f in fonts)
     if lang == "ru":
         assert any(f.startswith("lora-cyrillic") for f in fonts)
+
+
+@pytest.mark.parametrize("path", ["", "english/"])
+def test_translated_reviews_say_so(open_site, path):
+    """On the Russian page every review reads in Russian, and exactly the seven
+    written in English carry the "translated" mark. On the English page there
+    is neither a Russian quote nor a mark."""
+    page, _ = open_site(path=path, lang="ru")
+    cards = page.locator(".voices__list:not(.is-clone) .voice").evaluate_all("""els => els
+        .filter(e => getComputedStyle(e).display !== 'none')
+        .map(e => ({
+            quote: e.querySelector('.voice__q').innerText,
+            mark: [...e.querySelectorAll('.voice__tr')].map(m => m.innerText).join('') }))""")
+    assert len(cards) == 9
+    for c in cards:
+        assert re.search("[а-я]{3}", c["quote"]) and not re.search("[a-z]{3}", c["quote"]), c
+    assert [c["mark"] for c in cards if c["mark"]] == ["Перевод с английского"] * 7
+
+    page, _ = open_site(path=path, lang="en")
+    text = page.locator(".voices__band").inner_text()
+    assert not re.search("[а-яА-Я]", text)
