@@ -268,13 +268,16 @@ def test_the_notes_are_up_to_date_with_their_generator(tmp_path):
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("phone", [False, True])
-def test_the_first_note_is_on_the_first_screen(open_site, lang, phone):
+@pytest.mark.parametrize("still", [False, True])
+def test_the_first_note_is_on_the_first_screen(open_site, lang, phone, still):
     """No booking ask or second heading above the list: the first row's
     mistake line is fully visible without scrolling, above the phone's
-    fixed message bar."""
+    fixed message bar. With motion on too: until 2026-12-22 the row waited,
+    invisible, for a scroll, and this ran with motion off only."""
     kw = dict(viewport=NARROW, has_touch=True) if phone else dict(viewport={"width": 1280, "height": 800})
-    page, _ = open_site(path="notes/", lang=lang, reduced_motion=True, **kw)
-    page.wait_for_timeout(300)
+    page, _ = open_site(path="notes/", lang=lang, reduced_motion=still, **kw)
+    page.wait_for_timeout(300 if still else 1500)
+    assert page.evaluate("getComputedStyle(document.querySelector('.ledger__item')).opacity") == "1"
     bottom = page.evaluate("document.querySelector('.ledger__spec').getBoundingClientRect().bottom")
     limit = page.evaluate("""(() => { const d = document.querySelector('.dock');
         return d && getComputedStyle(d).display !== 'none' ? d.getBoundingClientRect().top : innerHeight })()""")

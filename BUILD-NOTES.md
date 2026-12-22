@@ -9410,6 +9410,10 @@ Russian and English lines are drafts for Igor.
   place in Grammar, and its mistake runs to two lines on a phone. The notes
   hero's bottom padding is 20px there now (was 31), the same as under the
   chapter's rule. A first mistake of three lines would fail the test again.
+- **The first note was invisible until a scroll, on phones and desktop.** Its
+  row is on the first screen but below the line where the entrance fires (the
+  bottom 20% of the window), and the test ran with motion off. The first row
+  has no `.reveal` now, and the test runs with motion on too.
 - **The footer link's 44px check failed on some runs.** The message bar fades
   out over the link for under a second when a reader lands on the footer, and
   the test measured during the fade. It now measures again, for up to three
