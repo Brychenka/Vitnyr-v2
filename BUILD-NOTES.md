@@ -9317,6 +9317,26 @@ later one wins; only the screenshot showed it.
 
 test.js `?v=20261222c`, test.css `?v=20261222b`.
 
+## The reviews in Russian (2026-12-22, `feature/reviews-in-russian`)
+
+Seven of the nine reviews on the Russian pages were in English, which is the
+reader's stated problem. They are now translated there (home and `/english/`),
+each marked «Перевод с английского». This replaces the older rule that a review
+is never translated: what made that a fabrication was the missing mark. The
+English pages are unchanged, and the originals stay one link away, on LinkedIn.
+
+- **The mark** (`.voice__tr`) is the job title's mono, on the quote mark's own
+  line at the card's right edge, away from the job title it would blur into.
+- **The words** keep to what each review says, cuts ("…") included. They avoid
+  forms that give the student's gender, since LinkedIn doesn't state it.
+- Vitalii's card never shows in English, so its original is kept in a comment.
+- The Russian lines are drafts for Igor.
+- **A clash git can't see:** this branch and the email one both took the key
+  `?v=20261222g` for different versions of `style.css`, so the merge raised no
+  conflict, and readers would have kept the old file under the new page.
+
+`style.css` is `?v=20261222i`.
+
 ## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
 
 From the design pass; Igor picked it from before-and-after pictures. (The
@@ -9329,6 +9349,8 @@ closer crop of the English club photo, shown with it, he turned down.)
 - **On phones** it sits straight under the title, the full column wide and 5:4,
   so the face is on the first screen. This reverses dce5005 (2026-11-23), which
   put it after the pitch at 220px, where the first screen cut it at the hair.
+  The eyebrow moved closer to the title (16px): a phone's browser shows ~180px
+  less than the 844 or 740 a mock-up uses, and the dock takes 56 more.
   A phone on its side caps it at 80% of the screen's height.
 - **Tablets (681-899px)** are unchanged.
 - **A 720px file** (`igor-720`, resized from `igor@2x.jpg`), home only: a
@@ -9336,4 +9358,4 @@ closer crop of the English club photo, shown with it, he turned down.)
 
 Tests: the phone-order test now asserts the new order, the sharpness test the
 new file, and there is one for the pitch beside the portrait.
-`style.css?v=20261222j`.
+`style.css?v=20261222k`.

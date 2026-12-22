@@ -356,12 +356,13 @@ def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
 
 
-@pytest.mark.parametrize("vp", [(360, 740), (390, 844), (430, 932)])
+@pytest.mark.parametrize("vp", [(360, 640), (390, 664), (430, 745)])
 @pytest.mark.parametrize("lang", ["en", "ru"])
-def test_hero_portrait_is_whole_on_a_phones_first_screen(open_site, vp, lang):
+def test_the_whole_face_is_on_a_phones_first_screen(open_site, vp, lang):
     """Igor, 2026-12-22, reversing dce5005 (2026-11-23), which put it after the
     pitch: the first screen then cut it at the hair. Straight under the title,
-    the full column wide, above the contact bar."""
+    the full column wide. The heights are what a phone's browser leaves with its
+    bars out; the chin is 58% down the crop, and the dock must not cover it."""
     page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, has_touch=True, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
@@ -372,7 +373,7 @@ def test_hero_portrait_is_whole_on_a_phones_first_screen(open_site, vp, lang):
     assert f["width"] / f["height"] == pytest.approx(1.25, abs=0.01)
     bar = page.locator(".dock").evaluate("e => e.offsetHeight")
     assert bar > 0
-    assert f["y"] + f["height"] <= vp[1] - bar
+    assert f["y"] + 0.6 * f["height"] <= vp[1] - bar
 
 
 def test_home_contact_no_longer_repeats_the_portrait(open_site):

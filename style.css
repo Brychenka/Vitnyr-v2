@@ -1008,9 +1008,10 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 /* Phones: straight under the title at the full column, so the face is on the
    first screen, and the pitch follows (Igor, 2026-12-22; from 2026-11-23 it
    came after the pitch at 220px, and the first screen cut it at the hair).
-   5:4 rather than 4:5 to fit there. The cap is for a phone on its side. */
+   5:4 and the closer eyebrow keep the whole face above the browser's own bars
+   and the dock. The cap is for a phone on its side. */
 @media (max-width: 680px) {
-  .hero--home { gap: 22px; }
+  .hero--home, .hero--home > .hero__head { gap: 16px; }
   .hero__portrait img { aspect-ratio: 5 / 4; max-height: 80svh; object-position: 50% 18%; }
 }
 /* .hero__head holds the eyebrow and the title together, so the portrait
@@ -2458,6 +2459,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .voices__list.is-clone { display: none; }
 
 .voice {
+  position: relative;               /* .voice__tr */
   display: flex; flex-direction: column;
   color: var(--fg);
   transition: color var(--t) var(--e);
@@ -2471,6 +2473,15 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   color: var(--ink-target);
   user-select: none;
 }
+/* "Translated from English", Russian page only: on the quote mark's own line,
+   at the card's right edge, so it is read before the words it is about and
+   sits at one height whatever the quote's length. */
+.voice__tr {
+  position: absolute; top: 0; right: 0;
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1.35;
+  letter-spacing: .04em; color: var(--fg2);
+}
+.voices__band.is-marquee .voice__tr { right: clamp(28px, 3.2vw, 56px); }
 .voice__q { margin: 0; }
 .voice__q p {
   font-family: var(--serif); font-style: italic; font-weight: 500;
