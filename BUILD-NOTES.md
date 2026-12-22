@@ -9316,3 +9316,24 @@ already had for "Start again?". A repeated key in an object is silent and the
 later one wins; only the screenshot showed it.
 
 test.js `?v=20261222c`, test.css `?v=20261222b`.
+
+## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
+
+From the design pass; Igor picked it from before-and-after pictures. (The
+closer crop of the English club photo, shown with it, he turned down.)
+
+- **From 900px** the portrait is 25vw, up to 340px (was 21vw, 277px). It
+  stands beside the title and the pitch and ends about level with the pitch;
+  "Where to start" moved from under the portrait to under the pitch. The title
+  gives up the width: 90px at 1440, was 97.
+- **On phones** it sits straight under the title, the full column wide and 5:4,
+  so the face is on the first screen. This reverses dce5005 (2026-11-23), which
+  put it after the pitch at 220px, where the first screen cut it at the hair.
+  A phone on its side caps it at 80% of the screen's height.
+- **Tablets (681-899px)** are unchanged.
+- **A 720px file** (`igor-720`, resized from `igor@2x.jpg`), home only: a
+  retina laptop's 340px box needs 680px and Chrome took the 600.
+
+Tests: the phone-order test now asserts the new order, the sharpness test the
+new file, and there is one for the pitch beside the portrait.
+`style.css?v=20261222j`.

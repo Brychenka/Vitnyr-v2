@@ -103,12 +103,12 @@ def test_the_photo_view_and_lightbox_use_webp(open_site):
 
 
 def test_a_retina_laptop_gets_a_portrait_that_is_sharp_enough(browser, site_url):
-    """277px on a 2x screen needs ~554px of file; Chrome took the 480 until
-    there was a 600, the step it picks at 2x (2026-12-15)."""
-    for width in (1280, 1440):
+    """At 1440 the box is 340px, 680 on a 2x screen: Chrome took the 600 until
+    there was a 720 (2026-12-22). At 1280 it is 320px, and the 600 is within 7%."""
+    for width, file in ((1280, "igor-600.webp"), (1440, "igor-720.webp")):
         ctx = browser.new_context(viewport={"width": width, "height": 900}, device_scale_factor=2)
         page = ctx.new_page()
         page.goto(site_url + "/", wait_until="networkidle")
         src = page.evaluate("[...document.querySelectorAll('.hero__portrait img')].find(i => i.offsetParent).currentSrc")
         ctx.close()
-        assert src.endswith("igor-600.webp"), (width, src)
+        assert src.endswith(file), (width, src)
