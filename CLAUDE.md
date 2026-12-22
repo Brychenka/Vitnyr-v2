@@ -233,11 +233,10 @@ These came from Igor directly, so nothing in the code says them:
   one-on-one clients, a **2100 peak rating** in chess, never with "FIDE"
   (Igor, 2026-11-21: his live rating moves between about 1950 and 2100, so
   the site says "peak" and the number links to his Lichess profile,
-  `lichess.org/@/yngvibrychenka`), **7c redpoint indoor** and a **7C Kilter
-  boulder** (two grades, never merged into one "7c"). Coaching outcomes, as
+  `lichess.org/@/yngvibrychenka`), **7c redpoint and Kilter**, said as one
+  figure (Igor, 2026-12-22; before that two separate grades). Coaching outcomes, as
   the pages word them: **C2 · IELTS 9** (Igor's own English), **30+
-  students to 1800+** (chess), **2 years / 13 climbers to 7a in a year**
-  (climbing), **5,000+ analysed games** (the chess pattern bank). Nothing
+  students to 1800+** (chess), **5,000+ analysed games** (the chess pattern bank). Nothing
   beyond these is asserted about outcomes.
 - **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
   (Igor, 2026-12-21; it was Latin in both before). Every Russian twin

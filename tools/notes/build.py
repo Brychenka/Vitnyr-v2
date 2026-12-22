@@ -82,8 +82,7 @@ SHELVES = [
      "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию.",
      "plate": ("vig--route", vignettes.route_notebook),
      "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
-                "7c redpoint · 7C Kilter",
-                ("13 climbers to 7a in a year", "13 скалолазов до 7a за год")]},
+                ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
 ]
 SHELF = {sh["id"]: sh for sh in SHELVES}
 
