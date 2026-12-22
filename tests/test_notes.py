@@ -353,7 +353,7 @@ def test_note_pages_preload_inter_and_the_index_does_not():
 def test_a_notes_page_ends_on_a_short_contact(open_site, path):
     """The English page's contact, cut down: unnumbered (it is not chapter
     04 of the note), no engraving, the CTA smaller than the page's title,
-    the three channels kept in their order."""
+    the four channels kept in their order."""
     page, _ = open_site(path=path.strip("/") + "/", viewport={"width": 1280, "height": 800}, reduced_motion=True)
     c = page.locator("#contact")
     assert "sec--contact-note" in c.get_attribute("class")
@@ -364,7 +364,7 @@ def test_a_notes_page_ends_on_a_short_contact(open_site, path):
     assert c.evaluate("e => e.offsetHeight") < 800
     assert c.locator(".contact__portrait img").count() == 2          # one per language, as on the four pages
     names = [n.strip() for n in c.locator(".channels .ch__k").all_inner_texts()]
-    assert names == ["Telegram", "LinkedIn", "Instagram"], names
+    assert names == ["Telegram", "LinkedIn", "Instagram", "Email"], names
     assert "t.me/vitnyr" in c.locator(".contact__cta").get_attribute("href")
 
 

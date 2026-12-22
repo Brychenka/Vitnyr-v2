@@ -9206,3 +9206,20 @@ Was born and is located don't answer to the check, and the footnote says so.
 **The why came out (2026-12-22, Igor).** The note is the fix and the practice,
 numbered 01 and 02 (`section(..., num="02")`); it is the one note without a
 "Why it happens", and `test_section_labels_are_wayfinding...` lists it by name.
+
+## An email address (2026-12-22, `feature/contact-email`)
+
+Igor asked for one on the site. Two places, both in the contact section, so
+the four pages and every note have them: a fourth channel after Instagram,
+and "or by email" on the "Opens Telegram" line under the CTA, with the
+subject filled in per language (`data-href-en/ru`).
+
+- **Not in the masthead, the hero, the phone bar or the footer:** those each
+  make one ask, Telegram, and a second one would compete with it.
+- **From 1100px the row is four columns**, and every handle sits under its
+  name: a quarter is too narrow for "LinkedIn /in/vitnyrcoach" on one line.
+- **`igor@vitnyrcoach.com` is a forward,** not a mailbox: Cloudflare Email
+  Routing (dashboard, Email Service) sends it on to Igor's own inbox. Its MX,
+  SPF and DKIM records on the domain have to stay.
+- The Russian lines («или по почте», «Если у вас нет Telegram») are drafts for
+  Igor.
