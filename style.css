@@ -1003,22 +1003,24 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 
 /* ---------- hero portrait (home) ----------
    The graded 4:5 portrait (black point --fg, white point --bg): no frame,
-   filter or caption. On phones and tablets it sits in plain flow between
-   the title and the stand. */
-.hero__portrait { margin: 0; width: min(220px, 60%); }
-/* Three widths of the file, 480/600/960. A retina laptop took the 480 for
-   this 277px box, a little soft (2026-12-15): Chrome rounds down to a file
-   until the screen passes the geometric mean of two steps, so a 720 changed
-   nothing and the step has to sit close, at 600. */
-/* Phones and tablets: the pitch and "Where to start" come
-   before the portrait, so the first screen says what this is and where to
-   go; the portrait follows straight after. */
-@media (max-width: 899.98px) {
-  .hero--home > .hero__portrait { order: 1; }
-}
+   filter or caption. */
+.hero__portrait { margin: 0; }
+/* Four widths of the file, 480/600/720/960. Chrome rounds down to a file
+   until the screen passes the geometric mean of two steps, so a retina
+   laptop's 340px box (680px of screen) needs the 720; with only 600 and 960
+   it took the 600, a little soft. */
 .hero__portrait img {
   display: block; width: 100%; height: auto; aspect-ratio: 4 / 5;
   object-fit: cover;
+}
+/* Phones: straight under the title at the full column, so the face is on the
+   first screen, and the pitch follows (Igor, 2026-12-22; from 2026-11-23 it
+   came after the pitch at 220px, and the first screen cut it at the hair).
+   5:4 and the closer eyebrow keep the whole face above the browser's own bars
+   and the dock. The cap is for a phone on its side. */
+@media (max-width: 680px) {
+  .hero--home, .hero--home > .hero__head { gap: 16px; }
+  .hero__portrait img { aspect-ratio: 5 / 4; max-height: 80svh; object-position: 50% 18%; }
 }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
@@ -1036,25 +1038,25 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .hero--home > .hero__portrait { grid-column: 2; grid-row: 2; align-self: start; width: auto; margin-top: .45em; }   /* its top on the pitch's capitals */
   .hero--home > .hero__foot { grid-column: 1; grid-row: 2; align-content: start; }
 }
-/* >=900px: two columns, .hero__head beside the portrait, with the stand and
-   the scroll cue on the last row, bottoms aligned (.hero__foot steps aside
-   with display: contents). .line's mask clips anything wider than its
-   column, so the title's size follows the text column: (content width -
-   portrait - gap) / 8.6, capped at 124px. The portrait (~21vw) is sized so
-   its 4:5 height lands on the title's last line; both stop growing at
-   --maxw, as the hero does. */
+/* >=900px: two columns, the title and the stand beside the portrait, the
+   scroll cue under the stand (.hero__foot steps aside with display:
+   contents). .line's mask clips anything wider than its column, so the
+   title's size follows the text column: (content width - portrait - gap) /
+   8.6, capped at 124px. The portrait (25vw) is sized so its 4:5 height ends
+   about level with the stand; both stop growing at --maxw, as the hero does. */
 @media (min-width: 900px) {
   .hero--home {
-    --face-w: clamp(200px, 21vw, 277px);
+    --face-w: clamp(240px, 25vw, 340px);
     --face-gap: clamp(40px, 5vw, 64px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--face-w);
     grid-template-areas:
       "head  face"
-      "stand cue";
+      "stand face"
+      "cue   .";
     align-content: center;
     column-gap: var(--face-gap);
-    row-gap: clamp(28px, 5vh, 60px);
+    row-gap: 28px;
   }
   .hero--home > .hero__head { grid-area: head; align-self: start; }
   .hero--home .hero__title {
@@ -1062,12 +1064,12 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   }
   .hero--home > .hero__portrait { grid-area: face; width: auto; align-self: start; }
   .hero--home > .hero__foot { display: contents; }
-  .hero--home .stand { grid-area: stand; }
-  .hero--home .scrollcue { grid-area: cue; align-self: end; justify-self: start; }
+  .hero--home .stand { grid-area: stand; align-self: start; }
+  .hero--home .scrollcue { grid-area: cue; justify-self: start; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
      past the 8.6 the column allows, so it wrapped inside its mask. .46em
      brings it to 8.32 and keeps the title itself the same size in both
-     languages (the portrait's height is matched to it). */
+     languages. */
   html[data-lang="ru"] .hero--home .hero__title em { font-size: .46em; }
 }
 
