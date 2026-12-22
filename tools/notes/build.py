@@ -64,7 +64,7 @@ SHELVES = [
      "plate": ("vig--scorebook", vignettes.scorebook),
      "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
-                ("30 students to 1800+", "30 учеников до 1800+")]},
+                ("30+ students to 1800+", "30+ учеников до 1800+")]},
     {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/"),
      "name": "Notes from the wall",
      "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],
@@ -82,8 +82,7 @@ SHELVES = [
      "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию.",
      "plate": ("vig--route", vignettes.route_notebook),
      "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
-                "7c redpoint · 7C Kilter",
-                ("13 climbers to 7a in a year", "13 скалолазов до 7a за год")]},
+                ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
 ]
 SHELF = {sh["id"]: sh for sh in SHELVES}
 

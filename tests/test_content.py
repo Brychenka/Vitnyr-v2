@@ -58,10 +58,10 @@ def test_climbing_grades_are_kept_distinct(open_site):
     # 2026-10-31) to the home page's climbing door and /climbing/'s hero.
     page, _ = open_site()
     facts = page.locator(".door--climbing .door__facts").inner_text()
-    assert facts.startswith("7c redpoint · 7C Kilter")
+    assert facts == "7c redpoint and Kilter"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
-    assert keys[:2] == ["7c", "7C"]
+    assert keys == ["7c", "from $20"]
 
 
 def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
