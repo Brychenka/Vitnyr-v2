@@ -9404,6 +9404,25 @@ No score or job is promised anywhere. Left out: a line in the hero (it pushed
 the button down 28px and blurred the headline) and a section of its own. The
 Russian and English lines are drafts for Igor.
 
+## The method intro says one thing (2026-12-22, `feature/method-intro`)
+
+"I combine neuroscience, rehab principles and the psychology of learning" is
+off the home page, the last place it stood. Rehab means nothing to someone who
+came for English or chess, and three fields in a row read as a claim nobody can
+check. It now says "I use what learning research says about building skills",
+with one source linked. This closes B6 without waiting for Q4 (Igor's story).
+
+- **The source:** Ericsson, "Deliberate practice and acquisition of expert
+  performance: a general overview", *Acad Emerg Med* 15(11), 2008. It is the
+  section's own argument: experience alone is weakly related to performance;
+  practice aimed at particular tasks, with immediate feedback and repetition,
+  is what counts. It draws on chess, music and sports. Only the
+  abstract was read, and it says nothing about retrieval or interleaving, so
+  don't cite it for those two.
+- **The link goes to PubMed**, not the DOI: the publisher's page is paywalled,
+  the abstract is free.
+- The Russian line is a draft for Igor.
+
 ## Three failing tests on main (2026-12-22, `feature/fix-failing-tests`)
 
 - **The first note under the phone bar, by 4px.** The passive note took first
