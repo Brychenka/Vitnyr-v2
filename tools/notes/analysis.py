@@ -15,10 +15,20 @@ The chess is proved in tests/test_chess_notes.py. The captions, the notes in
 the drawings, the answer's two titles and the contact line are ours: DRAFT."""
 from urllib.parse import quote
 
+import analysis_scenes as scenes
 import vignettes
 from calculation import fix, hot, mate_fig, moves
 from overgrip import P, VIG
 from rest_alone import source
+
+
+def SCENE(svg, en, ru, cls=""):
+    """An engraved scene (tools/engraving/analysis_scenes.py): no caption."""
+    return f"""  <figure class="essay__scene vig reveal{cls and ' ' + cls}">
+    <span class="vh" data-l="en">{en}</span><span class="vh" data-l="ru">{ru}</span>
+    {svg}
+  </figure>"""
+
 
 SECTIONS = []   # (id, label_en, label_ru, h_en, h_ru, html)
 
@@ -114,6 +124,7 @@ SECTIONS += [
                  "Четыре ряда по десять клеток, от отсутствия связи до полной, на каждом шахматная фигура. Серьёзные занятия в одиночку 0,58, турнирные партии 0,43, уроки с тренером 0,38, групповые занятия 0,30.")),
         P("So " + fix("the people who studied more on their own usually had the higher rating") + ", and tournament games came second. The funny part is that the number of chess books a player owned got the same 0.58.",
           "То есть " + fix("у тех, кто больше занимался сам, рейтинг обычно был выше") + ", а турнирные партии оказались на втором месте. Забавно, что у количества шахматных книг на полке связь с рейтингом точно такая же, 0,58."),
+        SCENE(scenes.book_king(), "Engraving: a chess king built out of a pile of books.", "Гравюра: шахматный король, сложенный из стопки книг."),
         P("Players had to remember all of this themselves, and maybe strong players study more because they’re already strong. But that’s two very different studies pointing the same way. OK, I’m convinced enough to sit down with a lost game.",
           "Правда, всё это игроки называли по памяти, а сильные, может быть, и занимаются больше как раз потому, что уже сильные. Но это два совсем разных исследования, и оба указывают в одну сторону. Ладно, уговорили, сажусь за проигранную партию."),
     ])),
@@ -124,6 +135,7 @@ SECTIONS += [
           "Представь, что ты взял ферзя. Можно сказать «а, ловушка, не знал» и нажать «Новая партия». А можно потратить пять минут и разобраться с этой."),
         P("First, find the move that lost. Here that’s easy: it’s the fifth. Then go back and look for where things started to go wrong. In this game it’s one move earlier: 4…g6 looks normal, but if Black plays 4…Nf6 or 4…Nc6 instead, White’s trick just loses a piece.",
           "Сначала найди ход, на котором ты проиграл. Тут всё просто: пятый. Потом отмотай назад и поищи, где всё пошло не так. Здесь это случилось ходом раньше. 4…g6 выглядит нормально, но после 4…Кf6 или 4…Кc6 этот трюк просто стоил бы белым фигуры."),
+        SCENE(scenes.mousetrap(), "Engraving: a queen set as the bait on a mousetrap, and a bishop leaning in to take it.", "Гравюра: ферзь вместо приманки в мышеловке, слон тянется его взять."),
         P("Also write down what you were thinking when you took. Probably something like " + hot("“free queen!”") + " Next to it, write what you’ll do next time. I’d put it like this: " + fix("if something is free, first look at what resources your opponent has.") + " Only then turn the engine on and see what you got right.",
           "И запиши, о чём ты думал, когда брал ферзя. Рядом напиши, что сделаешь в следующий раз. Я бы написал так: " + fix("если что-то отдают даром, сначала посмотри, какие у соперника есть ресурсы.") + " Движок включай в последнюю очередь, чтобы проверить себя."),
         VIG(vignettes.sheet(),
@@ -142,6 +154,7 @@ SECTIONS += [
           "Это просто мой вариант, подстрой его под себя. Всего выходит три часа в неделю, вполне подъёмно. А если ты увлечён шахматами, на одни только партии у тебя, скорее всего, и так уходит гораздо больше."),
         P("If you only play blitz and you’re not going to change that, fine. After each session, pick one loss and do the same thing with it. With ten thousand games, you won’t run out :)",
           "Если ты играешь только блиц и менять это не собираешься, ладно. Тогда после каждой сессии бери одну проигранную партию и делай с ней то же самое. При десяти тысячах партий материал не кончится)"),
+        SCENE(scenes.lamplight(), "Engraving: one person under a lamp, going over a game and writing.", "Гравюра: человек под лампой разбирает партию и записывает.", "essay__scene--wide"),
         SOURCES,
     ])),
 ]
@@ -170,6 +183,8 @@ NOTE = dict(
     h1_en=["Ten thousand games.", "Same rating."], h1_ru=["Десять тысяч партий.", "Рейтинг тот же."],
     stand_en="Maybe it’s time to look at some of them.", stand_ru="Может, пора хотя бы часть из них разобрать.",
     intro=INTRO,
+    lead_scene=SCENE(scenes.stairs(), "Engraving: pawns climbing a staircase that only goes up and leads back to where it started.",
+                     "Гравюра: пешки поднимаются по лестнице, которая ведёт только вверх и возвращает туда же.") + "\n",
     sections=SECTIONS,
     comment="/notes/analysis/: playing against going over your games, the second chess note.",
     title="Does analyzing your chess games help? What two studies say — Igor Shatsev",

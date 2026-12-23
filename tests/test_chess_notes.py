@@ -282,3 +282,20 @@ def test_the_analysis_note_fits_a_phone(open_site, lang):
 def test_every_chess_row_shows_its_own_board(open_site):
     page, _ = open_site(path="notes/chess/", viewport=WIDE, reduced_motion=True)
     assert page.locator(".ledger__link").count() == page.locator(".ledger__board .vig__svg").count() == 2
+
+
+@pytest.mark.parametrize("lang,view", [("en", WIDE), ("ru", NARROW)])
+def test_the_scenes_are_pictures_in_their_places(open_site, lang, view):
+    page, errors = open_site(path=ANALYSIS, viewport=view, lang=lang, reduced_motion=True, has_touch=view is NARROW)
+    assert page.locator(".essay__scene").count() == 4
+    assert page.locator(".essay__scene .figzoom__open, .essay__scene figcaption, .essay__scene svg text").count() == 0
+    box = page.evaluate("""() => {
+        const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+        return { scene: r('.sec--essay-lead > .essay__scene'), text: r('.sec--essay-lead > .essay'),
+                 trap: r('#one-loss .essay__scene'), answer: r('.puzzle__answer') }; }""")
+    if view is WIDE:
+        assert box["scene"][2] <= box["text"][0]      # beside the opening
+    else:
+        assert box["scene"][3] <= box["text"][1]      # above it
+    assert box["trap"][1] > box["answer"][3]          # the trap doesn't give the puzzle away
+    assert not horizontal_overflow(page)

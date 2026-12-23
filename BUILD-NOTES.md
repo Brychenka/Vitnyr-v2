@@ -9485,6 +9485,14 @@ for word apart from four fixes he agreed to.
 - **The puzzle is seen from Black's side**, since the reader is Black:
   `flat_board(flip=True)`. Both answers, the "one move earlier" claim and
   every printed move are proved in `tests/test_chess_notes.py`.
+- **Four engraved scenes** (`tools/engraving/analysis_scenes.py`), picked by
+  Igor from eight, a plain and a rule-bending one per place: the impossible
+  staircase beside the opening, a king made of books at "the same 0.58", the
+  queen on a mousetrap before "free queen!", one lamp and one game at the end.
+  They are `.essay__scene`, not `.essay__vig`: no caption, no number, no
+  full-screen button. Only the lead can use the left column; from the first
+  part on the headings are pinned there. The mousetrap stays below the
+  folded answer, or it would give the puzzle away.
 - **Numbers checked.** Fig. 2 matches Table 2 of the 2019 paper. In Fig. 1
   games are 0.9 an hour, not the draft's 0.8: two write-ups of the study give
   0.86. Its "March 2024" and "rapid" weren't in anything that would open.

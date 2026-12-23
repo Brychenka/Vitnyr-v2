@@ -218,7 +218,7 @@ def build_longform(note, nxt):
   </div>
 </section>"""
     parts = [f"""<section class="sec sec--essay sec--essay-lead" id="lead">
-  <div class="essay">
+{note.get('lead_scene', '')}  <div class="essay">
 {note['intro']}
   </div>
 </section>"""]
