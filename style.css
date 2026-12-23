@@ -2995,28 +2995,37 @@ html.js .foot__in { flex: 1; width: 100%; }
 .foot__line {
   display: block;
   font-family: var(--serif); font-weight: 500;
-  font-size: clamp(44px, 15.5vw, 212px);   /* ~5.55em wide: 15.5vw keeps it inside the gutters down to 320px */
+  font-size: clamp(44px, 16vw, 212px);   /* ~5.2em wide: 16vw keeps it inside the gutters down to 320px */
   line-height: .95; letter-spacing: -.035em;
   /* On the line, not the link: an em on .foot__move is the 17px body size.
      Clears Lora's deep Cyrillic д descender, which the hairline cut through. */
   padding-bottom: .14em;
   white-space: nowrap;
 }
-/* The mark closes the line, where a full stop would stand, in both languages;
-   the words are plain letters. Sized in em off Lora 500's cap height, the
-   viewBox cropped to the ink, round caps included, so its foot sits on the
-   baseline. The side margin is the only spacing. Never under the 32px
+/* The mark set into the words. EN: the Y is the whole mark and the v its
+   amber chevron; RU: the mark sits at the end. Sized in em off Lora 500's
+   metrics (the Y's ink to cap height, the chevron to x-height); the EN
+   viewBoxes are cropped to the ink, round caps included, so each foot sits
+   on the baseline. Side margins are the only spacing. Never under the 32px
    two-colour minimum. */
 .fglyph { display: inline-block; overflow: visible; }
+.fglyph--y { height: .7em; width: .7em; }
+.fspin--y { margin-inline: -.01em -.05em; }
+.fglyph--v { height: .4em; width: calc(.4em * 68 / 41); }
+.fspin--v { margin-inline: 0 .02em; }
+/* RU's closing mark: the EN Y's crop and cap height, so it scales with the
+   letters. */
 .fglyph--mark { height: .7em; width: .7em; }
 .fspin--mark { margin-left: .16em; }
 
 /* One turn, 0 -> 360, on hover only, so leaving snaps home with no reverse
-   spin. The mark turns on its own hover, not the line's. The target is the
-   .fspin wrapper, which never transforms, with the <svg> pointer-events: none, so a
+   spin. Each glyph turns on its own hover. The target is the .fspin
+   wrapper, which never transforms, with the <svg> pointer-events: none, so a
    glyph sweeping under a parked pointer can't restart the turn. Keyboard
-   focus on the link turns it too. */
+   focus on the link turns them all. */
 .fspin { display: inline-flex; }
+/* Spacing sits on the wrapper, not the svg: a negative margin on a flex
+   item shrank the Y by its own margin. */
 .fspin .fglyph { flex: none; }
 .fglyph { transform: rotate(0deg); pointer-events: none; }
 .fspin:hover .fglyph, .foot__move:focus-visible .fglyph {

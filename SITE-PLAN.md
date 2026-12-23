@@ -29,7 +29,7 @@ change them, unless the step says so in words.
 | **Languages** | Every visible string exists in English and Russian: short strings as `data-en` / `data-ru` attributes, long blocks as twin elements with `data-l="en"` / `data-l="ru"`. Don't invent a third way. Russian copy is written for Russian readers, not machine-translated; mark any Russian draft as a draft for Igor. |
 | **Content** | Real material only: no invented clients, results, reviews or numbers. If something real is missing, the step waits. |
 | **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, LinkedIn, the page's own (Lichess on chess, Instagram on climbing), email. One price, "from $20", only in each discipline page's facts row and contact text; none on home. The name is "Igor Shatsev" in English and "Игорь Шацев" in Russian (2026-12-21). |
-| **Signature pieces** | The "Your move" footer and its turning mark, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .origin__mark` and the masthead "message me"). |
+| **Signature pieces** | The "Your move." footer and its turning glyphs, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .origin__mark` and the masthead "message me"). |
 
 ### 0.2 The four-page rule
 

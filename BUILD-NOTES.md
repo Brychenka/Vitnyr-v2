@@ -9457,12 +9457,8 @@ missed it because it never looked at the caption.
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
 
-## Footer in plain letters, each page's own channels (2026-12-22, `feature/footer-and-channels`)
+## Each page's own channels (2026-12-23, `feature/footer-and-channels`)
 
-- **"Your move" is plain letters, then the mark.** The English Y and v were
-  drawings, so anything that takes only the text (copying, a crawler, a page
-  whose icons fail) got "our mo e.". The Russian line already ended on the mark,
-  so the English one now does the same; the mark still turns on its own hover.
 - **Each page lists only its own channels.** Lichess on chess, Instagram on
   climbing, neither on home or English, where Instagram was a climbing link in
   front of someone who came for English. Notes follow their shelf through the
@@ -9471,3 +9467,6 @@ missed it because it never looked at the caption.
 - **"I usually reply within a day"** replaces "Messages, any time" beside
   Telegram. The Russian line, and "My own games" / «Мои партии» beside Lichess,
   are drafts for Igor.
+- **Tried and dropped: the footer in plain letters.** "Your move" with the mark
+  after it, like the Russian line, so the text alone wouldn't read "our mo e.".
+  Igor compared the two and kept the drawn Y and v (2026-12-23).
