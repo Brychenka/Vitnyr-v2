@@ -9456,3 +9456,24 @@ missed it because it never looked at the caption.
   out over the link for under a second when a reader lands on the footer, and
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
+
+## The analysis note: ten thousand games, same rating (2026-12-23, `feature/note-play-study`)
+
+`/notes/analysis/`, the second chess note, long-form: Igor's own article on
+playing against going over your games (`tools/notes/analysis.py`), set word
+for word apart from four fixes he agreed to.
+
+- **The article's two tables are drawings.** Fig. 1: ten stopwatches, nine in
+  the habit's ink, over the rating points an extra hour came with. Fig. 2: a
+  rank of the board per activity, a piece standing at its link to peak
+  rating. Fig. 4 is the score sheet five minutes leave behind; Fig. 5 the
+  three-hour week to scale. All in `vignettes.py`, both languages inside.
+- **The puzzle is seen from Black's side**, since the reader is Black:
+  `flat_board(flip=True)`. Both answers, the "one move earlier" claim and
+  every printed move are proved in `tests/test_chess_notes.py`.
+- **Numbers checked.** Fig. 2 matches Table 2 of the 2019 paper. In Fig. 1
+  games are 0.9 an hour, not the draft's 0.8: two write-ups of the study give
+  0.86. Its "March 2024" and "rapid" weren't in anything that would open.
+- **The chess shelf has two notes, so it is rows now.** Each row's cover is
+  half of its own board (`cover()` in `build.py`), where the climbing rows
+  have their teaser drawings.

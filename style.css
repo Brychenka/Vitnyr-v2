@@ -3875,6 +3875,7 @@ html[data-lang="ru"] .note-cite--also::before { content: "Ещё"; }
 .ledger__link--cover .ledger__arrow { align-self: center; }
 .ledger__cover { grid-area: cover; align-self: center; width: clamp(150px, 17vw, 220px); color: var(--fg); }
 .ledger__cover svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.ledger__board { display: block; }   /* a chess note's cover: half of its own board */
 @media (max-width: 599px) {
   .ledger__link--cover { grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr) 116px; column-gap: 18px; grid-template-areas: "main cover" "meta arrow"; }
   .ledger__link--cover .ledger__main, .ledger__cover { align-self: start; }
@@ -4120,6 +4121,8 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig__tgtline { fill: none; stroke: var(--ink-target); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .vig__digit { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }   /* half of it shows: the paper covers the inside */
 .vig__tgtline--tendon { stroke-width: 2.1; }
+/* the same hatching in the habit's ink (the analysis note: hours of blitz) */
+.vig__spchatch { fill: none; stroke: var(--ink-specimen); stroke-width: .8; stroke-opacity: .85; stroke-linecap: round; }
 .vig__tendon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-opacity: .85; stroke-linecap: round; }
 .vig__tendon--thick { stroke-width: 2.6; }
 /* Fig. 3's scale climbers are a quarter of the wall: the hero figure's
@@ -4177,6 +4180,8 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .puzzle .figzoom__open { top: auto; bottom: -10px; right: -10px; }
 .puzzle__q { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.15; letter-spacing: -.01em; margin: 0; }
 .puzzle__hint { margin: 12px 0 0; color: var(--fg2); max-width: 30ch; }
+.puzzle__score { margin: 14px 0 0; }   /* the moves so far, under the question */
+.puzzle__score .puzzle__moves { margin: 0; }
 .puzzle__answer { margin-top: clamp(20px, 3vw, 32px); border-block: 1px solid var(--rule); }
 .puzzle__answer > summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;

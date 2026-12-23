@@ -11,6 +11,7 @@ from conftest import NARROW, REPO_ROOT, horizontal_overflow
 
 for d in ("notes", "engraving"):
     sys.path.insert(0, str(REPO_ROOT / "tools" / d))
+import analysis  # noqa: E402
 import calculation  # noqa: E402
 import mate  # noqa: E402
 import vignettes  # noqa: E402
@@ -196,3 +197,88 @@ def test_the_byline_says_only_what_the_chess_page_says(open_site):
     by = page.locator(".note-byline").inner_text()
     assert "2100 peak rating on Lichess" in by and "30+ students to 1800+" in by
     assert not re.search("fide", page.content(), re.I)
+
+
+# ---- /notes/analysis/ (2026-12-23): Légal's mate, from Black's side
+ANALYSIS = "notes/analysis/"
+
+
+def _free_line(line):
+    """The board after a line from the note's position, Black to start, every
+    move legal; and the line in the notation the note prints."""
+    board, white = mate.parse(vignettes.FREE)
+    assert not white and mate.legal(board, False)
+    out = []
+    for i, m in enumerate(line.split()):
+        mv = (mate.sq(m[:2]), mate.sq(m[2:]))
+        assert mv in mate.moves(board, white), m
+        k, takes = board[mv[0]].upper(), mv[1] in board
+        board, white = mate.play(board, mv), not white
+        mark = "#" if mate.is_mate(board, white) else "+" if mate.in_check(board, white) else ""
+        out.append(((m[0] if takes else "") if k == "P" else k) + ("x" if takes else "") + m[2:] + mark)
+    rows = [f"5… {out[0]}"] + [f"{6 + i // 2}. " + " ".join(out[1 + i:3 + i]) for i in range(0, len(out) - 1, 2)]
+    return board, rows
+
+
+def test_the_free_queen_costs_the_game():
+    board, rows = _free_line(vignettes.FREE_TAKE)
+    assert mate.is_mate(board, False) and rows == analysis.TAKE
+    taken, _ = _free_line("g4d1")
+    assert names(mate.mates_in(taken, 2)) == ["c4f7"]      # and every reply to it is mated
+
+
+def test_the_right_move_is_a_pawn_down_as_the_note_says():
+    board, rows = _free_line(vignettes.FREE_RIGHT)
+    assert rows == analysis.RIGHT
+    worth = {"P": 1, "N": 3, "B": 3, "R": 5, "Q": 9, "K": 0}
+    assert sum(worth[p.upper()] * (1 if p.isupper() else -1) for p in board.values()) == 1
+
+
+@pytest.mark.parametrize("better", ["g8f6", "b8c6"])
+def test_a_move_earlier_the_trick_only_loses_a_piece(better):
+    """4…Nf6 or 4…Nc6: after 5.Nxe5 the knight that came out guards g4 or
+    takes on e5, so White's queen can't win the bishop back."""
+    board, _ = mate.parse("rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b")
+    for m in (better, "f3e5", "d6e5" if better == "g8f6" else "c6e5"):
+        board = mate.play(board, (mate.sq(m[:2]), mate.sq(m[2:])))
+    after = mate.play(board, (mate.sq("d1"), mate.sq("g4")))
+    assert any(b == mate.sq("g4") for _, b in mate.moves(after, False))
+    worth = {"P": 1, "N": 3, "B": 3, "R": 5, "Q": 9, "K": 0}
+    assert sum(worth[p.upper()] * (1 if p.isupper() else -1) for p in board.values()) == -2   # a knight for a pawn
+
+
+def test_the_drawn_numbers_are_the_said_ones():
+    html = (REPO_ROOT / ANALYSIS / "index.html").read_text()
+    for *_, v in vignettes.POINTS:
+        assert f" {v:.1f}" in html and f" {v:.1f}".replace(".", ",") in html
+    for *_, v in vignettes.LINKS:
+        assert f" {v:.2f}" in html and f" {v:.2f}".replace(".", ",") in html
+    assert sum(m for *_, m in vignettes.WEEK) == 180
+    assert vignettes.POINTS[2][2] / vignettes.POINTS[0][2] > 4.8     # "more than five times" is 4.41 / 0.86
+
+
+def test_the_analysis_answer_stays_folded(open_site):
+    page, _ = open_site(path=ANALYSIS, viewport=WIDE, reduced_motion=True)
+    assert not page.locator(".puzzle__pair").is_visible()
+    assert page.locator(".puzzle__ask .vig__way").count() == 0
+    page.locator(".puzzle__answer > summary").click()
+    assert page.locator(".puzzle__pair").is_visible()
+    href = page.locator(".puzzle__check a").get_attribute("href")
+    assert vignettes.FREE.split()[0] in href and href.endswith("color=black")
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_analysis_note_fits_a_phone(open_site, lang):
+    page, _ = open_site(path=ANALYSIS, viewport=NARROW, lang=lang, has_touch=True, reduced_motion=True)
+    page.locator(".puzzle__answer").evaluate("d => { d.open = true; }")
+    assert not horizontal_overflow(page)
+    # no note runs out of its drawing
+    assert page.evaluate("""() => [...document.querySelectorAll('.essay__vig svg text')].filter(t => t.getClientRects().length).filter(t => {
+        const a = t.getBoundingClientRect(), s = t.closest('svg').getBoundingClientRect();
+        return a.left < s.left - 1 || a.right > s.right + 1 || a.top < s.top - 1 || a.bottom > s.bottom + 1;
+    }).map(t => t.textContent)""") == []
+
+
+def test_every_chess_row_shows_its_own_board(open_site):
+    page, _ = open_site(path="notes/chess/", viewport=WIDE, reduced_motion=True)
+    assert page.locator(".ledger__link").count() == page.locator(".ledger__board .vig__svg").count() == 2
