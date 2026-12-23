@@ -163,6 +163,7 @@ SECTIONS += [
 def words():
     import re
     text = INTRO + "".join(s[5] for s in SECTIONS)
+    text = re.sub(r'<span class="vh".*?</span>', "", text, flags=re.S)      # what is drawn isn't read
     en = " ".join(re.findall(r'data-l="en">(.*?)</(?:p|span)>', text, re.S))
     return len(re.sub(r"<[^>]+>", " ", en).split())
 
