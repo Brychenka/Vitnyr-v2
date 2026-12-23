@@ -9457,6 +9457,26 @@ missed it because it never looked at the caption.
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
 
+## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
+
+From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
+both edges, and (the review said) is read twice by screen readers. It stays a
+marquee (see "Motion batch", 2026-12-05: no swipe row).
+
+- **Pause rests on whole quotes.** Pausing eases the row the short way until a
+  card's left edge sits on the screen's left edge (`restAt()` in `initVoices`),
+  so a stopped row shows whole quotes: one on a phone, about three at 1280px.
+  Hover still holds the row where it is, so nothing slides under the pointer.
+- **A tap holds it on a touch screen.** No hover there, so a tap on the row
+  does what Pause does, and the button's label follows. A drag still scrolls
+  and steers.
+- **Read twice:** not changed. The clone was already `aria-hidden` and
+  `inert` in the code. The browser snapshot the review was read from lists
+  `aria-hidden` content too (it also shows the footer's "our mo e."), which
+  is likely where that finding came from.
+- `main.js?v=20261222q` on the five hand-written pages; notes regenerated for
+  the same bump. Tests not run (no Playwright in this environment).
+
 ## Each page's own channels (2026-12-23, `feature/footer-and-channels`)
 
 - **Each page lists only its own channels.** Lichess on chess, Instagram on
@@ -9528,22 +9548,11 @@ for word apart from four fixes he agreed to.
   covers all four feel sentences, and the English table heading matches the
   Russian question.
 
-## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
+## The feel note: a heading that says what's wrong (2026-12-23, `feature/feel-heading`)
 
-From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
-both edges, and (the review said) is read twice by screen readers. It stays a
-marquee (see "Motion batch", 2026-12-05: no swipe row).
-
-- **Pause rests on whole quotes.** Pausing eases the row the short way until a
-  card's left edge sits on the screen's left edge (`restAt()` in `initVoices`),
-  so a stopped row shows whole quotes: one on a phone, about three at 1280px.
-  Hover still holds the row where it is, so nothing slides under the pointer.
-- **A tap holds it on a touch screen.** No hover there, so a tap on the row
-  does what Pause does, and the button's label follows. A drag still scrolls
-  and steers.
-- **Read twice:** not changed. The clone was already `aria-hidden` and
-  `inert` in the code. The browser snapshot the review was read from lists
-  `aria-hidden` content too (it also shows the footer's "our mo e."), which
-  is likely where that finding came from.
-- `main.js?v=20261222q` on the five hand-written pages; notes regenerated for
-  the same bump. Tests not run (no Playwright in this environment).
+- "Nothing to add." / «Добавлять нечего.» became "Myself is one word too
+  many." / «Myself — это лишнее слово.» (the Russian is Igor's wording). The
+  old one could have sat on any note. Changed everywhere it showed: the
+  heading, the notes list, the pager, the share title and the share card
+  (`card_v=2`); the caption under Fig. 1 lost its echo of it. Igor asked for
+  no test run.
