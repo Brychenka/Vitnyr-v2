@@ -9456,3 +9456,17 @@ missed it because it never looked at the caption.
   out over the link for under a second when a reader lands on the footer, and
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
+
+## Each page's own channels (2026-12-23, `feature/footer-and-channels`)
+
+- **Each page lists only its own channels.** Lichess on chess, Instagram on
+  climbing, neither on home or English, where Instagram was a climbing link in
+  front of someone who came for English. Notes follow their shelf through the
+  generator's frames. The row is three or four columns by content. Home's
+  JSON-LD keeps all the profiles: that list is for search engines.
+- **"I usually reply within a day"** replaces "Messages, any time" beside
+  Telegram. The Russian line, and "My own games" / «Мои партии» beside Lichess,
+  are drafts for Igor.
+- **Tried and dropped: the footer in plain letters.** "Your move" with the mark
+  after it, like the Russian line, so the text alone wouldn't read "our mo e.".
+  Igor compared the two and kept the drawn Y and v (2026-12-23).

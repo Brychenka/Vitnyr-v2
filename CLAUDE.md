@@ -276,8 +276,11 @@ These came from Igor directly, so nothing in the code says them:
   pages as everywhere (Igor, 2026-12-15). The way back is "Igor Shatsev /"
   above the title; the three group links sit beside the count. Three groups,
   **English, then chess, then climbing**, unnumbered.
-- **Contact channels: Telegram, LinkedIn, Instagram, then email, in that
-  order** (email: Igor, 2026-12-22; also "or by email" under the CTA).
+- **Contact channels: Telegram, LinkedIn, the page's own, then email, in
+  that order** (Igor, 2026-12-22; email also stands as "or by email" under
+  the CTA). The page's own is Lichess on chess and Instagram on climbing;
+  home and English have none. Notes follow their shelf. Telegram's line says
+  "I usually reply within a day".
   **One price, "from $20"** ("от 20 $"; per session on climbing), in two
   places on each discipline page: a fourth figure in the hero's facts row
   and a clause in the contact text (Igor, 2026-12-21). No other prices, and
