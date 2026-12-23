@@ -9515,6 +9515,14 @@ for word apart from four fixes he agreed to.
   half of its own board (`cover()` in `build.py`), where the climbing rows
   have their teaser drawings.
 
+## The feel note: "feel works like am" (2026-12-23, `feature/feel-note-why`)
+
+- **Part 02 has a new rule.** "-self for actions" was wrong both ways: it
+  invites "I relaxed myself" and can't explain "I enjoyed myself". Now: feel
+  is followed by how you are, as am is; myself is an object, used where
+  someone or something else could stand. Igor asked for the swap and for no
+  test run.
+
 ## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
 
 From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
