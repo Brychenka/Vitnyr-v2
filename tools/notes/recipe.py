@@ -69,9 +69,9 @@ def body(note):
     ]))
     why = section("why", "\n".join([
         # DRAFT for Igor: the Latin root and the three rows.
-        head2("Рецепт sounds like receipt.", "«Рецепт» звучит как receipt.",
-              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but is spelled almost like receipt, so the two swap places. [[Learn them by sound]]:",
-              "Recipe, receipt и «рецепт» — все от латинского recipere, «получать». «Рецепт» по смыслу recipe, а пишется почти как receipt, вот они и меняются местами. [[Запоминайте их на слух]]:"),
+        head2("Рецепт looks like receipt.", "«Рецепт» похож на receipt.",
+              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but is spelled almost like receipt, so the two get mixed up. [[Learn them by sound]]:",
+              "Recipe, receipt и «рецепт» — все от латинского recipere, «получать». «Рецепт» по смыслу — recipe, а на вид — почти receipt, вот их и путают. [[Запоминайте их на слух]]:"),
         pull([
             ("рецепт блюда", "recipe", f'{ipa("/ˈresəpi/")} {both("three syllables", "три слога")}'),
             ("чек", "receipt", f'{ipa("/rɪˈsiːt/")} {both("the p is silent", "p не читается")}'),

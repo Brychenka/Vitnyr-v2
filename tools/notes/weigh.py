@@ -29,7 +29,8 @@ PHRASES = [
 ]
 
 # Five wrong, three right. The post's own: I weighted 80 kg, It weights 2
-# pounds. The rest are DRAFT. "A weighted average" is right on purpose.
+# pounds. The rest are DRAFT. Two keep their t:
+# "your weight" and "a weighted average".
 TEST = [
     (f"I {CUT('weighted')} 80 kg last year.", False, "«я весил»", "«я весил»",
      f"I {I('weighed')} 80 kg last year."),
@@ -87,8 +88,8 @@ def body(note):
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
-              "Pick every sentence that sounds right to you, then check. [[One of them has a t on purpose]].",
-              "Отметьте все фразы, которые звучат правильно, и проверьте. [[В одной t стоит не случайно]]."),
+              "Pick every sentence that sounds right to you, then check. [[In two of them, the t is right]].",
+              "Отметьте все фразы, которые звучат правильно, и проверьте. [[В двух из них t на своём месте]]."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ16): the sentences beyond the post's two. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
     ]), cls=" sec--ear")

@@ -85,8 +85,8 @@ FIGURE = ladder([
     ("Что случилось?", "ru", "you mean", "вы имеете в виду"),
     (f"What {D('was')} happened?", "en", "you say", "вы говорите"),
     (f"What {I('happened')}?", "en", "say", "скажите"),
-], "Fig. 1. Events happen by themselves, so {{happen}} has no passive.",
-   "Рис. 1. События происходят сами, поэтому у {{happen}} пассива не бывает.", "fig-passive")
+], "Fig. 1. {{Happen}} never takes an object, so it has no passive.",
+   "Рис. 1. У {{happen}} не бывает дополнения, поэтому не бывает и пассива.", "fig-passive")
 
 MSG_EN = "Hi! I took the test in your note about the passive: {n}/{t}. I’d like a free trial English lesson."
 MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про пассив: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
@@ -97,10 +97,10 @@ def body(note):
         head2("Two questions for the verb.", "Два вопроса к глаголу.",
               paras("If the sentence starts with whoever does it, there’s nothing to decide: {{I finished the report}} is active. Ask when it starts with the thing: the report, the meeting, the phone.",
                     "[[1. Can you say {{somebody ___ it}}?]] {{Somebody happened it}} is nonsense, so happen has no passive. {{Somebody finished it}} is fine, so go to question two.",
-                    "[[2. Did it just happen, or did somebody do it?]] A meeting starts, and it doesn’t matter who started it: {{the meeting started}}. But a report won’t finish itself: {{the report was finished}}.", lang="en"),
+                    "[[2. Do you mean that it happened, or that somebody did it?]] A meeting starts, and it doesn’t matter who started it: {{the meeting started}}. But a report won’t finish itself. Somebody has to: {{the report was finished}}.", lang="en"),
               paras("Если фраза начинается с того, кто делает, думать не о чем: {{I finished the report}} — актив. Вопросы нужны, когда на первом месте сам отчёт, встреча или телефон.",
                     "[[1. Можно ли сказать {{somebody ___ it}}?]] {{Somebody happened it}}, «кто-то случился это», — бессмыслица, пассива у happen нет. {{Somebody finished it}} — нормальная фраза, идём ко второму вопросу.",
-                    "[[2. Это просто произошло или это кто‑то сделал?]] Встреча началась и началась, неважно, кто её начал: {{the meeting started}}. А отчёт сам себя не допишет: {{the report was finished}}.", lang="ru")),
+                    "[[2. Вам важно, что это произошло или что это кто‑то сделал?]] Встреча началась, и неважно, кто её начал: {{the meeting started}}. А отчёт сам себя не допишет, его кто-то дописал: {{the report was finished}}.", lang="ru")),
         *[group(*g) for g in GROUPS],
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Was born and is located don’t come out of the two questions, so learn them whole. In conversation people often just say “The office is in the centre”. “The meeting was started at ten” isn’t a mistake either, but it draws attention to whoever started it.</span>'
         '<span data-l="ru">Was born и is located этими вопросами не вычислить, их запоминают целиком. В разговоре вместо is located часто хватает is: The office is in the centre. А The meeting was started at ten — не ошибка, но так вы подчёркиваете, что встречу кто-то начал.</span></p>',

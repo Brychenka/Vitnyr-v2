@@ -9536,3 +9536,32 @@ for word apart from four fixes he agreed to.
   heading, the notes list, the pager, the share title and the share card
   (`card_v=2`); the caption under Fig. 1 lost its echo of it. Igor asked for
   no test run.
+
+## Thirteen wrong or misleading lines in the notes (2026-12-23, `feature/notes-grammar-fixes`)
+
+A teacher's read of all 30 English notes; Igor picked the group that taught
+something wrong. English and Russian changed together.
+
+- **agree:** "A state or an action?" was wrong, because agree is a state verb.
+  Now "An adjective or a verb?" / «Прилагательное или глагол?», in the
+  heading, share card (`card_v=2`), the English page's first specimen and the
+  label on its engraving (`lesson.py`).
+- **upper / higher:** "prices became higher" isn't natural English; now
+  "prices are higher" and "went up".
+- **recipe:** рецепт looks like receipt; it doesn't sound like it.
+- **passive:** question 2 asks what you mean ("that it happened, or that
+  somebody did it?"), since somebody did start the meeting. Happen has no
+  passive because it never takes an object.
+- **could-you:** "I was wondering if…" isn't a question, so the six lines
+  "already sound like requests".
+- **hear:** "only in simple" clashed with "Can you hear me?"; now "Hear rarely
+  takes -ing."
+- **third -s:** everyone can't be swapped for he, she or it, so it has its own
+  sentence; modals (she can help) are in the footnote.
+- **angry:** the "share feelings with people" trick is out: it doesn't explain
+  with. The line now says about and at both work for a situation.
+- **theme / topic:** test item 6 is an email with no subject line.
+- **weigh:** two test sentences keep their t, so the hint says two.
+- **normal:** нормально is "It went fine"; "went well" is for better than
+  okay. Share card `card_v=2`.
+- **cook:** "a professional cook" would be a chef; now a school canteen.

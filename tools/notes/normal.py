@@ -21,7 +21,7 @@ CUT = lambda w: f'<span class="ear__cut">{w}</span>'
 # Igor: the phrases, and okay and decent.
 PHRASES = [
     (RU(f"— Как дела? — {hit('Нормально', 'Нормально')}."), f"{I('Fine')}, thanks."),
-    (RU(f"— Как прошло демо? — {hit('Нормально', 'Нормально')}."), f"It {I('went well')}."),
+    (RU(f"— Как прошло демо? — {hit('Нормально', 'Нормально')}."), f"It {I('went fine')}."),
     (RU(f"Всё {hit('нормально', 'нормально')}?"), f"{I('All good')}?"),
     (RU(f"Да, всё {hit('нормально', 'нормально')}."), f"Yeah, {I('all good')}."),
     (RU(f"{hit('Нормально', 'Нормально')}, если я опоздаю минут на пять?"), f"Is it {I('okay')} if I’m five minutes late?"),
@@ -33,7 +33,7 @@ PHRASES = [
 # the why's examples (cold review).
 TEST = [
     (f"“How did the interview go?” “{CUT('Normal')}.”", False, "«нормально прошло»", "«нормально прошло»",
-     f"“How did the interview go?” “It {I('went well')}.”"),
+     f"“How did the interview go?” “It {I('went fine')}.”"),
     ("Is it normal for the build to take twenty minutes?", True, "", "", ""),
     (f"“How are you?” “{CUT('Normal')}, thanks.”", False, "«нормально, спасибо»", "«нормально, спасибо»",
      f"“How are you?” “{I('Fine')}, thanks.”"),
@@ -43,7 +43,7 @@ TEST = [
     (f"“All good?” “Yeah, {CUT('normal')}.”", False, "«да, нормально»", "«да, нормально»",
      f"“All good?” “Yeah, {I('all good')}.”"),
     (f"“How’s the coffee here?” “{CUT('Normal')}.”", False, "«нормальный кофе»", "«нормальный кофе»",
-     f"“How’s the coffee here?” “{I('Pretty good')}.”"),
+     f"“How’s the coffee here?” “{I('Not bad')}.”"),
     ("After the outage, everything is back to normal.", True, "", "", ""),
 ]
 
@@ -52,9 +52,9 @@ FIGURE = ladder([
     (f"{D('Normal')}.", "en", "you say", "вы отвечаете"),
     # The post: «Лид услышал «без патологий».»
     ("Без патологий.", "ru", "they hear", "собеседник слышит"),
-    (f"It {I('went well')}.", "en", "say", "скажите"),
-], "Fig. 1. You meant хорошо. They heard a clean bill of health.",
-   "Рис. 1. Вы имели в виду «хорошо», а собеседник услышал диагноз.", "fig-normal")
+    (f"It {I('went fine')}.", "en", "say", "скажите"),
+], "Fig. 1. You meant it was okay. They heard a clean bill of health.",
+   "Рис. 1. Вы имели в виду «неплохо», а собеседник услышал диагноз.", "fig-normal")
 
 MSG_EN = "Hi! I took the test in your note about “normal”: {n}/{t}. I’d like a free trial English lesson."
 MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «normal»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
@@ -64,8 +64,8 @@ def body(note):
     words = section("words", "\n".join([
         # The slide's "reference values".
         head2("Fine, good, went well, all good.", "Fine, good, went well, all good.",
-              "Those four cover most situations. To ask permission, use okay; for a salary, decent. [[Keep normal for what is usual or as expected.]]",
-              "Этих четырёх хватает почти всегда. Чтобы спросить разрешения, говорят okay, про зарплату — decent. [[А normal оставьте для обычного и ожидаемого.]]"),
+              "Those four cover most situations. Fine is the closest to нормально; if it was better than okay, say went well. To ask permission, use okay; for a salary, decent. [[Keep normal for what is usual or as expected.]]",
+              "Этих четырёх хватает почти всегда. Ближе всего к «нормально» — fine, а если было лучше, чем просто нормально, говорите went well. Чтобы спросить разрешения, говорят okay, про зарплату — decent. [[А normal оставьте для обычного и ожидаемого.]]"),
         register("Six phrases with нормально, and what English says", "Шесть фраз с «нормально» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
@@ -103,14 +103,15 @@ NOTE = dict(
     count_en="normal · 6 phrases · a test", count_ru="normal · 6 фраз · тест",
     title_en="Normal is for lab results.", title_ru="Normal — это про анализы.",
     short_en="Normal is for lab results", short_ru="Normal — это про анализы",
-    ledger_spec=f'{D("Normal")}. <span class="ledger__to" aria-hidden="true">→</span> It {I("went well")}.',
+    ledger_spec=f'{D("Normal")}. <span class="ledger__to" aria-hidden="true">→</span> It {I("went fine")}.',
     card_en="Normal is <em>for lab results.</em>", card_ru="Normal — <em>это про анализы.</em>",
-    card_spec='<span class="x">Normal</span>.<span class="to">→</span>It <span class="ok">went well</span>.',
+    card_v=2,  # the first card said "It went well."
+    card_spec='<span class="x">Normal</span>.<span class="to">→</span>It <span class="ok">went fine</span>.',
     # DRAFT: from the post's first line and the slide.
     h1_en=["Normal", "is for lab results."], h1_ru=["Normal —", "это про анализы."],
     # The post's first line and its why, then the slide's four answers.
-    stand_en="Normal is what a doctor says about your blood tests. In Russian, {{нормально}} is the default positive answer; in English, {{normal}} as an answer to “How did it go?” sounds like a medical report. [[When it went well, say fine, good, went well or all good.]]",
-    stand_ru="Normal — это то, что врач говорит про ваши анализы. В русском «нормально» — дефолтный положительный ответ, а в английском {{normal}} в ответ на «Как прошло?» звучит как медицинское заключение. [[Когда всё прошло хорошо, говорят fine, good, went well или all good.]]",
+    stand_en="Normal is what a doctor says about your blood tests. In Russian, {{нормально}} is the default positive answer; in English, {{normal}} as an answer to “How did it go?” sounds like a medical report. [[Say fine, good, went well or all good instead.]]",
+    stand_ru="Normal — это то, что врач говорит про ваши анализы. В русском «нормально» — дефолтный положительный ответ, а в английском {{normal}} в ответ на «Как прошло?» звучит как медицинское заключение. [[Лучше сказать fine, good, went well или all good.]]",
     figure=FIGURE,
     comment="/notes/normal/: Igor's LinkedIn post and slide on normal, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“How did it go?” “Normal.” Normal vs fine — Igor Shatsev",

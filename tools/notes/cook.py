@@ -44,8 +44,8 @@ TEST = [
     (f"The restaurant is hiring two more {CUT('cookers')}.", False, "«нанимает поваров»", "«нанимает поваров»",
      f"The restaurant is hiring two more {I('cooks')}."),
     ("She bought a slow cooker for winter stews.", True, "", "", ""),
-    (f"My sister is a professional {CUT('cooker')}.", False, "«профессиональный повар»", "«профессиональный повар»",
-     f"My sister is a professional {I('cook')}."),
+    (f"My sister is a {CUT('cooker')} in a school canteen.", False, "«повар в школьной столовой»", "«повар в школьной столовой»",
+     f"My sister is a {I('cook')} in a school canteen."),
 ]
 
 FIGURE = ladder([
