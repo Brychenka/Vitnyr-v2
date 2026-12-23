@@ -3,8 +3,12 @@
 not yet line-edited by Igor. Note: the English page explains this one as a Russian "reflexive
 ending built into the verb"; чувствую себя uses a separate reflexive word
 (себя), not an ending, so this note says "reflexive word". The slug leaves
-out "myself", which /english/ keeps hidden until the reader asks (W1)."""
-from lib import both, head2, hit, ladder, practice, pull, register, section, spec_pair
+out "myself", which /english/ keeps hidden until the reader asks (W1).
+Re-edited 2026-12-23 for the readers who look the phrase up: what it means,
+whether it is slang, what to say. The meanings of "feel myself" follow
+Longman ("not feel yourself") and Wiktionary ("feel oneself"), which calls
+the confident sense informal, so the note says "close to slang"."""
+from lib import both, head2, hit, ladder, practice, pull, register, section
 
 D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
@@ -16,6 +20,15 @@ PHRASES = [
     (f"How do you feel {D('yourself')}?", f"How do you {I('feel')}?"),
     (f"I feel {D('myself')} at home", f"I {I('feel')} at home"),
     (f"I felt {D('myself')} stupid", f"I {I('felt')} stupid"),
+]
+# DRAFT for Igor: what "feel myself" does mean, and where slang comes in.
+MEANINGS = [
+    ("I’m feeling myself today", both("Informal, close to slang: I like myself today, I feel confident or attractive.",
+                                      "Разговорное, почти сленг: сегодня я себе нравлюсь, чувствую себя уверенно.")),
+    ("I’m not feeling myself today", both("I’m not my usual self: a bit unwell, or just low.",
+                                          "Я сегодня сам не свой: нездоровится или просто нет настроения.")),
+    ("feel myself", both("Literally, touch myself, sometimes in a sexual sense.",
+                         "Буквально — трогать себя, иногда в сексуальном смысле.")),
 ]
 # "-\u2060self": the word joiner stops a line break between the hyphen and
 # "self" (the heading broke as "keeps -" / "self for actions" at 1280px).
@@ -46,25 +59,25 @@ def body(note):
         head2("One habit, six phrases.", "Одна привычка, шесть фраз.",
               "Wherever Russian says {{чувствую себя}}, [[English just says {{feel}}]].",
               "Там, где по-русски {{чувствую себя}}, [[по-английски просто {{feel}}]]."),
-        spec_pair(f"I feel {D('myself')} good today.", f"I {I('feel')} good today."),
         register("Six phrases with an extra myself, and what English says", "Шесть фраз с лишним myself и как правильно",
                  [("What comes out", "Привычка"), ("What English says", "Правильно")],
                  [[w, ("register__w", r)] for w, r in PHRASES], cls=" register--pairs"),
-        # DRAFT for Igor (copy review 2026-11-28): where feel myself is right.
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">feel myself does exist, just not before an adjective: I’m not feeling myself today '
-        'means I’m not my usual self.</span><span data-l="ru">feel myself всё же бывает, но не перед прилагательным: '
-        'I’m not feeling myself today — «я сегодня сам не свой».</span></p>',
+        '  <h3 class="practice__h reveal"><span data-l="en">What feel myself does mean</span><span data-l="ru">А что тогда значит feel myself?</span> '
+        '<span class="practice__rule" data-en="with no good after it" data-ru="если без good">with no good after it</span></h3>',
+        register("Three meanings of feel myself", "Три значения feel myself",
+                 [("What people say", "Как говорят"), ("What it means", "Что это значит")],
+                 [[w, ("register__ipa", m)] for w, m in MEANINGS]),
     ]))
     why = section("why", "\n".join([
-        head2("English keeps -\u2060self for actions.", "В английском -\u2060self — для действий.",
-              "English does have {{myself}}, but for something you do to yourself, not for how you feel: [[{{introduce myself}}, {{hurt myself}}]]. A feeling goes straight after {{feel}}.",
-              "В английском {{myself}} есть, но для того, что вы делаете с собой, а не для того, как себя чувствуете: [[{{introduce myself}}, {{hurt myself}}]]. Ощущение идёт сразу после {{feel}}."),
+        head2("English keeps -\u2060self for actions.", "-\u2060self — это про действия.",
+              "Russian can’t leave {{себя}} out: {{я чувствую хорошо}} sounds unfinished. English mostly saves {{myself}} for something you do to yourself: {{introduce myself}}, {{hurt myself}}. [[A feeling goes straight after {{feel}}.]]",
+              "По-русски без {{себя}} не обойтись: {{я чувствую хорошо}} звучит так, будто фразу не договорили. А в английском {{myself}} обычно нужно, когда вы что-то делаете с собой: {{introduce myself}}, {{hurt myself}}. [[Ощущение ставят сразу после {{feel}}.]]"),
         pull(LOOKALIKES),
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
               "{{feel}}, then the feeling. The last two are actions, so they keep {{-\u2060self}}.",
-              "{{feel}} — и сразу ощущение. Последние две — действия, поэтому {{-\u2060self}} остаётся."),
+              "После {{feel}} сразу идёт ощущение. В двух последних фразах речь о действиях, там {{-\u2060self}} остаётся."),
         practice(PRACTICE, "i. is the specimen's own line; ii.–vi. were written for the note."),
     ]))
     return "\n\n".join([words, why, say])
@@ -84,14 +97,14 @@ NOTE = dict(
     card_en="Nothing <em>to add.</em>", card_ru="Добавлять <em>нечего.</em>",
     card_spec='I feel <span class="x">myself</span> good<span class="to">→</span>I <span class="ok">feel</span> good',
     h1_en=["Nothing", "to add."], h1_ru=["Добавлять", "нечего."],
-    stand_en="“I feel myself good” is one of the mistakes I hear most. Russian needs {{себя}} here, {{чувствую себя}}, so the instinct is to add {{myself}} in English too. [[But {{feel}} works on its own.]]",
-    stand_ru="«I feel myself good» — одна из самых частых ошибок, которые я слышу. По-русски мы говорим {{чувствую себя}}, и рука сама тянется добавить {{myself}}. [[Но английскому {{feel}} это не нужно.]]",
+    stand_en="“I feel myself good” isn’t slang or an idiom. It’s {{я чувствую себя хорошо}} translated word for word, and one of the mistakes I hear most. [[In English, just say {{I feel good}}.]]",
+    stand_ru="«I feel myself good» — это «я чувствую себя хорошо», переведённое слово в слово. Это не сленг и не идиома. Обычная ошибка, одна из самых частых, что я слышу. [[По-английски говорят просто {{I feel good}}.]]",
     figure=FIGURE,
     comment="/notes/feel/: the English page's second specimen as a note.",
-    title="“I feel myself good”? Just “I feel good” — Igor Shatsev",
-    title_ru_head="I feel myself good или I feel good? Лишнее «себя» в английском — Игорь Шацев",
-    desc_en="Why Russian speakers say “I feel myself good” (чувствую себя), six phrases where the extra myself creeps in, and when English does use -self.",
-    desc_ru="Почему русскоязычные говорят «I feel myself good» (чувствую себя), шесть фраз, где появляется лишнее myself, и когда -self в английском всё-таки нужен.",
+    title="“I feel myself good”: meaning, and is it slang? — Igor Shatsev",
+    title_ru_head="I feel myself good: что значит и сленг ли это? — Игорь Шацев",
+    desc_en="It’s the Russian «я чувствую себя хорошо» translated word for word, and it isn’t slang. In English, say “I feel good”. Plus what “feeling myself” does mean.",
+    desc_ru="Так дословно переводят «я чувствую себя хорошо». Это не сленг: по-английски говорят I feel good. И что на самом деле значит feeling myself.",
     og_title="Nothing to add: “I feel myself good” — Igor Shatsev",
     og_desc="feel works on its own. Six phrases, and when -self does belong.",
     og_alt="Nothing to add. A note by Igor Shatsev on “I feel myself good”.",
