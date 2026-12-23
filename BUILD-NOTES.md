@@ -9565,3 +9565,27 @@ something wrong. English and Russian changed together.
 - **normal:** нормально is "It went fine"; "went well" is for better than
   okay. Share card `card_v=2`.
 - **cook:** "a professional cook" would be a chef; now a school canteen.
+
+## Explanations that didn't explain (2026-12-23, `feature/notes-explanations`)
+
+The second group from the teacher's read, each point checked again before it
+was changed. English and Russian changed together.
+
+- **noun-verb-stress:** the opening named no words and compared them to
+  conflict, which is one of them; it now names two pairs. A footnote says
+  which words don't move (rePORT, supPORT, conTROL; COMment, ANswer).
+- **word-order:** the test asks where always, already and very much go, and
+  nothing taught it; now a footnote does. "Request the review / review the
+  request" swaps the action and the object, and the text says so. The claim
+  that word order gets you misheard more often than accent had no source.
+- **percent:** the word to swap in is proportion. Portion needed an exception,
+  because nobody says "a high portion".
+- **fun-funny:** funny also looks like fun's adjective (sun, sunny). "A choice
+  made twenty times" lost its number. "The brain doesn't delete the wrong
+  link" stays: it fits what extinction research says about old learning.
+- **hear:** "two forces", the word in Igor's post. Anchors hold, they don't pull.
+- **manage:** could is right for one moment with see, hear, feel, understand
+  and remember.
+- **redact:** the figure says «замазать, скрыть» in place of «цензурировать»,
+  since the note goes on to redact passwords.
+- **will-be:** the two mistakes with будет, one sentence each.

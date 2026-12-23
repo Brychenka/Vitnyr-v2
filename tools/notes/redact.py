@@ -61,7 +61,7 @@ FIGURE = f"""    <figure class="note-fig entry reveal" aria-labelledby="fig-reda
       <p class="entry__head" lang="en"><span class="entry__w">redact</span>{ipa("/rɪˈdækt/")}</p>
       <div class="ladder">
         <div class="ladder__row"><span class="ladder__s" lang="ru">{D("редактировать")}</span>{role("looks like", "похоже на")}</div>
-        <div class="ladder__row"><span class="ladder__s" lang="ru">цензурировать: скрыть часть текста перед публикацией</span>{role("means", "значит")}</div>
+        <div class="ladder__row"><span class="ladder__s" lang="ru">замазать, скрыть часть текста перед публикацией</span>{role("means", "значит")}</div>
         <div class="ladder__row"><span class="ladder__s" lang="en">{I("edit")}</span>{role("say instead", "говорите так")}</div>
       </div>
       <figcaption id="fig-redact"><span data-l="en">{strong("Fig. 1. To {{redact}} a document is to black out parts of it before it’s released. When you fix or polish a text, you edit it.")}</span><span data-l="ru">{strong("Рис. 1. {{Redact}} — закрыть часть документа чёрными полосами перед публикацией. Править текст по-английски — edit.")}</span></figcaption>
@@ -84,8 +84,8 @@ def body(note):
         # The lede is the post's story, cleaned. DRAFT for Igor: the Latin
         # root and the three rows.
         head2("Editing isn’t censorship.", "Редактура — не цензура.",
-              "Redact sounds like редактировать (both come from Latin redigere), so the brain reaches for the familiar meaning. I first saw redact when the Epstein files were all over the news: a pile of documents, many of them heavily blacked out. [[That wasn’t editing. It was closer to censorship.]] Here’s where redact is the right word:",
-              "Redact созвучно с «редактировать» (у обоих латинский корень redigere), и мозг хватается за знакомое значение. Я впервые увидел redact, когда повсюду писали о файлах Эпштейна: уйма документов, и многие сильно замазаны. [[Редактуры там не было, скорее цензура.]] Вот где redact — правильное слово:"),
+              "Redact sounds like редактировать (both come from Latin redigere), so the brain reaches for the familiar meaning. I first saw redact when the Epstein files were all over the news: a pile of documents, many of them heavily blacked out. [[That wasn’t editing. It was closer to censorship.]] Often, though, the reason is simpler: to protect people and their data. Here’s where redact is the right word:",
+              "Redact созвучно с «редактировать» (у обоих латинский корень redigere), и мозг хватается за знакомое значение. Я впервые увидел redact, когда повсюду писали о файлах Эпштейна: уйма документов, и многие сильно замазаны. [[Редактуры там не было, скорее цензура.]] Но часто причина проще: защитить людей и их данные. Вот где redact — правильное слово:"),
         pull([
             ("скрыть имена в документе", "redact the names", both("before the document is released", "перед публикацией документа")),
             ("версия с замазанными фрагментами", "a redacted version", both("the one the public gets to see", "та, что видит публика")),

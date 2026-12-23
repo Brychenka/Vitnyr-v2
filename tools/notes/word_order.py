@@ -10,7 +10,7 @@ Planned before building (reference/linkedin-posts/REVIEW.md): hear's ladder
 hero with his "The task solves the team", eight sentences in the table,
 slide 2's parse as pull rows, the ear test.
 """
-from lib import both, ear_test, head2, hit, ladder, pull, register, section, tg
+from lib import both, ear_test, head2, hit, ladder, pull, register, section, strong, tg
 
 D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
@@ -67,14 +67,20 @@ def body(note):
     words = section("words", "\n".join([
         # Slide 1, «Проверка перед тем, как сказать».
         head2("Who, then what, then whom.", "Кто, что делает, кого.",
-              "A check before you speak: the one who acts goes first, then the action, then the object. Swap them: {{request the review}}, {{review the request}}. [[Same words, different tasks.]]",
-              "Проверка перед тем, как сказать: кто действует — первым словом, потом действие, потом объект. Поменяйте их местами: {{request the review}}, {{review the request}}. [[Те же слова, разные задачи.]]"),
+              "A check before you speak: the one who acts goes first, then the action, then the object. Swap the action and the object: {{request the review}}, {{review the request}}. [[Same words, different tasks.]]",
+              "Проверка перед тем, как сказать: кто действует — первым словом, потом действие, потом объект. Поменяйте местами действие и объект: {{request the review}}, {{review the request}}. [[Те же слова, разные задачи.]]"),
         register("Eight sentences: Russian order and English order", "Восемь фраз: порядок по-русски и по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ36): not in the post.
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">English can move a word to the front for emphasis (That I didn’t expect), but it’s a deliberate effect. In everyday speech, keep who, then what, then whom.</span>'
         '<span data-l="ru">В английском слово можно вынести вперёд ради акцента (That I didn’t expect), но это звучит нарочито. В обычной речи держитесь порядка «кто — что делает — кого».</span></p>',
+        # Not in the post: the test asks for both.
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">' + strong(
+            "Adverbs have their own places. {{Always}}, {{often}} and {{already}} go before the main verb: I often work late. After be, they follow it: I’m often busy. {{Well}} and {{very much}} go after the object: I enjoyed it very much.")
+        + '</span><span data-l="ru">' + strong(
+            "У наречий есть своё место. {{Always}}, {{often}} и {{already}} ставят перед основным глаголом: I often work late. С глаголом be — после него: I’m often busy. {{Well}} и {{very much}} идут после объекта: I enjoyed it very much.")
+        + '</span></p>',
     ]))
     why = section("why", "\n".join([
         # The post's explanation and slide 2's parse.
@@ -86,8 +92,8 @@ def body(note):
             ("обижают", "hurt", both("what they do: second", "что делают — вторым")),
             ("людей", "people", both("whom: last", "кого — последним")),
         ]),
-        '  <p class="note-cite reveal"><span data-l="en">That’s why people ask you to repeat yourself, more often than for your accent or vocabulary. In “The review blocked the merge”, review, block and merge could each be a verb. Keep the order and everything falls into place.</span>'
-        '<span data-l="ru">Поэтому вас и переспрашивают, причём чаще, чем из-за акцента или словарного запаса. Во фразе The review blocked the merge глаголом может быть и review, и block, и merge. Помните порядок, и всё встанет на свои места.</span></p>',
+        '  <p class="note-cite reveal"><span data-l="en">Get the order wrong and people may ask you to repeat yourself, even if your accent and vocabulary are fine. In “The review blocked the merge”, review, block and merge could each be a verb. Keep the order and everything falls into place.</span>'
+        '<span data-l="ru">Собьётесь с порядка — и вас могут переспросить, даже если с произношением и словарным запасом всё хорошо. Во фразе The review blocked the merge глаголом может быть и review, и block, и merge. Помните порядок, и всё встанет на свои места.</span></p>',
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",

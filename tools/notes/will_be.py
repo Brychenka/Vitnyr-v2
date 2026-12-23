@@ -77,8 +77,8 @@ def body(note):
     why = section("why", "\n".join([
         # His explanation of both examples.
         head2("Two words, one будет.", "Два слова, одно «будет».",
-              "When you translate in your head, will and will be can both come out as будет or буду. In {{it will be happen}}, will didn’t register as будет, so be went in to carry it. In {{I will there in five minutes}}, will already sounded like буду, and a second буду felt like one too many. [[That’s how Russian gets into English grammar.]] Check what follows будет:",
-              "Из-за перевода в голове will и will be оба могут значить «будет», «буду». В {{it will be happen}} will не прочиталось как «будет», и be добавили, чтобы в предложении было своё «будет». В {{I will there in five minutes}} will уже прочиталось как «буду», и добавлять be, чтобы получилось два «буду», показалось лишним. [[Так русский язык влезает в английскую грамматику.]] Смотрите, что идёт после «будет»:"),
+              "When you translate in your head, will and will be both come out as будет or буду. That gives two opposite mistakes. In {{it will be happen}}, will on its own doesn’t feel like enough, so be goes in to say будет. In {{I will there in five minutes}}, will already feels like буду, so be seems unnecessary and gets left out. [[That’s how Russian gets into English grammar.]] Check what follows будет:",
+              "Если переводить в голове, и will, и will be превращаются в «будет» или «буду». Отсюда две противоположные ошибки. В {{it will be happen}} кажется, что одного will мало, и к нему добавляют be, чтобы «будет» точно прозвучало. В {{I will there in five minutes}} will уже прочиталось как «буду», второе «буду» кажется лишним, и be пропускают. [[Так русский язык влезает в английскую грамматику.]] Смотрите, что идёт после «будет»:"),
         pull([
             ("будет происходить", "will happen", both("a verb: no be", "глагол — без be")),
             ("будет дождь", "will rain", both("rain is the verb", "rain — глагол")),
