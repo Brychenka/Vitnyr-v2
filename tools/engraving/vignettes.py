@@ -1366,13 +1366,13 @@ def flat_piece(kind, x, y, s, white):
             + (f'<path class="piece__cut" d="{cut}"/>' if cut else "") + '</g>')
 
 
-def flat_board(p, x0, y0, s, board, ranks=(0, 8), coords=True):
-    """The board's squares, frame and pieces, White at the bottom. board is
-    tools/notes/mate.py's dict of (file, rank) -> piece; ranks crops it.
-    Returns at(square name), the square's centre."""
+def flat_board(p, x0, y0, s, board, ranks=(0, 8), coords=True, flip=False):
+    """The board's squares, frame and pieces, White at the bottom (Black with
+    flip). board is tools/notes/mate.py's dict of (file, rank) -> piece; ranks
+    crops it. Returns at(square name), the square's centre."""
     lo, hi = ranks
-    X = lambda fl: x0 + fl * s
-    Y = lambda rk: y0 + (hi - 1 - rk) * s
+    X = lambda fl: x0 + (7 - fl if flip else fl) * s
+    Y = lambda rk: y0 + (rk - lo if flip else hi - 1 - rk) * s
     W, H = 8 * s, (hi - lo) * s
     p.o["paper"].append(poly_d(rect(x0, y0, x0 + W, y0 + H)))
     for rk in range(lo, hi):
@@ -1539,6 +1539,209 @@ def think_time():
     for k in (5, 10, 20):
         p.extra.append(f'<text class="vig__coord" x="{f(X0 + W * k / 20)}" y="{b1 + 26}" text-anchor="{"end" if k == 20 else "middle"}">{k}</text>')
     label(p, X0, b1 + 54, "one hard position: 20 minutes", "одна сложная позиция: 20 минут", "target")
+    return p.svg()
+
+
+# ---------------------------------------------------------------- the analysis note's figures
+# /notes/analysis/: Légal's mate, met from Black's side after 5.Nxe5.
+# tests/test_chess_notes.py proves both answers with tools/notes/mate.py.
+FREE = "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b"
+FREE_TAKE = "g4d1 c4f7 e8e7 c3d5"
+FREE_RIGHT = "d6e5 d1g4"
+
+
+def _after(fen, line=""):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notes"))
+    import mate
+    b, _ = mate.parse(fen)
+    for m in line.split():
+        b = mate.play(b, (mate.sq(m[:2]), mate.sq(m[2:])))
+    return b
+
+
+def _free(line="", way=(), tone="", seed=21):
+    p = Plate(520, 520, seed)
+    at = flat_board(p, 42, 12, 58, _after(FREE, line), flip=True)
+    if way:
+        _path_arrow(p, [at(n) for n in way], tone, 58)
+    return p.svg()
+
+
+def free():
+    """Black to move, seen from Black's side: the question, nothing given away."""
+    return _free()
+
+
+def free_take():
+    """The queen taken, and the mate it walks into: the bishop's way in amber."""
+    return _free(FREE_TAKE, ("g4", "d1"), "specimen", 22)
+
+
+def free_right():
+    """The knight taken instead: the pawn's way, in green."""
+    return _free(FREE_RIGHT, ("d6", "e5"), "target", 23)
+
+
+# rating points for one extra hour (Southwick et al. 2026)
+POINTS = [("games", "партии", .9), ("puzzles", "пазлы", .7),
+          ("reviewing your games", "разбор своих партий", 4.4), ("video lessons", "видеоуроки", 5.2)]
+
+
+def _num(p, x, y, v, tone="", anchor="start", d=1):
+    s = f"{v:.{d}f}"
+    label(p, x, y, s, s.replace(".", ","), tone, anchor)
+
+
+def hours_points():
+    """Fig. 1: where ten hours go, and what one more hour of each thing came
+    with. Nine clocks and the games' bar carry the habit's ink; the bar for
+    reviewing carries the fix's. The bars share one scale."""
+    p = Plate(600, 352, 41)
+    p.ruled(6, 346, p.vignette(300, 176, 330, 200, .3))
+    R, Y = 21, 78
+    for k in range(10):
+        cx = 41 + k * 57.5
+        face = ellipse(cx, Y, R, R, n=36)
+        p.o["paper"].append(poly_d(face))
+        if k < 9:
+            p.extra.append(f'<path class="vig__spchatch" d="{p.hatch(ellipse(cx, Y, R - 3, R - 3, n=36), 45, 3.1, bow=.3)}"/>')
+        p.o["line"].append(poly_d(face))
+        p.o["line"].append("".join(line_d((cx + (R - 4) * math.sin(math.radians(a)), Y - (R - 4) * math.cos(math.radians(a))),
+                                          (cx + R * math.sin(math.radians(a)), Y - R * math.cos(math.radians(a)))) for a in range(0, 360, 30)))
+        # the button on top, as on a stopwatch
+        p.o["line"].append(line_d((cx, Y - R), (cx, Y - R - 5)) + line_d((cx - 4, Y - R - 5), (cx + 4, Y - R - 5)))
+        p.extra.append(f'<path class="vig__digit" style="stroke-width:1.6" d="M{f(cx)} {f(Y)}V{f(Y - R + 6)}"/><circle class="plate__dot" cx="{f(cx)}" cy="{f(Y)}" r="2"/>')
+    label(p, 20, 32, "ten hours on the site", "десять часов на сайте")
+    label(p, 20, 130, "nine of them: games", "девять из них: партии", "specimen")
+    label(p, 580, 130, "all the rest", "всё остальное", anchor="end")
+    X0, S = 206, 61
+    label(p, 20, 186, "rating points per extra hour", "пункты рейтинга за дополнительный час")
+    for k, (en, ru, v) in enumerate(POINTS):
+        y = 206 + k * 35
+        tone = {0: "specimen", 2: "target"}.get(k, "")
+        bar = rect(X0, y, X0 + S * v, y + 21)
+        p.o["paper"].append(poly_d(bar))
+        d = p.hatch(bar, 90 if tone == "target" else 45, 3.2, bow=.3)
+        if tone == "target":
+            p.extra.append(f'<path class="vig__tgthatch" d="{d}"/><path class="vig__tgtline" d="{poly_d(bar)}"/>')
+        elif tone == "specimen":
+            p.extra.append(f'<path class="vig__spchatch" d="{d}"/><path class="vig__weakline" d="{poly_d(bar)}"/>')
+        else:
+            p.o["hatch"].append(d); p.o["line"].append(poly_d(bar))
+        label(p, X0 - 12, y + 16, en, ru, tone, "end")
+        _num(p, X0 + S * v + 10, y + 17, v, tone)
+    p.o["line"].append(line_d((X0, 198), (X0, 206 + 3 * 35 + 29)))
+    return p.svg()
+
+
+# how closely each thing goes with peak rating (Burgoyne et al. 2019, Table 2)
+LINKS = [("Q", True, "hard study|alone", "занятия|в одиночку", .58), ("R", False, "tournament|games", "турнирные|партии", .43),
+         ("B", False, "lessons with|a coach", "уроки|с тренером", .38), ("P", False, "group|lessons", "групповые|занятия", .30)]
+
+
+def links():
+    """Fig. 2: a rank of the board per activity, ten squares from no link to
+    a perfect one, and a piece standing where the study puts it."""
+    s, X0, Y0, GAP = 38, 160, 22, 60
+    p = Plate(600, 318, 43)
+    p.ruled(6, 312, p.vignette(300, 150, 330, 180, .3))
+    for k, (kind, lead, en, ru, v) in enumerate(LINKS):
+        y = Y0 + k * GAP
+        p.o["paper"].append(poly_d(rect(X0, y, X0 + 10 * s, y + s)))
+        for q in range(10):
+            if (q + k) % 2 == 0:
+                p.o["hatch"].append(p.hatch(rect(X0 + q * s, y, X0 + (q + 1) * s, y + s), 45, s / 11, minlen=2, bow=.5))
+        p.o["line"].append(poly_d(rect(X0, y, X0 + 10 * s, y + s)))
+        x = X0 + 10 * s * v
+        if lead:
+            p.mid.append(f'<path class="vig__way-halo" d="M{X0} {y + s / 2}H{x:.1f}"/><path class="vig__way vig__way--target" d="M{X0} {y + s / 2}H{x:.1f}"/>'
+                         f'<circle class="vig__way-dot vig__way-dot--target" cx="{X0}" cy="{y + s / 2}" r="4.4"/>')
+        p.mid.append(flat_piece(kind, x - 23, y - 7, 46, False))
+        tone = "target" if lead else ""
+        label(p, X0 - 14, y + 15, en, ru, tone, "end")
+        _num(p, X0 + 10 * s + 10, y + 26, v, tone, d=2)
+    yb = Y0 + 3 * GAP + s
+    for t, en, ru, a in ((0, "0", "0", "middle"), (.5, "0.5", "0,5", "middle"), (1, "1", "1", "middle")):
+        x = X0 + 10 * s * t
+        p.o["line"].append(line_d((x, yb), (x, yb + 7)))
+        p.extra.append("".join(f'<text class="vig__coord" data-l="{l}" x="{f(x)}" y="{yb + 24}" text-anchor="{a}">{t_}</text>' for l, t_ in (("en", en), ("ru", ru))))
+    label(p, X0, yb + 50, "no link", "связи нет", anchor="middle")
+    label(p, X0 + 10 * s, yb + 50, "a perfect link", "полная связь", anchor="middle")
+    return p.svg()
+
+
+SHEET = [("e4", "e5"), ("Nf3", "d6"), ("Bc4", "Bg4"), ("Nc3", "g6"), ("Nxe5", "Bxd1"), ("Bxf7+", "Ke7"), ("Nd5#", "")]
+
+
+def sheet():
+    """Fig. 4: what five minutes with a lost game leave on paper. The score,
+    the move that lost ringed in amber with the thought behind it, and the
+    line for next time in green."""
+    ru_ = str.maketrans({"K": "Кр", "Q": "Ф", "R": "Л", "B": "С", "N": "К"})
+    p = Plate(600, 356, 47)
+    p.ruled(6, 350, p.vignette(300, 178, 330, 200, .5))
+    x0, x1, y0, y1 = 26, 574, 18, 334
+    p.o["shadow"].append(p.hatch([(x0 + 10, y1), (x1 + 2, y1), (x1 + 2, y0 + 12), (x1 + 10, y0 + 16), (x1 + 10, y1 + 9), (x0 + 16, y1 + 9)], 20, 2.4))
+    page = rect(x0, y0, x1, y1)
+    p.o["paper"].append(poly_d(page)); p.o["line"].append(p.ink(page + [page[0]], .35, 10, 60))
+    T, RH, C = 40, 33, (62, 88, 176, 266)            # first row, row height, columns
+    for k in range(8):
+        p.o["faint"].append(line_d((x0 + 14, T + RH * k), (C[3], T + RH * k)))
+    for x in C[1:]:
+        p.o["faint"].append(line_d((x, T), (x, T + RH * 7)))
+    for k, (w, b) in enumerate(SHEET):
+        y = T + RH * k + 23
+        p.extra.append(f'<text class="vig__coord" x="{C[0] + 12}" y="{y}" text-anchor="end">{k + 1}</text>')
+        for x, m in ((C[1] + 14, w), (C[2] + 14, b)):
+            if m:
+                p.extra.append("".join(f'<text class="vig__hand vig__hand--page" style="font-size:23px" data-l="{l}" x="{x}" y="{y}">{t}</text>' for l, t in (("en", m), ("ru", m.translate(ru_)))))
+    y4, y5 = T + RH * 3.5, T + RH * 4.5
+    # where it started: a short underline
+    p.o["weakline"].append(p.ink([(C[2] + 8, y4 + 14.5), (C[2] + 26, y4 + 13), (C[2] + 48, y4 + 14.5)], .4, 5, 14))
+    # the move that lost, ringed by hand (the end runs past the start)
+    ring = ellipse(C[2] + 40, y5 + 1, 42, 16.5, -160, 215, 40, -2)
+    ring = [(x + 5 * t / 40, y - 3.5 * t / 40) for t, (x, y) in enumerate(ring)]
+    p.o["weakline"].append(p.ink(ring, .5, 7, 22))
+    label(p, 312, y4 + 6, "it started here", "началось тут", lead=[(C[2] + 52, y4 + 3), (304, y4)])
+    label(p, 312, y5 + 7, "“free queen!”", "«ферзь даром!»", "specimen", lead=[(C[2] + 88, y5), (304, y5)])
+    label(p, 312, y5 + 62, "next time: if something|is free, first look at what|resources my opponent has",
+          "в следующий раз:|если отдают даром,|сначала посмотреть, какие|у соперника ресурсы", "target")
+    return p.svg()
+
+
+WEEK = [("two games, 15+10", "две партии 15+10", 60), ("going over both", "разбор обеих", 60),
+        ("puzzles", "пазлы", 30), ("a lesson", "урок", 30)]          # minutes
+
+
+def week():
+    """Fig. 5: three hours a week, to scale."""
+    p = Plate(600, 184, 53)
+    X0, X1 = 20, 580
+    K = (X1 - X0) / sum(m for *_, m in WEEK)
+    p.ruled(6, 178, p.vignette(300, 92, 330, 100, .34))
+    y0, y1, x = 82, 118, X0    # the full-screen button sits in the corner above
+    for k, (en, ru, m) in enumerate(WEEK):
+        bar = rect(x, y0, x + m * K, y1)
+        p.o["paper"].append(poly_d(bar))
+        if k == 1:
+            green = f'<path class="vig__tgthatch" d="{p.hatch(bar, 90, 3.2, bow=.3)}"/><path class="vig__tgtline" d="{poly_d(bar)}"/>'
+        else:
+            p.o["hatch"].append(p.hatch(bar, (45, 0, -45, 0)[k], (4.4, 0, 6, 9)[k], bow=.3)); p.o["line"].append(poly_d(bar))
+        label(p, x + m * K / 2, 69, en, ru, "target" if k == 1 else "", "middle")
+        x += m * K
+    p.extra.append(green)
+    p.o["line"].append("".join(line_d((X0 + 15 * K * k, y1), (X0 + 15 * K * k, y1 + (10 if k % 4 == 0 else 5))) for k in range(13)))
+    _clear(p, 0, 600, y1 + 1, y1 + 50)
+    for h, a in ((1, "middle"), (2, "middle"), (3, "end")):
+        en, ru = (("1 hour", "1 час"), ("2 hours", "2 часа"), ("3 hours", "3 часа"))[h - 1]
+        label(p, X0 + 60 * K * h, y1 + 34, en, ru, anchor=a)
+    return p.svg()
+
+
+def free_corner():
+    """The shelf's plate: the half of the board where it happens, from Black's side."""
+    p = Plate(800, 408, 24)
+    flat_board(p, 8, 8, 98, _after(FREE), ranks=(0, 4), coords=False, flip=True)
     return p.svg()
 
 
