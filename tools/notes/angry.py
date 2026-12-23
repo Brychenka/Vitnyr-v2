@@ -63,10 +63,12 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 
 def body(note):
     words = section("words", "\n".join([
-        # Page 3, "How to use Angry correctly every time", and its memory trick.
+        # Page 3, "How to use Angry correctly every time", and not its memory trick (you
+        # share feelings with people): it doesn't explain with, and angry at a
+        # person is right too.
         head2("With people, about or at things.", "With — люди, about или at — ситуации.",
-              "Angry {{with}} a person; angry {{about}} or {{at}} a situation or a thing. [[You share feelings with people. You point frustration at events.]]",
-              "На человека злятся {{with}}; на ситуацию или вещь — {{about}} или {{at}}. [[Чувствами делятся с людьми — with. Раздражение направляют на события — at.]]"),
+              "Angry {{with}} a person; angry {{about}} or {{at}} a situation or a thing. [[For a situation, both are fine.]]",
+              "На человека злятся {{with}}, на ситуацию или вещь — {{about}} или {{at}}. [[О ситуации можно сказать и так, и так.]]"),
         register("Eight phrases with злиться на, and what English says", "Восемь фраз со «злиться на» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),

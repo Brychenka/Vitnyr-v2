@@ -61,9 +61,9 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         # Page 3, «Как правильно», and its last line.
-        head2("Hear lives only in simple.", "Hear живёт только в simple.",
-              "Keep hear out of continuous. To check the mic on a call, ask {{Can you hear me?}} The answer is {{Yes, I can hear you}}, or just {{I hear you}}. [[{{Do you hear me?}} asks whether your point landed, and it sounds stern.]]",
-              "Hear в continuous не ставим. Когда на созвоне проверяют микрофон, спрашивают {{Can you hear me?}}, а отвечают {{Yes, I can hear you}} или просто {{I hear you}}. [[{{Do you hear me?}} — это уже про смысл: дошло ли. И звучит жёстко.]]"),
+        head2("Hear rarely takes -ing.", "Hear почти не ставят в continuous.",
+              "To check the mic on a call, use can: {{Can you hear me?}} The answer is {{Yes, I can hear you}}, or just {{I hear you}}. [[{{Do you hear me?}} asks whether your point landed, and it sounds stern.]]",
+              "Когда на созвоне проверяют микрофон, спрашивают с can: {{Can you hear me?}} Отвечают {{Yes, I can hear you}} или просто {{I hear you}}. [[{{Do you hear me?}} — это уже про смысл: дошло ли. И звучит жёстко.]]"),
         register("Six phrases with слышать, and what English says", "Шесть фраз со «слышать» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
@@ -110,8 +110,8 @@ NOTE = dict(
     # DRAFT: the post's own line, «Ни cont, ни simple».
     h1_en=["Neither continuous", "nor simple."], h1_ru=["Ни continuous,", "ни simple."],
     # Page 1 and the post's first lines, then page 3's rule. The English is a DRAFT.
-    stand_en="“Are you hear me?” “I’m hear you.” Half my lessons start with this mistake, while we check the mics. [[Hear lives only in simple: Can you hear me? I can hear you.]]",
-    stand_ru="«Are you hear me?» «I’m hear you.» С этой ошибки начинается каждое второе моё занятие, пока мы проверяем, работают ли микрофоны. [[Hear живёт только в simple: Can you hear me? I can hear you.]]",
+    stand_en="“Are you hear me?” “I’m hear you.” Half my lessons start with this mistake, while we check the mics. [[The word you need is can: Can you hear me? I can hear you.]]",
+    stand_ru="«Are you hear me?» «I’m hear you.» С этой ошибки начинается каждое второе моё занятие, пока мы проверяем, работают ли микрофоны. [[А нужен здесь can: Can you hear me? I can hear you.]]",
     figure=FIGURE,
     comment="/notes/hear/: Igor's LinkedIn post and carousel on hear, set as a note. The Russian is his post and slides, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“Are you hear me?” Can you hear me or Do you hear me? — Igor Shatsev",
@@ -119,7 +119,7 @@ NOTE = dict(
     desc_en="“Are you hear me?” is half present continuous, half present simple. Why Russian speakers say it on calls, what to say instead (Can you hear me? I can hear you.), six phrases and a quick test.",
     desc_ru="Как сказать «слышите меня?» по-английски: откуда берётся «Are you hear me?», чем Can you hear me отличается от Do you hear me, шесть фраз и короткий тест.",
     og_title="Neither continuous nor simple: “Are you hear me?” — Igor Shatsev",
-    og_desc="Hear lives only in simple. Ask Can you hear me?, answer I can hear you. Six phrases and a test.",
+    og_desc="Hear rarely takes -ing. Ask Can you hear me?, answer I can hear you. Six phrases and a test.",
     og_alt="Neither continuous nor simple. A note by Igor Shatsev on “Are you hear me?”.",
     ld_headline="Neither continuous nor simple: why Russian speakers say “Are you hear me?”",
     # DRAFT for Igor.

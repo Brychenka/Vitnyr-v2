@@ -35,11 +35,11 @@ PRACTICE = [
 ]
 
 FIGURE = ladder([
-    ("Я согласен.", "ru", "Russian · a state", "по-русски · состояние"),
+    ("Я согласен.", "ru", "Russian · an adjective", "по-русски · прилагательное"),
     (f"I {D('am')} agree.", "en", "the habit", "привычка"),
-    (f"I {I('agree')}.", "en", "English · an action", "по-английски · действие"),
-], "Fig. 1. The same meaning: Russian uses a word for a state, English a verb, {{agree}}.",
-   "Рис. 1. Смысл тот же: в русском — слово-состояние, в английском — глагол {{agree}}.", "fig-agree")
+    (f"I {I('agree')}.", "en", "English · a verb", "по-английски · глагол"),
+], "Fig. 1. The same meaning: Russian says it with an adjective, English with the verb {{agree}}.",
+   "Рис. 1. Смысл тот же, но по-русски это прилагательное, а по-английски — глагол {{agree}}.", "fig-agree")
 
 
 def body(note):
@@ -57,8 +57,8 @@ def body(note):
     ]))
     why = section("why", "\n".join([
         head2("Russian says it with an adjective.", "По-русски это прилагательное.",
-              "Russian describes {{уверен}}, {{готов}}, {{прав}} and {{согласен}} all as states. English keeps three of them as adjectives with am, which is why the fourth slips through: [[agree is a verb]].",
-              "«Уверен», «готов», «прав», «согласен» — в русском все четыре описывают состояние. В английском три из них так и остаются прилагательными с am, поэтому четвёртое и проскакивает: [[agree — это глагол]]."),
+              "In Russian, {{уверен}}, {{готов}}, {{прав}} and {{согласен}} are all adjectives. The first three are adjectives in English too, with am, so the fourth gets an am out of habit. [[But agree is a verb]].",
+              "«Уверен», «готов», «прав», «согласен» — по-русски это всё прилагательные. Первые три и в английском прилагательные, перед ними нужен am. Вот его по привычке и ставят перед четвёртым. [[А agree — глагол]]."),
         pull(LOOKALIKES),
     ]))
     say = section("practice", "\n".join([
@@ -78,24 +78,25 @@ NOTE = dict(
     from_linkedin=False,
     kind_en="Grammar", kind_ru="Грамматика",
     count_en="agree · 6 forms", count_ru="agree · 6 форм",
-    title_en="A state or an action?", title_ru="Состояние или действие?",
-    short_en="A state or an action?", short_ru="Состояние или действие?",
+    title_en="An adjective or a verb?", title_ru="Прилагательное или глагол?",
+    short_en="An adjective or a verb?", short_ru="Прилагательное или глагол?",
     ledger_spec=f'I {D("am")} agree <span class="ledger__to" aria-hidden="true">→</span> I {I("agree")}',
-    card_en="A state <em>or an action?</em>", card_ru="Состояние <em>или действие?</em>",
+    card_en="An adjective <em>or a verb?</em>", card_ru="Прилагательное <em>или глагол?</em>",
+    card_v=2,  # the first card said "A state or an action?"
     card_spec='I <span class="x">am</span> agree<span class="to">→</span>I <span class="ok">agree</span>',
-    h1_en=["A state", "or an action?"], h1_ru=["Состояние", "или действие?"],
-    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, describes a state. [[In English, agree is already the action.]] Add am anyway and you’re still understood, so nobody catches the mistake, and it lives on for years.",
-    stand_ru="«I am agree» я слышу очень часто. Русское {{согласен}} описывает состояние. [[А английское agree — уже действие.]] С am фраза всё равно понятна, поэтому ошибку никто не ловит, и она живёт годами.",
+    h1_en=["An adjective", "or a verb?"], h1_ru=["Прилагательное", "или глагол?"],
+    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] Add am anyway and you’re still understood, so nobody catches the mistake, and it lives on for years.",
+    stand_ru="«I am agree» я слышу очень часто. Русское {{согласен}} — прилагательное, вот и хочется добавить am. [[А agree — глагол, никакого am ему не нужно.]] Вас всё равно понимают, поэтому никто не поправляет, и ошибка живёт годами.",
     figure=FIGURE,
     comment="/notes/agree/: the English page's first specimen as a note.",
-    title="“I am agree” or “I agree”? A state or an action — Igor Shatsev",
+    title="“I am agree” or “I agree”? An adjective or a verb — Igor Shatsev",
     title_ru_head="I am agree или I agree? Почему русскоязычные говорят am — Игорь Шацев",
-    desc_en="Why Russian speakers say “I am agree”, and the six forms the habit takes: I’m not agree, are you agree, I was agree. Agree is a verb; согласен is a state.",
-    desc_ru="Почему русскоязычные говорят «I am agree» и в каких шести формах живёт эта привычка: I’m not agree, are you agree, I was agree. Agree — глагол, а «согласен» — состояние.",
-    og_title="A state or an action? “I am agree” — Igor Shatsev",
-    og_desc="Agree is already the action. Six forms of one habit, and the fix.",
-    og_alt="A state or an action? A note by Igor Shatsev on “I am agree”.",
-    ld_headline="A state or an action? Why Russian speakers say “I am agree”",
+    desc_en="Why Russian speakers say “I am agree”, and the six forms the habit takes: I’m not agree, are you agree, I was agree. Agree is a verb; согласен is an adjective.",
+    desc_ru="Почему русскоязычные говорят «I am agree» и в каких шести формах живёт эта привычка: I’m not agree, are you agree, I was agree. Agree — глагол, а «согласен» — прилагательное.",
+    og_title="An adjective or a verb? “I am agree” — Igor Shatsev",
+    og_desc="Agree is a verb, so it doesn’t need am. Six forms of one habit, and the fix.",
+    og_alt="An adjective or a verb? A note by Igor Shatsev on “I am agree”.",
+    ld_headline="An adjective or a verb? Why Russian speakers say “I am agree”",
     contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “I am agree”. I’d like to book a free trial English lesson.",

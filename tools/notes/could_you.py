@@ -58,8 +58,8 @@ def body(note):
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
-              "Every line is a question. Once it is, {{please}} is optional.",
-              "Каждая строка — вопрос. А раз вопрос, {{please}} — по желанию."),
+              "All six already sound like requests, so {{please}} is optional.",
+              "Все шесть фраз и так звучат как просьба, {{please}} можно не добавлять."),
         practice(PRACTICE, "i. is the specimen's own line; ii.–vi. were written for the note."),
     ]))
     return "\n\n".join([words, why, say])

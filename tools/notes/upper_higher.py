@@ -36,8 +36,8 @@ TEST = [
     (f"I want an {CUT('upper')} salary.", False, "«зарплата повыше»", "«зарплата повыше»",
      f"I want a {I('higher')} salary."),
     ("My upper back hurts after a day at the desk.", True, "", "", ""),
-    (f"Prices became {CUT('upper')} this year.", False, "«цены стали выше»", "«цены стали выше»",
-     f"Prices became {I('higher')} this year."),
+    (f"Prices {CUT('became upper')} this year.", False, "«цены стали выше»", "«цены стали выше»",
+     f"Prices {I('are higher')} this year."),
     ("The new laptop has a higher screen resolution.", True, "", "", ""),
     (f"Can you hang the picture a bit {CUT('upper')}?", False, "«повесить повыше»", "«повесить повыше»",
      f"Can you hang the picture a bit {I('higher')}?"),
@@ -80,8 +80,8 @@ def body(note):
         # DRAFT for Igor (NQ29): the test as one question, after the cold
         # review ("is there a lower one?" broke on lower, the comparative).
         head2("Can you add than?", "Можно добавить than?",
-              "Ask whether you’re comparing. If you can add {{than}} (higher than last year, higher than theirs), the word is higher. Upper names the top part of one thing, as against its bottom part: the upper lip, the upper deck, the upper back. [[And upper only goes before a noun: prices can’t become upper, and a picture can’t hang upper.]] Russian draws a similar line: upper is верхний; higher is выше, более высокий.",
-              "Спросите себя, сравниваете ли вы. Если можно добавить {{than}} (higher than last year, higher than theirs), нужно higher. Upper называет верхнюю часть чего-то одного в противовес нижней: upper lip, upper deck, upper back. [[И upper ставят только перед существительным: цены не могут стать upper, а картину нельзя повесить upper.]] В русском похожая граница: upper — «верхний», higher — «выше», «более высокий»."),
+              "Ask whether you’re comparing. If you can add {{than}} (higher than last year, higher than theirs), the word is higher. Upper names the top part of one thing, as against its bottom part: the upper lip, the upper deck, the upper back. [[And upper only goes before a noun: prices can’t be upper, and a picture can’t hang upper.]] Russian draws a similar line: upper is верхний; higher is выше, более высокий.",
+              "Спросите себя, сравниваете ли вы. Если можно добавить {{than}} (higher than last year, higher than theirs), нужно higher. Upper называет верхнюю часть чего-то одного в противовес нижней: upper lip, upper deck, upper back. [[И upper ставят только перед существительным: цены не могут быть upper, а картину нельзя повесить upper.]] В русском похожая граница: upper — «верхний», higher — «выше», «более высокий»."),
         pull([
             # Page 05.
             ("верхняя губа", "the upper lip",
@@ -90,8 +90,8 @@ def body(note):
             ("верхние этажи", "the upper floors", both("The top part of one building.", "Верхняя часть одного здания.")),
             ("зарплата выше", "a higher salary",
              both("Higher than before, or than someone else’s.", "Выше, чем была, или чем у кого-то другого.")),
-            ("цены стали выше", "prices became higher",
-             both("After be, become or get, upper never works.", "После be, become или get upper не ставят.")),
+            ("цены стали выше", "prices are higher",
+             both("After be, upper never works. A verb is even simpler: prices went up.", "После be upper не ставят. Ещё проще — глаголом: prices went up.")),
         ]),
     ]))
     test = section("practice", "\n".join([

@@ -61,14 +61,14 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("Not just he, she and it.", "Не только he, she и it.",
-              "The -s goes on the verb whenever you could replace the subject with he, she or it: {{my boss}}, {{the app}}, {{everyone}}. [[She works, he goes, the app has.]]",
-              "-s нужна, когда подлежащее можно заменить на he, she или it: {{my boss}}, {{the app}}, {{everyone}}. [[She works, he goes, the app has.]]"),
+              "The -s goes on the verb whenever you could replace the subject with he, she or it: {{my boss}}, {{the app}}. {{Everyone}} means a lot of people, but the verb after it works the same way: {{everyone knows}}. [[She works, he goes, the app has.]]",
+              "-s нужна, когда подлежащее можно заменить на he, she или it: {{my boss}}, {{the app}}. {{Everyone}} — это «все», но глагол после него такой же, как после he: {{everyone knows}}. [[She works, he goes, the app has.]]"),
         register("Eight sentences: where the -s goes", "Восемь фраз: где нужна -s",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ35): not in the post.
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work.</span>'
-        '<span data-l="ru">В вопросах и отрицаниях -s переходит в does и doesn’t, а глагол её теряет: Does she work? She doesn’t work.</span></p>',
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work. After can, must, should and other modal verbs there’s no -s either: She can help.</span>'
+        '<span data-l="ru">В вопросах и отрицаниях -s переходит в does и doesn’t, а глагол её теряет: Does she work? She doesn’t work. После can, must, should и других модальных глаголов -s тоже не ставят: She can help.</span></p>',
     ]))
     why = section("why", "\n".join([
         # The post's three reasons.

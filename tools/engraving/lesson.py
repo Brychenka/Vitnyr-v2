@@ -156,7 +156,7 @@ svg = f'''<svg class="plate__svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMi
 <g class="plate__labels">
 <path class="lab-arrow lab-arrow--dash" d="{leader}"/>
 <path class="lab-arrow" d="{q_arrow}"/>
-<text class="lab" fill="currentColor" stroke="none" x="650" y="50" text-anchor="middle" transform="rotate(-3 650 50)" data-en="a state or an action?" data-ru="состояние или действие?">a state or an action?</text>
+<text class="lab" fill="currentColor" stroke="none" x="650" y="50" text-anchor="middle" transform="rotate(-3 650 50)" data-en="an adjective or a verb?" data-ru="прилагательное или глагол?">an adjective or a verb?</text>
 <g class="plate__note">
 <text class="lab lab--note" fill="currentColor" stroke="none" x="488" y="112" transform="rotate(-3 488 112)">I</text>
 <text class="lab lab--note" fill="currentColor" stroke="none" x="514" y="111" transform="rotate(-3 514 111)">am</text>
