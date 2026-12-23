@@ -25,8 +25,8 @@ PHRASES = [
 MEANINGS = [
     ("I’m feeling myself today", both("Informal, close to slang: I like myself today, I feel confident or attractive.",
                                       "Разговорное, почти сленг: сегодня я себе нравлюсь, чувствую себя уверенно.")),
-    ("I’m not feeling myself today", both("I’m not my usual self: a bit unwell, or just low.",
-                                          "Я сегодня сам не свой: нездоровится или просто нет настроения.")),
+    ("I’m not feeling myself today", both("Same as I’m not myself: a bit unwell, or just low.",
+                                          "То же, что I’m not myself: я сам не свой, нездоровится или просто нет настроения.")),
     ("feel myself", both("Literally, touch myself, sometimes in a sexual sense.",
                          "Буквально — трогать себя, иногда в сексуальном смысле.")),
 ]
@@ -60,8 +60,8 @@ def body(note):
         register("Six phrases with an extra myself, and what English says", "Шесть фраз с лишним myself и как правильно",
                  [("What comes out", "Привычка"), ("What English says", "Правильно")],
                  [[w, ("register__w", r)] for w, r in PHRASES], cls=" register--pairs"),
-        '  <h3 class="practice__h reveal"><span data-l="en">What feel myself does mean</span><span data-l="ru">А что тогда значит feel myself?</span> '
-        '<span class="practice__rule" data-en="with no good after it" data-ru="если без good">with no good after it</span></h3>',
+        '  <h3 class="practice__h reveal"><span data-l="en">So what does feel myself mean?</span><span data-l="ru">А что тогда значит feel myself?</span> '
+        '<span class="practice__rule" data-en="without good" data-ru="если без good">without good</span></h3>',
         register("Three meanings of feel myself", "Три значения feel myself",
                  [("What people say", "Как говорят"), ("What it means", "Что это значит")],
                  [[w, ("register__ipa", m)] for w, m in MEANINGS]),
@@ -76,8 +76,8 @@ def body(note):
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
-              "{{feel}}, then the feeling. In the last two, {{-\u2060self}} is the object, so it stays.",
-              "После {{feel}} сразу идёт ощущение. В двух последних фразах {{-\u2060self}} — дополнение, без него никак."),
+              "The first four need no {{myself}}. In the last two, {{-\u2060self}} is the object, so it stays.",
+              "В первых четырёх фразах {{myself}} не нужно. В двух последних {{-\u2060self}} — дополнение, без него никак."),
         practice(PRACTICE, "i. is the specimen's own line; ii.–vi. were written for the note."),
     ]))
     return "\n\n".join([words, why, say])

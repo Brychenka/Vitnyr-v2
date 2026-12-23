@@ -9522,6 +9522,11 @@ for word apart from four fixes he agreed to.
   is followed by how you are, as am is; myself is an object, used where
   someone or something else could stand. Igor asked for the swap and for no
   test run.
+- **Read again as a whole (`feature/feel-note-fit`).** "I'm not feeling
+  myself" sat right above "neither has room for myself", so its meaning now
+  says "same as I'm not myself": feel still works like am. The practice line
+  covers all four feel sentences, and the English table heading matches the
+  Russian question.
 
 ## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
 
