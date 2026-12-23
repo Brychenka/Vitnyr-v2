@@ -9527,3 +9527,12 @@ for word apart from four fixes he agreed to.
   says "same as I'm not myself": feel still works like am. The practice line
   covers all four feel sentences, and the English table heading matches the
   Russian question.
+
+## The feel note: a heading that says what's wrong (2026-12-23, `feature/feel-heading`)
+
+- "Nothing to add." / «Добавлять нечего.» became "Myself is one word too
+  many." / «Myself — это лишнее слово.» (the Russian is Igor's wording). The
+  old one could have sat on any note. Changed everywhere it showed: the
+  heading, the notes list, the pager, the share title and the share card
+  (`card_v=2`); the caption under Fig. 1 lost its echo of it. Igor asked for
+  no test run.

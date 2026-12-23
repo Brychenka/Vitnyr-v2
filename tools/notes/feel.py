@@ -48,8 +48,8 @@ FIGURE = ladder([
     ("Я чувствую себя хорошо.", "ru", "Russian · with себя", "по-русски · с «себя»"),
     (f"I feel {D('myself')} good.", "en", "the habit", "привычка"),
     (f"I {I('feel')} good.", "en", "English · feel is enough", "по-английски · хватает feel"),
-], "Fig. 1. {{feel}} works on its own. Nothing to add.",
-   "Рис. 1. Хватает одного {{feel}}. Добавлять нечего.", "fig-feel")
+], "Fig. 1. {{feel}} works on its own.",
+   "Рис. 1. Хватает одного {{feel}}.", "fig-feel")
 
 
 def body(note):
@@ -91,12 +91,13 @@ NOTE = dict(
     from_linkedin=False,
     kind_en="Grammar", kind_ru="Грамматика",
     count_en="feel · 6 phrases", count_ru="feel · 6 фраз",
-    title_en="Nothing to add.", title_ru="Добавлять нечего.",
-    short_en="Nothing to add", short_ru="Добавлять нечего",
+    title_en="Myself is one word too many.", title_ru="Myself — это лишнее слово.",
+    short_en="Myself is one word too many", short_ru="Myself — это лишнее слово",
     ledger_spec=f'I feel {D("myself")} good <span class="ledger__to" aria-hidden="true">→</span> I {I("feel")} good',
-    card_en="Nothing <em>to add.</em>", card_ru="Добавлять <em>нечего.</em>",
+    card_v=2,  # the first card said "Nothing to add."
+    card_en="Myself is one <em>word too many.</em>", card_ru="Myself — это <em>лишнее слово.</em>",
     card_spec='I feel <span class="x">myself</span> good<span class="to">→</span>I <span class="ok">feel</span> good',
-    h1_en=["Nothing", "to add."], h1_ru=["Добавлять", "нечего."],
+    h1_en=["Myself is one", "word too many."], h1_ru=["Myself — это", "лишнее слово."],
     stand_en="“I feel myself good” isn’t slang or an idiom. It’s {{я чувствую себя хорошо}} translated word for word, and one of the mistakes I hear most. [[In English, just say {{I feel good}}.]]",
     stand_ru="«I feel myself good» — это «я чувствую себя хорошо», переведённое слово в слово. Это не сленг и не идиома. Обычная ошибка, одна из самых частых, что я слышу. [[По-английски говорят просто {{I feel good}}.]]",
     figure=FIGURE,
@@ -105,10 +106,10 @@ NOTE = dict(
     title_ru_head="I feel myself good: что значит и сленг ли это? — Игорь Шацев",
     desc_en="It’s the Russian «я чувствую себя хорошо» translated word for word, and it isn’t slang. In English, say “I feel good”. Plus what “feeling myself” does mean.",
     desc_ru="Так дословно переводят «я чувствую себя хорошо». Это не сленг: по-английски говорят I feel good. И что на самом деле значит feeling myself.",
-    og_title="Nothing to add: “I feel myself good” — Igor Shatsev",
+    og_title="Myself is one word too many: “I feel myself good” — Igor Shatsev",
     og_desc="feel works on its own. Six phrases, and when -self does belong.",
-    og_alt="Nothing to add. A note by Igor Shatsev on “I feel myself good”.",
-    ld_headline="Nothing to add: why Russian speakers say “I feel myself good”",
+    og_alt="Myself is one word too many. A note by Igor Shatsev on “I feel myself good”.",
+    ld_headline="Myself is one word too many: why Russian speakers say “I feel myself good”",
     contact_lede_en="Habits like this one sit so deep you stop hearing them. In the trial lesson they’re quick to find. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие привычки сидят так глубоко, что их перестаёшь слышать. На пробном занятии их легко найти. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “I feel myself”. I'd like to book a free trial English lesson.",
