@@ -90,6 +90,12 @@ def body(note):
             ("я смог починить", "managed to", both("once, with effort", "один раз, с трудом")),
             ("не смог договориться", "couldn’t", "= didn’t manage to"),
         ]),
+        # Not in the post: could is right for one moment with these verbs.
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">' + strong(
+            "See, hear, feel, understand and remember are the exception. With them, could is right even for a single moment: {{I could hear someone outside}}.")
+        + '</span><span data-l="ru">' + strong(
+            "See, hear, feel, understand и remember — исключение. С ними could подходит, даже если речь об одном конкретном моменте: {{I could hear someone outside}}.")
+        + '</span></p>',
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",

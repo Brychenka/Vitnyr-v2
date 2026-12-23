@@ -72,11 +72,12 @@ def body(note):
         '<span data-l="ru">Вне проверки микрофона I hear you обычно значит «я понимаю, о чём вы», и часто за ним следует but.</span></p>',
     ]))
     why = section("why", "\n".join([
-        # Page 2, «Два якоря, которые тянут в разные стороны». DRAFT for
+        # Page 2, «Два якоря, которые тянут в разные стороны»; the post
+        # calls them «2 противоборствующие силы». DRAFT for
         # Igor: the three verbs after it.
-        head2("Two anchors pulling apart.", "Два якоря тянут в разные стороны.",
+        head2("Two forces pull in opposite directions.", "Две силы тянут в разные стороны.",
               "The first is “now”. In Russian, {{слышите меня?}} feels like something happening right now, so the brain reaches for continuous, and for are. The second is the verb itself: {{hear}} is a stative verb and almost never takes -ing, so your ear has no pattern for {{are you hearing}}, and the -ing stays off. [[One force adds are, the other blocks -ing, and the form is left half-built both ways.]] See, understand and know also resist -ing:",
-              "Первый — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Второй — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому наслушанного паттерна {{are you hearing}} нет, и -ing не ставится. [[Одна сила добавляет are, вторая не даёт добавить -ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -ing:"),
+              "Первая — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Вторая — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому наслушанного паттерна {{are you hearing}} нет, и -ing не ставится. [[Одна сила добавляет are, вторая не даёт добавить -ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -ing:"),
         pull([
             ("видеть", "see", "Can you see the slides?"),
             ("понимать", "understand", "I understand."),

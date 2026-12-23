@@ -58,8 +58,8 @@ def body(note):
     words = section("words", "\n".join([
         # Page 03, «Что услышал носитель».
         head2("Fun is a good time. Funny is amusing, or odd.", "Fun — классно. Funny — смешно или странно.",
-              "If the trip was {{fun}}, you liked it and had a good time. If it was {{funny}}, either it made you laugh (maybe something went wrong) or it was a bit odd. [[Learners at every level mix them up because the words sound alike.]]",
-              "Если поездка была {{fun}}, вам понравилось и вы хорошо провели время. Если {{funny}}, было смешно (может, что-то пошло не так) или странно. [[Их путают на любом уровне: слова похожи по звучанию.]]"),
+              "If the trip was {{fun}}, you liked it and had a good time. If it was {{funny}}, either it made you laugh (maybe something went wrong) or it was a bit odd. [[Learners at every level mix them up.]] The words sound alike, and funny looks like the adjective from fun, the way sunny comes from sun.",
+              "Если поездка была {{fun}}, вам понравилось и вы хорошо провели время. Если {{funny}}, было смешно (может, что-то пошло не так) или странно. [[Их путают на любом уровне.]] Слова похоже звучат, а funny ещё и выглядит как прилагательное от fun: есть же sun и sunny."),
         register("Six pairs: fun and funny", "Шесть пар: fun и funny",
                  [("Fun: a good time", "Fun: классно, приятно"), ("Funny: amusing, or odd", "Funny: смешно или странно")],
                  [[cell(a, b), ("register__w", cell(c, d))] for a, b, c, d in PAIRS], cls=" register--pairs"),
@@ -117,8 +117,8 @@ NOTE = dict(
     og_alt="Train the pair, not the correction. A note by Igor Shatsev on fun and funny.",
     ld_headline="Train the pair, not the correction: fun and funny",
     # Page 08.
-    contact_lede_en="One correction doesn’t remove a mistake. A choice made twenty times does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Одна поправка не убирает ошибку. Убирает выбор, сделанный двадцать раз. Какая ошибка живёт у вас годами, хотя вы давно знаете, как правильно? На пробном занятии мы её найдём. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="One correction doesn’t remove a mistake. Making the right choice again and again does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Одна поправка не убирает ошибку. Её убирает правильный выбор, сделанный много раз. Какая ошибка живёт у вас годами, хотя вы давно знаете, как правильно? На пробном занятии мы её найдём. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “fun” and “funny”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «fun» и «funny». Хочу записаться на бесплатное занятие по английскому.",
     body=body,
