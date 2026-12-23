@@ -108,12 +108,22 @@ def test_home_page_has_no_specimens_left(open_site):
     assert page.locator("#specimen, .spec").count() == 0
 
 
-def test_contact_handles_are_real(open_site):
-    """The real Telegram/LinkedIn/Instagram handles landed 2026-09 (commit
-    dd1ff9c) — updated from the old placeholder-guard test per the note in
-    tests/README.md. No more `.ch__todo` chips, and every href is a real,
-    absolute, https link rather than "#"."""
-    page, _ = open_site()
+OWN_CHANNEL = {
+    "index.html": [], "english/": [], "notes/agree/": [],
+    "chess/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
+    "notes/calculation/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
+    "climbing/": [("Instagram", "https://www.instagram.com/brychenka/")],
+    "notes/overgrip/": [("Instagram", "https://www.instagram.com/brychenka/")],
+}
+
+
+@pytest.mark.parametrize("path", OWN_CHANNEL)
+def test_contact_handles_are_real(open_site, path):
+    """The real handles landed 2026-09 (commit dd1ff9c): no more `.ch__todo`
+    chips, and every href is a real link rather than "#". Since 2026-12-22
+    each page lists only its own channels: Lichess on chess, Instagram on
+    climbing, neither on home or English; a note follows its shelf."""
+    page, _ = open_site(path=path)
     assert page.locator(".channels .ch__todo").count() == 0
     hrefs = page.locator(".channels a").evaluate_all(
         "els => els.map(a => a.getAttribute('href'))"
@@ -121,7 +131,7 @@ def test_contact_handles_are_real(open_site):
     assert hrefs == [
         "https://t.me/vitnyr",
         "https://www.linkedin.com/in/vitnyrcoach/",
-        "https://www.instagram.com/brychenka/",
+        *[href for _, href in OWN_CHANNEL[path]],
         "mailto:igor@vitnyrcoach.com",
     ]
 
@@ -145,10 +155,17 @@ def test_email_is_offered_beside_telegram(open_site, path, lang, word, subject):
     assert shown.locator(".ch__v").inner_text() == address[len("mailto:"):]
 
 
-def test_contact_channel_order_is_telegram_linkedin_instagram_email(open_site):
-    page, _ = open_site()
+@pytest.mark.parametrize("path", OWN_CHANNEL)
+def test_contact_channel_order_is_telegram_linkedin_own_email(open_site, path):
+    page, _ = open_site(path=path)
     order = page.locator(".channels .ch__k").all_inner_texts()
-    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", "Instagram", "Email"]
+    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", *[n for n, _ in OWN_CHANNEL[path]], "Email"]
+
+
+@pytest.mark.parametrize("lang,line", [("en", "I usually reply within a day"), ("ru", "Обычно отвечаю в течение дня")])
+def test_telegram_says_when_the_reply_comes(open_site, lang, line):
+    page, _ = open_site(path="english/", lang=lang)
+    assert page.locator(".channels .ch__hint").first.inner_text() == line
 
 
 def test_og_url_and_image_use_the_real_domain(open_site):
