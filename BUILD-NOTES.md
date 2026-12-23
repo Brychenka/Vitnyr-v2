@@ -9514,3 +9514,11 @@ for word apart from four fixes he agreed to.
 - **The chess shelf has two notes, so it is rows now.** Each row's cover is
   half of its own board (`cover()` in `build.py`), where the climbing rows
   have their teaser drawings.
+
+## The feel note: "feel works like am" (2026-12-23, `feature/feel-note-why`)
+
+- **Part 02 has a new rule.** "-self for actions" was wrong both ways: it
+  invites "I relaxed myself" and can't explain "I enjoyed myself". Now: feel
+  is followed by how you are, as am is; myself is an object, used where
+  someone or something else could stand. Igor asked for the swap and for no
+  test run.
