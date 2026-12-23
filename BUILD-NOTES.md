@@ -9471,6 +9471,21 @@ missed it because it never looked at the caption.
   after it, like the Russian line, so the text alone wouldn't read "our mo e.".
   Igor compared the two and kept the drawn Y and v (2026-12-23).
 
+## The feel note answers "what does it mean, is it slang" (2026-12-23, `feature/feel-note-meaning`)
+
+- **Readers look the phrase up; the note only corrected it.** The standfirst
+  now says it isn't slang or an idiom, what it is copied from, and what to
+  say. The search titles and descriptions ask and answer the same.
+- **A small table under the six phrases: what "feel myself" does mean.** The
+  passive note's grouped-table pattern, no new CSS. It takes in the old
+  footnote about "I'm not feeling myself". Checked in Longman ("not feel
+  yourself") and Wiktionary ("feel oneself"); no dictionary we could open
+  labels the confident sense slang, so the note says "close to slang".
+- **Cut: the wrong/right pair in 01.** The figure and the table's first row
+  show the same sentence.
+- The Russian was written from the meaning, not line by line. Title, card and
+  practice sentences are unchanged. New wording is a draft for Igor.
+
 ## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
 
 From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
