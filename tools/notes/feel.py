@@ -30,12 +30,10 @@ MEANINGS = [
     ("feel myself", both("Literally, touch myself, sometimes in a sexual sense.",
                          "Буквально — трогать себя, иногда в сексуальном смысле.")),
 ]
-# "-\u2060self": the word joiner stops a line break between the hyphen and
-# "self" (the heading broke as "keeps -" / "self for actions" at 1280px).
 LOOKALIKES = [
-    ("представиться", "introduce myself", both("an action · -\u2060self stays", "действие · -\u2060self на месте")),
-    ("ушибиться", "hurt myself", both("an action · -\u2060self stays", "действие · -\u2060self на месте")),
-    (hit("чувствую себя", "себя"), "I feel", both("a feeling · no -\u2060self", "ощущение · без -\u2060self")),
+    (hit("чувствую себя", "себя"), "I feel tired", both("like I am tired", "как I am tired")),
+    ("представиться", "introduce myself", both("or introduce a friend", "или introduce a friend")),
+    ("ушибиться", "hurt myself", both("or hurt my knee", "или hurt my knee")),
 ]
 PRACTICE = [
     "I <b>feel</b> good today.",
@@ -69,15 +67,17 @@ def body(note):
                  [[w, ("register__ipa", m)] for w, m in MEANINGS]),
     ]))
     why = section("why", "\n".join([
-        head2("English keeps -\u2060self for actions.", "-\u2060self — это про действия.",
-              "Russian can’t leave {{себя}} out: {{я чувствую хорошо}} sounds unfinished. English mostly saves {{myself}} for something you do to yourself: {{introduce myself}}, {{hurt myself}}. [[A feeling goes straight after {{feel}}.]]",
-              "По-русски без {{себя}} не обойтись: {{я чувствую хорошо}} звучит так, будто фразу не договорили. А в английском {{myself}} обычно нужно, когда вы что-то делаете с собой: {{introduce myself}}, {{hurt myself}}. [[Ощущение ставят сразу после {{feel}}.]]"),
+        # "-self is for actions" went on 2026-12-23: it invites "I relaxed
+        # myself" and can't explain "I enjoyed myself". feel is a linking verb.
+        head2("Feel works like am.", "Feel работает как am.",
+              "{{I am tired}}, {{I feel tired}}: neither has room for {{myself}}. [[Use {{myself}} where someone or something else could stand]]: {{I introduced a friend}}, {{I introduced myself}}. In Russian, {{чувствую}} needs {{себя}} here, so {{myself}} slips in.",
+              "{{I am tired}}, {{I feel tired}}: вставить {{myself}} тут некуда. [[Оно нужно там, где мог бы стоять кто-то или что-то другое]]: {{I introduced a friend}}, {{I introduced myself}}. А по-русски после {{чувствую}} нужно {{себя}}, вот рука и тянется добавить {{myself}}."),
         pull(LOOKALIKES),
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
-              "{{feel}}, then the feeling. The last two are actions, so they keep {{-\u2060self}}.",
-              "После {{feel}} сразу идёт ощущение. В двух последних фразах речь о действиях, там {{-\u2060self}} остаётся."),
+              "{{feel}}, then the feeling. In the last two, {{-\u2060self}} is the object, so it stays.",
+              "После {{feel}} сразу идёт ощущение. В двух последних фразах {{-\u2060self}} — дополнение, без него никак."),
         practice(PRACTICE, "i. is the specimen's own line; ii.–vi. were written for the note."),
     ]))
     return "\n\n".join([words, why, say])
