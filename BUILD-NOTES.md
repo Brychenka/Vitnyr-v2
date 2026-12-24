@@ -9607,6 +9607,32 @@ was changed. English and Russian changed together.
 - `initVoices()` copies the row with its marks, so nothing changed in
   `main.js`. The page's length is the same to the pixel.
 
+## Discipline pages: the method closes on an engraved photo (2026-12-24, `feature/engraved-photos`)
+
+One wide engraving, drawn from a real photo, replaces the photos at the end
+of each method section (plan 2 of the twelve): the lesson on English, the
+park board on chess, the board on climbing. The captions are the photo
+view's own. The photos it replaced are all still in the photo view.
+
+- **`tools/engraving/photo.py`** draws a photo as horizontal lines that swell
+  with its darks (cream) or its lights (charcoal). Two drawings, not one
+  inverted: swapping the inks of one file turns the photo into a negative.
+- **Four files a plate**: wide and phone, in each theme's `--fg`, on a
+  transparent ground. Both themes' images are in the page; the hidden one is
+  `display: none` and lazy, so it never downloads (a test holds that).
+- **The phone crop is its own**, 4:5 and close in. With the wide drawing's
+  crop and thicker lines (14px of 1200) the face was lost; at 10px it reads.
+- **The climbing crop.** `climb-06-wide` is the landscape photo, but engraved
+  the climber disappears among the holds. `climb-01-board`, cropped from the
+  hand to the knee, reads at once.
+- **The lesson photo is Igor's retouch**, `reference/engraving/article-hand.webp`:
+  the hand rests under the chin. The retouch garbled the headline on the
+  laptop, which the lines hide but the lightbox would show, so the photo view
+  keeps the original.
+- **Height**: never more than the screen under the masthead.
+- The picture is the section's boundary, so the section gives back its bottom
+  padding and the next one its rule.
+
 ## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
 
 - "The method" and "Who this is for" have centred titles, and their small

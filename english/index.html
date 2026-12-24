@@ -86,7 +86,7 @@
 <link rel="icon" href="/assets/vitnyr-icon-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/vitnyr-icon-256.png">
 
-<link rel="stylesheet" href="/style.css?v=20261224d">
+<link rel="stylesheet" href="/style.css?v=20261224e">
 <script src="/theme.js?v=20261219b"></script>
 </head>
 <body>
@@ -514,18 +514,21 @@
       <p class="mech__here" data-l="ru">Смешайте Present Perfect с Simple Past — и придётся выбирать время для каждой фразы. Десять предложений в Present Perfect подряд этому выбору не учат.</p>
     </li>
   </ol>
-  <div class="page-photos">
-    <figure class="collage__fig collage__fig--45 reveal" style="grid-column:1/-1;justify-self:center;width:min(100%,560px)">
-      <div class="collage__slot">
-        <picture><source type="image/webp" srcset="/assets/collage/en-06-article.webp 450w, /assets/collage/en-06-article@2x.webp 900w" sizes="(min-width: 600px) min(44vw, 560px), 90vw"><img src="/assets/collage/en-06-article@2x.jpg"
-             srcset="/assets/collage/en-06-article.jpg 450w, /assets/collage/en-06-article@2x.jpg 900w"
-             sizes="(min-width: 600px) min(44vw, 560px), 90vw"
-             width="900" height="1125" loading="lazy" decoding="async"
-             alt="Igor Shatsev at a laptop in a co-working loft, chin in hand, reading a Wall Street Journal article on screen."></picture>
-      </div>
-      <figcaption data-en="Breaking down an article for a lesson." data-ru="Разбираю статью к уроку.">Breaking down an article for a lesson.</figcaption>
-    </figure>
-  </div>
+  <!-- A real photo drawn as an engraving (tools/engraving/photo.py), one file
+       per theme: the other theme's is display: none, so it never downloads. -->
+  <figure class="engraved reveal">
+    <picture>
+      <source media="(max-width: 719.98px)" srcset="/assets/engraved/article-phone-cream-v2.webp" width="1200" height="1500">
+      <img class="engraved__cream" src="/assets/engraved/article-wide-cream-v2.webp" width="2400" height="1380" loading="lazy" decoding="async"
+           alt="Igor Shatsev at a laptop, chin in hand, preparing a lesson: a photograph drawn as a line engraving.">
+    </picture>
+    <picture>
+      <source media="(max-width: 719.98px)" srcset="/assets/engraved/article-phone-charcoal-v2.webp" width="1200" height="1500">
+      <img class="engraved__charcoal" src="/assets/engraved/article-wide-charcoal-v2.webp" width="2400" height="1380" loading="lazy" decoding="async"
+           alt="Igor Shatsev at a laptop, chin in hand, preparing a lesson: a photograph drawn as a line engraving.">
+    </picture>
+    <figcaption data-en="Breaking down an article for a lesson." data-ru="Разбираю статью к уроку.">Breaking down an article for a lesson.</figcaption>
+  </figure>
 </section>
 
 <!-- The rows as a chain (2026-12-21): with JS each is one upright link of the

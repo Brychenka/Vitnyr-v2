@@ -3359,11 +3359,11 @@ html.js .collage .reveal.is-in .collage__slot {
 /* One image rule for every photo a discipline page shows inline: the
    collage view's treatment (grayscale per theme, cover-fit in a reserved
    ratio box), without the collage's lightbox or hover zoom. */
-.page-hero__photo img, .page-photos img {
+.page-hero__photo img {
   display: block; width: 100%; height: 100%;
   object-fit: cover; filter: var(--collage-filter);
 }
-.page-hero__photo figcaption, .page-photos figcaption {
+.page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
 }
 
@@ -3447,12 +3447,23 @@ html.js .collage .reveal.is-in .collage__slot {
   border-left: 2px solid var(--page-ink, var(--ink-specimen));
 }
 
-.page-photos { display: grid; gap: 32px clamp(16px, 3vw, 40px); margin-top: clamp(48px, 7vw, 96px); }
-.page-photos .collage__fig { margin: 0; }
-/* the pair splits the full content width */
-@media (min-width: 600px) {
-  .page-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The method section closes on a photo drawn as an engraving, edge to edge
+   (tools/engraving/photo.py). The files are transparent and carry the theme's
+   own ink, so each theme has its own; the hidden one is lazy and never
+   downloads. Never taller than the screen under the masthead. */
+.engraved { margin: clamp(48px, 7vw, 96px) calc(50% - 50vw) 0; }
+.engraved img {
+  display: block; width: 100%; height: auto;
+  max-height: calc(100vh - var(--head)); max-height: calc(100svh - var(--head));
+  object-fit: cover; object-position: 50% 30%;
 }
+.engraved .engraved__charcoal, :root[data-theme="dark"] .engraved .engraved__cream { display: none; }
+:root[data-theme="dark"] .engraved .engraved__charcoal { display: block; }
+.engraved figcaption { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
+/* The picture is the boundary: no rule under it, and the next section's own
+   padding is the gap. */
+.sec:has(> .engraved:last-child) { padding-bottom: 0; }
+.sec:has(> .engraved:last-child) + .sec { border-top: 0; }
 
 /* "The full note" and the way into the notes (English page): small caps,
    an arrow, an underline that grows from the left. */

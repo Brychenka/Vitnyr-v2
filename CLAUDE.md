@@ -133,6 +133,10 @@ Shared files, each with one job, plus one HTML file per page:
   that is clearly smaller, served through a `<picture>`: after adding or
   replacing a photo, run `python3 tools/images/webp.py` (then the notes
   generator), never hand-write the `<source>`.
+- **`assets/engraved/`**: the photo that closes the method section on each
+  discipline page, drawn as a line engraving from a real photo by
+  `tools/engraving/photo.py`, one file per theme and size. The name carries a
+  version (`-v1`): a redrawn plate gets a new one.
 - **`404.html`**: served at whatever address was wrong, so every path in it
   is root-absolute. It copies the masthead's mark and switches and the photo
   view's doors, and loads `style.css` and `theme.js` (bump its `?v=` with
