@@ -382,6 +382,63 @@ def test_home_contact_no_longer_repeats_the_portrait(open_site):
     assert page.locator("#hero .hero__portrait").count() == 1
 
 
+# --- 2026-12-24: the contact headline is a speech bubble on the four
+# pages; a note's ending keeps it as text. ---
+
+_BUBBLE = """() => {
+  const a = document.querySelector('.contact__cta'), box = a.getBoundingClientRect();
+  const words = document.createRange();
+  words.selectNodeContents([...a.querySelectorAll('[data-l]')].find(e => e.offsetWidth));
+  const photo = document.querySelector('.contact__portrait');
+  return {
+    ground: getComputedStyle(a, '::before').backgroundColor,
+    left: box.left, right: box.right, bottom: box.bottom,
+    tail: parseFloat(getComputedStyle(a).getPropertyValue('--tail')),
+    words: Math.max(...[...words.getClientRects()].map(r => r.right)),
+    photo: photo && photo.getBoundingClientRect().left,
+    over: document.documentElement.scrollWidth - innerWidth,
+  };
+}"""
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
+def test_the_contact_headline_is_a_speech_bubble(open_site, path, theme):
+    page, _ = open_site(path=path, theme=theme, viewport=WIDE)
+    b = page.evaluate(_BUBBLE)
+    assert b["ground"] == {"light": "rgb(209, 212, 200)", "dark": "rgb(52, 76, 52)"}[theme]
+    if b["photo"] is not None:
+        assert b["right"] + b["tail"] < b["photo"], "the tail touches the portrait"
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 360, 375, 768, 900])
+def test_the_bubble_holds_its_words(open_site, width, lang):
+    """«скалолазанию» beside the photo at 320px is the tight one: at the
+    size the English takes it ran 23px out of the bubble."""
+    page, _ = open_site(path="climbing/", lang=lang, viewport={"width": width, "height": 800})
+    b = page.evaluate(_BUBBLE)
+    assert b["words"] <= b["right"] - 8, b
+    assert b["over"] <= 0
+
+
+def test_a_notes_contact_headline_stays_plain(open_site):
+    page, _ = open_site(path="notes/feel/", viewport=WIDE)
+    assert page.evaluate(_BUBBLE)["ground"] == "rgba(0, 0, 0, 0)"
+
+
+@pytest.mark.parametrize("lang,most", [("en", 2), ("ru", 3)])
+@pytest.mark.parametrize("width", [900, 1024, 1280, 1440, 1680])
+def test_homes_bubble_stays_short_on_a_laptop(open_site, width, lang, most):
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 800})
+    lines = page.evaluate("""(lang) => {
+      const r = document.createRange();
+      r.selectNodeContents(document.querySelector(`.contact__cta [data-l="${lang}"]`));
+      return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size;
+    }""", lang)
+    assert lines == most
+
+
 # --- C9: the handle used to sit in its own grid column pinned to the far
 # right at 13px mono, up to 950px from the platform name it belongs to. ---
 
@@ -499,7 +556,7 @@ def _decoded_text(page, href):
 def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
     page, _ = open_site(path="climbing/")
     default_href = page.locator(_CTA).get_attribute("href")
-    row = page.locator(".rows > li").nth(1)
+    row = page.locator(".rows > li:not(.rows__kid)").nth(1)
     bring_who_row(page, 1)
     row.locator(".row__pick").click()
 
@@ -517,7 +574,7 @@ def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
 def test_deselecting_restores_the_default_prefill(open_site):
     page, _ = open_site(path="english/")
     default_href = page.locator(_CTA).get_attribute("href")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.click()
     assert page.locator(_CTA).get_attribute("href") != default_href
     pick.click()   # toggle the selected row off
@@ -530,7 +587,7 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     """Every ticked row goes into the message, in the page's order whatever
     the order of the ticks; unticking one takes only its own clause out."""
     page, _ = open_site(path="climbing/")
-    rows = page.locator(".rows > li")
+    rows = page.locator(".rows > li:not(.rows__kid)")
     text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
     c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
     bring_who_row(page, 2)
@@ -567,10 +624,10 @@ def test_rows_are_keyboard_operable(open_site):
     """Tab to a row button, press Enter — it toggles, natively, because it is
     a real <button> (the origin mark's hit-regions are the house precedent)."""
     page, _ = open_site(path="english/")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.focus()
     assert page.evaluate(
-        "document.activeElement === document.querySelector('.rows > li .row__pick')"
+        "document.activeElement === document.querySelector('.rows > li:not(.rows__kid) .row__pick')"
     )
     page.keyboard.press("Enter")
     assert pick.get_attribute("aria-pressed") == "true"
@@ -605,7 +662,7 @@ def test_who_rows_show_a_mark_only_when_picked(open_site):
     was a third edge beside the full-width rules; it is gone, and the ink
     rule shows only on the picked row."""
     page, _ = open_site(path="climbing/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
     row.locator(".row__pick").click()
     page.wait_for_timeout(700)   # the opacity transition is --t (.6s)
@@ -618,7 +675,7 @@ def test_who_rows_resting_mark_is_absent_without_js(open_site):
     degrade with it, or a no-JS reader gets a mark for an interaction that
     isn't there."""
     page, _ = open_site(java_script_enabled=False, path="english/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
 
 
@@ -777,8 +834,8 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     page, _ = open_site(viewport=WIDE, path="climbing/", reduced_motion=True)
     nxt = page.locator("#contact")
     before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
-    bring_who_row(page, page.locator("#who .rows > li").count() - 1)
-    page.locator("#who .rows > li").last.locator(".row__pick").click()
+    bring_who_row(page, page.locator("#who .rows > li:not(.rows__kid)").count() - 1)
+    page.locator("#who .rows > li:not(.rows__kid)").last.locator(".row__pick").click()
     page.wait_for_timeout(300)
     assert page.locator("#who .rows__status a").is_visible()
     assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before

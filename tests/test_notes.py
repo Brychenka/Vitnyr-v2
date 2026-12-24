@@ -636,6 +636,8 @@ def test_the_wall_links_each_mistake_to_its_note(open_site):
     assert linked and not set(linked) & set(hrefs)
     count = len([s for s in _order() if SHELF_OF[s] == "english"])
     assert page.locator(".wall__all").inner_text().strip() == f"all {count} notes"
+    ru, _ = open_site(path="english/", lang="ru", reduced_motion=True)
+    assert ru.locator(".wall__all").inner_text().strip() == f"все заметки: {count}"
     assert page.locator(".nstrip__card").count() == 0
 
 

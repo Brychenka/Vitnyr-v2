@@ -27,7 +27,7 @@ import vignettes  # noqa: E402  (the notebooks in the index's and the climbing s
 from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero, hero_lines,
                  page, pager, strong)
 
-ORDER = ["analysis", "talon_grip", "rest_alone", "calculation", "overgrip", "passive", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
+ORDER = ["look_forward_to", "analysis", "talon_grip", "rest_alone", "calculation", "overgrip", "passive", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
 # agree.py ("I am agree") is parked on feature/notes-agree until Igor decides (2026-11-20).
 
 
@@ -425,7 +425,7 @@ def build_index(notes, every):
          title_en="Notes on English for Russian speakers — Igor Shatsev",
          title_ru="Заметки об английском для русскоязычных — Игорь Шацев",
          desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why Russian pulls them in and how it should sound. By Igor Shatsev, English coach.",
-         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, коуч по английскому.",
+         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, преподаватель английского.",
          og_title="Notes from the lessons — Igor Shatsev",
          og_desc="The English mistakes Russian speakers make, taken apart one at a time.",
          og_image="og-notes", og_alt="Notes from the lessons. Igor Shatsev, English coach in Yerevan.",
@@ -595,7 +595,8 @@ def wall_block(notes, head_en, head_ru, href, linked):
     shown = [s for s in WALL if s in linked]
     assert not shown, f"on the wall and already linked higher up the page: {shown}"
     total = len(notes)
-    all_en, all_ru = f"all {total} notes", f"все {ru_count(total, 'заметка', 'заметки', 'заметок')}"
+    # the number after a colon: «все 31 заметка» is wrong, and so is every count ending in 1
+    all_en, all_ru = f"all {total} notes", f"все заметки: {total}"
     bricks = "\n".join("    " + wall_brick(by_slug[s]) for s in WALL)
     return f"""<div class="nstrip nstrip--wall reveal">
   <h3 class="wall__title" data-en="{head_en}" data-ru="{head_ru}">{head_en}</h3>

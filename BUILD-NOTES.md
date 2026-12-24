@@ -9706,6 +9706,117 @@ charcoal, the colour portraits and the photo in the lightbox.
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
 
+## School students on the English page (2026-12-24, `feature/english-school-exams`)
+
+Igor teaches school students too, and the page only spoke to
+adults. Nothing was added to its length: the lines that were there say more.
+
+- **The chess page's For me / For my child switch** now stands over the
+  English chain as well. It opens on "For me"; "For my child" turns all ten
+  links into a school student's version (one-word answers, behind the class,
+  freezing when called on, marks that won't go up), and the message to
+  Igor starts with "I'm looking for an English tutor for my child". `main.js`
+  needed no change: it is the same `.rows__kid` / `.row__kid` markup.
+- **Said without a click**: a sentence in §03's intro and one in the contact
+  text. §03's title is now "Where's the weak link?", as on chess, since it may
+  be the child's.
+- **Search**: the description names adults and school students, and the
+  structured data lists the school phrase. The title stays.
+- **The hero stays as it was.** It is for people who know English better than
+  they speak it, and that is still who the page is for first.
+- **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
+  yes, school exams no. IELTS and TOEFL stay, for adults.
+- The words, both languages, are drafts for Igor.
+
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
+
+## Look forward to (2026-12-24, `feature/note-look-forward`)
+
+A grammar note on `to` as a preposition, `/notes/look-forward-to/`, at Igor's
+request. All draft (NQ44).
+
+- **The library had one example already:** "He's used to working late" in the
+  used-to note, with no reason given. That note is about sound, so the grammar
+  got its own page, and the two link to each other.
+- **The check comes before the reason:** put "it" after to.
+- **Agree is the exception** and the note says so: "I agreed to it" passes the
+  check, but the verb is "agreed to help".
+- **Left out:** committed to, where both forms turn up.
+
+## In the content, amber means a mistake (2026-12-24, `feature/amber-means-mistake`)
+
+Plan 5 of the twelve, with two changes to it. The same amber bar marked "I am
+agree" and stood beside good advice in the method cards.
+
+- **Method cards (three discipline pages): the line is gone**, not grey as
+  planned. The cards already have a grey rule between them, and a second one
+  beside each example read as a table. The serif title and the grey text
+  separate the two parts, and the example gets the full width of its card.
+  `--page-ink`, meant to give each page its own colour there, was never set,
+  so climbing's line was amber too.
+- **`.more-link` is underlined in green**: "Find your level" was amber in the
+  English hero and green (`.page-cta`) further down the same page.
+- **Home's method intro: the phrase is plain bold.** "Right at the edge of what
+  you can already do" is no correction, and in green it looked like a link.
+- **Still amber on purpose**: the mark, the English and chess doors, the scroll
+  line and the pointer dot. They are the brand's ink, not a mark on the text.
+
+## A heading belongs to what follows it (2026-12-24, `feature/closer-headings`)
+
+Plan 11 of the twelve, with three changes to it. Between the rule and the
+content, a section's gaps were 117, 51 and 90px at 1280: the heading stood
+almost as far from its own content as from the section above. They are 117,
+26 and 56 now, the label gap that the who section already had.
+
+- **`--head-gap`** is the space under a heading, one name because the plates
+  subtract it: a plate's sky keeps the distance it had.
+- **A phone keeps the 48px under the heading.** The plan had 36, too near the
+  24 between a heading and its intro to tell the two apart. Only the label
+  moves there (28 to 18px).
+- **The method's intro on home sits 28px under its heading, not 77.** That gap
+  was the two-column heads' gutter, used as a row gap in a stacked head.
+- **"Opens Telegram" gets more room, not less** (10 to 18px): the g of
+  "English lesson" nearly touched it.
+- The space above and below a section is unchanged.
+
+## The contact headline is a speech bubble (2026-12-24, `feature/message-bubble`)
+
+Plan 7 of the twelve was a whole contact section in solid green. Mocked up on
+the real pages it had three faults: 1.4 screens of green (1.6 on a phone) ran
+straight into "Your move.", so the page ended loudly twice; on charcoal the
+footer is cream, so the page went charcoal, green, cream; and the headline
+still didn't look like a link. Igor asked for a compromise and saw the section
+in sage (small grey text falls to 4.3:1), sage with an underlined headline, a
+deeper green (a third colour), and the headline alone in a bubble. The bubble
+was built in solid green first, then compared with sage.
+
+- **The shape**: `.contact__cta` is the hero message button grown up, its tail
+  towards the portrait's face. Home has no portrait here, so its tail hangs
+  down towards the figure at the table.
+- **The colour**: `--sage` on cream, where a lighter one faded into the page.
+  On charcoal sage is 1.4:1 against the page and the bubble was hardly there,
+  so `--message` is a greener mix, 2:1. The words read 8:1 or better.
+- **Smaller type under 900px**, and smaller again in Russian: «скалолазанию» has
+  to fit beside the photo at 320px. On home's laptop layout it is a little
+  smaller too, so the English stays on two lines.
+- **The pointer dot is cream over it on charcoal** (`.on-message`): green
+  doesn't show there.
+- **The notes' ending is unchanged**, so the rules are scoped by
+  `.sec--contact:not(.sec--contact-note)`.
+
 ## The wall of mistakes (2026-12-24, `feature/wall-of-mistakes`)
 
 On `/english/`, the three newest-note cards under the specimens are now a wall
@@ -9724,8 +9835,9 @@ in one line each, every one a link. Home, chess and climbing keep their cards.
 - **A new note doesn't join by itself.** The list is `WALL` in
   `tools/notes/build.py`, each phrase the note's own `wall`. Changing one means
   fitting the lines again; the tests say when they no longer fit. The count in
-  "all 30 notes" follows by itself. The build stops if the page's specimens
-  link to a note that is also on the wall.
+  "all 30 notes" follows by itself; in Russian it stands after a colon («все
+  заметки: 31»), because «все» can't take a singular («31 заметка»). The build
+  stops if the page's specimens link to a note that is also on the wall.
 - **Phones** show the first eight as one paragraph with slashes between.
 - **Screen readers** get two sentences ("Incorrect: my chef. Correct: my
   manager"), not the merged line, which would read "my chef manager".

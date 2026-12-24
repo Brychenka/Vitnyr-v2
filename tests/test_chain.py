@@ -59,7 +59,7 @@ def test_a_tick_breaks_its_link_and_joins_the_message(open_site):
         page.locator(FRONT + " .row__pick").click()
     page.wait_for_timeout(200)
     assert _amber(page) > 200
-    said = [page.locator(".chain .rows > li").nth(i).get_attribute("data-prefill-en") for i in (2, 5)]
+    said = [page.locator(".chain .rows > li:not(.rows__kid)").nth(i).get_attribute("data-prefill-en") for i in (2, 5)]
     assert _message(page).endswith(" — " + " ".join(said))
     assert page.locator(".chain__dots .is-picked").count() == 2
     page.locator(FRONT + " .row__pick").click()
@@ -89,7 +89,7 @@ def test_a_short_drag_turns_by_one_and_a_click_on_the_front_link_ticks_it(open_s
     page.mouse.move(x - 60, y, steps=5)
     page.mouse.up()
     page.wait_for_timeout(1100)
-    assert "is-front" in page.locator(".chain .rows > li").nth(1).get_attribute("class")
+    assert "is-front" in page.locator(".chain .rows > li:not(.rows__kid)").nth(1).get_attribute("class")
     page.mouse.click(x, y)
     assert page.locator(FRONT + " .row__pick").get_attribute("aria-pressed") == "true"
 
@@ -110,7 +110,7 @@ def test_the_chain_follows_the_language_switch(open_site):
     page.wait_for_timeout(200)
     front = page.locator(FRONT)
     assert "Это про меня" in front.locator(".row__pick").inner_text()
-    assert page.locator(".chain__dots button .vh").first.text_content() == front.locator("h3").get_attribute("data-ru")
+    assert page.locator(".chain__dots button .vh").first.text_content() == front.locator("> h3").get_attribute("data-ru")
     assert front.get_attribute("data-prefill-ru") in _message(page)
 
 
@@ -119,14 +119,15 @@ def test_without_js_the_rows_are_a_plain_list(open_site, path):
     page, _ = open_site(java_script_enabled=False, path=path)
     assert page.locator(".chain").count() == 0
     rows = page.locator("#who .rows > li")
-    assert all(rows.nth(i).locator("h3").is_visible() for i in range(rows.count()))
+    assert all(rows.nth(i).locator("> h3").is_visible() for i in range(rows.count()))
 
 
-# --- chess: a parent is no weak link. The row "You're looking for a coach for
-# your child" becomes a For me / For my child switch above the ring. ---
+# --- chess and English: a parent is no weak link. The row "You're looking for a
+# coach (a tutor) for your child" becomes a For me / For my child switch above the ring. ---
 
-def test_chess_switch_turns_every_link_to_the_child(open_site):
-    page, _ = _open(open_site, "chess/", viewport=WIDE, reduced_motion=True)
+@pytest.mark.parametrize("path", ["chess/", "english/"])
+def test_child_switch_turns_every_link_to_the_child(open_site, path):
+    page, _ = _open(open_site, path, viewport=WIDE, reduced_motion=True)
     assert page.locator(".chain .rows__kid").is_hidden()
     assert page.locator(".chain__dots button").count() == 10
     page.locator(".chain__dots button").nth(4).click()
@@ -147,8 +148,9 @@ def test_chess_switch_turns_every_link_to_the_child(open_site):
     assert front.locator("h3:visible").inner_text() != front.locator(".row__kid h3").inner_text()
 
 
-def test_chess_child_rows_follow_the_language(open_site):
-    page, _ = _open(open_site, "chess/", viewport=NARROW, has_touch=True, reduced_motion=True)
+@pytest.mark.parametrize("path", ["chess/", "english/"])
+def test_child_rows_follow_the_language(open_site, path):
+    page, _ = _open(open_site, path, viewport=NARROW, has_touch=True, reduced_motion=True)
     page.locator(".chain__for button", has_text="For my child").click()
     page.locator(FRONT + " .row__pick").click()
     page.evaluate("document.querySelector('.masthead .langswitch').click()")
@@ -160,8 +162,9 @@ def test_chess_child_rows_follow_the_language(open_site):
     assert front.get_attribute("data-kid-prefill-ru") in msg
 
 
-def test_chess_without_js_keeps_the_parent_row(open_site):
-    page, _ = open_site(java_script_enabled=False, path="chess/")
+@pytest.mark.parametrize("path", ["chess/", "english/"])
+def test_without_js_the_parent_row_stays(open_site, path):
+    page, _ = open_site(java_script_enabled=False, path=path)
     assert page.locator(".chain").count() == 0
     assert page.locator("#who .rows__kid h3").is_visible()
     assert page.locator("#who .row__kid").first.is_hidden()
