@@ -61,7 +61,7 @@ FIGURE = f"""    <figure class="note-fig entry reveal" aria-labelledby="fig-reda
       <p class="entry__head" lang="en"><span class="entry__w">redact</span>{ipa("/rɪˈdækt/")}</p>
       <div class="ladder">
         <div class="ladder__row"><span class="ladder__s" lang="ru">{D("редактировать")}</span>{role("looks like", "похоже на")}</div>
-        <div class="ladder__row"><span class="ladder__s" lang="ru">цензурировать: скрыть часть текста перед публикацией</span>{role("means", "значит")}</div>
+        <div class="ladder__row"><span class="ladder__s" lang="ru">замазать, скрыть часть текста перед публикацией</span>{role("means", "значит")}</div>
         <div class="ladder__row"><span class="ladder__s" lang="en">{I("edit")}</span>{role("say instead", "говорите так")}</div>
       </div>
       <figcaption id="fig-redact"><span data-l="en">{strong("Fig. 1. To {{redact}} a document is to black out parts of it before it’s released. When you fix or polish a text, you edit it.")}</span><span data-l="ru">{strong("Рис. 1. {{Redact}} — закрыть часть документа чёрными полосами перед публикацией. Править текст по-английски — edit.")}</span></figcaption>
@@ -84,8 +84,8 @@ def body(note):
         # The lede is the post's story, cleaned. DRAFT for Igor: the Latin
         # root and the three rows.
         head2("Editing isn’t censorship.", "Редактура — не цензура.",
-              "Redact sounds like редактировать (both come from Latin redigere), so the brain reaches for the familiar meaning. I first saw redact when the Epstein files were all over the news: a pile of documents, many of them heavily blacked out. [[That wasn’t editing. It was closer to censorship.]] Here’s where redact is the right word:",
-              "Redact созвучно с «редактировать» (у обоих латинский корень redigere), и мозг хватается за знакомое значение. Я впервые увидел redact, когда повсюду писали о файлах Эпштейна: уйма документов, и многие сильно замазаны. [[Редактуры там не было, скорее цензура.]] Вот где redact — правильное слово:"),
+              "Redact sounds like редактировать (both come from Latin redigere), so the brain reaches for the familiar meaning. I first saw redact when the Epstein files were all over the news: a pile of documents, many of them heavily blacked out. [[That wasn’t editing. It was closer to censorship.]] Often, though, the reason is simpler: to protect people and their data. Here’s where redact is the right word:",
+              "Redact созвучно с «редактировать» (у обоих латинский корень redigere), и мозг хватается за знакомое значение. Я впервые увидел redact, когда повсюду писали о файлах Эпштейна: уйма документов, и многие сильно замазаны. [[Редактуры там не было, скорее цензура.]] Но часто причина проще: защитить людей и их данные. Вот где redact — правильное слово:"),
         pull([
             ("скрыть имена в документе", "redact the names", both("before the document is released", "перед публикацией документа")),
             ("версия с замазанными фрагментами", "a redacted version", both("the one the public gets to see", "та, что видит публика")),
@@ -131,7 +131,7 @@ NOTE = dict(
     og_desc="To redact a document is to black out parts of it. To improve a text, English says edit. Eight phrases and a test.",
     og_alt="Say redact, get black bars. A note by Igor Shatsev on the word redact.",
     ld_headline="Say redact, get black bars: redact is not редактировать",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “redact”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «redact». Хочу записаться на бесплатное занятие по английскому.",

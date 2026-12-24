@@ -61,19 +61,19 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("Not just he, she and it.", "Не только he, she и it.",
-              "The -s goes on the verb whenever you could replace the subject with he, she or it: {{my boss}}, {{the app}}, {{everyone}}. [[She works, he goes, the app has.]]",
-              "-s нужна, когда подлежащее можно заменить на he, she или it: {{my boss}}, {{the app}}, {{everyone}}. [[She works, he goes, the app has.]]"),
+              "The -s goes on the verb whenever you could replace the subject with he, she or it: {{my boss}}, {{the app}}. {{Everyone}} means a lot of people, but the verb after it works the same way: {{everyone knows}}. [[She works, he goes, the app has.]]",
+              "-s нужна, когда подлежащее можно заменить на he, she или it: {{my boss}}, {{the app}}. {{Everyone}} — это «все», но глагол после него такой же, как после he: {{everyone knows}}. [[She works, he goes, the app has.]]"),
         register("Eight sentences: where the -s goes", "Восемь фраз: где нужна -s",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ35): not in the post.
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work.</span>'
-        '<span data-l="ru">В вопросах и отрицаниях -s переходит в does и doesn’t, а глагол её теряет: Does she work? She doesn’t work.</span></p>',
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">In questions and negatives, the -s moves to does and doesn’t, and the verb loses it: Does she work? She doesn’t work. After can, must, should and other modal verbs there’s no -s either: She can help.</span>'
+        '<span data-l="ru">В вопросах и отрицаниях -s переходит в does и doesn’t, а глагол её теряет: Does she work? She doesn’t work. После can, must, should и других модальных глаголов -s тоже не ставят: She can help.</span></p>',
     ]))
     why = section("why", "\n".join([
         # The post's three reasons.
         head2("Easy to skip, hard to unlearn.", "Пропустить легко, переучиться трудно.",
-              "The -s keeps slipping, for three reasons. Without it you’re still understood, so nothing forces you to fix it. You learn it at A1, and the habit of leaving it off forms right then. An old habit is hard to dig out. [[And while you speak, your working memory is busy with bigger things than one letter.]] When you write it, the spelling has traps of its own:",
+              "The -s keeps slipping, for three reasons. Without it you’re still understood, so nothing forces you to fix it. You learn it at A1, and the habit of leaving it off forms right then. An old habit is hard to break. [[And while you speak, your working memory is busy with bigger things than one letter.]] When you write it, the spelling has traps of its own:",
               "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что ничто не заставляет её исправлять. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
         pull([
             ("смотреть", "watch → watches", both("-es after s, sh, ch, x, z", "-es после s, sh, ch, x, z")),
@@ -121,7 +121,7 @@ NOTE = dict(
     og_desc="After he, she and it, the verb takes an -s. Why even fluent speakers drop it, eight sentences and a test.",
     og_alt="The final boss is one letter. A note by Igor Shatsev on the third-person -s.",
     ld_headline="The final boss is one letter: the third-person -s",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about the -s. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про -s. Хочу записаться на бесплатное занятие по английскому.",

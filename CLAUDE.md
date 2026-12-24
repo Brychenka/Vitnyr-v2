@@ -128,11 +128,18 @@ Shared files, each with one job, plus one HTML file per page:
   spacing) feeding every rule; no other file defines a colour or a
   duration.
 - **`assets/collage/`**: the photo view's photographs, two widths each,
-  grayscaled at display time by `--collage-filter`. **Every image is a real
+  grayscaled at display time by `--collage-filter`. On cream they are also
+  multiplied into the page (`--photo-blend`), so a photo's white is `--bg`;
+  a new place for photos needs its own `--bg` ground and `isolation:
+  isolate` on the frame (`tests/test_photos_on_paper.py`). **Every image is a real
   photo of Igor**; never add stock. Each JPEG has a WebP beside it where
   that is clearly smaller, served through a `<picture>`: after adding or
   replacing a photo, run `python3 tools/images/webp.py` (then the notes
   generator), never hand-write the `<source>`.
+- **`assets/engraved/`**: the photo that closes the method section on each
+  discipline page, drawn as a line engraving from a real photo by
+  `tools/engraving/photo.py`, one file per theme and size. The name carries a
+  version (`-v1`): a redrawn plate gets a new one.
 - **`404.html`**: served at whatever address was wrong, so every path in it
   is root-absolute. It copies the masthead's mark and switches and the photo
   view's doors, and loads `style.css` and `theme.js` (bump its `?v=` with
@@ -196,6 +203,12 @@ Two fixed pairs, swapped wholesale by `data-theme`:
   target (the correct form, interaction, an outcome). Use the semantic
   names `--ink-specimen` / `--ink-target` in component CSS.
 
+**In the content, amber means a mistake and nothing else** (Igor,
+2026-12-24): a link's underline is green, and a line that only separates is
+`--rule` or isn't there. Amber stays in the brand's own ink: the mark, the
+English and chess doors that echo its strokes, the scroll line that turns
+from amber to green, and the pointer dot.
+
 `--cursor-active-ink` (the pointer dot over a control) is amber on cream
 and green on charcoal: an alias to the two inks, not a third colour.
 
@@ -208,6 +221,13 @@ text-safe `--amber-text` / `--green-text`.
 thing, the message button in a discipline page's hero (`.page-cta--msg`, a
 square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
 reads on them; don't spread them to other blocks.
+
+`--message` is the ground of one other thing: the contact headline on the four
+pages, the same speech bubble grown up, its tail towards the portrait (on home,
+the figure at the table). It is `--sage` on cream and a greener mix on charcoal,
+where sage at that size vanished. Igor saw it in solid green too and took this
+one, and had it instead of a whole green contact section (2026-12-24). The
+notes' ending keeps its plain headline.
 
 No gradients, no shadows, no rounded corners anywhere except the cursor dot
 (`border-radius: 50%` on `.cursor__dot`), a deliberate exception.
@@ -249,7 +269,16 @@ These came from Igor directly, so nothing in the code says them:
   fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
   Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
   visible.
+- **In Russian Igor is "преподаватель английского"**, not "коуч" (Igor,
+  2026-12-24); chess and climbing stay "тренер". "Репетитор", the word
+  people search for, is only on the English page (its title, the line
+  above the hero and the parent's row in §03) and in the home page's description. The English keeps
+  "coach" and "tutor".
 - **Positioning: Framing B (broad), not Framing A (IT-first).**
+- **English is for adults first, and for school students too** (Igor,
+  2026-12-24): school English, but not ЕГЭ or ОГЭ, which the page doesn't
+  mention at his word. The hero and the reviews speak to adults; §03's For me / For my child switch, its intro,
+  the contact text and the search description say the rest.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   only page with testimonials (all real, from Igor's LinkedIn

@@ -29,7 +29,8 @@ PHRASES = [
 ]
 
 # Five wrong, three right. The post's own: I weighted 80 kg, It weights 2
-# pounds. The rest are DRAFT. "A weighted average" is right on purpose.
+# pounds. The rest are DRAFT. Two keep their t:
+# "your weight" and "a weighted average".
 TEST = [
     (f"I {CUT('weighted')} 80 kg last year.", False, "«я весил»", "«я весил»",
      f"I {I('weighed')} 80 kg last year."),
@@ -75,7 +76,7 @@ def body(note):
     why = section("why", "\n".join([
         # Cold review: the first heading said this noun doesn't work as a verb,
         # but to weight is a verb (weight the data); and "older" was loose.
-        head2("Nouns turn into verbs. Weighing has its own.", "Существительное становится глаголом. Но у «весить» своё слово.",
+        head2("Nouns turn into verbs. Here the verb came first.", "Существительные становятся глаголами. Но здесь глагол был первым.",
               "Nouns in English often work overtime as verbs: you {{email}} someone, you {{text}} them. So {{weight}} looks like the verb for weighing. [[It’s the other way round: weight comes from weigh.]]",
               "В английском существительные часто работают глаголами: {{to email}} — написать письмо, {{to text}} — написать сообщение. Вот и {{weight}} кажется глаголом «весить». [[На деле всё наоборот: weight происходит от weigh.]]"),
         # DRAFT for Igor: the post states the reason; the rows are the note's.
@@ -87,8 +88,8 @@ def body(note):
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
-              "Pick every sentence that sounds right to you, then check. [[One of them has a t on purpose]].",
-              "Отметьте все фразы, которые звучат правильно, и проверьте. [[В одной t стоит не случайно]]."),
+              "Pick every sentence that sounds right to you, then check. [[In two of them, the t is right]].",
+              "Отметьте все фразы, которые звучат правильно, и проверьте. [[В двух из них t на своём месте]]."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ16): the sentences beyond the post's two. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
     ]), cls=" sec--ear")

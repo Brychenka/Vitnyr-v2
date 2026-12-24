@@ -65,20 +65,20 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("Is there another verb?", "Есть ли другой глагол?",
-              "Will takes one verb in its base form. If the sentence has a verb of its own, that’s the one: {{will happen}}, {{will rain}}, {{will discuss}}. If it doesn’t, because you’re naming a place, a state or a time, the verb is be: {{will be there}}, {{will be ready}}. [[Will be followed by a bare verb is always wrong.]]",
+              "Will takes one verb in its base form. If the sentence has a verb of its own, that’s the one: {{will happen}}, {{will rain}}, {{will discuss}}. If it doesn’t, because you’re naming a place, a state or a time, the verb is be: {{will be there}}, {{will be ready}}. [[Don’t put a verb in its base form after {{will be}}.]]",
               "После will идёт один глагол в начальной форме. Если у фразы есть свой глагол, он и встаёт после will: {{will happen}}, {{will rain}}, {{will discuss}}. Если глагола нет и вы называете место, состояние или время, нужен be: {{will be there}}, {{will be ready}}. [[Will be с глаголом в начальной форме — всегда ошибка.]]"),
         register("Eight sentences with будет", "Восемь фраз с «будет»",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ37): not in the post.
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Will be is right before an -ing verb, for something in progress at a moment in the future (I’ll be working at ten; rows 02 and 04 could also be will be discussing and will be working), and in the passive (It will be discussed). The mistake is will be with the bare verb.</span>'
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Will be is right before an -ing verb, for something in progress at a moment in the future (I’ll be working at ten; rows 02 and 04 could also be will be discussing and will be working), and in the passive (It will be discussed). The mistake is will be with the base form.</span>'
         '<span data-l="ru">Will be верно перед глаголом на -ing, когда действие будет идти в какой-то момент в будущем (I’ll be working at ten; во 2-й и 4-й строках можно и will be discussing, will be working), и в страдательном залоге (It will be discussed). Ошибка — will be с глаголом в начальной форме.</span></p>',
     ]))
     why = section("why", "\n".join([
         # His explanation of both examples.
         head2("Two words, one будет.", "Два слова, одно «будет».",
-              "When you translate in your head, will and will be can both come out as будет or буду. In {{it will be happen}}, will didn’t register as будет, so be went in to carry it. In {{I will there in five minutes}}, will already sounded like буду, and a second буду felt like one too many. [[That’s how Russian gets into English grammar.]] Check what follows будет:",
-              "Из-за перевода в голове will и will be оба могут значить «будет», «буду». В {{it will be happen}} will не прочиталось как «будет», и be добавили, чтобы в предложении было своё «будет». В {{I will there in five minutes}} will уже прочиталось как «буду», и добавлять be, чтобы получилось два «буду», показалось лишним. [[Так русский язык влезает в английскую грамматику.]] Смотрите, что идёт после «будет»:"),
+              "When you translate in your head, will and will be both come out as будет or буду. That gives two opposite mistakes. In {{it will be happen}}, will on its own doesn’t feel like enough, so be goes in to say будет. In {{I will there in five minutes}}, will already feels like буду, so be seems unnecessary and gets left out. [[That’s how Russian gets into English grammar.]] Check what follows будет:",
+              "Если переводить в голове, и will, и will be превращаются в «будет» или «буду». Отсюда две противоположные ошибки. В {{it will be happen}} кажется, что одного will мало, и к нему добавляют be, чтобы «будет» точно прозвучало. В {{I will there in five minutes}} will уже прочиталось как «буду», второе «буду» кажется лишним, и be пропускают. [[Так русский язык влезает в английскую грамматику.]] Смотрите, что идёт после «будет»:"),
         pull([
             ("будет происходить", "will happen", both("a verb: no be", "глагол — без be")),
             ("будет дождь", "will rain", both("rain is the verb", "rain — глагол")),
@@ -125,7 +125,7 @@ NOTE = dict(
     og_desc="It will happen, but I will be there. When will needs be, eight sentences and a test.",
     og_alt="After will, one verb. A note by Igor Shatsev on will and will be.",
     ld_headline="After will, one verb: will or will be",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “will be”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «will be». Хочу записаться на бесплатное занятие по английскому.",

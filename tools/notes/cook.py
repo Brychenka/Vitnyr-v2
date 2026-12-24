@@ -44,8 +44,8 @@ TEST = [
     (f"The restaurant is hiring two more {CUT('cookers')}.", False, "«нанимает поваров»", "«нанимает поваров»",
      f"The restaurant is hiring two more {I('cooks')}."),
     ("She bought a slow cooker for winter stews.", True, "", "", ""),
-    (f"My sister is a professional {CUT('cooker')}.", False, "«профессиональный повар»", "«профессиональный повар»",
-     f"My sister is a professional {I('cook')}."),
+    (f"My sister is a {CUT('cooker')} in a school canteen.", False, "«повар в школьной столовой»", "«повар в школьной столовой»",
+     f"My sister is a {I('cook')} in a school canteen."),
 ]
 
 FIGURE = ladder([
@@ -62,7 +62,7 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("The person is a cook.", "Повар — это cook.",
-              "Cook is both the verb and the person. A {{cooker}} is the stove, and it ends a few appliance names too: rice cooker, pressure cooker. [[Builder, dancer and singer are people; cooker is not.]]",
+              "Cook is both the verb and the person. A {{cooker}} is the stove, and it’s also the second word in a few appliance names: rice cooker, pressure cooker. [[Builder, dancer and singer are people; cooker is not.]]",
               "Cook — это и «готовить», и «повар». {{cooker}} — это плита, а ещё вторая часть названий некоторых приборов: rice cooker, pressure cooker. [[Builder, dancer и singer — люди, а cooker — нет.]]"),
         register("Eight phrases: a person or a thing?", "Восемь фраз: человек или вещь?",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
@@ -124,7 +124,7 @@ NOTE = dict(
     og_desc="The person who cooks is a cook. A cooker is the stove. Eight words and a test.",
     og_alt="A cooker is a stove. A note by Igor Shatsev on cook and cooker.",
     ld_headline="A cooker is a stove: cook vs cooker",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “cook”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «cook». Хочу записаться на бесплатное занятие по английскому.",

@@ -155,9 +155,9 @@ def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, containe
 
 def test_row_dividers_content_keeps_its_original_inset(open_site):
     """The bleed is on the row/border box only — text inside still lines up
-    with the section label above it, not with the section's raw edge. (Not the
-    h2: the §02 head has been centred since 2026-09-18, so its box no longer
-    starts at the content edge.) Since 2026-12-05 the row itself bleeds too,
+    with the section's content edge, not with its raw edge. (Measured from the
+    label's box, which spans the content column; its text has been centred
+    since 2026-12-24, and the h2's box since 2026-09-18.) Since 2026-12-05 the row itself bleeds too,
     so its rule runs edge to edge; the text edge is its box plus its padding.
     Home's five are rows only below 1024px (above it they sit around the
     loop), so this is measured on a phone, where the list and its rules are
@@ -382,6 +382,63 @@ def test_home_contact_no_longer_repeats_the_portrait(open_site):
     assert page.locator("#hero .hero__portrait").count() == 1
 
 
+# --- 2026-12-24: the contact headline is a speech bubble on the four
+# pages; a note's ending keeps it as text. ---
+
+_BUBBLE = """() => {
+  const a = document.querySelector('.contact__cta'), box = a.getBoundingClientRect();
+  const words = document.createRange();
+  words.selectNodeContents([...a.querySelectorAll('[data-l]')].find(e => e.offsetWidth));
+  const photo = document.querySelector('.contact__portrait');
+  return {
+    ground: getComputedStyle(a, '::before').backgroundColor,
+    left: box.left, right: box.right, bottom: box.bottom,
+    tail: parseFloat(getComputedStyle(a).getPropertyValue('--tail')),
+    words: Math.max(...[...words.getClientRects()].map(r => r.right)),
+    photo: photo && photo.getBoundingClientRect().left,
+    over: document.documentElement.scrollWidth - innerWidth,
+  };
+}"""
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
+def test_the_contact_headline_is_a_speech_bubble(open_site, path, theme):
+    page, _ = open_site(path=path, theme=theme, viewport=WIDE)
+    b = page.evaluate(_BUBBLE)
+    assert b["ground"] == {"light": "rgb(209, 212, 200)", "dark": "rgb(52, 76, 52)"}[theme]
+    if b["photo"] is not None:
+        assert b["right"] + b["tail"] < b["photo"], "the tail touches the portrait"
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 360, 375, 768, 900])
+def test_the_bubble_holds_its_words(open_site, width, lang):
+    """«скалолазанию» beside the photo at 320px is the tight one: at the
+    size the English takes it ran 23px out of the bubble."""
+    page, _ = open_site(path="climbing/", lang=lang, viewport={"width": width, "height": 800})
+    b = page.evaluate(_BUBBLE)
+    assert b["words"] <= b["right"] - 8, b
+    assert b["over"] <= 0
+
+
+def test_a_notes_contact_headline_stays_plain(open_site):
+    page, _ = open_site(path="notes/feel/", viewport=WIDE)
+    assert page.evaluate(_BUBBLE)["ground"] == "rgba(0, 0, 0, 0)"
+
+
+@pytest.mark.parametrize("lang,most", [("en", 2), ("ru", 3)])
+@pytest.mark.parametrize("width", [900, 1024, 1280, 1440, 1680])
+def test_homes_bubble_stays_short_on_a_laptop(open_site, width, lang, most):
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 800})
+    lines = page.evaluate("""(lang) => {
+      const r = document.createRange();
+      r.selectNodeContents(document.querySelector(`.contact__cta [data-l="${lang}"]`));
+      return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size;
+    }""", lang)
+    assert lines == most
+
+
 # --- C9: the handle used to sit in its own grid column pinned to the far
 # right at 13px mono, up to 950px from the platform name it belongs to. ---
 
@@ -499,7 +556,7 @@ def _decoded_text(page, href):
 def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
     page, _ = open_site(path="climbing/")
     default_href = page.locator(_CTA).get_attribute("href")
-    row = page.locator(".rows > li").nth(1)
+    row = page.locator(".rows > li:not(.rows__kid)").nth(1)
     bring_who_row(page, 1)
     row.locator(".row__pick").click()
 
@@ -517,7 +574,7 @@ def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
 def test_deselecting_restores_the_default_prefill(open_site):
     page, _ = open_site(path="english/")
     default_href = page.locator(_CTA).get_attribute("href")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.click()
     assert page.locator(_CTA).get_attribute("href") != default_href
     pick.click()   # toggle the selected row off
@@ -530,7 +587,7 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     """Every ticked row goes into the message, in the page's order whatever
     the order of the ticks; unticking one takes only its own clause out."""
     page, _ = open_site(path="climbing/")
-    rows = page.locator(".rows > li")
+    rows = page.locator(".rows > li:not(.rows__kid)")
     text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
     c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
     bring_who_row(page, 2)
@@ -567,10 +624,10 @@ def test_rows_are_keyboard_operable(open_site):
     """Tab to a row button, press Enter — it toggles, natively, because it is
     a real <button> (the origin mark's hit-regions are the house precedent)."""
     page, _ = open_site(path="english/")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.focus()
     assert page.evaluate(
-        "document.activeElement === document.querySelector('.rows > li .row__pick')"
+        "document.activeElement === document.querySelector('.rows > li:not(.rows__kid) .row__pick')"
     )
     page.keyboard.press("Enter")
     assert pick.get_attribute("aria-pressed") == "true"
@@ -605,7 +662,7 @@ def test_who_rows_show_a_mark_only_when_picked(open_site):
     was a third edge beside the full-width rules; it is gone, and the ink
     rule shows only on the picked row."""
     page, _ = open_site(path="climbing/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
     row.locator(".row__pick").click()
     page.wait_for_timeout(700)   # the opacity transition is --t (.6s)
@@ -618,7 +675,7 @@ def test_who_rows_resting_mark_is_absent_without_js(open_site):
     degrade with it, or a no-JS reader gets a mark for an interaction that
     isn't there."""
     page, _ = open_site(java_script_enabled=False, path="english/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
 
 
@@ -754,8 +811,14 @@ def test_specimen_note_link_sits_under_the_correction(open_site, lang):
 def test_a_section_ends_on_one_gap_after_its_last_row(open_site, path, section, width):
     """A list's last row gives back its padding with its rule, so the space
     from the last line of text to the next section is the section's own
-    padding, as everywhere else (it was 183-199px at 1280)."""
+    padding, as everywhere else (it was 183-199px at 1280).
+
+    main.js adds .rows__status, and the section's padding hangs off
+    `.sec:has(> .rows__status)`. Chrome restyles a :has() ancestor with the
+    next frame, so a read straight after load sometimes got the old 117px
+    (2026-12-24). Two frames, then measure."""
     page, _ = open_site(viewport={"width": width, "height": 900}, path=path, reduced_motion=True)
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
     gap = page.evaluate("""(id) => {
         const s = document.getElementById(id); let max = 0;
         const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
@@ -771,8 +834,8 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     page, _ = open_site(viewport=WIDE, path="climbing/", reduced_motion=True)
     nxt = page.locator("#contact")
     before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
-    bring_who_row(page, page.locator("#who .rows > li").count() - 1)
-    page.locator("#who .rows > li").last.locator(".row__pick").click()
+    bring_who_row(page, page.locator("#who .rows > li:not(.rows__kid)").count() - 1)
+    page.locator("#who .rows > li:not(.rows__kid)").last.locator(".row__pick").click()
     page.wait_for_timeout(300)
     assert page.locator("#who .rows__status a").is_visible()
     assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before
@@ -819,3 +882,34 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
     assert box["height"] >= 44
     beside = after["x"] >= box["x"] + box["width"]
     assert beside or after["y"] >= box["y"] + box["height"] + 14 + 8, (box, after)
+
+
+@pytest.mark.parametrize("path", ["index.html", "english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 900, 1280])
+def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
+    """2026-12-24: a centred title has a centred label, and the reviews' title
+    starts at the left edge under its own. Measured on the ink (a Range's
+    rects), since both boxes span the column wherever the words sit."""
+    page, _ = open_site(path=path, lang=lang, viewport={"width": width, "height": 812},
+                        has_touch=width < 600, reduced_motion=True)
+    ink = page.evaluate("""() => {
+        const ink = els => { let l = Infinity, r = -Infinity;
+            for (const e of els) { const g = document.createRange(); g.selectNodeContents(e);
+                for (const b of [...g.getClientRects(), ...[...e.querySelectorAll('svg')].map(s => s.getBoundingClientRect())])
+                    if (b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); } }
+            return [l, r]; };
+        const out = {};
+        for (const id of ['origin', 'voices', 'method', 'who']) {
+            const s = document.getElementById(id); if (!s) continue;
+            out[id] = [ink(s.querySelectorAll(':scope > .label > *')),
+                       ink([...s.querySelectorAll('h2')].filter(h => h.offsetHeight).slice(0, 1))];
+        }
+        return out; }""")
+    assert "method" in ink
+    for sec, (label, title) in ink.items():
+        assert label[0] >= 0 and label[1] <= width, (sec, label)
+        if sec == "voices":
+            assert abs(label[0] - title[0]) < 4, (sec, label, title)
+        else:
+            assert abs(sum(label) - sum(title)) / 2 < 8, (sec, label, title)

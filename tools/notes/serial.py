@@ -79,6 +79,9 @@ def body(note):
         'the podcast Serial), but for Netflix shows people say series or show.</span><span data-l="ru">serial в '
         'английском есть: так называют историю с продолжением (a BBC serial, подкаст Serial). Но про сериалы на '
         'Netflix говорят series или show.</span></p>',
+        # Mostly British (Wiktionary: series, broadcasting, UK).
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In Britain, series can also mean one season: series two is the second season.</span>'
+        '<span data-l="ru">В Британии series — это ещё и один сезон: series two значит «второй сезон».</span></p>',
     ]))
     why = section("why", "\n".join([
         # DRAFT for Igor: the post gives the facts; the wording is the note's.
@@ -129,7 +132,7 @@ NOTE = dict(
     og_desc="serial sounds like cereal. Сериал is a TV series or a TV show, серия is an episode. Six phrases and a test.",
     og_alt="Series, not cereal. A note by Igor Shatsev on the word serial.",
     ld_headline="Series, not cereal: сериал is not serial",
-    contact_lede_en="Mix-ups like this are hard to notice in your own English and easy to hear from outside. In the trial lesson we’ll find yours. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mix-ups like this are hard to notice in your own English and easy to hear from the outside. In the trial lesson we’ll find yours. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такую путаницу трудно заметить у себя и легко услышать со стороны. На пробном занятии найдём вашу. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “serial”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «serial». Хочу записаться на бесплатное занятие по английскому.",

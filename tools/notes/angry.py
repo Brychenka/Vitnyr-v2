@@ -63,10 +63,12 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 
 def body(note):
     words = section("words", "\n".join([
-        # Page 3, "How to use Angry correctly every time", and its memory trick.
+        # Page 3, "How to use Angry correctly every time", and not its memory trick (you
+        # share feelings with people): it doesn't explain with, and angry at a
+        # person is right too.
         head2("With people, about or at things.", "With — люди, about или at — ситуации.",
-              "Angry {{with}} a person; angry {{about}} or {{at}} a situation or a thing. [[You share feelings with people. You point frustration at events.]]",
-              "На человека злятся {{with}}; на ситуацию или вещь — {{about}} или {{at}}. [[Чувствами делятся с людьми — with. Раздражение направляют на события — at.]]"),
+              "Angry {{with}} a person; angry {{about}} or {{at}} a situation or a thing. [[For a situation, both are fine.]]",
+              "На человека злятся {{with}}, на ситуацию или вещь — {{about}} или {{at}}. [[О ситуации можно сказать и так, и так.]]"),
         register("Eight phrases with злиться на, and what English says", "Восемь фраз со «злиться на» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
@@ -126,7 +128,7 @@ NOTE = dict(
     og_desc="Angry with a person, about or at a situation. Eight phrases and a test.",
     og_alt="Angry with you, not on you. A note by Igor Shatsev on the preposition after angry.",
     ld_headline="Angry with you, not on you: the preposition after angry",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “angry”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «angry». Хочу записаться на бесплатное занятие по английскому.",

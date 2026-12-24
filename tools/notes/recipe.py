@@ -69,9 +69,9 @@ def body(note):
     ]))
     why = section("why", "\n".join([
         # DRAFT for Igor: the Latin root and the three rows.
-        head2("Рецепт sounds like receipt.", "«Рецепт» звучит как receipt.",
-              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but is spelled almost like receipt, so the two swap places. [[Learn them by sound]]:",
-              "Recipe, receipt и «рецепт» — все от латинского recipere, «получать». «Рецепт» по смыслу recipe, а пишется почти как receipt, вот они и меняются местами. [[Запоминайте их на слух]]:"),
+        head2("Рецепт looks like receipt.", "«Рецепт» похож на receipt.",
+              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but is spelled almost like receipt, so the two get mixed up. [[Learn them by sound]]:",
+              "Recipe, receipt и «рецепт» — все от латинского recipere, «получать». «Рецепт» по смыслу — recipe, а на вид — почти receipt, вот их и путают. [[Запоминайте их на слух]]:"),
         pull([
             ("рецепт блюда", "recipe", f'{ipa("/ˈresəpi/")} {both("three syllables", "три слога")}'),
             ("чек", "receipt", f'{ipa("/rɪˈsiːt/")} {both("the p is silent", "p не читается")}'),
@@ -117,7 +117,7 @@ NOTE = dict(
     og_desc="A recipe tells you how to cook. A receipt proves you paid, and its p is silent. Eight phrases and a test.",
     og_alt="A recipe is for cooking. A note by Igor Shatsev on recipe and receipt.",
     ld_headline="A recipe is for cooking: recipe vs receipt",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “recipe”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «recipe». Хочу записаться на бесплатное занятие по английскому.",

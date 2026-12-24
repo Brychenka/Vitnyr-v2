@@ -58,8 +58,8 @@ def body(note):
     words = section("words", "\n".join([
         # Page 03, «Что услышал носитель».
         head2("Fun is a good time. Funny is amusing, or odd.", "Fun — классно. Funny — смешно или странно.",
-              "If the trip was {{fun}}, you liked it and had a good time. If it was {{funny}}, either it made you laugh (maybe something went wrong) or it was a bit odd. [[Learners at every level mix them up because the words sound alike.]]",
-              "Если поездка была {{fun}}, вам понравилось и вы хорошо провели время. Если {{funny}}, было смешно (может, что-то пошло не так) или странно. [[Их путают на любом уровне: слова похожи по звучанию.]]"),
+              "If the trip was {{fun}}, you liked it and had a good time. If it was {{funny}}, either it made you laugh (maybe something went wrong) or it was a bit odd. [[Learners at every level mix them up.]] The words sound alike, and funny looks like the adjective from fun, the way sunny comes from sun.",
+              "Если поездка была {{fun}}, вам понравилось и вы хорошо провели время. Если {{funny}}, было смешно (может, что-то пошло не так) или странно. [[Их путают на любом уровне.]] Слова похоже звучат, а funny ещё и выглядит как прилагательное от fun: есть же sun и sunny."),
         register("Six pairs: fun and funny", "Шесть пар: fun и funny",
                  [("Fun: a good time", "Fun: классно, приятно"), ("Funny: amusing, or odd", "Funny: смешно или странно")],
                  [[cell(a, b), ("register__w", cell(c, d))] for a, b, c, d in PAIRS], cls=" register--pairs"),
@@ -96,13 +96,14 @@ NOTE = dict(
     from_linkedin=True,
     kind_en="Vocabulary", kind_ru="Лексика",
     count_en="fun · funny · 6 pairs", count_ru="fun · funny · 6 пар",
-    title_en="Train the pair, not the correction.", title_ru="Тренируйте пару, а не поправку.",
-    short_en="Train the pair, not the correction", short_ru="Тренируйте пару, а не поправку",
+    title_en="Fun isn’t funny.", title_ru="Тренируйте пару, а не поправку.",
+    short_en="Fun isn’t funny", short_ru="Тренируйте пару, а не поправку",
     ledger_spec=f'my vacation was {D("funny")} <span class="ledger__to" aria-hidden="true">→</span> was {I("fun")}',
-    card_en="Train the pair, <em>not the correction.</em>", card_ru="Тренируйте пару, <em>а не поправку.</em>",
+    card_v=2,  # the first card said "Train the pair, not the correction."
+    card_en="Fun <em>isn’t funny.</em>", card_ru="Тренируйте пару, <em>а не поправку.</em>",
     card_spec='was <span class="x">funny</span><span class="to">→</span>was <span class="ok">fun</span>',
-    # Page 05's line; the English is a DRAFT.
-    h1_en=["Train the pair,", "not the correction."], h1_ru=["Тренируйте пару,", "а не поправку."],
+    # The Russian is page 05's line; the English is a DRAFT.
+    h1_en=["Fun isn’t", "funny."], h1_ru=["Тренируйте пару,", "а не поправку."],
     # The post's first lines. The English is a DRAFT.
     stand_en="“My vacation was funny.” I heard it a couple of times this summer, from people at B2 and C1. They didn’t mean it was amusing, and certainly not that it was odd. [[The word they were looking for was fun.]]",
     stand_ru="«My vacation was funny». Слышал это пару раз за лето, от людей с B2 и C1. Они не имели в виду «смешной». И уж точно не «странный». [[Они искали слово fun: «приятный, классный».]]",
@@ -112,13 +113,13 @@ NOTE = dict(
     title_ru_head="Fun или funny: как сказать «было классно» по-английски — Игорь Шацев",
     desc_en="“My vacation was funny” sounds like your trip was amusing, or odd. You meant fun: a good time. Six pairs, why the mistake survives correction, and how to train it out.",
     desc_ru="«My vacation was funny» — значит, отпуск был смешной или странный. Fun — «классно», funny — «смешно» или «странно». Шесть пар, почему ошибка не уходит после поправки и как её убрать.",
-    og_title="Train the pair, not the correction: fun vs funny — Igor Shatsev",
+    og_title="Fun isn’t funny: fun vs funny — Igor Shatsev",
     og_desc="Fun is a good time; funny is amusing, or odd. Six pairs, and a way to make the right one stick.",
-    og_alt="Train the pair, not the correction. A note by Igor Shatsev on fun and funny.",
-    ld_headline="Train the pair, not the correction: fun and funny",
+    og_alt="Fun isn’t funny. A note by Igor Shatsev on fun and funny.",
+    ld_headline="Fun isn’t funny: the difference between fun and funny",
     # Page 08.
-    contact_lede_en="One correction doesn’t remove a mistake. A choice made twenty times does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Одна поправка не убирает ошибку. Убирает выбор, сделанный двадцать раз. Какая ошибка живёт у вас годами, хотя вы давно знаете, как правильно? На пробном занятии мы её найдём. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="One correction doesn’t remove a mistake. Making the right choice again and again does. Which mistake has stayed with you for years, even though you’ve long known the right form? In the trial lesson we’ll find it. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Одна поправка не убирает ошибку. Её убирает правильный выбор, сделанный много раз. Какая ошибка живёт у вас годами, хотя вы давно знаете, как правильно? На пробном занятии мы её найдём. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “fun” and “funny”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «fun» и «funny». Хочу записаться на бесплатное занятие по английскому.",
     body=body,

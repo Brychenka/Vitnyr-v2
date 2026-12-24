@@ -4,7 +4,7 @@ The Russian is his post, lightly cleaned; the English is a translation, a
 DRAFT for Igor (Q4). The practice lines are transcribed from his carousel
 slides "О вещах" and "О действиях"; action ii was hidden on the screenshot
 and is a stand-in (Q1)."""
-from lib import head2, practice_pair, register, section, spec_pair
+from lib import head2, practice_pair, register, section, spec_pair, strong
 
 PAIRS = [("CON", "flict", "con", "FLICT"), ("OB", "ject", "ob", "JECT"), ("PRO", "ject", "pro", "JECT"),
          ("PRO", "gress", "pro", "GRESS"), ("CON", "tract", "con", "TRACT"), ("CON", "trast", "con", "TRAST"),
@@ -38,6 +38,12 @@ def body(note):
                  [("A thing (noun)", "Вещь (существительное)"), ("An action (verb)", "Действие (глагол)")],
                  [[f"<b>{a}</b>{b}", ("register__w", f"{c}<b>{d}</b>")] for a, b, c, d in PAIRS],
                  cls=" register--pairs"),
+        # Not in the post: the rule has exceptions (stress checked in Longman).
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">' + strong(
+            "Not every pair moves. {{rePORT}}, {{supPORT}} and {{conTROL}} keep the stress on the second syllable, noun or verb. {{COMment}} and {{ANswer}} keep it on the first. If you’re not sure, look the word up.")
+        + '</span><span data-l="ru">' + strong(
+            "Ударение кочует не везде. У {{rePORT}}, {{supPORT}} и {{conTROL}} оно всегда на втором слоге, у {{COMment}} и {{ANswer}} — на первом, будь то существительное или глагол. Не уверены — загляните в словарь.")
+        + '</span></p>',
     ]))
     why = section("why", "\n".join([
         head2("Russian “проЕкт” puts the stress on the wrong syllable.", "Русское «проЕкт» кладёт гирю не на ту чашу.",
@@ -76,8 +82,8 @@ NOTE = dict(
     card_spec='my current pro<span class="x">JECT</span><span class="to">→</span><span class="ok">PRO</span>ject',
     h1_en=["The weight", "of stress."], h1_ru=["О весе", "ударения."],
     # "my students" replaces "my IT clients" (Igor, 2026-11-27: not IT-first).
-    stand_en="My students trip over these words, just as they do over {{CONflict}} and {{conFLICT}}. [[As a noun, the weight sits on the first syllable. As a verb, it moves to the second.]]",
-    stand_ru="На этих словах мои ученики спотыкаются так же, как на {{CONflict}} и {{conFLICT}}. [[У существительного вес на первом слоге, у глагола — на втором.]]",
+    stand_en="My students trip over pairs like {{PROject}} and {{proJECT}}, {{CONflict}} and {{conFLICT}}. [[As a noun, the weight sits on the first syllable. As a verb, it moves to the second.]]",
+    stand_ru="Мои ученики спотыкаются на парах вроде {{PROject}} и {{proJECT}}, {{CONflict}} и {{conFLICT}}. [[У существительного вес на первом слоге, у глагола — на втором.]]",
     figure=FIGURE,
     comment="/notes/noun-verb-stress/: Igor's LinkedIn post on noun/verb stress, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="PROject or proJECT? Noun and verb stress in English — Igor Shatsev",

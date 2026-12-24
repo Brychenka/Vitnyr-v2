@@ -9474,7 +9474,7 @@ marquee (see "Motion batch", 2026-12-05: no swipe row).
   `inert` in the code. The browser snapshot the review was read from lists
   `aria-hidden` content too (it also shows the footer's "our mo e."), which
   is likely where that finding came from.
-- `main.js?v=20261222q` on the five hand-written pages; notes regenerated for
+- `main.js?v=` bumped on the five hand-written pages; notes regenerated for
   the same bump. Tests not run (no Playwright in this environment).
 
 ## Each page's own channels (2026-12-23, `feature/footer-and-channels`)
@@ -9556,3 +9556,283 @@ for word apart from four fixes he agreed to.
   heading, the notes list, the pager, the share title and the share card
   (`card_v=2`); the caption under Fig. 1 lost its echo of it. Igor asked for
   no test run.
+
+## Thirteen wrong or misleading lines in the notes (2026-12-23, `feature/notes-grammar-fixes`)
+
+A teacher's read of all 30 English notes; Igor picked the group that taught
+something wrong. English and Russian changed together.
+
+- **agree:** "A state or an action?" was wrong, because agree is a state verb.
+  Now "An adjective or a verb?" / «Прилагательное или глагол?», in the
+  heading, share card (`card_v=2`), the English page's first specimen and the
+  label on its engraving (`lesson.py`).
+- **upper / higher:** "prices became higher" isn't natural English; now
+  "prices are higher" and "went up".
+- **recipe:** рецепт looks like receipt; it doesn't sound like it.
+- **passive:** question 2 asks what you mean ("that it happened, or that
+  somebody did it?"), since somebody did start the meeting. Happen has no
+  passive because it never takes an object.
+- **could-you:** "I was wondering if…" isn't a question, so the six lines
+  "already sound like requests".
+- **hear:** "only in simple" clashed with "Can you hear me?"; now "Hear rarely
+  takes -ing."
+- **third -s:** everyone can't be swapped for he, she or it, so it has its own
+  sentence; modals (she can help) are in the footnote.
+- **angry:** the "share feelings with people" trick is out: it doesn't explain
+  with. The line now says about and at both work for a situation.
+- **theme / topic:** test item 6 is an email with no subject line.
+- **weigh:** two test sentences keep their t, so the hint says two.
+- **normal:** нормально is "It went fine"; "went well" is for better than
+  okay. Share card `card_v=2`.
+- **cook:** "a professional cook" would be a chef; now a school canteen.
+
+## Explanations that didn't explain (2026-12-23, `feature/notes-explanations`)
+
+The second group from the teacher's read, each point checked again before it
+was changed. English and Russian changed together.
+
+- **noun-verb-stress:** the opening named no words and compared them to
+  conflict, which is one of them; it now names two pairs. A footnote says
+  which words don't move (rePORT, supPORT, conTROL; COMment, ANswer).
+- **word-order:** the test asks where always, already and very much go, and
+  nothing taught it; now a footnote does. "Request the review / review the
+  request" swaps the action and the object, and the text says so. The claim
+  that word order gets you misheard more often than accent had no source.
+- **percent:** the word to swap in is proportion. Portion needed an exception,
+  because nobody says "a high portion".
+- **fun-funny:** funny also looks like fun's adjective (sun, sunny). "A choice
+  made twenty times" lost its number. "The brain doesn't delete the wrong
+  link" stays: it fits what extinction research says about old learning.
+- **hear:** "two forces", the word in Igor's post. Anchors hold, they don't pull.
+- **manage:** could is right for one moment with see, hear, feel, understand
+  and remember.
+- **redact:** the figure says «замазать, скрыть» in place of «цензурировать»,
+  since the note goes on to redact passwords.
+- **will-be:** the two mistakes with будет, one sentence each.
+
+## Two reviews marked like homework (2026-12-24, `feature/marked-reviews`)
+
+- Artem's and Shokhrukh's quotes say where they started and where they got
+  to. The first is underlined in amber, the second in green, in both
+  languages, on home and `/english/`. Not a word of the quotes changed.
+- **Why an underline.** `.mark` can't be seen inside a quote (already `--fg`
+  at 500), which is what had held SITE-PLAN E4. 2px, so it isn't taken for a
+  link's 1px hairline.
+- **Written as longhands on purpose.** Older Safari drops the one-line
+  `text-decoration: underline 2px <colour>`, and the marks with it.
+- **Only a quote that says both.** Marking one with no clear "before" would be
+  reading something into it that the reviewer didn't write.
+- **No hidden "before" / "after" for screen readers.** It would be read out as
+  part of the quote, and the words already say it; the ink only points.
+- `initVoices()` copies the row with its marks, so nothing changed in
+  `main.js`. The page's length is the same to the pixel.
+
+## Discipline pages: the method closes on an engraved photo (2026-12-24, `feature/engraved-photos`)
+
+One wide engraving, drawn from a real photo, replaces the photos at the end
+of each method section (plan 2 of the twelve): the lesson on English, the
+park board on chess, the board on climbing. The captions are the photo
+view's own. The photos it replaced are all still in the photo view.
+
+- **`tools/engraving/photo.py`** draws a photo as horizontal lines that swell
+  with its darks (cream) or its lights (charcoal). Two drawings, not one
+  inverted: swapping the inks of one file turns the photo into a negative.
+- **Four files a plate**: wide and phone, in each theme's `--fg`, on a
+  transparent ground. Both themes' images are in the page; the hidden one is
+  `display: none` and lazy, so it never downloads (a test holds that).
+- **The phone crop is its own**, 4:5 and close in. With the wide drawing's
+  crop and thicker lines (14px of 1200) the face was lost; at 10px it reads.
+- **The climbing crop.** `climb-06-wide` is the landscape photo, but engraved
+  the climber disappears among the holds. `climb-01-board`, cropped from the
+  hand to the knee, reads at once.
+- **The lesson photo is Igor's retouch**, `reference/engraving/article-hand.webp`:
+  the hand rests under the chin. The retouch garbled the headline on the
+  laptop, which the lines hide but the lightbox would show, so the photo view
+  keeps the original.
+- **Height**: never more than the screen under the masthead.
+- The picture is the section's boundary, so the section gives back its bottom
+  padding and the next one its rule.
+
+## Awkward phrasing (2026-12-24, `feature/notes-phrasing`)
+
+The third group from the teacher's read: fifteen lines a native speaker would
+trip on. The Russian changed only in weigh, drunk, upper / higher and café,
+since the rest was a problem of the translation.
+
+- **Thirteen contact texts:** "from the outside".
+- **fun-funny** has a new English title, "Fun isn't funny." "Train the pair, not
+  the correction" is Igor's slide put into English word for word, and nobody
+  trains a correction. The Russian keeps his line. Share card `card_v=2`.
+- **variant:** «Дело не в словаре» answers nothing in English; the heading now
+  comes from the same slide, "Sounds familiar, means something else."
+- **weigh:** "Here the verb came first", which is what the paragraph under it
+  says. Weigh isn't the only verb: to weight exists too.
+- **theme / topic:** not "a word for each meaning", since theme has two of them.
+- **drunk:** "he's drunk" right after "have, has" read as "he has drunk", so it
+  has its own sentence, with is in full.
+- **upper / higher:** the opening question about gamers was never answered.
+  "Commands a higher salary" is correct, but too advanced for a table of basics.
+- **will-be:** "base form" throughout, the term the paragraph starts with.
+- **word-order, passive, cook, third -s, café:** one line each.
+
+## Small additions (2026-12-24, `feature/notes-additions`)
+
+The last group from the teacher's read, six points. English and Russian changed
+together.
+
+- **could-you:** the strike was on ", please", as if please were the mistake.
+  It's on "Send me" now, and please stays in the corrected line. The index row
+  and the share card (`card_v=2`) match. `/english/` has its own copy of this
+  specimen and strikes the order too since `feature/please-strike`;
+  its corrected line leaves please out, or it wraps on a desktop.
+- **hear:** the note already said "Do you hear me?" sounds stern; it now offers
+  "Did you catch that?" as the polite way to ask.
+- **au:** a plain hint for /ɔː/ (NQ11): law and saw, or a long Russian о.
+- **api-key:** the R row said /ɑː/ beside «ар». It's /ɑːr/, American, and a
+  footnote gives the British one.
+- **café:** résumé is American; in Britain it's a CV.
+- **serial:** in Britain, series can also mean one season.
+
+## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
+
+- "The method" and "Who this is for" have centred titles, and their small
+  labels sat at the left edge. They are centred now, as the label over the
+  home page's three doors already was.
+- The reviews' title was centred over a label at the left. The title moved
+  left instead: the row of quotes under it reads from the left edge.
+- **Russian at 320px.** "Как я тренирую шахматистов" and "…скалолазов" don't
+  fit beside their number. They broke in two there, and so did the number's
+  dash. `flex-wrap` now drops the words under the number, whole.
+- Only layout moved (no `transform`), and only in `style.css`.
+
+## Photos printed on the page's paper (2026-12-24, `feature/photos-on-paper`)
+
+On cream, a black-and-white photo's white is now the page's cream, not a
+brighter white beside it (plan 3 of the twelve): the discipline pages' hero
+photos, home's strip and the photo view. The files are untouched, and so are
+charcoal, the colour portraits and the photo in the lightbox.
+
+- **How**: `--photo-blend: multiply` on cream, `normal` on charcoal, where a
+  multiply would turn the photo black. No tint: sepia drifts toward amber.
+- **Brightness 0.98 -> 1.04** in cream's `--collage-filter`. The multiply takes
+  about 7% of the light; this gives most of it back to the greys. At 1.06 the
+  forearm in the chess photo started to lose its detail.
+- **Each photo blends into its own frame**, which carries `--bg` and
+  `isolation: isolate`, not into the page behind it. A reveal or a View
+  Transition cuts an element off from its backdrop while it runs, so a photo
+  blended into the page would show raw white and then snap to cream.
+- **Opening a photo.** The lightbox has the photo's real white, so it used to
+  arrive in one frame. Its snapshot now starts at the paper's lightness
+  (`--photo-lift`) and brightens as it grows, on the same curve and time.
+- `--lightbox-filter` keeps the lightbox at the old values.
+
+## School students on the English page (2026-12-24, `feature/english-school-exams`)
+
+Igor teaches school students too, and the page only spoke to
+adults. Nothing was added to its length: the lines that were there say more.
+
+- **The chess page's For me / For my child switch** now stands over the
+  English chain as well. It opens on "For me"; "For my child" turns all ten
+  links into a school student's version (one-word answers, behind the class,
+  freezing when called on, marks that won't go up), and the message to
+  Igor starts with "I'm looking for an English tutor for my child". `main.js`
+  needed no change: it is the same `.rows__kid` / `.row__kid` markup.
+- **Said without a click**: a sentence in §03's intro and one in the contact
+  text. §03's title is now "Where's the weak link?", as on chess, since it may
+  be the child's.
+- **Search**: the description names adults and school students, and the
+  structured data lists the school phrase. The title stays.
+- **The hero stays as it was.** It is for people who know English better than
+  they speak it, and that is still who the page is for first.
+- **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
+  yes, school exams no. IELTS and TOEFL stay, for adults.
+- The words, both languages, are drafts for Igor.
+
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
+
+## Look forward to (2026-12-24, `feature/note-look-forward`)
+
+A grammar note on `to` as a preposition, `/notes/look-forward-to/`, at Igor's
+request. All draft (NQ44).
+
+- **The library had one example already:** "He's used to working late" in the
+  used-to note, with no reason given. That note is about sound, so the grammar
+  got its own page, and the two link to each other.
+- **The check comes before the reason:** put "it" after to.
+- **Agree is the exception** and the note says so: "I agreed to it" passes the
+  check, but the verb is "agreed to help".
+- **Left out:** committed to, where both forms turn up.
+
+## In the content, amber means a mistake (2026-12-24, `feature/amber-means-mistake`)
+
+Plan 5 of the twelve, with two changes to it. The same amber bar marked "I am
+agree" and stood beside good advice in the method cards.
+
+- **Method cards (three discipline pages): the line is gone**, not grey as
+  planned. The cards already have a grey rule between them, and a second one
+  beside each example read as a table. The serif title and the grey text
+  separate the two parts, and the example gets the full width of its card.
+  `--page-ink`, meant to give each page its own colour there, was never set,
+  so climbing's line was amber too.
+- **`.more-link` is underlined in green**: "Find your level" was amber in the
+  English hero and green (`.page-cta`) further down the same page.
+- **Home's method intro: the phrase is plain bold.** "Right at the edge of what
+  you can already do" is no correction, and in green it looked like a link.
+- **Still amber on purpose**: the mark, the English and chess doors, the scroll
+  line and the pointer dot. They are the brand's ink, not a mark on the text.
+
+## A heading belongs to what follows it (2026-12-24, `feature/closer-headings`)
+
+Plan 11 of the twelve, with three changes to it. Between the rule and the
+content, a section's gaps were 117, 51 and 90px at 1280: the heading stood
+almost as far from its own content as from the section above. They are 117,
+26 and 56 now, the label gap that the who section already had.
+
+- **`--head-gap`** is the space under a heading, one name because the plates
+  subtract it: a plate's sky keeps the distance it had.
+- **A phone keeps the 48px under the heading.** The plan had 36, too near the
+  24 between a heading and its intro to tell the two apart. Only the label
+  moves there (28 to 18px).
+- **The method's intro on home sits 28px under its heading, not 77.** That gap
+  was the two-column heads' gutter, used as a row gap in a stacked head.
+- **"Opens Telegram" gets more room, not less** (10 to 18px): the g of
+  "English lesson" nearly touched it.
+- The space above and below a section is unchanged.
+
+## The contact headline is a speech bubble (2026-12-24, `feature/message-bubble`)
+
+Plan 7 of the twelve was a whole contact section in solid green. Mocked up on
+the real pages it had three faults: 1.4 screens of green (1.6 on a phone) ran
+straight into "Your move.", so the page ended loudly twice; on charcoal the
+footer is cream, so the page went charcoal, green, cream; and the headline
+still didn't look like a link. Igor asked for a compromise and saw the section
+in sage (small grey text falls to 4.3:1), sage with an underlined headline, a
+deeper green (a third colour), and the headline alone in a bubble. The bubble
+was built in solid green first, then compared with sage.
+
+- **The shape**: `.contact__cta` is the hero message button grown up, its tail
+  towards the portrait's face. Home has no portrait here, so its tail hangs
+  down towards the figure at the table.
+- **The colour**: `--sage` on cream, where a lighter one faded into the page.
+  On charcoal sage is 1.4:1 against the page and the bubble was hardly there,
+  so `--message` is a greener mix, 2:1. The words read 8:1 or better.
+- **Smaller type under 900px**, and smaller again in Russian: «скалолазанию» has
+  to fit beside the photo at 320px. On home's laptop layout it is a little
+  smaller too, so the English stays on two lines.
+- **The pointer dot is cream over it on charcoal** (`.on-message`): green
+  doesn't show there.
+- **The notes' ending is unchanged**, so the rules are scoped by
+  `.sec--contact:not(.sec--contact-note)`.

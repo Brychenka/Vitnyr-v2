@@ -250,6 +250,13 @@
   --sage:    #D1D4C8;
   --sage-on: #BFC7B8;
 
+  /* The contact headline's speech bubble (.contact__cta): the hero button's
+     sage here, a greener mix of its own on charcoal. --message-dot is the
+     pointer dot over it. */
+  --message:     var(--sage);
+  --message-on:  var(--sage-on);
+  --message-dot: var(--cursor-active-ink);
+
   --serif: Lora, "Lora Fallback", Georgia, "Times New Roman", serif;
   --sans:  Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono:  "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -275,6 +282,9 @@
   --head: calc(var(--lockup) * 0.2762 + 2 * clamp(18px, 2.4vw, 30px));
   --maxw: 1320px;
   --measure: 62ch;
+  /* Under a section's heading, before its content. About half the padding
+     above the label, so a heading belongs to what follows it. */
+  --head-gap: clamp(48px, 4.4vw, 64px);
 
   /* One type scale: nine text steps, used by name. Display type (the hero
      lines, the footer line, the home doors, the contact headline, the notes'
@@ -298,8 +308,16 @@
   /* Collage photos go grayscale so their colour never competes with the two
      accents (no sepia or hue-rotate: those tint toward a reserved hue).
      contrast(1.08) gives a real black point; the dark block nudges brightness
-     so a photo weighs the same on both grounds. */
-  --collage-filter: grayscale(1) contrast(1.08) brightness(0.98);
+     so a photo weighs the same on both grounds.
+     On cream the photos are printed on the page: --photo-blend multiplies them
+     into --bg, so a photo's white is the paper's cream. The brightness makes up
+     for what the multiply takes from the greys. Charcoal doesn't blend: a
+     multiply there would turn the photo black. The lightbox shows the photo
+     itself, unblended, with its own filter. */
+  --collage-filter: grayscale(1) contrast(1.08) brightness(1.04);
+  --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
+  --photo-blend: multiply;
+  --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
 }
 
 /* ---------- charcoal pair ----------
@@ -319,7 +337,13 @@
   --green-dim: #304936;
   --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
   --sage-on: #2D3E2C;
+  --message:     #344C34;   /* 55% and 67%: at the button's 30% a shape this big all but vanished (1.4:1, now 2:1) */
+  --message-on:  #3B583C;
+  --message-dot: var(--fg);   /* green doesn't show on it */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
+  --lightbox-filter: var(--collage-filter);
+  --photo-blend: normal;
+  --photo-lift: 1;
   --cursor-active-ink: var(--ink-target);   /* green over controls on charcoal */
 }
 
@@ -784,8 +808,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .nobr { white-space: nowrap; }
 
 /* Colour as text, only where a word IS the specimen or IS the fix:
-   .mark--target on the method's one target phrase, and the culprit/fix word
-   inside each specimen line (where it keeps the line's mono weight). Both
+   the culprit/fix word inside each specimen line (where it keeps the line's
+   mono weight), and the habit and the fix in a long-form note. Both
    read the text-safe --amber-text / --green-text, never the ink hex. */
 .mark--specimen { color: var(--amber-text); }
 .mark--target   { color: var(--green-text); }
@@ -812,7 +836,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   line-height: 1.35;                 /* Russian labels wrap */
-  margin-bottom: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(18px, 2vw, 28px);
 }
 /* Section numbers are 12px text, so they must hold 4.5:1 in both pairs —
    amber is 3.07:1 on cream. Weight and the full-strength foreground carry the
@@ -861,7 +885,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
-  margin-bottom: clamp(48px, 7vw, 96px);
+  margin-bottom: var(--head-gap);
 }
 .sec__head h2 { font-size: clamp(27px, 3.6vw, 48px); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; }
 .sec__lede { max-width: var(--measure); color: var(--fg2); }
@@ -881,8 +905,13 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   .sec__head { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 90px); }
 }
 
-/* the method and who heads are a centred single column */
+/* the method and who heads are a centred single column, label included: a
+   label stands where its title stands (2026-12-24; .sec--doors does the same).
+   Where the words don't fit beside the number (Russian at 320px) they drop
+   under it whole, instead of breaking in two beside it. */
+#method > .label, #who > .label { justify-content: center; flex-wrap: wrap; row-gap: 4px; }
 #method .sec__head, #who .sec__head { text-align: center; }
+#method .sec__head { row-gap: clamp(24px, 2.2vw, 28px); }   /* stacked at every width, so the intro keeps a line's distance, not a column's */
 #method .sec__head h2, #who .sec__head h2 { max-width: var(--measure); margin-inline: auto; }
 #method .sec__lede, #who .sec__lede { margin-inline: auto; }
 @media (min-width: 900px) {
@@ -1219,7 +1248,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    subpaths would stutter on a phone), then the accents ink in. Hidden
    states exist only under html.js with motion allowed. */
 .plate {
-  margin: calc(clamp(48px, 7vw, 96px) * -0.55) calc(var(--gut) * -1) clamp(18px, 2.5vw, 34px);
+  margin: calc(clamp(48px, 7vw, 96px) * .45 - var(--head-gap)) calc(var(--gut) * -1) clamp(18px, 2.5vw, 34px);   /* its sky sits closer to the head than --head-gap */
   height: clamp(190px, 27vw, 360px);
   color: var(--fg);
   pointer-events: none;
@@ -1877,7 +1906,6 @@ html:not(.js) .rows__hint { display: none; }
    real one under the text. Everything here hangs off .chain, which only JS
    adds: without it the rows are the plain list above. */
 .sec--chain { padding-top: clamp(64px, 9vh, 120px); }
-.sec--chain .label { margin-bottom: clamp(18px, 2vw, 28px); }
 .sec--chain .sec__head { gap: 0; margin-bottom: 10px; }   /* the hidden language's heading is a grid item too, so a gap would count twice */
 .sec--chain .sec__lede { margin-top: 14px; text-wrap: balance; }
 .sec--chain .rows__hint { margin: 0; }
@@ -1975,13 +2003,18 @@ html.js .chain .rows > li.rows__kid { display: none; }   /* the switch above the
 .collage__fig--11 .collage__slot { aspect-ratio: 1 / 1; }
 .collage__fig--916 .collage__slot { aspect-ratio: 9 / 16; }
 
+/* Each photo blends into its own frame's paper, not the page behind it: a
+   reveal or a View Transition cuts an element off from its backdrop while it
+   runs, and the photo would show its raw white and then snap to cream. */
+.collage__slot, .proof__strip { background: var(--bg); isolation: isolate; }
+
 /* The photo fills the reserved ratio box; object-fit locks the crop, so
    nothing shifts on decode. Grayscale is --collage-filter. */
 .collage__slot:has(img) { padding: 0; }
 .collage img {
   display: block; width: 100%; height: 100%;
   object-fit: cover;
-  filter: var(--collage-filter);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
   /* Hover/focus scale on the image, never the grid item; the slot's
      overflow: hidden contains it. .6s tracks D.state in main.js. */
   transition: transform .6s var(--e);
@@ -2091,13 +2124,17 @@ html.js.collage-open, html.js.collage-open body { overflow: hidden; }
 /* The photo growing into the lightbox: a cropped tile becomes the whole
    frame, so both snapshots fill the moving box and crop to it (cover)
    instead of stretching between the two shapes. No crossfade of their own:
-   the tile hands straight over to the full photo. */
+   the tile hands straight over to the full photo. On cream the tile's white
+   is the paper's, so the photo starts at that lightness and brightens as it
+   grows; otherwise its white flashed on in one frame. */
 ::view-transition-old(lightbox-photo),
 ::view-transition-new(lightbox-photo) {
   width: 100%; height: 100%; object-fit: cover; overflow: clip;
   animation: none; mix-blend-mode: normal;
 }
 ::view-transition-old(lightbox-photo) { display: none; }
+::view-transition-new(lightbox-photo) { animation: photo-lift var(--t) var(--e) both; }
+@keyframes photo-lift { from { filter: brightness(var(--photo-lift)); } to { filter: brightness(1); } }
 @keyframes vt-out { 0% { opacity: 1; } 35%, 100% { opacity: 0; } }
 @keyframes vt-in { 0%, 35% { opacity: 0; } 100% { opacity: 1; } }
 /* Inside a route transition the view doesn't run its own fade too (main.js
@@ -2178,7 +2215,7 @@ html.vt-route.collage-open .tools__photos .tool__now { view-transition-name: too
   max-height: calc(100vh - 2 * var(--lb-pad) - var(--lb-meta));
   max-height: calc(100dvh - 2 * var(--lb-pad) - var(--lb-meta));
   width: auto; height: auto;
-  filter: var(--collage-filter);
+  filter: var(--lightbox-filter);
   /* .6s tracks D.state in main.js */
   transition: filter .6s var(--e);
 }
@@ -2427,7 +2464,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .proof__strip img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover;
-  filter: var(--collage-filter);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
 /* climb-07 is landscape: keep Igor, not the wall, in the 4:5 window */
 .proof__strip .proof__img--left { object-position: 25% 50%; }
@@ -2444,8 +2481,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    into one long row, cloned once, that main.js drifts with translate3d on
    .voices__track. The reveal rises .voices__band instead, so the drift and
    the reveal never share an element's transform. */
-#voices .sec__head { text-align: center; }
-#voices .sec__head h2 { max-width: var(--measure); margin-inline: auto; }
+/* one column: the title runs on one line, at the left edge under its label */
 @media (min-width: 900px) {
   #voices .sec__head { grid-template-columns: none; }
 }
@@ -2497,6 +2533,15 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
+/* Marked like homework: where the student started in amber, where they got to
+   in green. Only in a quote that says both itself, in the reviewer's own
+   words, so the words carry the meaning and the ink only points at it. 2px,
+   so it isn't taken for a link's hairline. */
+.voice__was, .voice__now {
+  text-decoration: underline; text-decoration-color: var(--ink-specimen);
+  text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.voice__now { text-decoration-color: var(--ink-target); }
 .voice__who {
   display: grid; grid-template-columns: 28px auto; column-gap: 12px; row-gap: 2px;
   align-items: baseline; justify-content: start;
@@ -2571,8 +2616,9 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   line-height: 1.02; letter-spacing: -.03em;
   margin-bottom: clamp(24px, 3vw, 40px);
 }
-/* The headline is the link. Its cues are the pointer dot and the "Opens
-   Telegram" line under it. */
+/* The headline is the link. On the four pages it is a speech bubble (below);
+   in a note's ending it is a line of text, and its cues are the pointer dot
+   and the "Opens Telegram" line under it. */
 .contact__cta { color: var(--fg); position: relative; }
 /* Each handle sits right behind its platform name, as one unit. No arrow
    here (only .contact__cta and .proof__link have one) and a doubled top
@@ -2640,7 +2686,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .contact__via {
   font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2); letter-spacing: .01em;
-  margin: calc(-1 * clamp(24px, 3vw, 40px) + 10px) 0 clamp(24px, 3vw, 40px);
+  margin: calc(-1 * clamp(24px, 3vw, 40px) + 18px) 0 clamp(24px, 3vw, 40px);   /* 18px clears the g of "English" */
 }
 /* The way in for a reader without Telegram, on the same quiet line. The
    ::before widens the tap target without moving the text. */
@@ -2744,6 +2790,59 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   }
   .contact__head--chair .vig--empty-chair { margin-top: 0; height: auto; }
   .contact__head--chair .vig--empty-chair .vig__svg { width: 100%; height: auto; }
+}
+
+/* The contact headline as a speech bubble (Igor, 2026-12-24): the hero's
+   message button grown up, on the four pages and not in the notes. The tail points at whoever is speaking: at the portrait's face, and
+   on home, which has no portrait here, down towards the figure at the table.
+   As in .page-cta--msg the shape is a clip-path on ::before, so the focus
+   outline isn't clipped. --tail is how far it reaches out; --tail-y, how far
+   down the side it starts, or --tail-x, how far along the bottom. */
+.sec--contact:not(.sec--contact-note) .contact__big {
+  --tail: 13px; --tail-y: 36px; --tail-x: calc(100% - 28px);
+  font-size: clamp(25px, 7.6vw, 56px); line-height: 1.08;
+  margin-bottom: 18px;
+}
+/* «скалолазанию» is 6.9em wide and has to fit beside the photo at 320px. */
+html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
+  font-size: clamp(19.5px, min(10.6vw - 14.5px, 7.6vw), 56px);
+}
+.sec--contact:not(.sec--contact-note) .contact__cta {
+  isolation: isolate; display: block; padding: 18px 12px 20px 16px;
+  color: var(--fg);
+}
+.sec--contact:not(.sec--contact-note) .contact__cta::before {
+  content: ""; position: absolute; inset: 0 calc(-1 * var(--tail)) 0 0; z-index: -1;
+  background: var(--message);
+  --edge: calc(100% - var(--tail));
+  clip-path: polygon(0 0, var(--edge) 0, var(--edge) var(--tail-y), 100% var(--tail-y),
+    var(--edge) calc(var(--tail-y) + 1.4 * var(--tail)), var(--edge) 100%, 0 100%);
+  transition: background-color var(--t) var(--e);
+}
+.sec--contact:not(.sec--contact-note) .contact__cta:is(:hover, :focus-visible)::before { background: var(--message-on); }
+.sec--contact:not(.sec--contact-note) .contact__via { margin-top: 0; }
+.sec--contact:not(.sec--contact-note) .contact__portrait { margin-top: 0; }   /* the photo's top on the bubble's */
+.sec--contact:has(.contact__head--chair) .contact__big { margin-bottom: 30px; }
+.sec--contact:has(.contact__head--chair) .contact__cta::before {
+  inset: 0 0 calc(-1 * var(--tail));
+  clip-path: polygon(0 0, 100% 0, 100% var(--edge), var(--tail-x) var(--edge), var(--tail-x) 100%,
+    calc(var(--tail-x) - 1.4 * var(--tail)) var(--edge), 0 var(--edge));
+}
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .sec--contact:not(.sec--contact-note) .contact__cta { padding: 26px 24px 30px; }
+  .sec--contact:has(.contact__head--chair) .contact__big { --tail-x: 318px; }   /* the engraving stops at 400px here */
+}
+@media (min-width: 900px) {
+  .sec--contact:not(.sec--contact-note) .contact__big {
+    --tail: 30px; --tail-y: 92px;
+    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.02;
+  }
+  html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big { font-size: clamp(34px, 6.4vw, 88px); }
+  .sec--contact:not(.sec--contact-note) .contact__cta { padding: 34px 38px 42px; }
+  /* Two lines in English, as before the bubble, and three in Russian, so the
+     channels stay in view. */
+  .sec--contact:has(.contact__head--chair) .contact__big { font-size: clamp(34px, 5.7vw, 76px); margin-bottom: 24px; }
+  html[data-lang="ru"] .sec--contact:has(.contact__head--chair) .contact__big { font-size: clamp(34px, 5.2vw, 70px); }
 }
 
 /* The notes' ending (tools/notes/lib.py note_contact): a reading page's
@@ -3099,6 +3198,9 @@ html.has-cursor.cursor-out .cursor { opacity: 0; }
 html.has-cursor.cursor-active .cursor__dot { background: var(--cursor-active-ink); }
 html.has-cursor.cursor-active .cursor.is-specimen .cursor__dot { background: var(--ink-specimen); }
 html.has-cursor.cursor-active .cursor.is-target .cursor__dot { background: var(--cursor-active-ink); }
+/* On the contact bubble: the usual accent on cream, the words' cream on
+   charcoal. main.js sets .on-message. */
+html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-dot); }
 /* Over the footer the ground is the other pair, so the dot flips with it;
    over the footer's controls it takes amber, the accent that carries on both
    grounds. main.js sets .on-foot. */
@@ -3347,11 +3449,11 @@ html.js .collage .reveal.is-in .collage__slot {
 /* One image rule for every photo a discipline page shows inline: the
    collage view's treatment (grayscale per theme, cover-fit in a reserved
    ratio box), without the collage's lightbox or hover zoom. */
-.page-hero__photo img, .page-photos img {
+.page-hero__photo img {
   display: block; width: 100%; height: 100%;
-  object-fit: cover; filter: var(--collage-filter);
+  object-fit: cover; filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
-.page-hero__photo figcaption, .page-photos figcaption {
+.page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
 }
 
@@ -3429,31 +3531,41 @@ html.js .collage .reveal.is-in .collage__slot {
 @media (max-width: 599.98px) { .page-cta--msg { padding-inline: 20px; } }
 
 /* Method on a discipline page: under each card's principle, this
-   discipline's example, set off by a hairline in its ink. */
-.mech__here {
-  margin-top: 1.1em; padding-left: 14px; color: var(--fg2);
-  border-left: 2px solid var(--page-ink, var(--ink-specimen));
-}
+   discipline's example. The grey under the serif sets it apart: no rule
+   beside it, since amber would call it a mistake and a grey one would
+   double the lines between the cards. */
+.mech__here { margin-top: 1.1em; color: var(--fg2); }
 
-.page-photos { display: grid; gap: 32px clamp(16px, 3vw, 40px); margin-top: clamp(48px, 7vw, 96px); }
-.page-photos .collage__fig { margin: 0; }
-/* the pair splits the full content width */
-@media (min-width: 600px) {
-  .page-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The method section closes on a photo drawn as an engraving, edge to edge
+   (tools/engraving/photo.py). The files are transparent and carry the theme's
+   own ink, so each theme has its own; the hidden one is lazy and never
+   downloads. Never taller than the screen under the masthead. */
+.engraved { margin: clamp(48px, 7vw, 96px) calc(50% - 50vw) 0; }
+.engraved img {
+  display: block; width: 100%; height: auto;
+  max-height: calc(100vh - var(--head)); max-height: calc(100svh - var(--head));
+  object-fit: cover; object-position: 50% 30%;
 }
+.engraved .engraved__charcoal, :root[data-theme="dark"] .engraved .engraved__cream { display: none; }
+:root[data-theme="dark"] .engraved .engraved__charcoal { display: block; }
+.engraved figcaption { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
+/* The picture is the boundary: no rule under it, and the next section's own
+   padding is the gap. */
+.sec:has(> .engraved:last-child) { padding-bottom: 0; }
+.sec:has(> .engraved:last-child) + .sec { border-top: 0; }
 
 /* "The full note" and the way into the notes (English page): small caps,
-   an arrow, an underline that grows from the left. */
+   an arrow, an underline that grows from the left. Green, as .page-cta:
+   in the content amber means a mistake. */
 .more-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(32px, 5vw, 64px); margin-top: clamp(24px, 3vw, 36px); }
 .more-link {
-  --link-ink: var(--ink-specimen);
   position: relative; display: inline-flex; align-items: center; gap: 12px;
   font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
   color: var(--fg); padding-bottom: 6px;
 }
 .more-link::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: var(--link-ink); transform: scaleX(.3); transform-origin: left;
+  background: var(--ink-target); transform: scaleX(.3); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
 .more-link svg { width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
@@ -3461,7 +3573,8 @@ html.js .collage .reveal.is-in .collage__slot {
 .more-link:hover svg, .more-link:focus-visible svg { transform: translateX(6px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-cta svg, .more-link svg, .page-cta::after, .more-link::after, .page-cta--msg::before { transition: none; }
+  .page-cta svg, .more-link svg, .page-cta::after, .more-link::after, .page-cta--msg::before,
+  .sec--contact:not(.sec--contact-note) .contact__cta::before { transition: none; }
 }
 
 /* ==========================================================================

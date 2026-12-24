@@ -17,12 +17,12 @@ D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
 CUT = lambda w: f'<span class="ear__cut">{w}</span>'
 
-# Higher | upper. Rows 1-4 are page 06 (row 3's upper is page 04's jaw,
-# so the test can use the upper back); rows 5 and 6 are from the post,
+# Higher | upper. Rows 1-4 are page 06 (row 2 in plainer words; row 3's
+# upper is page 04's jaw, so the test can use the upper back); rows 5 and 6 are from the post,
 # their higher halves DRAFT for Igor (NQ29).
 PAIRS = [
     ("Place the artwork <b>higher</b> on the wall.", "Store it in the <b>upper</b> cabinet."),
-    ("He commands a <b>higher</b> salary.", "They belong to <b>upper</b> management."),
+    ("He earns a <b>higher</b> salary now.", "They’re in <b>upper</b> management."),
     ("Her cheekbones sit <b>higher</b> than average.", "She had surgery on her <b>upper</b> jaw."),
     ("Temperatures will be <b>higher</b> tomorrow.", "There’s a disturbance in the <b>upper</b> atmosphere."),
     ("We moved to a <b>higher</b> floor.", "The <b>upper</b> floors are all offices."),
@@ -36,8 +36,8 @@ TEST = [
     (f"I want an {CUT('upper')} salary.", False, "«зарплата повыше»", "«зарплата повыше»",
      f"I want a {I('higher')} salary."),
     ("My upper back hurts after a day at the desk.", True, "", "", ""),
-    (f"Prices became {CUT('upper')} this year.", False, "«цены стали выше»", "«цены стали выше»",
-     f"Prices became {I('higher')} this year."),
+    (f"Prices {CUT('became upper')} this year.", False, "«цены стали выше»", "«цены стали выше»",
+     f"Prices {I('are higher')} this year."),
     ("The new laptop has a higher screen resolution.", True, "", "", ""),
     (f"Can you hang the picture a bit {CUT('upper')}?", False, "«повесить повыше»", "«повесить повыше»",
      f"Can you hang the picture a bit {I('higher')}?"),
@@ -80,8 +80,8 @@ def body(note):
         # DRAFT for Igor (NQ29): the test as one question, after the cold
         # review ("is there a lower one?" broke on lower, the comparative).
         head2("Can you add than?", "Можно добавить than?",
-              "Ask whether you’re comparing. If you can add {{than}} (higher than last year, higher than theirs), the word is higher. Upper names the top part of one thing, as against its bottom part: the upper lip, the upper deck, the upper back. [[And upper only goes before a noun: prices can’t become upper, and a picture can’t hang upper.]] Russian draws a similar line: upper is верхний; higher is выше, более высокий.",
-              "Спросите себя, сравниваете ли вы. Если можно добавить {{than}} (higher than last year, higher than theirs), нужно higher. Upper называет верхнюю часть чего-то одного в противовес нижней: upper lip, upper deck, upper back. [[И upper ставят только перед существительным: цены не могут стать upper, а картину нельзя повесить upper.]] В русском похожая граница: upper — «верхний», higher — «выше», «более высокий»."),
+              "Ask whether you’re comparing. If you can add {{than}} (higher than last year, higher than theirs), the word is higher. Upper names the top part of one thing, as against its bottom part: the upper lip, the upper deck, the upper back. [[And upper only goes before a noun: prices can’t be upper, and a picture can’t hang upper.]] Russian draws a similar line: upper is верхний; higher is выше, более высокий.",
+              "Спросите себя, сравниваете ли вы. Если можно добавить {{than}} (higher than last year, higher than theirs), нужно higher. Upper называет верхнюю часть чего-то одного в противовес нижней: upper lip, upper deck, upper back. [[И upper ставят только перед существительным: цены не могут быть upper, а картину нельзя повесить upper.]] В русском похожая граница: upper — «верхний», higher — «выше», «более высокий»."),
         pull([
             # Page 05.
             ("верхняя губа", "the upper lip",
@@ -90,8 +90,8 @@ def body(note):
             ("верхние этажи", "the upper floors", both("The top part of one building.", "Верхняя часть одного здания.")),
             ("зарплата выше", "a higher salary",
              both("Higher than before, or than someone else’s.", "Выше, чем была, или чем у кого-то другого.")),
-            ("цены стали выше", "prices became higher",
-             both("After be, become or get, upper never works.", "После be, become или get upper не ставят.")),
+            ("цены стали выше", "prices are higher",
+             both("After be, upper never works. A verb is even simpler: prices went up.", "После be upper не ставят. Ещё проще — глаголом: prices went up.")),
         ]),
     ]))
     test = section("practice", "\n".join([
@@ -120,9 +120,9 @@ NOTE = dict(
     card_spec='an <span class="x">upper</span> salary<span class="to">→</span>a <span class="ok">higher</span> salary',
     # DRAFT: from the post's hidden lower half.
     h1_en=["Every upper", "has a lower."], h1_ru=["У каждого upper", "есть lower."],
-    # The post's first lines. The English is a DRAFT.
-    stand_en="The most common gamer mistake in English? I often hear IT people and gamers use upper to mean “higher”. I think something like this goes on in their heads: up is вверх, so up plus -er must be выше. [[But upper can’t stand in for higher, or the other way round, even though both point upward.]]",
-    stand_ru="Самая частая ошибка геймеров в английском? Постоянно слышу upper в значении «выше» от айтишников и геймеров. Думаю, в голове происходит что-то такое: up — вверх, значит, up + er — выше. [[Но upper не может заменить higher, и наоборот, хотя оба указывают вверх.]]",
+    # The post's first lines, without its opening question. The English is a DRAFT.
+    stand_en="I often hear IT people and gamers use upper to mean “higher”. I think something like this goes on in their heads: up is вверх, so up plus -er must be выше. [[But upper can’t stand in for higher, or the other way round, even though both point upward.]]",
+    stand_ru="Постоянно слышу upper в значении «выше» от айтишников и геймеров. Думаю, в голове происходит что-то такое: up — вверх, значит, up + er — выше. [[Но upper не может заменить higher, и наоборот, хотя оба указывают вверх.]]",
     figure=FIGURE,
     comment="/notes/upper-higher/: Igor's LinkedIn post and carousel on upper and higher, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“I want an upper salary”? Upper vs higher — Igor Shatsev",
@@ -134,7 +134,7 @@ NOTE = dict(
     og_alt="Every upper has a lower. A note by Igor Shatsev on upper and higher.",
     ld_headline="Every upper has a lower: upper and higher",
     # Page 07's line, then DRAFT for Igor.
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “upper” and “higher”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «upper» и «higher». Хочу записаться на бесплатное занятие по английскому.",

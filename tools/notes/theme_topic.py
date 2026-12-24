@@ -30,8 +30,10 @@ PHRASES = [
     (RU(f"{hit('Тема', 'Тема')} конференции"), f"the {I('theme')} of the conference"),
 ]
 
-# Which would a native speaker say? Page 05's four sentences are items 1, 2, 4,
-# 6 (its Russian gaps put into English); the other four are DRAFT. Not
+# Which would a native speaker say? Page 05's sentences are items 1, 2 and 4
+# (its Russian gaps put into English); the rest are DRAFT. Its fourth, "Sorry,
+# wrong subject. I replied to the wrong thread", is out: a wrong thread isn't a
+# wrong subject line, so item 6 is an email with no subject. Not
 # "discuss this theme": Agile and UX research use theme there (cold review).
 # Five wrong, three right.
 TEST = [
@@ -43,8 +45,8 @@ TEST = [
     ("The theme of this ad campaign is nostalgia.", True, "", "", ""),
     (f"We’re going off {CUT('theme')} again.", False, "«опять ушли от темы»", "«опять ушли от темы»",
      f"We’re going off {I('topic')} again."),
-    (f"Sorry, wrong {CUT('theme')}. I replied to the wrong thread.", False, "«не та тема письма»", "«не та тема письма»",
-     f"Sorry, wrong {I('subject line')}. I replied to the wrong thread."),
+    (f"Your last email had no {CUT('theme')}.", False, "«письмо без темы»", "«письмо без темы»",
+     f"Your last email had no {I('subject line')}."),
     ("The party had a 1920s theme.", True, "", "", ""),
     (f"I’m not an expert on this {CUT('theme')}.", False, "«не эксперт в этой теме»", "«не эксперт в этой теме»",
      f"I’m not an expert on this {I('topic')}."),
@@ -66,7 +68,7 @@ def body(note):
     words = section("words", "\n".join([
         # Page 02's heading; page 03's line.
         head2("Two different words.", "Два разных слова.",
-              "Topic and subject are what a meeting, an email or a call is about. Theme is an idea that ties something bigger together: a book, a campaign, a whole conference. Each talk at the conference has its own topic. Theme is also a look or a style, like a dark theme in an app or the theme of a party. [[One Russian word, and English picks by meaning.]]",
+              "Topic and subject are what a meeting, an email or a call is about. Theme is an idea that ties something bigger together: a book, a campaign, a whole conference. Each talk at the conference has its own topic. Theme is also a look or a style, like a dark theme in an app or the theme of a party. [[Russian has one word; in English, the choice depends on the meaning.]]",
               "Topic и subject — то, о чём встреча, письмо или созвон. Theme — идея, которая объединяет что-то большое: книгу, кампанию, целую конференцию. А у каждого доклада на конференции — свой topic. Ещё theme — это оформление или стиль: тёмная тема в приложении, тематическая вечеринка. [[Слово в русском одно, а в английском выбор зависит от смысла.]]"),
         register("Eight phrases with тема, and what English says", "Восемь фраз со словом «тема» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
@@ -91,9 +93,9 @@ def body(note):
     test = section("practice", "\n".join([
         # Page 06's last line.
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
-              "Pick every sentence that sounds right to you, then check. [[You know the word. The question is whether you can hear where it stops]].",
+              "Pick every sentence that sounds right to you, then check. [[You know the word. The question is when not to use it]].",
               "Отметьте все фразы, которые звучат правильно, и проверьте. [[Слово вы знаете. Вопрос — слышите ли вы, где у него граница]]."),
-        "  <!-- DRAFT for Igor (SITE-PLAN.md NQ26): items 3, 5, 7 and 8. -->",
+        "  <!-- DRAFT for Igor (SITE-PLAN.md NQ26): items 3, 5, 6, 7 and 8. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
     ]), cls=" sec--ear")
     return "\n\n".join([words, why, test])
@@ -129,7 +131,7 @@ NOTE = dict(
     og_alt="Change the subject, not the theme. A note by Igor Shatsev on theme and topic.",
     ld_headline="Change the subject, not the theme: theme, topic and subject",
     # DRAFT for Igor.
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “theme” and “topic”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «theme» и «topic». Хочу записаться на бесплатное занятие по английскому.",

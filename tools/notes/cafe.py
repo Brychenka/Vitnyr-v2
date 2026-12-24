@@ -76,8 +76,8 @@ def body(note):
                  [[RU(ru), ("register__w", f"<b>{en}</b>"), ("register__ipa", ipa(tr.format(EI)))]
                   for ru, en, tr in WORDS]),
         # Cold review: learners over-apply the rule to the first é of résumé.
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed.</span>'
-        '<span data-l="ru">В résumé ' + EI_IPA + ' — только последнее é; первое короткое, как в bed.</span></p>',
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed. The word itself is American: in Britain it’s a CV.</span>'
+        '<span data-l="ru">В résumé ' + EI_IPA + ' — только последнее é; первое короткое, как в bed. Само слово американское: в Британии говорят CV.</span></p>',
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
@@ -103,9 +103,9 @@ NOTE = dict(
     card_en="What’s wrong <em>with your café?</em>", card_ru="Что не так <em>с «кафэ»?</em>",
     card_spec='<span class="x">кафэ</span><span class="to">→</span><span class="ok">кæфэй</span>',
     h1_en=["What’s wrong", "with your café?"], h1_ru=["Что не так", "с «кафэ»?"],
-    # The post, lightly cleaned. The English is a DRAFT.
-    stand_en="One of the words my students get wrong most often is café. Few people notice the mark over the e: it shows the word came from French. I don’t know much French myself, but enough to watch how I pronounce it. Everyone I’ve worked with says it the Russian way, кафэ. [[The first vowel and the ending both change.]]",
-    stand_ru="Café — одно из слов, которые ученики чаще всего произносят неправильно. Мало кто замечает значок над буквой e: он указывает на французское происхождение. Французский я знаю не очень, но достаточно, чтобы следить за произношением. Те, с кем я работал, поголовно говорят на русский манер: «кафэ». [[Меняются первый гласный и конец.]]",
+    # The post, lightly cleaned, without its line on his French. The English is a DRAFT.
+    stand_en="One of the words my students get wrong most often is café. Few people notice the mark over the e: it shows the word came from French. Everyone I’ve worked with says it the Russian way, кафэ. [[The first vowel and the ending both change.]]",
+    stand_ru="Café — одно из слов, которые ученики чаще всего произносят неправильно. Мало кто замечает значок над буквой e: он указывает на французское происхождение. Те, с кем я работал, поголовно говорят на русский манер: «кафэ». [[Меняются первый гласный и конец.]]",
     figure=FIGURE,
     comment="/notes/cafe/: Igor's LinkedIn post on café, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="How to pronounce café in English — Igor Shatsev",
