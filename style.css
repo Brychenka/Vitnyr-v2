@@ -795,8 +795,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .nobr { white-space: nowrap; }
 
 /* Colour as text, only where a word IS the specimen or IS the fix:
-   .mark--target on the method's one target phrase, and the culprit/fix word
-   inside each specimen line (where it keeps the line's mono weight). Both
+   the culprit/fix word inside each specimen line (where it keeps the line's
+   mono weight), and the habit and the fix in a long-form note. Both
    read the text-safe --amber-text / --green-text, never the ink hex. */
 .mark--specimen { color: var(--amber-text); }
 .mark--target   { color: var(--green-text); }
@@ -3461,11 +3461,10 @@ html.js .collage .reveal.is-in .collage__slot {
 @media (max-width: 599.98px) { .page-cta--msg { padding-inline: 20px; } }
 
 /* Method on a discipline page: under each card's principle, this
-   discipline's example, set off by a hairline in its ink. */
-.mech__here {
-  margin-top: 1.1em; padding-left: 14px; color: var(--fg2);
-  border-left: 2px solid var(--page-ink, var(--ink-specimen));
-}
+   discipline's example. The grey under the serif sets it apart: no rule
+   beside it, since amber would call it a mistake and a grey one would
+   double the lines between the cards. */
+.mech__here { margin-top: 1.1em; color: var(--fg2); }
 
 /* The method section closes on a photo drawn as an engraving, edge to edge
    (tools/engraving/photo.py). The files are transparent and carry the theme's
@@ -3486,17 +3485,17 @@ html.js .collage .reveal.is-in .collage__slot {
 .sec:has(> .engraved:last-child) + .sec { border-top: 0; }
 
 /* "The full note" and the way into the notes (English page): small caps,
-   an arrow, an underline that grows from the left. */
+   an arrow, an underline that grows from the left. Green, as .page-cta:
+   in the content amber means a mistake. */
 .more-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(32px, 5vw, 64px); margin-top: clamp(24px, 3vw, 36px); }
 .more-link {
-  --link-ink: var(--ink-specimen);
   position: relative; display: inline-flex; align-items: center; gap: 12px;
   font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
   color: var(--fg); padding-bottom: 6px;
 }
 .more-link::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: var(--link-ink); transform: scaleX(.3); transform-origin: left;
+  background: var(--ink-target); transform: scaleX(.3); transform-origin: left;
   transition: transform var(--t) var(--e);
 }
 .more-link svg { width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
