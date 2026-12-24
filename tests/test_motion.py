@@ -342,9 +342,9 @@ def test_cursor_takes_target_ink_over_the_contact_cta(open_site):
     assert "is-target" in (cursor.get_attribute("class") or "")
     # .cursor__dot transitions its background over --t, so let it settle
     page.wait_for_timeout(700)
-    # the headline is a green bubble since 2026-12-24, where green would vanish
+    # the headline is a sage bubble since 2026-12-24, where green would vanish
     assert dot.evaluate("el => getComputedStyle(el).backgroundColor") == _resolve_var(
-        page, "--message-ink"
+        page, "--message-dot"
     )
 
     # leaving the target clears the accent again
@@ -413,14 +413,14 @@ def test_cursor_active_ink_follows_the_theme(open_site, scheme, active_token):
     assert generic == _resolve_var(page, "--cursor-active-ink")
     assert generic == _resolve_var(page, active_token)
 
-    # the contact CTA is a green bubble in both themes, so there the dot is
-    # the words' cream in both (2026-12-24)
+    # over the contact bubble: the same accent on cream, the words' cream on
+    # charcoal (2026-12-24)
     page.locator(".contact__cta").hover()
     page.wait_for_timeout(200)
     assert "is-target" in (page.locator(".cursor").get_attribute("class") or "")
     page.wait_for_timeout(700)
     assert dot.evaluate("el => getComputedStyle(el).backgroundColor") == _resolve_var(
-        page, "--message-ink"
+        page, "--message-dot"
     )
 
     if scheme == "light":

@@ -382,7 +382,7 @@ def test_home_contact_no_longer_repeats_the_portrait(open_site):
     assert page.locator("#hero .hero__portrait").count() == 1
 
 
-# --- 2026-12-24: the contact headline is a green speech bubble on the four
+# --- 2026-12-24: the contact headline is a speech bubble on the four
 # pages; a note's ending keeps it as text. ---
 
 _BUBBLE = """() => {
@@ -403,10 +403,10 @@ _BUBBLE = """() => {
 
 @pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
-def test_the_contact_headline_is_a_green_bubble(open_site, path, theme):
+def test_the_contact_headline_is_a_speech_bubble(open_site, path, theme):
     page, _ = open_site(path=path, theme=theme, viewport=WIDE)
     b = page.evaluate(_BUBBLE)
-    assert b["ground"] == "rgb(61, 101, 67)"
+    assert b["ground"] == {"light": "rgb(209, 212, 200)", "dark": "rgb(52, 76, 52)"}[theme]
     if b["photo"] is not None:
         assert b["right"] + b["tail"] < b["photo"], "the tail touches the portrait"
 
@@ -425,6 +425,18 @@ def test_the_bubble_holds_its_words(open_site, width, lang):
 def test_a_notes_contact_headline_stays_plain(open_site):
     page, _ = open_site(path="notes/feel/", viewport=WIDE)
     assert page.evaluate(_BUBBLE)["ground"] == "rgba(0, 0, 0, 0)"
+
+
+@pytest.mark.parametrize("lang,most", [("en", 2), ("ru", 3)])
+@pytest.mark.parametrize("width", [900, 1024, 1280, 1440, 1680])
+def test_homes_bubble_stays_short_on_a_laptop(open_site, width, lang, most):
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 800})
+    lines = page.evaluate("""(lang) => {
+      const r = document.createRange();
+      r.selectNodeContents(document.querySelector(`.contact__cta [data-l="${lang}"]`));
+      return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size;
+    }""", lang)
+    assert lines == most
 
 
 # --- C9: the handle used to sit in its own grid column pinned to the far

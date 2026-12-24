@@ -222,12 +222,12 @@ thing, the message button in a discipline page's hero (`.page-cta--msg`, a
 square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
 reads on them; don't spread them to other blocks.
 
-`--message` (cream's green, solid, in both themes) is the ground of one other
-thing: the contact headline on the four pages, the same speech bubble grown up,
-its tail towards the portrait (on home, the figure at the table). It is the one
-place green is a surface at full strength, and a compromise Igor asked for
-instead of a whole green contact section (2026-12-24). The notes' ending keeps
-its plain headline.
+`--message` is the ground of one other thing: the contact headline on the four
+pages, the same speech bubble grown up, its tail towards the portrait (on home,
+the figure at the table). It is `--sage` on cream and a greener mix on charcoal,
+where sage at that size vanished. Igor saw it in solid green too and took this
+one, and had it instead of a whole green contact section (2026-12-24). The
+notes' ending keeps its plain headline.
 
 No gradients, no shadows, no rounded corners anywhere except the cursor dot
 (`border-radius: 50%` on `.cursor__dot`), a deliberate exception.

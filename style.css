@@ -250,13 +250,12 @@
   --sage:    #D1D4C8;
   --sage-on: #BFC7B8;
 
-  /* The contact headline's speech bubble (.contact__cta): the one place green
-     is a solid ground. Cream's --green and charcoal's --fg, the same in both
-     themes; the lighter charcoal green would leave the words at 4.3:1. They
-     read 5.8:1 here, 7.2:1 under the pointer. */
-  --message:     #3D6543;
-  --message-on:  #335639;
-  --message-ink: #F2EFE8;
+  /* The contact headline's speech bubble (.contact__cta): the hero button's
+     sage here, a greener mix of its own on charcoal. --message-dot is the
+     pointer dot over it. */
+  --message:     var(--sage);
+  --message-on:  var(--sage-on);
+  --message-dot: var(--cursor-active-ink);
 
   --serif: Lora, "Lora Fallback", Georgia, "Times New Roman", serif;
   --sans:  Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -335,6 +334,9 @@
   --green-dim: #304936;
   --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
   --sage-on: #2D3E2C;
+  --message:     #344C34;   /* 55% and 67%: at the button's 30% a shape this big all but vanished (1.4:1, now 2:1) */
+  --message-on:  #3B583C;
+  --message-dot: var(--fg);   /* green doesn't show on it */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
   --lightbox-filter: var(--collage-filter);
   --photo-blend: normal;
@@ -2788,8 +2790,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 }
 
 /* The contact headline as a speech bubble (Igor, 2026-12-24): the hero's
-   message button grown up, in solid green, on the four pages and not in the
-   notes. The tail points at whoever is speaking: at the portrait's face, and
+   message button grown up, on the four pages and not in the notes. The tail points at whoever is speaking: at the portrait's face, and
    on home, which has no portrait here, down towards the figure at the table.
    As in .page-cta--msg the shape is a clip-path on ::before, so the focus
    outline isn't clipped. --tail is how far it reaches out; --tail-y, how far
@@ -2805,7 +2806,7 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 }
 .sec--contact:not(.sec--contact-note) .contact__cta {
   isolation: isolate; display: block; padding: 18px 12px 20px 16px;
-  color: var(--message-ink);
+  color: var(--fg);
 }
 .sec--contact:not(.sec--contact-note) .contact__cta::before {
   content: ""; position: absolute; inset: 0 calc(-1 * var(--tail)) 0 0; z-index: -1;
@@ -2835,7 +2836,10 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
   }
   html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big { font-size: clamp(34px, 6.4vw, 88px); }
   .sec--contact:not(.sec--contact-note) .contact__cta { padding: 34px 38px 42px; }
-  .sec--contact:has(.contact__head--chair) .contact__big { margin-bottom: 24px; }
+  /* Two lines in English, as before the bubble, and three in Russian, so the
+     channels stay in view. */
+  .sec--contact:has(.contact__head--chair) .contact__big { font-size: clamp(34px, 5.7vw, 76px); margin-bottom: 24px; }
+  html[data-lang="ru"] .sec--contact:has(.contact__head--chair) .contact__big { font-size: clamp(34px, 5.2vw, 70px); }
 }
 
 /* The notes' ending (tools/notes/lib.py note_contact): a reading page's
@@ -3191,9 +3195,9 @@ html.has-cursor.cursor-out .cursor { opacity: 0; }
 html.has-cursor.cursor-active .cursor__dot { background: var(--cursor-active-ink); }
 html.has-cursor.cursor-active .cursor.is-specimen .cursor__dot { background: var(--ink-specimen); }
 html.has-cursor.cursor-active .cursor.is-target .cursor__dot { background: var(--cursor-active-ink); }
-/* On the contact bubble neither accent shows against the green (amber 1.8:1),
-   so the dot takes the words' cream. main.js sets .on-message. */
-html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-ink); }
+/* On the contact bubble: the usual accent on cream, the words' cream on
+   charcoal. main.js sets .on-message. */
+html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-dot); }
 /* Over the footer the ground is the other pair, so the dot flips with it;
    over the footer's controls it takes amber, the accent that carries on both
    grounds. main.js sets .on-foot. */
