@@ -79,6 +79,9 @@ def body(note):
         'the podcast Serial), but for Netflix shows people say series or show.</span><span data-l="ru">serial в '
         'английском есть: так называют историю с продолжением (a BBC serial, подкаст Serial). Но про сериалы на '
         'Netflix говорят series или show.</span></p>',
+        # Mostly British (Wiktionary: series, broadcasting, UK).
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In Britain, series can also mean one season: series two is the second season.</span>'
+        '<span data-l="ru">В Британии series — это ещё и один сезон: series two значит «второй сезон».</span></p>',
     ]))
     why = section("why", "\n".join([
         # DRAFT for Igor: the post gives the facts; the wording is the note's.

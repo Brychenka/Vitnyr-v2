@@ -40,7 +40,7 @@ LETTERS = [
     ("а", "A", "/eɪ/", "эй"),
     ("е", "E", "/iː/", "и"),
     ("и", "I", "/aɪ/", "ай"),
-    ("эр", "R", "/ɑː/", "ар"),
+    ("эр", "R", "/ɑːr/", "ар"),  # American; the footnote gives the British
 ]
 
 # DRAFT for Igor (SITE-PLAN.md NQ15): not from the posts.
@@ -79,6 +79,9 @@ def body(note):
               "Russian speakers learn Latin letters in school maths and physics, with Latin names: {{а}} plus {{бэ}}. Those names come back in English, so {{API}} turns into {{а-пэ-и}}, or into one word, {{апи}}. {{key}} goes wrong another way: it is read like {{hey}}. But {{кей}} [[is the English name of the letter K]], so that is what a native speaker hears.",
               "Латинские буквы мы знаем со школы, по математике и физике, и называем на латинский манер: {{а}} плюс {{бэ}}. Эти названия переходят в английский, и {{API}} превращается в {{а-пэ-и}} или в одно слово, {{апи}}. С {{key}} другая история: его читают как {{hey}}. Но {{кей}} — [[это английское название буквы K]], и носитель слышит именно её."),
         pull([(ru, en, f"{ipa(tr)} {say}") for ru, en, tr, say in LETTERS]),
+        # Igor's эм ар has the American r; Longman: /ɑː $ ɑːr/.
+        f'  <p class="note-cite note-cite--also reveal"><span data-l="en">That R, with the r heard, is American. The British drop it and say {ipa("/ɑː/")}, a long а. Both are right.</span>'
+        f'<span data-l="ru">R как «ар», со слышным r, — это по-американски. Британцы r не произносят: {ipa("/ɑː/")}, долгое «а». Правильно и так, и так.</span></p>',
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",

@@ -42,11 +42,11 @@ AS ='<span class="note-spec__as" data-en="sounds like" data-ru="звучит к�
 def body(note):
     words = section("words", "\n".join([
         # Approved by Igor 2026-11-27 (NQ12): names the line instead of repeating
-        # the standfirst's "not а plus у". The /ɔː/ hint (NQ11) goes here
-        # once Igor picks its anchor.
+        # the standfirst's "not а plus у". The /ɔː/ hint (NQ11) has
+        # both anchors: English words, and a long Russian о.
         head2("Six words. One sound in every one.", "Шесть слов. В каждом один звук.",
-              f"The underlined {{{{au}}}} in each word is one long sound, {IPA_OO}.",
-              f"Подчёркнутое {{{{au}}}} в каждом слове — это один долгий звук {IPA_OO}."),
+              f"The underlined {{{{au}}}} in each word is one long sound, {IPA_OO}, the same as in law and saw. It’s close to a long Russian о, held steady to the end.",
+              f"Подчёркнутое {{{{au}}}} в каждом слове — это один долгий звук {IPA_OO}, как в law и saw. Похоже на долгое «о», только без «у» на конце."),
         spec_pair(f'automate {AS} <del class="mark--specimen">ав</del>томейт',
                   f'automate {AS} {AUTOMATE_IPA}'),
         register("Six words with au, and how each one sounds", "Шесть слов с au и как каждое звучит",
