@@ -32,7 +32,7 @@ def UL(items, ordered=False):
 
 # on a phone these figures are wider than the screen (.essay__scroll)
 SWIPE = ('<span class="essay__swipe" aria-hidden="true" data-en="Swipe the figure sideways." '
-         'data-ru="Листайте рисунок вбок.">Swipe the figure sideways.</span>')
+         'data-ru="Рисунок шире экрана — сдвинь его вбок.">Swipe the figure sideways.</span>')
 
 
 def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
