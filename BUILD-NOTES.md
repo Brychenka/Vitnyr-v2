@@ -9625,6 +9625,10 @@ view's own. The photos it replaced are all still in the photo view.
 - **The climbing crop.** `climb-06-wide` is the landscape photo, but engraved
   the climber disappears among the holds. `climb-01-board`, cropped from the
   hand to the knee, reads at once.
+- **The lesson photo is Igor's retouch**, `reference/engraving/article-hand.webp`:
+  the hand rests under the chin. The retouch garbled the headline on the
+  laptop, which the lines hide but the lightbox would show, so the photo view
+  keeps the original.
 - **Height**: never more than the screen under the masthead.
 - The picture is the section's boundary, so the section gives back its bottom
   padding and the next one its rule.

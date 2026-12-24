@@ -4,8 +4,9 @@ section on each discipline page.
     tests/.venv/bin/python tools/engraving/photo.py            # every plate
     tests/.venv/bin/python tools/engraving/photo.py climbing   # one
 
-Each plate starts from a real photo in assets/collage/ (its @2x JPEG) and
-comes out as four transparent WebPs in assets/engraved/:
+Each plate starts from a real photo, the photo view's own @2x JPEG or a
+retouched copy in reference/engraving/ (which is not published), and comes out
+as four transparent WebPs in assets/engraved/:
 
     <name>-wide-cream-v1.webp      a laptop, dark ink
     <name>-wide-charcoal-v1.webp   a laptop, light ink
@@ -18,8 +19,8 @@ there is nothing to draw, so the paper always shows through. Two inks and not
 one inverted file: swapping the colours of the cream plate would turn the
 photo into a negative.
 
-/assets/* is cached for a year, so a redrawn plate needs a new name: raise
-VERSION, delete the old files and change the names in the page.
+/assets/* is cached for a year, so a redrawn plate needs a new name: raise its
+version in PLATES, delete the old files and change the names in the page.
 
 Needs Playwright (tests/.venv has it; its canvas does the drawing) and
 `cwebp` (`brew install webp`).
@@ -34,7 +35,6 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "engraved"
-VERSION = 1
 
 # --fg of each theme in style.css
 INKS = {"cream": "#1D2224", "charcoal": "#F2EFE8"}
@@ -42,11 +42,17 @@ INKS = {"cream": "#1D2224", "charcoal": "#F2EFE8"}
 # Pixel width and the distance between two lines, in the file's own pixels.
 SIZES = {"wide": (2400, 10), "phone": (1200, 10)}
 
-# photo, then the part of it each size keeps: x, y, width, height as fractions
+# version, photo, then the part of it each size keeps: x, y, width, height as
+# fractions. "article" is Igor's own retouch (2026-12-24): the hand rests under
+# the chin, no finger at the nose. The retouch garbled the text on the laptop,
+# so it serves the engraving only; the photo view keeps the original.
 PLATES = {
-    "article": ("en-06-article", {"wide": (0, .20, 1, .46), "phone": (0, .19, .76, .76)}),
-    "park-board": ("chess-02-clock", {"wide": (0, .33, 1, .575), "phone": (.27, .28, .576, .72)}),
-    "climb": ("climb-01-board", {"wide": (0, .26, 1, .46), "phone": (.15, .27, .60, .60)}),
+    "article": (2, "reference/engraving/article-hand.webp",
+                {"wide": (0, .2296, 1, .4423), "phone": (0, .22, .76, .7308)}),
+    "park-board": (1, "assets/collage/chess-02-clock@2x.jpg",
+                   {"wide": (0, .33, 1, .575), "phone": (.27, .28, .576, .72)}),
+    "climb": (1, "assets/collage/climb-01-board@2x.jpg",
+              {"wide": (0, .26, 1, .46), "phone": (.15, .27, .60, .60)}),
 }
 
 DRAW = """async ([src, crop, W, P, ink, light]) => {
@@ -103,16 +109,17 @@ def main(names):
         browser = p.chromium.launch()
         page = browser.new_page()
         for name in names:
-            photo, crops = PLATES[name]
-            jpg = (ROOT / "assets" / "collage" / f"{photo}@2x.jpg").read_bytes()
-            src = "data:image/jpeg;base64," + base64.b64encode(jpg).decode()
+            version, photo, crops = PLATES[name]
+            kind = "webp" if photo.endswith(".webp") else "jpeg"
+            data = base64.b64encode((ROOT / photo).read_bytes()).decode()
+            src = f"data:image/{kind};base64,{data}"
             for size, (width, pitch) in SIZES.items():
                 for theme, ink in INKS.items():
                     url, height = page.evaluate(
                         DRAW, [src, crops[size], width, pitch, ink, theme == "charcoal"])
                     png = pathlib.Path(tmp) / "plate.png"
                     png.write_bytes(base64.b64decode(url.split(",", 1)[1]))
-                    out = OUT / f"{name}-{size}-{theme}-v{VERSION}.webp"
+                    out = OUT / f"{name}-{size}-{theme}-v{version}.webp"
                     subprocess.run(["cwebp", "-quiet", "-q", "60", "-alpha_q", "60", "-m", "6",
                                     "-metadata", "none", str(png), "-o", str(out)], check=True)
                     print(f"  {out.name}: {width}x{height}, {out.stat().st_size // 1024} KB")
