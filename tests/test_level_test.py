@@ -57,7 +57,7 @@ def sit(page, until="result", role="dev", goal="interview", level="4"):
 
 # --- a sitting ---------------------------------------------------------------
 
-def test_a_sitting_ends_in_a_result_and_one_way_to_message_igor(open_site, console_guard):
+def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console_guard):
     page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
     console_guard.watch(page)
     asked = []
@@ -67,8 +67,11 @@ def test_a_sitting_ends_in_a_result_and_one_way_to_message_igor(open_site, conso
     sit(page)
     assert page.locator(".big span").inner_text() in LEVELS
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
-    assert links.count() == 1
-    assert "It puts me at " in unquote(links.get_attribute("href"))
+    # under the level, for phones and tablets, and at the end: the same message
+    assert links.count() == 2
+    assert links.nth(0).get_attribute("href") == links.nth(1).get_attribute("href")
+    assert not links.nth(0).is_visible() and links.nth(1).is_visible()
+    assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
     console_guard.assert_clean()
@@ -297,6 +300,26 @@ def test_the_opening_screen(open_site, lang, start, viewport):
     assert page.locator("h1").inner_text().startswith(start)
     assert not horizontal_overflow(page)
     assert page.evaluate("[...document.querySelectorAll('main *')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)")
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(320, 568), (375, 553), (390, 664), (430, 740)])
+def test_start_is_on_a_phones_first_screen(open_site, lang, size):
+    """2026-12-25: it stood under the list of what the test tells, 671px down
+    in English and 759 in Russian, on a 664px screen."""
+    page, _ = open_site(path=PATH, lang=lang, viewport=dict(zip(("width", "height"), size)), has_touch=True, reduced_motion=True)
+    start, first = page.locator("#start").bounding_box(), page.locator(".parts li").first.bounding_box()
+    assert start["y"] + start["height"] <= size[1]
+    assert first["y"] > start["y"] + start["height"]
+
+
+def test_a_phones_result_offers_the_lesson_under_the_level(open_site):
+    page, _ = open_site(path=PATH, lang="en", viewport={"width": 390, "height": 664}, has_touch=True, reduced_motion=True)
+    sit(page)
+    link = page.locator(".tnow a")
+    assert link.is_visible()
+    assert link.evaluate("e => e.getBoundingClientRect().top + scrollY") < 2 * 664
+    assert not horizontal_overflow(page)
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])

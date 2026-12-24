@@ -899,7 +899,8 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
 @pytest.mark.parametrize("width", [320, 375, 900, 1280])
 def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
     """2026-12-24: a centred title has a centred label, and the reviews' title
-    starts at the left edge under its own. Measured on the ink (a Range's
+    starts at the left edge under its own; so do the method and who titles on
+    a phone (2026-12-25). Measured on the ink (a Range's
     rects), since both boxes span the column wherever the words sit."""
     page, _ = open_site(path=path, lang=lang, viewport={"width": width, "height": 812},
                         has_touch=width < 600, reduced_motion=True)
@@ -919,7 +920,33 @@ def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
     assert "method" in ink
     for sec, (label, title) in ink.items():
         assert label[0] >= 0 and label[1] <= width, (sec, label)
-        if sec == "voices":
+        if sec == "voices" or (width < 600 and sec in ("method", "who")):
             assert abs(label[0] - title[0]) < 4, (sec, label, title)
         else:
             assert abs(sum(label) - sum(title)) / 2 < 8, (sec, label, title)
+
+
+# --- 2026-12-25: the phone review's fixes -------------------------------------
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_face_shows_on_a_short_phone(open_site, lang):
+    """iPhone SE, 553px between Safari's bars: the message bar used to cut the
+    portrait at the eyes, 97px of it showing."""
+    page, _ = open_site(viewport={"width": 375, "height": 553}, has_touch=True, lang=lang, reduced_motion=True)
+    top = page.evaluate("[...document.querySelectorAll('.hero__portrait img')].find(i => i.offsetHeight).getBoundingClientRect().top")
+    assert 553 - 56 - top >= 160
+
+
+@pytest.mark.parametrize("path", ["", "english/"])
+def test_a_long_intro_is_not_centred_on_a_phone(open_site, path):
+    page, _ = open_site(path=path, viewport={"width": 390, "height": 664}, has_touch=True, reduced_motion=True)
+    centred = page.evaluate("""() => [...document.querySelectorAll('.sec__head p, .sec__head h2, .sec > .label')]
+        .filter(e => e.offsetHeight && getComputedStyle(e).textAlign === 'center'
+            && e.offsetHeight / parseFloat(getComputedStyle(e).lineHeight) > 3.5).map(e => e.textContent.slice(0, 40))""")
+    assert centred == []
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+def test_the_hero_photo_fits_a_phone_held_sideways(open_site, path):
+    page, _ = open_site(path=path, viewport={"width": 844, "height": 340}, has_touch=True, reduced_motion=True)
+    assert page.locator(".page-hero__photo .collage__slot").bounding_box()["height"] <= 340

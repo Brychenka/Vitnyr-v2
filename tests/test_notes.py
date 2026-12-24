@@ -683,6 +683,18 @@ def test_the_wall_is_one_paragraph_on_a_phone(open_site, lang, width):
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
 
 
+@pytest.mark.parametrize("touch", [True, False])
+def test_the_wall_tells_a_finger_that_it_opens(open_site, touch):
+    """A pointer finds the links by hovering; on touch nothing said so (2026-12-25)."""
+    page, _ = open_site(path="english/", viewport={"width": 390, "height": 664}, has_touch=touch)
+    assert page.locator(".wall__hint").is_visible() is touch
+
+
+def test_a_notes_ending_looks_like_a_link_on_a_phone(open_site):
+    page, _ = open_site(path="notes/agree/", viewport={"width": 390, "height": 664}, has_touch=True)
+    assert page.evaluate("getComputedStyle(document.querySelector('.contact__cta')).textDecorationLine") == "underline"
+
+
 def test_the_wall_reads_as_wrong_then_right(open_site):
     """The struck line alone would be read as "my chef manager"."""
     page, _ = open_site(path="english/", reduced_motion=True)
