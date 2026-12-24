@@ -495,3 +495,17 @@ def test_english_page_offers_interview_and_exam_prep_in_its_own_words(open_site,
         assert interview in lede and "IELTS" in lede and "TOEFL" in lede, section
     said = page.locator("#who .rows > li").evaluate_all(f"els => els.map(e => e.getAttribute('data-prefill-{lang}'))")
     assert any(interview in s for s in said) and any("IELTS" in s for s in said)
+
+
+@pytest.mark.parametrize("lang,school", [("en", "school students"), ("ru", "школьник")])
+def test_english_page_says_it_takes_school_students(open_site, lang, school):
+    # Igor, 2026-12-24: school English too, but not the school exams. Said
+    # without a click in the §03 intro, and in the search description; every
+    # link has a child's twin.
+    page, _ = open_site(path="english/", lang=lang)
+    lede = page.locator(f"#who .sec__lede p[data-l={lang}]").inner_text()
+    assert school in lede
+    description = page.locator('meta[name="description"]').get_attribute("content")
+    assert school in description
+    assert "ЕГЭ" not in page.content() and "ОГЭ" not in page.content()
+    assert page.locator("#who .rows > li:not(.rows__kid):not(:has(.row__kid))").count() == 0
