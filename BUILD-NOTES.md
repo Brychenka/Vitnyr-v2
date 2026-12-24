@@ -9655,6 +9655,23 @@ since the rest was a problem of the translation.
 - **will-be:** "base form" throughout, the term the paragraph starts with.
 - **word-order, passive, cook, third -s, café:** one line each.
 
+## Small additions (2026-12-24, `feature/notes-additions`)
+
+The last group from the teacher's read, six points. English and Russian changed
+together.
+
+- **could-you:** the strike was on ", please", as if please were the mistake.
+  It's on "Send me" now, and please stays in the corrected line. The index row
+  and the share card (`card_v=2`) match. `/english/` still strikes please in
+  its own copy of this specimen.
+- **hear:** the note already said "Do you hear me?" sounds stern; it now offers
+  "Did you catch that?" as the polite way to ask.
+- **au:** a plain hint for /ɔː/ (NQ11): law and saw, or a long Russian о.
+- **api-key:** the R row said /ɑː/ beside «ар». It's /ɑːr/, American, and a
+  footnote gives the British one.
+- **café:** résumé is American; in Britain it's a CV.
+- **serial:** in Britain, series can also mean one season.
+
 ## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
 
 - "The method" and "Who this is for" have centred titles, and their small
