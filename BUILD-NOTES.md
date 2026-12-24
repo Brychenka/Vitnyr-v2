@@ -9742,3 +9742,16 @@ unchanged.
 in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
 английского". "Репетитор по английскому" would take a third line at 360 and
 375px; this wraps as the old words did.
+
+## Look forward to (2026-12-24, `feature/note-look-forward`)
+
+A grammar note on `to` as a preposition, `/notes/look-forward-to/`, at Igor's
+request. All draft (NQ44).
+
+- **The library had one example already:** "He's used to working late" in the
+  used-to note, with no reason given. That note is about sound, so the grammar
+  got its own page, and the two link to each other.
+- **The check comes before the reason:** put "it" after to.
+- **Agree is the exception** and the note says so: "I agreed to it" passes the
+  check, but the verb is "agreed to help".
+- **Left out:** committed to, where both forms turn up.

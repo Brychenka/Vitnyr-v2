@@ -68,17 +68,31 @@
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/?lang=ru</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/look-forward-to/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/look-forward-to/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/look-forward-to/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/look-forward-to/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/notes/look-forward-to/?lang=ru</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/notes/look-forward-to/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/notes/look-forward-to/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/notes/look-forward-to/"/>
   </url>
   <url>
     <loc>https://vitnyrcoach.com/notes/passive/</loc>
