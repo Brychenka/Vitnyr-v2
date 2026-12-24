@@ -285,6 +285,8 @@
   /* Under a section's heading, before its content. About half the padding
      above the label, so a heading belongs to what follows it. */
   --head-gap: clamp(48px, 4.4vw, 64px);
+  /* Above and below a section; less on a phone (the block under .sec). */
+  --sec-pad: clamp(90px, 13vh, 190px);
 
   /* One type scale: nine text steps, used by name. Display type (the hero
      lines, the footer line, the home doors, the contact headline, the notes'
@@ -706,9 +708,10 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 }
 
 @media (max-width: 680px) {
-  .masthead { flex-wrap: wrap; row-gap: 10px; }
+  .masthead { flex-wrap: wrap; }
   .tools { flex-basis: 100%; justify-content: flex-end; flex-wrap: nowrap; }
-  :root { --head: calc(var(--lockup) * 0.2762 + 2 * clamp(18px, 2.4vw, 30px) + 54px); }
+  /* the bar's 8 + 4px of padding, the 14px between its rows, a 44px icon and the rule */
+  :root { --head: calc(var(--lockup) * 0.2762 + 71px); }
   /* Notes closes the phone row, where the caption used to open it. 44px tall
      on touch the same way as "RU": the padding lifts the target, the
      negative margin hands the extra back. */
@@ -724,20 +727,12 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   .tools__rule { display: none; }
 }
 
-/* Once scrolled, the sticky phone masthead tightens its own padding and row
-   gap. The 44px targets are untouched. */
-@media (max-width: 680px) {
-  html.is-scrolled .masthead {
-    padding-block: clamp(10px, 1.4vw, 16px);
-    /* not the old 6px: the heading over the icons needs the gap */
-    row-gap: 14px;
-  }
-}
 /* Out of the way while reading: main.js (trackMast) adds .mast-hidden on a
    downward scroll past 120px and drops it on any scroll up, on focus inside
    the bar and during in-page jumps. No visibility: hidden, so Tab still
-   reaches the bar and brings it back. */
-@media (max-width: 680px) {
+   reaches the bar and brings it back. The same for a phone on its side
+   (2026-12-25), where the bar was a quarter of the screen. */
+@media (max-width: 680px), (max-height: 480px) and (pointer: coarse) {
   .masthead {
     transition: transform var(--t) var(--e);
   }
@@ -747,7 +742,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 /* The phone masthead is two rows, up to 680px: with Notes in it the one-row
    bar leaves the mark 24px of air at 603px and 65px at 681 (touch). The
    lockup with the toggles beside it, then the caption and the discipline
-   icons with Notes, right-aligned. .masthead is a
+   icons with Notes. Both rows stand on the page's two margins (2026-12-25):
+   the mark's ink and the bracket over the icons on the left one, "RU" and
+   "Notes" ending on the right one. .masthead is a
    two-column grid and .tools spans both rows on a subgrid, so its groups
    land in different rows without leaving the <nav> (display: contents would
    drop landmark semantics in some screen readers). .tools overlaps the
@@ -760,9 +757,13 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 16px;
-    row-gap: 10px;
+    /* the heading over the icons starts where the mark's clear space ends */
+    row-gap: 14px;
+    padding-block: 8px 4px;
   }
-  .lockup { grid-column: 1; grid-row: 1; }
+  /* the mark's ink starts 4.6% into its box, the brand's clear space; the
+     gutter gives it more than that */
+  .lockup { grid-column: 1; grid-row: 1; margin-left: calc(var(--lockup) * -.046); }
   .tools {
     grid-column: 1 / -1; grid-row: 1 / span 2;
     display: grid;
@@ -773,16 +774,31 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   }
   .tools > * { pointer-events: auto; }
   .tools__group--util { grid-column: 2; grid-row: 1; justify-self: end; }
-  .tools__group--nav { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .tools__group--nav { grid-column: 1 / -1; grid-row: 2; }
+  .tools__notes { margin-left: auto; text-align: right; }
+  .tools__notes::after, .tools__notes .tool__now { left: auto; right: 0; }
   .tools__rule { display: none; }
+}
+/* On touch the padding that makes a 44px target hangs outside the margins. */
+@media (max-width: 680px) and (pointer: coarse) {
+  .tools__group--nav { margin-left: -10px; }
+  .tools__label::after { margin-inline: 10px; }
+  .tool--icon::after, .tool--icon .tool__now { left: 10px; right: 10px; }   /* under the glyph: the target's edge is past the margin */
+  .tools__notes { margin-right: -5px; }
+  .tools__notes::after, .tools__notes .tool__now { right: 5px; }
+  .langswitch { margin-right: -13px; }
 }
 /* The heading over the icons tucks into a touch icon's 10px padding and
    clears the mark at the 10px row gap. With a mouse the icons carry 4px, so
    the heading rises 8px higher and the rows stand that much further apart
    (a narrow desktop window, not a phone). */
 @media (max-width: 680px) and (pointer: fine) {
-  .masthead { row-gap: 18px; }
-  html.is-scrolled .masthead { row-gap: 22px; }
+  .masthead { row-gap: 22px; padding-bottom: 8px; }
+}
+/* A phone on its side: one row, as low as the heading over the icons allows. */
+@media (min-width: 681px) and (max-height: 480px) and (pointer: coarse) {
+  :root { --head: calc(var(--lockup) * 0.2762 + 21px); }
+  .masthead { padding-block: 16px 4px; }
 }
 
 /* ---------- touch: 44px for the small links ----------
@@ -797,6 +813,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
     content: ""; position: absolute; inset-inline: 0;
     inset-block: min(0px, (100% - 44px) / 2);
   }
+  /* the same for a link inside a paragraph */
+  .lede__link { position: relative; }
+  .lede__link::before { content: ""; position: absolute; inset: -12px 0; }
 }
 
 /* ---------- in-copy emphasis ----------
@@ -852,10 +871,13 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    hash, Back/Forward, scrollIntoView without Lenis). Lenis jumps use
    headerHeight() in main.js instead. */
 .sec {
-  padding-block: clamp(90px, 13vh, 190px);
+  padding-block: var(--sec-pad);
   border-top: 1px solid var(--rule);
   scroll-margin-top: var(--head);
 }
+/* 90px on each side of every rule was a quarter of a phone's screen with
+   nothing on it (2026-12-25). */
+@media (max-width: 680px) { :root { --sec-pad: 60px; } }
 /* One rule per boundary. A section owns the rule at its top, and a ruled
    list draws its rules between and above its items, so where a list ends
    its section (or runs straight into a block that opens with its own rule)
@@ -881,7 +903,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .rows:last-child > li:last-child,
 .rows:has(+ .rows__status) > li:last-child { padding-bottom: 0; }
 .rows:has(+ .rows__status) > li:last-child { border-bottom: 0; }
-.sec:has(> .rows__status) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 39px); }   /* the status: 20px margin + 1.6em of 12px */
+.sec:has(> .rows__status) { padding-bottom: calc(var(--sec-pad) - 39px); }   /* the status: 20px margin + 1.6em of 12px */
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
@@ -916,6 +938,16 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 #method .sec__lede, #who .sec__lede { margin-inline: auto; }
 @media (min-width: 900px) {
   #method .sec__head, #who .sec__head { grid-template-columns: none; }
+}
+/* On a phone their intros run to seven and eight lines, too long to read
+   centred, so the two heads stand left there, like every other section's
+   (2026-12-25). What they introduce keeps its own setting. */
+@media (max-width: 680px) {
+  #method > .label, #who > .label { justify-content: flex-start; }
+  #method .sec__head, #who .sec__head, #who .rows__hint { text-align: left; }
+  #method .sec__head h2, #who .sec__head h2 { margin-inline: 0; }
+  #method .sec__lede, #who .sec__lede { text-wrap: pretty; }
+  #who .chain__for { justify-content: flex-start; margin-left: -14px; }
 }
 
 /* These blocks sit inside the section's padding, so they bleed back out to
@@ -1050,6 +1082,15 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 @media (max-width: 680px) {
   .hero--home, .hero--home > .hero__head { gap: 16px; }
   .hero__portrait img { aspect-ratio: 5 / 4; max-height: 80svh; object-position: 50% 18%; }
+}
+/* A short phone (iPhone SE: 553px between Safari's bars): the title a step
+   smaller and everything closer, or the message bar cuts the face at the
+   eyes (2026-12-25). The English line of links then fits on one row. */
+@media (max-width: 680px) and (max-height: 600px) {
+  .hero--home { padding-top: calc(var(--head) + 10px); }
+  .hero--home, .hero--home > .hero__head { gap: 12px; }
+  .hero--home .hero__title { font-size: 43px; }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: .68em; }
 }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
@@ -1348,6 +1389,9 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    cropped (slice) to the middle, where the weak link hangs */
 .vig--chain { height: clamp(96px, 15vw, 186px); max-width: 980px; margin: 0 auto clamp(24px, 4vw, 48px); }
 .vig--chain .vig__svg { width: 100%; }
+/* A discipline page draws the chain again, large and in the hand, one section
+   on; on a phone the two stood a screen apart. Home has only this one. */
+@media (max-width: 680px) { #method:has(~ .sec--chain) .vig--chain { display: none; } }
 
 /* §05: under the lede, in the text column beside the portrait. The chess
    and climbing pages fill the same slot with their own scene
@@ -1978,7 +2022,7 @@ html.js .chain .rows > li.rows__kid { display: none; }   /* the switch above the
 .chain__dots .is-front::after { background: var(--fg); }
 .chain__dots .is-picked::after { background: var(--ink-specimen); }
 .chain + .rows__status { margin-top: 8px; text-align: center; }
-.sec:has(> .chain + .rows__status:last-child) { padding-bottom: calc(clamp(90px, 13vh, 190px) - 27px); }   /* the status: 8px margin + 1.6em of 12px */
+.sec:has(> .chain + .rows__status:last-child) { padding-bottom: calc(var(--sec-pad) - 27px); }   /* the status: 8px margin + 1.6em of 12px */
 @media (max-width: 600px) {
   .chain__ring { height: 186px; margin-top: 4px; }
 }
@@ -2066,8 +2110,9 @@ html.js .chain .rows > li.rows__kid { display: none; }   /* the switch above the
   /* a figure can move its square crop with --crop (index.html, inline):
      the harness frame keeps the belay loop, not just the sleeve */
   .view__photos .collage__fig img { object-position: var(--crop, 50% 50%); }
-  /* the lead bleeds; its caption keeps the gutter */
-  .view__photos > .collage__fig--lead .collage__slot {
+  /* a photo with the row to itself bleeds; its caption keeps the gutter */
+  .view__photos > .collage__fig--lead .collage__slot,
+  .view__photos .collage__fig--solo .collage__slot {
     margin-inline: calc(-1 * var(--gut));
     border-inline: 0;
   }
@@ -2259,6 +2304,22 @@ html.vt-route.collage-open .tools__photos .tool__now { view-transition-name: too
 .lightbox__next { right: clamp(8px, 3vw, 28px); top: 50%; transform: translateY(-50%); }
 @media (pointer: coarse) {
   .lightbox__close, .lightbox__prev, .lightbox__next { padding: 13px; }
+}
+/* On a phone held upright the photo is as wide as the screen, so the arrows
+   lay on it and vanished on several of them. They stand in a row of their own
+   at the foot, in reach of a thumb, and the photo leaves them the room, as
+   it does the close button at the top. */
+@media (max-width: 680px) and (orientation: portrait) {
+  .lightbox { padding-block: 66px calc(var(--lb-pad) + 60px); }
+  .lightbox__img {
+    max-height: calc(100vh - 126px - var(--lb-pad) - var(--lb-meta));
+    max-height: calc(100dvh - 126px - var(--lb-pad) - var(--lb-meta));
+  }
+  .lightbox__prev, .lightbox__next {
+    top: auto; bottom: var(--lb-pad); transform: none; color: var(--fg);
+  }
+  .lightbox__prev { left: calc(50% - 74px); }
+  .lightbox__next { right: calc(50% - 74px); }
 }
 
 /* #collage is itself the overflow:auto scroll container (not the
@@ -2623,8 +2684,8 @@ html[data-lang="ru"] #origin .proof__text {
   margin-bottom: clamp(24px, 3vw, 40px);
 }
 /* The headline is the link. On the four pages it is a speech bubble (below);
-   in a note's ending it is a line of text, and its cues are the pointer dot
-   and the "Opens Telegram" line under it. */
+   in a note's ending it is a line of text, and its cues are the pointer dot,
+   the "Opens Telegram" line under it and, under 900px, an underline. */
 .contact__cta { color: var(--fg); position: relative; }
 /* Each handle sits right behind its platform name, as one unit. No arrow
    here (only .contact__cta and .proof__link have one) and a doubled top
@@ -2860,6 +2921,16 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 .sec--contact-note .contact__big {
   font-size: var(--fs-title); line-height: 1.12; letter-spacing: -.02em;
   max-width: 22ch;
+}
+/* Without a pointer to find it, the headline has to look like the link it
+   is: the target ink under it, as under .page-cta. The bubble stays with the
+   four pages. */
+@media (max-width: 899.98px) {
+  .sec--contact-note .contact__big { line-height: 1.24; }
+  .sec--contact-note .contact__cta {
+    text-decoration: underline; text-decoration-color: var(--ink-target);
+    text-decoration-thickness: 1.5px; text-underline-offset: .2em;
+  }
 }
 /* Under 900px the portrait sits beside the CTA, not alone under the lede
    with a blank column beside it: .contact__text steps aside (display:
@@ -3449,6 +3520,12 @@ html.js .collage .reveal.is-in .collage__slot {
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
 .page-hero__photo { margin: 0; min-width: 0; }
 .page-hero__photo .collage__slot { aspect-ratio: 3 / 2; }
+/* A phone on its side: the photo at its own shape, no taller than the screen
+   under the masthead. At the full width it was nearly three screens tall. */
+@media (max-width: 899.98px) and (max-height: 480px) and (orientation: landscape) {
+  .page-hero__photo { display: grid; justify-items: start; }
+  .page-hero__photo .collage__slot { height: calc(100svh - var(--head)); width: auto; max-width: 100%; }
+}
 /* The photo has no frame. */
 .page-hero__photo .collage__slot { border: 0; padding: 0; }
 
@@ -3534,6 +3611,8 @@ html.js .collage .reveal.is-in .collage__slot {
   background: var(--sage-on);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 54px calc(100% - 14px), 26px 100%, 26px calc(100% - 14px), 0 calc(100% - 14px));
 }
+/* on a phone the full column: its own width stopped a few px short of it */
+@media (max-width: 479.98px) { .page-hero__actions .page-cta--msg { width: 100%; justify-content: space-between; } }
 @media (max-width: 599.98px) { .page-cta--msg { padding-inline: 20px; } }
 
 /* Method on a discipline page: under each card's principle, this
@@ -4136,6 +4215,12 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .wall del { text-decoration: line-through; text-decoration-color: var(--ink-specimen); text-decoration-thickness: .055em; }
 .wall ins { text-decoration: none; font-style: italic; }
 .wall__all .wall__brick { color: var(--fg2); white-space: nowrap; }
+.wall__hint {
+  display: none; margin-top: 10px;
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1.6; color: var(--fg2);
+}
+/* a pointer finds the links by hovering; a finger has to be told */
+@media (hover: none) { .wall__hint { display: block; } }
 .wall__all svg { width: 1.05em; height: .33em; vertical-align: .14em; }
 .wall__brick:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 2px; }
 .wall__all .wall__brick:focus-visible { color: var(--fg); }
@@ -4145,7 +4230,12 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   .wall__all .wall__brick:hover { color: var(--fg); }
 }
 @media (max-width: 719.98px) {
+  .wall { line-height: 1.6; }
+  .wall__brick { padding-block: 6px; }   /* a 44px target; an inline box's padding moves nothing */
   .wall > li:nth-child(n+9):not(.wall__all) { display: none; }
+  /* the way to all of them stands on its own line, with no slash before it */
+  .wall > li:nth-child(8)::after { content: none; }
+  .wall > .wall__all { display: block; margin-top: 10px; }
 }
 @media (min-width: 720px) {
   .wall {
@@ -4341,6 +4431,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    colour. A piece's way across the board is one stroke, amber for the
    familiar line and green for the better one. */
 .vig__coord { font-family: var(--mono); font-size: 15px; fill: var(--fg2); stroke: none; }
+@media (max-width: 599px) { .vig__coord { font-size: 18px; } }   /* the drawing is at two thirds here: 12px, was 10 */
 :root[data-theme] .vig .piece.piece--flat .piece__body { fill-opacity: 1; }   /* no hatching through a piece */
 .vig .piece__cut { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linecap: round; stroke-linejoin: round; }
 .vig .piece--b .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
@@ -4434,6 +4525,9 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   .essay__plate picture { display: block; width: 640px; }
   .essay__plate figcaption, .essay__vig figcaption { padding-inline: var(--gut); }
 }
+/* says that a figure in .essay__scroll goes on past the edge */
+.essay__swipe { display: none; font-family: var(--mono); font-size: var(--fs-label); margin-bottom: 6px; }
+@media (max-width: 599px) { .essay__swipe { display: block; } }
 /* A note's figures, full screen (main.js initFigureZoom): a click on a plate
    or an engraving, or its corner button, opens a modal <dialog> on --bg with
    the figure as large as the screen allows and its caption under it. On a

@@ -9862,3 +9862,42 @@ in one line each, every one a link. Home, chess and climbing keep their cards.
 - **Screen readers** get two sentences ("Incorrect: my chef. Correct: my
   manager"), not the merged line, which would read "my chef manager".
 - **Given up:** the notes' titles, which the cards showed.
+
+## The phone review's fixes (2026-12-25, `feature/phone-fixes`)
+
+A design review of the phone pages, twice, against 20 Awwwards sites at phone
+size, then every point fixed at once at Igor's word. Sizes are for a 390x664
+screen unless said. From 900px nothing moved but the level test's opening
+paragraph, which is two paragraphs now.
+
+- **The level test.** "Start the test" stood at 671px (759 in Russian), below
+  the first screen; on a phone it now comes before the list of what the test
+  tells. The result's one booking link was six screens down; under 900px the
+  same link also stands under the level, after the lines on what a 12-minute
+  test can't know, because the lesson is the answer to them.
+- **The masthead is 120px, was 140, and stands on the two margins.** The
+  mark's ink and the bracket over the icons start on the left one, "RU" and
+  "Notes" end on the right one. Its height no longer changes on scroll. The
+  row gap is 14px because the heading now sits under the mark, not beside it.
+- **A phone on its side**: one 70px bar that hides on the way down
+  (`phoneMast` in main.js), and a hero photo no taller than the screen (the
+  English one was 950px on a 340px screen).
+- **iPhone SE** (375x553): 97px of the portrait showed above the message bar,
+  now about 200. The title is a step smaller there and only there.
+- **Section padding on a phone is 60px, was 90** (`--sec-pad`). Plan 11 had
+  left it alone; the review counted 180px of nothing at each rule.
+- **The method and who heads stand left on a phone.** Their intros run to
+  seven and eight lines, which don't read centred.
+- **The small chain is gone from the discipline pages on a phone**, where the
+  large one follows a screen later. Home keeps it: it has no other.
+- **The wall** says "Tap one to see why it's wrong" where there is no hover
+  (`.wall__hint`, written by `tools/notes/build.py`); its last link has its
+  own line, with no slash before it.
+- **The notes' ending** has a green underline under 900px. The bubble stays
+  with the four pages.
+- **The photo view**: the lightbox arrows stand under the photo on a phone
+  held upright, in full ink; on several photos they couldn't be seen. Photos 09
+  and 15 run edge to edge like the leads.
+- **Small**: the hero's message button takes the whole column; links inside a
+  paragraph answer a 44px finger; the boards' coordinates are 12px, were 10;
+  the overgrip figures that scroll say so.

@@ -600,6 +600,7 @@ def wall_block(notes, head_en, head_ru, href, linked):
     bricks = "\n".join("    " + wall_brick(by_slug[s]) for s in WALL)
     return f"""<div class="nstrip nstrip--wall reveal">
   <h3 class="wall__title" data-en="{head_en}" data-ru="{head_ru}">{head_en}</h3>
+  <p class="wall__hint" data-en="Tap one to see why it’s wrong." data-ru="Нажмите на любую: объясню, что не так.">Tap one to see why it’s wrong.</p>
   <ul class="wall">
 {bricks}
     <li class="wall__all"><a class="wall__brick" href="{href}"><span data-en="{all_en}" data-ru="{all_ru}">{all_en}</span> {ARROW}</a></li>
