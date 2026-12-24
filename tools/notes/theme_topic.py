@@ -113,6 +113,7 @@ NOTE = dict(
     title_en="Change the subject, not the theme.", title_ru="Тема разговора — не theme.",
     short_en="Change the subject, not the theme", short_ru="Тема разговора — не theme",
     ledger_spec=f'change the {D("theme")} <span class="ledger__to" aria-hidden="true">→</span> change the {I("subject")}',
+    wall=f'change the {D("theme")} {I("subject")}',
     card_en="Change the subject, <em>not the theme.</em>", card_ru="Тема разговора — <em>не theme.</em>",
     card_spec='change the <span class="x">theme</span><span class="to">→</span>change the <span class="ok">subject</span>',
     # DRAFT: from the post's question and page 04's change the subject.

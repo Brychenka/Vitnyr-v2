@@ -106,6 +106,7 @@ NOTE = dict(
     title_en="Neither continuous nor simple.", title_ru="Ни continuous, ни simple.",
     short_en="Neither continuous nor simple", short_ru="Ни continuous, ни simple",
     ledger_spec=f'{D("Are")} you hear me? <span class="ledger__to" aria-hidden="true">→</span> {I("Can")} you hear me?',
+    wall=f'{D("Are")} {I("Can")} you hear me?',
     card_en="Neither continuous <em>nor simple.</em>", card_ru="Ни continuous, <em>ни simple.</em>",
     card_spec='<span class="x">Are</span> you hear me?<span class="to">→</span><span class="ok">Can</span> you hear me?',
     # DRAFT: the post's own line, «Ни cont, ни simple».

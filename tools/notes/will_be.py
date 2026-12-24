@@ -108,6 +108,7 @@ NOTE = dict(
     title_en="After will, one verb.", title_ru="После will — один глагол.",
     short_en="After will, one verb", short_ru="После will — один глагол",
     ledger_spec=f'it will {D("be")} happen <span class="ledger__to" aria-hidden="true">→</span> it will {I("happen")}',
+    wall=f'it will {D("be")} happen',
     card_en="After will, <em>one verb.</em>", card_ru="После will — <em>один глагол.</em>",
     card_spec='it will <span class="x">be</span> happen<span class="to">→</span>it will <span class="ok">happen</span>',
     # DRAFT in both languages.

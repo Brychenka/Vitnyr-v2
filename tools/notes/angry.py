@@ -111,6 +111,7 @@ NOTE = dict(
     title_en="Angry with you, not on you.", title_ru="Злюсь на тебя — angry with you.",
     short_en="Angry with you, not on you", short_ru="Злюсь на тебя — angry with you",
     ledger_spec=f'angry {D("on")} me <span class="ledger__to" aria-hidden="true">→</span> angry {I("with")} me',
+    wall=f'angry {D("on")} {I("with")} me',
     card_en="Angry with you, <em>not on you.</em>", card_ru="Злюсь на тебя — <em>angry with you.</em>",
     card_spec='angry <span class="x">on</span> me<span class="to">→</span>angry <span class="ok">with</span> me',
     # DRAFT in both languages.

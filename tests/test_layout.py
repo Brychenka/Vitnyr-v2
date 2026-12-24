@@ -692,30 +692,40 @@ def test_who_section_lede_says_who_it_is_for_in_plain_weight(open_site):
 
 
 
-# --- SITE-PLAN C2 (2026-11-20): "See me at work" carries five real frames
-# from the gallery, inside its one link, three across on a phone. ---
+# --- SITE-PLAN C2 (2026-11-20): "See me at work" carries real frames from the
+# gallery, inside its one link: three, one per discipline, English first
+# (five small ones until 2026-12-24). The crop is taller on a phone. ---
 
 def test_proof_band_shows_photos_inside_its_one_link(open_site):
-    for viewport, shown in ((WIDE, 5), (NARROW, 3)):
+    for viewport, crop in ((WIDE, 4 / 5), (NARROW, 2 / 3)):
         page, _ = open_site(viewport=viewport, has_touch=viewport is NARROW)
         strip = page.locator(".proof .proof__link .proof__strip")
         assert strip.count() == 1
         imgs = strip.locator("img")
-        assert imgs.count() == 5
+        assert imgs.count() == 3
         page.locator(".proof").scroll_into_view_if_needed()
-        visible = page.evaluate(
-            "() => [...document.querySelectorAll('.proof__strip img')]"
-            ".filter(i => getComputedStyle(i).display !== 'none').length")
-        assert visible == shown
-        for i in range(shown):
+        for i, shelf in enumerate(("en-", "chess-", "climb-")):
             src = imgs.nth(i).get_attribute("src")
-            assert src.startswith("assets/collage/"), src
+            assert src.startswith("assets/collage/" + shelf), src
             ratio = imgs.nth(i).evaluate("el => el.getBoundingClientRect().width / el.getBoundingClientRect().height")
-            assert abs(ratio - 0.8) < 0.02
+            assert abs(ratio - crop) < 0.02
         # decoration inside a named link: the link's name is still the words
         assert strip.get_attribute("aria-hidden") == "true"
         assert page.locator(".proof .proof__link").get_attribute("href") == "#collage"
         assert page.evaluate("document.documentElement.scrollWidth") <= viewport["width"]
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 344, 360, 375, 390, 412, 430, 1280])
+def test_the_photo_link_is_one_line_with_its_arrow(open_site, lang, width):
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, reduced_motion=True)
+    text = page.locator(".proof .proof__text").bounding_box()
+    arrow = page.locator(".proof .proof__arrow").bounding_box()
+    lines = page.locator(".proof .proof__text").evaluate(
+        "el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }")
+    assert lines == 1
+    assert text["y"] <= arrow["y"] <= text["y"] + text["height"]
+    assert arrow["x"] >= text["x"] + text["width"]
 
 
 # --- 2026-12-05: home's §02 sets the five around the chain closed into a loop
@@ -889,7 +899,8 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
 @pytest.mark.parametrize("width", [320, 375, 900, 1280])
 def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
     """2026-12-24: a centred title has a centred label, and the reviews' title
-    starts at the left edge under its own. Measured on the ink (a Range's
+    starts at the left edge under its own; so do the method and who titles on
+    a phone (2026-12-25). Measured on the ink (a Range's
     rects), since both boxes span the column wherever the words sit."""
     page, _ = open_site(path=path, lang=lang, viewport={"width": width, "height": 812},
                         has_touch=width < 600, reduced_motion=True)
@@ -909,7 +920,33 @@ def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
     assert "method" in ink
     for sec, (label, title) in ink.items():
         assert label[0] >= 0 and label[1] <= width, (sec, label)
-        if sec == "voices":
+        if sec == "voices" or (width < 600 and sec in ("method", "who")):
             assert abs(label[0] - title[0]) < 4, (sec, label, title)
         else:
             assert abs(sum(label) - sum(title)) / 2 < 8, (sec, label, title)
+
+
+# --- 2026-12-25: the phone review's fixes -------------------------------------
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_face_shows_on_a_short_phone(open_site, lang):
+    """iPhone SE, 553px between Safari's bars: the message bar used to cut the
+    portrait at the eyes, 97px of it showing."""
+    page, _ = open_site(viewport={"width": 375, "height": 553}, has_touch=True, lang=lang, reduced_motion=True)
+    top = page.evaluate("[...document.querySelectorAll('.hero__portrait img')].find(i => i.offsetHeight).getBoundingClientRect().top")
+    assert 553 - 56 - top >= 160
+
+
+@pytest.mark.parametrize("path", ["", "english/"])
+def test_a_long_intro_is_not_centred_on_a_phone(open_site, path):
+    page, _ = open_site(path=path, viewport={"width": 390, "height": 664}, has_touch=True, reduced_motion=True)
+    centred = page.evaluate("""() => [...document.querySelectorAll('.sec__head p, .sec__head h2, .sec > .label')]
+        .filter(e => e.offsetHeight && getComputedStyle(e).textAlign === 'center'
+            && e.offsetHeight / parseFloat(getComputedStyle(e).lineHeight) > 3.5).map(e => e.textContent.slice(0, 40))""")
+    assert centred == []
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+def test_the_hero_photo_fits_a_phone_held_sideways(open_site, path):
+    page, _ = open_site(path=path, viewport={"width": 844, "height": 340}, has_touch=True, reduced_motion=True)
+    assert page.locator(".page-hero__photo .collage__slot").bounding_box()["height"] <= 340

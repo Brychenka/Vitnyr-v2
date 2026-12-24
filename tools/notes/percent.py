@@ -116,6 +116,7 @@ NOTE = dict(
     title_en="Percent always takes a number.", title_ru="Percent — всегда с числом.",
     short_en="Percent always takes a number", short_ru="Percent — всегда с числом",
     ledger_spec=f'a high {D("percent")} <span class="ledger__to" aria-hidden="true">→</span> a high {I("percentage")}',
+    wall=f'a high {D("percent")} {I("percentage")}',
     card_en="Percent always <em>takes a number.</em>", card_ru="Percent — <em>всегда с числом.</em>",
     card_spec='a high <span class="x">percent</span><span class="to">→</span>a high <span class="ok">percentage</span>',
     # The post's rule. The English is a DRAFT.

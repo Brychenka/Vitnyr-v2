@@ -30,6 +30,11 @@ def UL(items, ordered=False):
     return f'    <{tag} class="essay__list{" essay__list--steps" if ordered else ""}">\n{rows}\n    </{tag}>'
 
 
+# on a phone these figures are wider than the screen (.essay__scroll)
+SWIPE = ('<span class="essay__swipe" aria-hidden="true" data-en="Swipe the figure sideways." '
+         'data-ru="Рисунок шире экрана — сдвинь его вбок.">Swipe the figure sideways.</span>')
+
+
 def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
     def pic(lang, alt):
         base = f"/assets/notes/overgrip/{name}-{lang}"
@@ -38,7 +43,7 @@ def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
                 f'<img data-l="{lang}" src="{base}.png" srcset="{base}.png {w}w" sizes="{sz}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></picture>')
     return f"""  <figure class="essay__plate reveal">
     <div class="essay__scroll">{pic("en", alt_en)}{pic("ru", alt_ru)}</div>
-    <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
+    <figcaption>{SWIPE}<span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
   </figure>"""
 
 
@@ -48,11 +53,12 @@ def VIG(svg, cap_en, cap_ru, cls="", alt=None):
     page's [data-l] rule shows one."""
     c = f" {cls}" if cls else ""
     vh = (f'<span class="vh" data-l="en">{alt[0]}</span><span class="vh" data-l="ru">{alt[1]}</span>\n    ') if alt else ""
+    swipe = SWIPE if cls == "essay__vig--wide" else ""
     if cls == "essay__vig--wide":
         svg = f'<div class="essay__scroll">{svg}</div>'
     return f"""  <figure class="essay__vig vig reveal{c}">
     {vh}{svg}
-    <figcaption><span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
+    <figcaption>{swipe}<span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
   </figure>"""
 
 

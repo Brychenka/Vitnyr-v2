@@ -284,9 +284,12 @@ The notes are generated; never edit `notes/**/index.html` by hand.
    Stress). A new kind stops the build until a chapter claims it.
 3. `python3 tools/notes/build.py`. This writes the page, the ledger row and
    JSON-LD, every pager, the sitemap entries, the share card's text, and
-   the notes strip on the home and English pages (the three newest as
-   cards, and the count), so a new note is a visible change to those two
-   pages: republish the artifact.
+   the notes strip on the home, chess and climbing pages (the newest as
+   cards, and the count) and the count on the English page's wall, so a new
+   note is a visible change to those pages: republish the artifact. The
+   wall's own mistakes are a list set by hand (`WALL` in the same file); a
+   new note doesn't join it, and swapping a phrase means fitting the lines
+   again.
 4. `tests/.venv/bin/python tools/notes/export_cards.py` writes the two
    share-card PNGs.
 5. Run `tests/test_notes.py`, then the full suite.

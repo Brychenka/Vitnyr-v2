@@ -99,6 +99,7 @@ NOTE = dict(
     title_en="Fun isn’t funny.", title_ru="Тренируйте пару, а не поправку.",
     short_en="Fun isn’t funny", short_ru="Тренируйте пару, а не поправку",
     ledger_spec=f'my vacation was {D("funny")} <span class="ledger__to" aria-hidden="true">→</span> was {I("fun")}',
+    wall=f'my vacation was {D("funny")} {I("fun")}',
     card_v=2,  # the first card said "Train the pair, not the correction."
     card_en="Fun <em>isn’t funny.</em>", card_ru="Тренируйте пару, <em>а не поправку.</em>",
     card_spec='was <span class="x">funny</span><span class="to">→</span>was <span class="ok">fun</span>',

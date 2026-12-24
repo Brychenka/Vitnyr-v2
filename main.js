@@ -80,13 +80,13 @@
     // The end of the page is always past it, however short its last part is.
     if (inkSwitchEl()) root.classList.toggle('past-origin', y + window.innerHeight * 0.5 >= inkSwitchY || (max > 0 && y >= max - 1));
   }
-  /* Phone masthead, out of the way while reading: scroll down past 120px and
+  /* Phone masthead (upright or on its side), out of the way while reading: scroll down past 120px and
      the bar slides up (.mast-hidden, its own transform); any scroll up brings
      it back. Never hidden near the top, while focus is inside it, or during a
      jump from an in-page link (navLock, set by jumpTo()), since hiding mid-jump would leave headerHeight()'s offset
      as an empty band over the destination. */
   var mastEl = document.querySelector('.masthead');
-  var phoneMast = window.matchMedia('(max-width: 680px)');
+  var phoneMast = window.matchMedia('(max-width: 680px), (max-height: 480px) and (pointer: coarse)');
   var navLock = false, lastY = 0, downRun = 0, upRun = 0;
   function showMast() { root.classList.remove('mast-hidden'); downRun = 0; upRun = 0; }
   function releaseNav() { navLock = false; showMast(); }

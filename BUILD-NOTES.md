@@ -9836,3 +9836,88 @@ was built in solid green first, then compared with sage.
   doesn't show there.
 - **The notes' ending is unchanged**, so the rules are scoped by
   `.sec--contact:not(.sec--contact-note)`.
+
+## Home: three large photos (2026-12-24, `feature/three-photos`)
+
+Plan 8 of the twelve, without its engravings. "See me at work" had five small
+crops of one weight. It has three now, edge to edge, one per discipline and
+English first: the club, the bench, the board.
+
+- **Photographs, not engravings.** The row promises to show Igor, and in the
+  engraved mockup his face was hard to read. English and climbing already
+  close their method on engravings of the same photos.
+- **No names under them.** The headline and the three doors say them already.
+- **Three across on a phone too**, cropped 2:3 so they gain height. One large
+  photo with two below was mocked up: 460px longer, and most of the large one
+  was the backs of two heads.
+- **Never taller than the screen** under the masthead, as `.engraved`.
+- The park board and the coaching photo left the row; both are in the photo
+  view. The link, its name and the way into `#collage` are unchanged.
+- **The title is one line with its arrow, in Russian on a phone too** (Igor).
+  The arrow had dropped onto a line of its own. The title now takes the size
+  that fits (24px at 375, 19 at 320), and the notes' title under it matches.
+
+## The wall of mistakes (2026-12-24, `feature/wall-of-mistakes`)
+
+On `/english/`, the three newest-note cards under the specimens are now a wall
+(plan 9 of the twelve): thirteen mistakes from the notes, struck and corrected
+in one line each, every one a link. Home, chess and climbing keep their cards.
+
+- **Not the plan's version.** Eighteen at nearly the title's size (40px against
+  46) competed with the title, ended ragged with one phrase stranded, and on a
+  phone became a plain list. Igor liked the look, so the look stayed and the
+  setting changed: a small title, thirteen phrases, five full lines.
+- **How the lines stay full.** The type is a share of the block's width
+  (`100cqw / 29.5`), so the lines break in the same places at every width from
+  720px; `text-align-last: justify` opens the gaps between phrases, and each
+  phrase is an unbreakable box. The order was searched for so that no gap is
+  over 2.2em, in both languages (the last brick is longer in Russian).
+- **A new note doesn't join by itself.** The list is `WALL` in
+  `tools/notes/build.py`, each phrase the note's own `wall`. Changing one means
+  fitting the lines again; the tests say when they no longer fit. The count in
+  "all 30 notes" follows by itself; in Russian it stands after a colon («все
+  заметки: 31»), because «все» can't take a singular («31 заметка»). The build
+  stops if the page's specimens link to a note that is also on the wall.
+- **Phones** show the first eight as one paragraph with slashes between.
+- **Screen readers** get two sentences ("Incorrect: my chef. Correct: my
+  manager"), not the merged line, which would read "my chef manager".
+- **Given up:** the notes' titles, which the cards showed.
+
+## The phone review's fixes (2026-12-25, `feature/phone-fixes`)
+
+A design review of the phone pages, twice, against 20 Awwwards sites at phone
+size, then every point fixed at once at Igor's word. Sizes are for a 390x664
+screen unless said. From 900px nothing moved but the level test's opening
+paragraph, which is two paragraphs now.
+
+- **The level test.** "Start the test" stood at 671px (759 in Russian), below
+  the first screen; on a phone it now comes before the list of what the test
+  tells. The result's one booking link was six screens down; under 900px the
+  same link also stands under the level, after the lines on what a 12-minute
+  test can't know, because the lesson is the answer to them.
+- **The masthead is 120px, was 140, and stands on the two margins.** The
+  mark's ink and the bracket over the icons start on the left one, "RU" and
+  "Notes" end on the right one. Its height no longer changes on scroll. The
+  row gap is 14px because the heading now sits under the mark, not beside it.
+- **A phone on its side**: one 70px bar that hides on the way down
+  (`phoneMast` in main.js), and a hero photo no taller than the screen (the
+  English one was 950px on a 340px screen).
+- **iPhone SE** (375x553): 97px of the portrait showed above the message bar,
+  now about 200. The title is a step smaller there and only there.
+- **Section padding on a phone is 60px, was 90** (`--sec-pad`). Plan 11 had
+  left it alone; the review counted 180px of nothing at each rule.
+- **The method and who heads stand left on a phone.** Their intros run to
+  seven and eight lines, which don't read centred.
+- **The small chain is gone from the discipline pages on a phone**, where the
+  large one follows a screen later. Home keeps it: it has no other.
+- **The wall** says "Tap one to see why it's wrong" where there is no hover
+  (`.wall__hint`, written by `tools/notes/build.py`); its last link has its
+  own line, with no slash before it.
+- **The notes' ending** has a green underline under 900px. The bubble stays
+  with the four pages.
+- **The photo view**: the lightbox arrows stand under the photo on a phone
+  held upright, in full ink; on several photos they couldn't be seen. Photos 09
+  and 15 run edge to edge like the leads.
+- **Small**: the hero's message button takes the whole column; links inside a
+  paragraph answer a 44px finger; the boards' coordinates are 12px, were 10;
+  the overgrip figures that scroll say so.

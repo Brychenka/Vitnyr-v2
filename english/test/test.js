@@ -985,6 +985,7 @@ function resultHTML() {
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
     : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
+  const cta = esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>');
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
     <div class="res__body">
@@ -994,6 +995,7 @@ function resultHTML() {
     <div class="sure"><h2>${esc(lx.sureH)}</h2><ul class="plain">${[top ? lx.sureTop : !b && a === L[0] ? lx.sureLow : lx.sureMid, ...lx.sureAll].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <p class="tlede">${esc(b ? lx.both.replace('{a}', a).replace('{b}', b) : tt('lv')[a])}</p>
     ${selfLine ? `<p class="aside">${esc(selfLine)}</p>` : ''}
+    <p class="tnow"><a class="page-cta page-cta--msg" href="${esc(tg)}" target="_blank" rel="noopener"><span>${cta}</span> ${ARROW}</a></p>
     ${cando(r)}
     </div>
   </section>
@@ -1006,7 +1008,7 @@ function resultHTML() {
   <section class="res"><h2>${esc(lx.rBugs)}</h2><div class="res__body">${ms.length ? `<ul class="ms">${ms.join('')}</ul>` : `<p>${esc(lx.noBugs)}</p>`}</div></section>
   <section class="res"><h2>${esc(lx.rPlan)}</h2><div class="res__body"><ol class="plan">${plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
-    <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>')} ${ARROW}</a>
+    <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
     <p class="muted">${esc(lx.ctaP)}</p>
     <p class="quick"><button class="tlink" id="share">${esc(lx.share)}</button><button class="tlink" id="again">${esc(lx.again)}</button></p>
     <p id="shMsg" class="fmsg" role="status"></p>

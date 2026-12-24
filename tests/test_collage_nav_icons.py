@@ -293,7 +293,7 @@ def test_message_me_closes_the_row_on_the_margin(open_site, lang):
 @pytest.mark.parametrize("scrolled", [False, True])
 def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     """C5: row 1 is the mark with theme + language beside it, row 2 the
-    three icons and Notes, right-aligned. Since 2026-11-30 the caption is a
+    three icons, then Notes on the right margin. Since 2026-11-30 the caption is a
     heading over the icons (as on the one-row bar), which made room for Notes; it
     clears the wordmark's ink. Same layout before and after scrolling."""
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
@@ -327,6 +327,41 @@ def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     assert page.locator(".tools__label").evaluate("el => getComputedStyle(el).display") != "none"
     height = page.locator(".masthead").bounding_box()["height"]
     assert height <= 150, f"{width}/{lang}: masthead {height}px tall"
+
+
+@pytest.mark.parametrize("width", [320, 375, 390])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_phone_masthead_stands_on_the_pages_margins(open_site, width, lang):
+    """2026-12-25: the mark's ink and the bracket over the icons start on the
+    left margin, the language switch and Notes end on the right one."""
+    page, _ = open_site(viewport={"width": width, "height": 664}, has_touch=True, lang=lang)
+    page.wait_for_timeout(250)
+    at = page.evaluate("""() => {
+        const box = s => document.querySelector('.masthead ' + s).getBoundingClientRect();
+        const l = box('.tools__label'), after = getComputedStyle(document.querySelector('.masthead .tools__label'), '::after');
+        const word = document.createRange(); word.selectNodeContents(document.querySelector('.masthead .tools__notes span'));
+        const sw = document.querySelector('.masthead .langswitch');
+        return {left: [box('.lockmark__part--left').left, l.left + parseFloat(after.marginLeft)],
+                right: [word.getBoundingClientRect().right, sw.getBoundingClientRect().right - parseFloat(getComputedStyle(sw).paddingRight)],
+                height: document.querySelector('.masthead').offsetHeight};
+    }""")
+    for x in at["left"]:
+        assert x == pytest.approx(20, abs=1), at
+    for x in at["right"]:      # a tracked word ends in a pixel of tracking
+        assert x == pytest.approx(width - 20, abs=1.5), at
+    assert at["height"] <= 122
+
+
+def test_the_masthead_hides_on_a_phone_held_sideways(open_site):
+    page, _ = open_site(path="english/", viewport={"width": 844, "height": 340}, has_touch=True)
+    assert page.locator(".masthead").bounding_box()["height"] <= 72
+    page.mouse.move(400, 200)
+    for _ in range(6):
+        page.mouse.wheel(0, 120)
+        page.wait_for_timeout(60)
+    page.wait_for_function("document.querySelector('.masthead').getBoundingClientRect().bottom <= 1")
+    page.mouse.wheel(0, -160)
+    page.wait_for_function("document.querySelector('.masthead').getBoundingClientRect().top >= -1")
 
 
 def test_phone_masthead_no_taller_than_two_rows_without_js(open_site):
