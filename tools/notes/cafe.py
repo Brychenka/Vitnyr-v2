@@ -76,8 +76,8 @@ def body(note):
                  [[RU(ru), ("register__w", f"<b>{en}</b>"), ("register__ipa", ipa(tr.format(EI)))]
                   for ru, en, tr in WORDS]),
         # Cold review: learners over-apply the rule to the first é of résumé.
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed.</span>'
-        '<span data-l="ru">В résumé ' + EI_IPA + ' — только последнее é; первое короткое, как в bed.</span></p>',
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In résumé only the last é is ' + EI_IPA + '; the first one is short, as in bed. The word itself is American: in Britain it’s a CV.</span>'
+        '<span data-l="ru">В résumé ' + EI_IPA + ' — только последнее é; первое короткое, как в bed. Само слово американское: в Британии говорят CV.</span></p>',
     ]))
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
