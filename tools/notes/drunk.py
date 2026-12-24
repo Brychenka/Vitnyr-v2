@@ -62,8 +62,8 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("Each form has its own job.", "У каждой формы своё место.",
-              "Drink has three forms: {{drink}}, {{drank}}, {{drunk}}. When you say what happened, use drank. Drunk comes after have, has and had. [[I drank, I’ve drunk, he’s drunk (= пьяный).]]",
-              "У drink три формы: {{drink}}, {{drank}}, {{drunk}}. Когда рассказываете, что было, нужна drank. Drunk ставят после have, has и had. [[I drank, I’ve drunk, he’s drunk (= пьяный).]]"),
+              "Drink has three forms: {{drink}}, {{drank}}, {{drunk}}. When you say what happened, use drank. Drunk comes after have, has and had. [[I drank, I’ve drunk.]] In {{he is drunk}} it’s an adjective, пьяный.",
+              "У drink три формы: {{drink}}, {{drank}}, {{drunk}}. Когда рассказываете, что было, нужна drank. Drunk ставят после have, has и had. [[I drank, I’ve drunk.]] А в {{he is drunk}} это уже прилагательное: «пьяный»."),
         register("Eight sentences: which form English needs", "Восемь фраз: какая форма нужна по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
@@ -124,7 +124,7 @@ NOTE = dict(
     og_desc="The past of drink is drank; drunk goes after have. Why the brain picks drunk, eight sentences and a test.",
     og_alt="I drank. I’ve drunk. A note by Igor Shatsev on the past tense of drink.",
     ld_headline="I drank, I’ve drunk: the past tense of drink",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “drank”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «drank». Хочу записаться на бесплатное занятие по английскому.",

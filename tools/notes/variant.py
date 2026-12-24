@@ -78,10 +78,11 @@ def body(note):
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
     ]))
     why = section("why", "\n".join([
-        # The heading is slide 2's kicker; the lede is the post's "why" and
+        # The Russian heading is slide 2's kicker, the English one its line
+        # «Слово звучит знакомо — и мозг перестаёт проверять»; the lede is the post's "why" and
         # its two uses. DRAFT for Igor: the A/B test row.
-        head2("The dictionary isn’t the problem.", "Дело не в словаре.",
-              "The words sound alike, so the brain grabs the familiar one and stops checking. And вариант is so useful, and so common in Russian, that we reach for its look-alike in English. But {{variant}} is a narrow word: [[a form of something that differs from the standard one]]. Here’s where you’ll meet it, the few places where вариант really is variant:",
+        head2("Sounds familiar, means something else.", "Дело не в словаре.",
+              "The brain grabs the familiar word and stops checking. And вариант is so useful, and so common in Russian, that we reach for its look-alike in English. But {{variant}} is a narrow word: [[a form of something that differs from the standard one]]. Here’s where you’ll meet it, the few places where вариант really is variant:",
               "Главный виновник — созвучие: мозг сразу хватается за родное слово и перестаёт проверять. Второй — то, что «вариант» в русском повсюду: слово настолько полезное и частое, что мы сами тянемся к похожему в английском. А у английского {{variant}} значение нишевое: [[форма чего-то, которая отличается от основной]]. Вот где оно встречается — в этих немногих случаях «вариант» и правда variant:"),
         pull([
             ("штамм, разновидность", "variant", "a new variant of the virus"),
@@ -128,7 +129,7 @@ NOTE = dict(
     og_desc="A variant is a different form of the same thing. For вариант, English says option, version or idea. Eight phrases and a test.",
     og_alt="Variant isn’t an option. A note by Igor Shatsev on the word variant.",
     ld_headline="Variant isn’t an option: variant is not вариант",
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “variant”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «variant». Хочу записаться на бесплатное занятие по английскому.",
