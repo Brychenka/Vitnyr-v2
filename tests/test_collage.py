@@ -319,7 +319,7 @@ def test_collage_tile_ratio_box_is_unaffected_by_the_wipe(open_site):
 
 def _fetched_gallery_only_jpegs(page):
     """Collage JPEGs fetched that the page itself doesn't show. SITE-PLAN C2
-    put five of the same files in the "See me at work" strip (and D2 moved it
+    put some of the same files in the "See me at work" strip (and D2 moved it
     up to §01), so those are meant to load with the page; anything else from
     the gallery still waits for the view to open."""
     return page.evaluate(

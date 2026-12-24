@@ -709,7 +709,7 @@ def test_origin_mark_draws_its_three_strokes_once(open_site):
     then holds. It is a real draw (a partial state is seen), the arms fill before
     the stem, and it is one-shot: still full ~1s later, no loop or reset."""
     page, _ = open_site()
-    page.locator("#origin").scroll_into_view_if_needed()
+    page.locator("#origin .origin__mark").scroll_into_view_if_needed()
     data = page.evaluate(
         """async () => {
             const ids = ['glyphClipLeft', 'glyphClipRight', 'glyphClipStem'];

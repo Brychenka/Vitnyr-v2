@@ -692,30 +692,40 @@ def test_who_section_lede_says_who_it_is_for_in_plain_weight(open_site):
 
 
 
-# --- SITE-PLAN C2 (2026-11-20): "See me at work" carries five real frames
-# from the gallery, inside its one link, three across on a phone. ---
+# --- SITE-PLAN C2 (2026-11-20): "See me at work" carries real frames from the
+# gallery, inside its one link: three, one per discipline, English first
+# (five small ones until 2026-12-24). The crop is taller on a phone. ---
 
 def test_proof_band_shows_photos_inside_its_one_link(open_site):
-    for viewport, shown in ((WIDE, 5), (NARROW, 3)):
+    for viewport, crop in ((WIDE, 4 / 5), (NARROW, 2 / 3)):
         page, _ = open_site(viewport=viewport, has_touch=viewport is NARROW)
         strip = page.locator(".proof .proof__link .proof__strip")
         assert strip.count() == 1
         imgs = strip.locator("img")
-        assert imgs.count() == 5
+        assert imgs.count() == 3
         page.locator(".proof").scroll_into_view_if_needed()
-        visible = page.evaluate(
-            "() => [...document.querySelectorAll('.proof__strip img')]"
-            ".filter(i => getComputedStyle(i).display !== 'none').length")
-        assert visible == shown
-        for i in range(shown):
+        for i, shelf in enumerate(("en-", "chess-", "climb-")):
             src = imgs.nth(i).get_attribute("src")
-            assert src.startswith("assets/collage/"), src
+            assert src.startswith("assets/collage/" + shelf), src
             ratio = imgs.nth(i).evaluate("el => el.getBoundingClientRect().width / el.getBoundingClientRect().height")
-            assert abs(ratio - 0.8) < 0.02
+            assert abs(ratio - crop) < 0.02
         # decoration inside a named link: the link's name is still the words
         assert strip.get_attribute("aria-hidden") == "true"
         assert page.locator(".proof .proof__link").get_attribute("href") == "#collage"
         assert page.evaluate("document.documentElement.scrollWidth") <= viewport["width"]
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 344, 360, 375, 390, 412, 430, 1280])
+def test_the_photo_link_is_one_line_with_its_arrow(open_site, lang, width):
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, reduced_motion=True)
+    text = page.locator(".proof .proof__text").bounding_box()
+    arrow = page.locator(".proof .proof__arrow").bounding_box()
+    lines = page.locator(".proof .proof__text").evaluate(
+        "el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }")
+    assert lines == 1
+    assert text["y"] <= arrow["y"] <= text["y"] + text["height"]
+    assert arrow["x"] >= text["x"] + text["width"]
 
 
 # --- 2026-12-05: home's §02 sets the five around the chain closed into a loop

@@ -82,12 +82,21 @@ def test_the_home_strip_is_one_row_in_order(open_site, viewport):
     assert [x for x, _ in boxes] == sorted(x for x, _ in boxes), boxes
 
 
-@pytest.mark.parametrize("viewport,shown", [(NARROW, 3), (WIDE, 5)])
-def test_the_home_strip_shows_three_then_five(open_site, viewport, shown):
+@pytest.mark.parametrize("viewport", [NARROW, WIDE, {"width": 1920, "height": 1080}])
+def test_the_home_strip_is_three_photos_edge_to_edge(open_site, viewport):
     page, _ = open_site(viewport=viewport)
-    n = page.evaluate("[...document.querySelectorAll('.proof__strip img')]"
-                      ".filter(i => i.getBoundingClientRect().width > 0).length")
-    assert n == shown
+    boxes = page.evaluate("""[...document.querySelectorAll('.proof__strip img')]
+        .map(i => i.getBoundingClientRect()).map(r => [r.left, r.right])""")
+    assert len(boxes) == 3
+    assert abs(boxes[0][0]) < 1 and abs(boxes[-1][1] - viewport["width"]) < 1, boxes
+    assert not horizontal_overflow(page)
+
+
+def test_the_home_strip_is_never_taller_than_the_screen(open_site):
+    page, _ = open_site(viewport={"width": 1920, "height": 700})
+    strip = page.evaluate("document.querySelector('.proof__strip').getBoundingClientRect().height")
+    head = page.evaluate("document.querySelector('.masthead').getBoundingClientRect().height")
+    assert strip <= 700 - head + 1, (strip, head)
 
 
 def test_the_photo_view_and_lightbox_use_webp(open_site):
