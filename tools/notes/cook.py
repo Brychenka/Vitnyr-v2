@@ -107,6 +107,7 @@ NOTE = dict(
     title_en="A cooker is a stove.", title_ru="Cooker — это плита.",
     short_en="A cooker is a stove", short_ru="Cooker — это плита",
     ledger_spec=f'I’m a {D("cooker")} <span class="ledger__to" aria-hidden="true">→</span> I’m a {I("cook")}',
+    wall=f'I’m a {D("cooker")} {I("cook")}',
     card_en="A cooker <em>is a stove.</em>", card_ru="Cooker — <em>это плита.</em>",
     card_spec='I’m a <span class="x">cooker</span><span class="to">→</span>I’m a <span class="ok">cook</span>',
     # DRAFT in both languages.

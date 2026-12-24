@@ -116,6 +116,7 @@ NOTE = dict(
     title_en="Every upper has a lower.", title_ru="У каждого upper есть lower.",
     short_en="Every upper has a lower", short_ru="У каждого upper есть lower",
     ledger_spec=f'an {D("upper")} salary <span class="ledger__to" aria-hidden="true">→</span> a {I("higher")} salary',
+    wall=f'{D("an upper")} {I("a higher")} salary',
     card_en="Every upper <em>has a lower.</em>", card_ru="У каждого upper <em>есть lower.</em>",
     card_spec='an <span class="x">upper</span> salary<span class="to">→</span>a <span class="ok">higher</span> salary',
     # DRAFT: from the post's hidden lower half.

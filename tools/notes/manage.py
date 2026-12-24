@@ -119,6 +119,7 @@ NOTE = dict(
     title_en="Not just for managers.", title_ru="Не только для менеджеров.",
     short_en="Not just for managers", short_ru="Не только для менеджеров",
     ledger_spec=f'I {D("could")} fix it yesterday <span class="ledger__to" aria-hidden="true">→</span> I {I("managed to")} fix it yesterday',
+    wall=f'I {D("could")} {I("managed to")} fix it yesterday',
     card_en="Not just <em>for managers.</em>", card_ru="Не только <em>для менеджеров.</em>",
     card_spec='I <span class="x">could</span><span class="to">→</span>I <span class="ok">managed to</span>',
     h1_en=["Not just", "for managers."], h1_ru=["Не только", "для менеджеров."],

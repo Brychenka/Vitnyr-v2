@@ -4101,6 +4101,64 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
   .nstrip__row { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
 }
 
+/* ---------- the wall of mistakes (2026-12-24) ----------
+   The English page's way into the notes, in the strip's place: thirteen
+   mistakes struck and corrected in one line each, the last brick the link to
+   all of them. The title stays small, so the wall is the one loud thing here.
+
+   From 720px the lines are full. The type is a fixed share of the block's
+   width (29.5em to the line), so the same phrases meet in the same five lines
+   on a tablet and on a wide screen, and justifying opens the gaps between
+   phrases, never inside one (each is one unbreakable box). The phrases and
+   their order are fitted to that measure in tools/notes/build.py (WALL).
+   On a phone the first eight run on as one paragraph, a slash between them. */
+.nstrip--wall { container-type: inline-size; }
+.wall__title {
+  font-size: var(--fs-serif-m); font-weight: 500; letter-spacing: -.01em; line-height: 1.2;
+  padding-top: clamp(22px, 3.2vw, 38px);
+}
+.wall {
+  list-style: none; margin: clamp(20px, 2.6vw, 34px) 0 0; padding: 0;
+  font-family: var(--serif); font-weight: 500; letter-spacing: -.02em;
+  font-size: clamp(23px, 6.4vw, 34px);
+  font-size: clamp(23px, 7.2cqw, 34px);
+  line-height: 1.5;
+}
+.wall > li { display: inline; }
+.wall > li:not(:last-child)::after {
+  content: "\00a0/ "; content: "\00a0/ " / "";   /* the slash is not read out */
+  color: var(--rule); font-weight: 400;
+}
+.wall__brick {
+  position: relative;   /* holds its .vh sentences */
+  color: var(--fg); transition: color var(--t) var(--e);
+}
+.wall del { text-decoration: line-through; text-decoration-color: var(--ink-specimen); text-decoration-thickness: .055em; }
+.wall ins { text-decoration: none; font-style: italic; }
+.wall__all .wall__brick { color: var(--fg2); white-space: nowrap; }
+.wall__all svg { width: 1.05em; height: .33em; vertical-align: .14em; }
+.wall__brick:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 2px; }
+.wall__all .wall__brick:focus-visible { color: var(--fg); }
+@media (hover: hover) {
+  /* the brick under the pointer keeps its ink, the rest step back */
+  .wall:hover .wall__brick:not(:hover) { color: var(--fg2); }
+  .wall__all .wall__brick:hover { color: var(--fg); }
+}
+@media (max-width: 719.98px) {
+  .wall > li:nth-child(n+9):not(.wall__all) { display: none; }
+}
+@media (min-width: 720px) {
+  .wall {
+    font-size: 3vw;
+    font-size: calc(100cqw / 29.5);
+    line-height: 1.46;
+    text-align: justify; text-align-last: justify;
+    margin-inline: -.36em;   /* the outer bricks' own padding, so both edges sit on the content edge */
+  }
+  .wall > li { display: inline-block; padding-inline: .36em; white-space: nowrap; }
+  .wall > li:not(:last-child)::after { content: none; }
+}
+
 /* ---------- the shelves (2026-12-13) ----------
    One library, a shelf per discipline, each at its own URL (/notes/,
    /notes/climbing/), written by tools/notes/build.py. The switcher is the

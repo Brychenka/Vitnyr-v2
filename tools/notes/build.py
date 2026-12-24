@@ -5,7 +5,8 @@ Writes, all committed like hand-written files (no build step at deploy):
   notes/<slug>/index.html      one page per note, in ORDER below
   sitemap.xml                  the notes block (both languages, lastmod)
   assets/share/share-card.html the notes block of the card source
-  index.html, english/index.html  the "notes strip": the newest notes as cards
+  index.html, chess/, climbing/  the "notes strip": the newest notes as cards
+  english/index.html           the wall of mistakes in the strip's place (WALL)
 
 Each note is one module next to this file (au.py, noun_verb_stress.py, ...)
 that defines NOTE. The masthead, contact section and footer are taken from
@@ -495,8 +496,21 @@ STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, headi
     "climbing/index.html": ("climbing", "/notes/climbing/", "Notes from the wall", "Заметки с тренировок"),
 }
 STRIP_COUNT = 3
-# the English page's count says which notes it counts: home's is every shelf's
-STRIP_COUNTS = {"english": ("English notes", "об английском")}
+
+# The English page shows a wall instead of cards (2026-12-24): thirteen
+# mistakes from the notes, struck and corrected in one line (each note's
+# `wall`), the last brick the way to all of them. The order is set by hand.
+# style.css sets the type so that these phrases, in this order, fill five
+# full lines (3, 2, 3, 3, 2 and the last brick) at every width from 720px, in
+# both languages; a phone shows the first eight. A new note doesn't join by
+# itself: change a phrase and the lines have to be fitted again
+# (tests/test_notes.py checks them).
+WALL = ["angry", "upper-higher", "cook",
+        "fun-funny", "manage",
+        "drunk", "chief-chef", "hear",
+        "theme-topic", "actual", "third-s",
+        "percent", "will-be"]
+WALL_PAGE = "english/index.html"
 
 
 def ru_count(n, one, few, many):
@@ -546,8 +560,6 @@ def strip_block(notes, head_en, head_ru, href="/notes/", skip=(), sid=None):
     total = len(notes)
     count_en = f"{total} note" + ("" if total == 1 else "s")
     count_ru = ru_count(total, "заметка", "заметки", "заметок")
-    if sid in STRIP_COUNTS and total > 1:
-        count_en, count_ru = f"{total} {STRIP_COUNTS[sid][0]}", f"{count_ru} {STRIP_COUNTS[sid][1]}"
     echo = ARROW.replace("<svg ", '<svg class="proof__arrow--echo" ', 1)
     cards = "\n".join(strip_card(n) for n in strip_pick([n for n in notes if n["slug"] not in skip], sid))
     return f"""<div class="nstrip reveal">
@@ -564,6 +576,37 @@ def strip_block(notes, head_en, head_ru, href="/notes/", skip=(), sid=None):
 </div>"""
 
 
+def wall_brick(n):
+    """One mistake on the wall. The eye gets one line with both words in it;
+    a screen reader gets the two sentences, labelled as on the cards."""
+    def said(gone):
+        text = re.sub(rf"<{gone}\b.*?</{gone}>", "", n["wall"])
+        return re.sub(r"\s+(?=[?.,]|$)", "", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text))).strip()
+    wrong, right = said("ins"), said("del")
+    stop = "" if wrong[-1] in "?.!" else "."
+    return (f'<li><a class="wall__brick" href="/notes/{n["slug"]}/">'
+            f'<span class="vh"><span data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">{wrong}{stop}</span> '
+            f'<span data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">{right}</span></span>'
+            f'<span lang="en" aria-hidden="true">{n["wall"]}</span></a></li>')
+
+
+def wall_block(notes, head_en, head_ru, href, linked):
+    by_slug = {n["slug"]: n for n in notes}
+    shown = [s for s in WALL if s in linked]
+    assert not shown, f"on the wall and already linked higher up the page: {shown}"
+    total = len(notes)
+    # the number after a colon: «все 31 заметка» is wrong, and so is every count ending in 1
+    all_en, all_ru = f"all {total} notes", f"все заметки: {total}"
+    bricks = "\n".join("    " + wall_brick(by_slug[s]) for s in WALL)
+    return f"""<div class="nstrip nstrip--wall reveal">
+  <h3 class="wall__title" data-en="{head_en}" data-ru="{head_ru}">{head_en}</h3>
+  <ul class="wall">
+{bricks}
+    <li class="wall__all"><a class="wall__brick" href="{href}"><span data-en="{all_en}" data-ru="{all_ru}">{all_en}</span> {ARROW}</a></li>
+  </ul>
+</div>"""
+
+
 def build_strips(notes):
     for rel, (sid, href, head_en, head_ru) in STRIP_PAGES.items():
         p = ROOT / rel
@@ -573,8 +616,9 @@ def build_strips(notes):
         linked = set(re.findall(r'href="/notes/([a-z0-9-]+)/"', html[:i] + html[j:]))
         # never down to fewer cards than the row holds
         skip = linked if len([n for n in own if n["slug"] not in linked]) >= STRIP_COUNT else ()
-        block = "\n".join("  " + line if line else line
-                          for line in strip_block(own, head_en, head_ru, href, skip, sid).split("\n"))
+        made = (wall_block(own, head_en, head_ru, href, linked) if rel == WALL_PAGE
+                else strip_block(own, head_en, head_ru, href, skip, sid))
+        block = "\n".join("  " + line if line else line for line in made.split("\n"))
         p.write_text(html[:i] + "\n" + block + "\n  " + html[j:], encoding="utf-8")
 
 

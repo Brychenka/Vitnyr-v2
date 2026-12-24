@@ -110,6 +110,7 @@ NOTE = dict(
     title_en="My boss is not a cook.", title_ru="Мой шеф — не повар.",
     short_en="My boss is not a cook", short_ru="Мой шеф — не повар",
     ledger_spec=f'my {D("chef")} <span class="ledger__to" aria-hidden="true">→</span> my {I("manager")}',
+    wall=f'my {D("chef")} {I("manager")}',
     card_en="My boss <em>is not a cook.</em>", card_ru="Мой шеф — <em>не повар.</em>",
     card_spec='my <span class="x">chef</span><span class="to">→</span>my <span class="ok">manager</span>',
     # The carousel's title; the Russian is a DRAFT with the same line.
