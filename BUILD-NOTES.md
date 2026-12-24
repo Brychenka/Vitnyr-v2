@@ -9817,6 +9817,26 @@ was built in solid green first, then compared with sage.
 - **The notes' ending is unchanged**, so the rules are scoped by
   `.sec--contact:not(.sec--contact-note)`.
 
+## Home: three large photos (2026-12-24, `feature/three-photos`)
+
+Plan 8 of the twelve, without its engravings. "See me at work" had five small
+crops of one weight. It has three now, edge to edge, one per discipline and
+English first: the club, the bench, the board.
+
+- **Photographs, not engravings.** The row promises to show Igor, and in the
+  engraved mockup his face was hard to read. English and climbing already
+  close their method on engravings of the same photos.
+- **No names under them.** The headline and the three doors say them already.
+- **Three across on a phone too**, cropped 2:3 so they gain height. One large
+  photo with two below was mocked up: 460px longer, and most of the large one
+  was the backs of two heads.
+- **Never taller than the screen** under the masthead, as `.engraved`.
+- The park board and the coaching photo left the row; both are in the photo
+  view. The link, its name and the way into `#collage` are unchanged.
+- **The title is one line with its arrow, in Russian on a phone too** (Igor).
+  The arrow had dropped onto a line of its own. The title now takes the size
+  that fits (24px at 375, 19 at 320), and the notes' title under it matches.
+
 ## The wall of mistakes (2026-12-24, `feature/wall-of-mistakes`)
 
 On `/english/`, the three newest-note cards under the specimens are now a wall

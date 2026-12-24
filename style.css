@@ -2451,29 +2451,35 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   opacity: .3; transform: translateX(3px); transition-delay: .07s;
 }
 
-/* The photo strip under "See me at work", wrapped onto its own row inside
-   the same link. One 4:5 crop, the gallery's grayscale, the page gutter
-   between frames, no motion of its own. Five across from 900px; below that
-   the first three, one per discipline. */
+/* The photo row under "See me at work", wrapped onto its own row inside the
+   same link: one photo per discipline, edge to edge, no motion of its own.
+   Three across at every size; the crop is taller on a phone, where a third of
+   the screen is narrow. Never taller than the screen under the masthead. */
 .proof__link { flex-wrap: wrap; }
+.proof > .proof__link { padding-bottom: 0; }
+/* The arrow stays beside the title, on one line: the Russian title is as wide
+   as a phone, so there it takes the size that fits (11.57 times its font size,
+   beside a 12px gap and the 40px arrow). The notes' title under it follows. */
+.proof > .proof__link { column-gap: 12px; }
+.proof > .proof__link .proof__text { flex: 1 1 0; line-height: 1.15; }
+html[data-lang="ru"] #origin .proof__text {
+  font-size: min(var(--fs-title), calc((100vw - 2 * var(--gut) - 52px) / 11.75));
+}
+.proof > .proof__link::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 .proof__strip {
-  flex: 1 0 100%;
+  flex: 0 0 100vw; margin-inline: calc(50% - 50vw);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.2vw, 16px);
+  gap: 3px;
 }
 .proof__strip img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover;
+  /* the top: where the height is capped, the bench photo keeps its head */
+  object-position: 50% 0;
+  max-height: calc(100vh - var(--head)); max-height: calc(100svh - var(--head));
   filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
-/* climb-07 is landscape: keep Igor, not the wall, in the 4:5 window */
-.proof__strip .proof__img--left { object-position: 25% 50%; }
-/* The strip's children are <picture>s (or a bare <img> with no WebP) */
-.proof__strip > :nth-child(n+4) img, .proof__strip > img:nth-child(n+4) { display: none; }
-@media (min-width: 900px) {
-  .proof__strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .proof__strip > :nth-child(n+4) img, .proof__strip > img:nth-child(n+4) { display: block; }
-}
+@media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
 /* ---------- in their words (testimonials marquee) ----------
    The base rules are the static state (no JS, no GSAP, reduced motion): a
