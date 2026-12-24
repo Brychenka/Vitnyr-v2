@@ -9655,6 +9655,18 @@ since the rest was a problem of the translation.
 - **will-be:** "base form" throughout, the term the paragraph starts with.
 - **word-order, passive, cook, third -s, café:** one line each.
 
+## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
+
+- "The method" and "Who this is for" have centred titles, and their small
+  labels sat at the left edge. They are centred now, as the label over the
+  home page's three doors already was.
+- The reviews' title was centred over a label at the left. The title moved
+  left instead: the row of quotes under it reads from the left edge.
+- **Russian at 320px.** "Как я тренирую шахматистов" and "…скалолазов" don't
+  fit beside their number. They broke in two there, and so did the number's
+  dash. `flex-wrap` now drops the words under the number, whole.
+- Only layout moved (no `transform`), and only in `style.css`.
+
 ## Photos printed on the page's paper (2026-12-24, `feature/photos-on-paper`)
 
 On cream, a black-and-white photo's white is now the page's cream, not a

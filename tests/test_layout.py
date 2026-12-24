@@ -155,9 +155,9 @@ def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, containe
 
 def test_row_dividers_content_keeps_its_original_inset(open_site):
     """The bleed is on the row/border box only — text inside still lines up
-    with the section label above it, not with the section's raw edge. (Not the
-    h2: the §02 head has been centred since 2026-09-18, so its box no longer
-    starts at the content edge.) Since 2026-12-05 the row itself bleeds too,
+    with the section's content edge, not with its raw edge. (Measured from the
+    label's box, which spans the content column; its text has been centred
+    since 2026-12-24, and the h2's box since 2026-09-18.) Since 2026-12-05 the row itself bleeds too,
     so its rule runs edge to edge; the text edge is its box plus its padding.
     Home's five are rows only below 1024px (above it they sit around the
     loop), so this is measured on a phone, where the list and its rules are
@@ -819,3 +819,34 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
     assert box["height"] >= 44
     beside = after["x"] >= box["x"] + box["width"]
     assert beside or after["y"] >= box["y"] + box["height"] + 14 + 8, (box, after)
+
+
+@pytest.mark.parametrize("path", ["index.html", "english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 900, 1280])
+def test_a_label_stands_where_its_title_stands(open_site, path, lang, width):
+    """2026-12-24: a centred title has a centred label, and the reviews' title
+    starts at the left edge under its own. Measured on the ink (a Range's
+    rects), since both boxes span the column wherever the words sit."""
+    page, _ = open_site(path=path, lang=lang, viewport={"width": width, "height": 812},
+                        has_touch=width < 600, reduced_motion=True)
+    ink = page.evaluate("""() => {
+        const ink = els => { let l = Infinity, r = -Infinity;
+            for (const e of els) { const g = document.createRange(); g.selectNodeContents(e);
+                for (const b of [...g.getClientRects(), ...[...e.querySelectorAll('svg')].map(s => s.getBoundingClientRect())])
+                    if (b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); } }
+            return [l, r]; };
+        const out = {};
+        for (const id of ['origin', 'voices', 'method', 'who']) {
+            const s = document.getElementById(id); if (!s) continue;
+            out[id] = [ink(s.querySelectorAll(':scope > .label > *')),
+                       ink([...s.querySelectorAll('h2')].filter(h => h.offsetHeight).slice(0, 1))];
+        }
+        return out; }""")
+    assert "method" in ink
+    for sec, (label, title) in ink.items():
+        assert label[0] >= 0 and label[1] <= width, (sec, label)
+        if sec == "voices":
+            assert abs(label[0] - title[0]) < 4, (sec, label, title)
+        else:
+            assert abs(sum(label) - sum(title)) / 2 < 8, (sec, label, title)
