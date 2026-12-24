@@ -2447,8 +2447,14 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    the screen is narrow. Never taller than the screen under the masthead. */
 .proof__link { flex-wrap: wrap; }
 .proof > .proof__link { padding-bottom: 0; }
-/* The title gives way, so the arrow stays beside it (Russian on a phone). */
+/* The arrow stays beside the title, on one line: the Russian title is as wide
+   as a phone, so there it takes the size that fits (11.57 times its font size,
+   beside a 12px gap and the 40px arrow). The notes' title under it follows. */
+.proof > .proof__link { column-gap: 12px; }
 .proof > .proof__link .proof__text { flex: 1 1 0; line-height: 1.15; }
+html[data-lang="ru"] #origin .proof__text {
+  font-size: min(var(--fs-title), calc((100vw - 2 * var(--gut) - 52px) / 11.75));
+}
 .proof > .proof__link::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 .proof__strip {
   flex: 0 0 100vw; margin-inline: calc(50% - 50vw);

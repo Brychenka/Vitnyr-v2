@@ -659,11 +659,14 @@ def test_proof_band_shows_photos_inside_its_one_link(open_site):
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
-@pytest.mark.parametrize("width", [320, 375, 1280])
-def test_the_photo_link_keeps_its_arrow_beside_its_title(open_site, lang, width):
+@pytest.mark.parametrize("width", [320, 344, 360, 375, 390, 412, 430, 1280])
+def test_the_photo_link_is_one_line_with_its_arrow(open_site, lang, width):
     page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, reduced_motion=True)
     text = page.locator(".proof .proof__text").bounding_box()
     arrow = page.locator(".proof .proof__arrow").bounding_box()
+    lines = page.locator(".proof .proof__text").evaluate(
+        "el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }")
+    assert lines == 1
     assert text["y"] <= arrow["y"] <= text["y"] + text["height"]
     assert arrow["x"] >= text["x"] + text["width"]
 

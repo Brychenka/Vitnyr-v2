@@ -9808,5 +9808,6 @@ English first: the club, the bench, the board.
 - **Never taller than the screen** under the masthead, as `.engraved`.
 - The park board and the coaching photo left the row; both are in the photo
   view. The link, its name and the way into `#collage` are unchanged.
-- **The arrow stays beside the title.** In Russian on a phone it had dropped
-  onto a line of its own.
+- **The title is one line with its arrow, in Russian on a phone too** (Igor).
+  The arrow had dropped onto a line of its own. The title now takes the size
+  that fits (24px at 375, 19 at 320), and the notes' title under it matches.
