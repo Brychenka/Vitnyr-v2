@@ -9938,6 +9938,10 @@ the site arrives sooner. Measured with the CPU slowed 4x on a 1.6 Mbit/s,
   neither does the trap of asking for a new key before its deploy is live.
   Plain `/style.css`, `/theme.js` and `/main.js` still answer, for browsers
   holding an older page.
+- **The ETag has to be weak** (`W/"..."`, set in the edge function). The first
+  preview had none on its pages although the local runner showed one:
+  Cloudflare drops a strong ETag from HTML. Check this on a preview, not
+  locally.
 - **The edge function is tested on every pull request**
   (`.github/workflows/tests.yml`, six parts side by side). Its tests used to
   be skipped wherever wrangler was missing, which was everywhere; on GitHub a

@@ -23,13 +23,15 @@ export async function onRequest(context) {
   const page = /(\/[^.\/]*|\.html)$/.test(url.pathname);
   const res = page && url.searchParams.get('lang') === 'ru'
     ? await russian(context, url) : await context.next();
+  const out = new Response(res.body, res);
+  // Cloudflare drops a strong ETag from HTML on its way out, since its own page
+  // features may change the bytes, but lets a weak one through. It answers 304
+  // to either.
+  const tag = res.headers.get('etag');
+  if (page && tag && !tag.startsWith('W/')) out.headers.set('etag', 'W/' + tag);
   // the *.pages.dev address is a duplicate of the real domain: keep it out of search
-  if (url.hostname.endsWith('.pages.dev')) {
-    const out = new Response(res.body, res);
-    out.headers.set('X-Robots-Tag', 'noindex');
-    return out;
-  }
-  return res;
+  if (url.hostname.endsWith('.pages.dev')) out.headers.set('X-Robots-Tag', 'noindex');
+  return out;
 }
 
 async function russian(context, url) {

@@ -183,7 +183,8 @@ def test_a_returning_browser_does_not_download_the_page_again(edge, path):
     """The function once rewrote every page as it went out, which dropped the
     ETag: each visit cost the whole page again (2026-12-25)."""
     status, headers, body = ask(edge + path)
-    assert status == 200 and body and headers["ETag"], dict(headers)
+    # weak on purpose: Cloudflare strips a strong one from HTML on the real site
+    assert status == 200 and body and headers["ETag"].startswith('W/"'), dict(headers)
     status, _, body = ask(edge + path, **{"If-None-Match": headers["ETag"]})
     assert (status, body) == (304, b"")
 
