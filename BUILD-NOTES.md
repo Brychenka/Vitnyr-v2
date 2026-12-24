@@ -9662,8 +9662,9 @@ together.
 
 - **could-you:** the strike was on ", please", as if please were the mistake.
   It's on "Send me" now, and please stays in the corrected line. The index row
-  and the share card (`card_v=2`) match. `/english/` still strikes please in
-  its own copy of this specimen.
+  and the share card (`card_v=2`) match. `/english/` has its own copy of this
+  specimen and strikes the order too since `feature/please-strike`;
+  its corrected line leaves please out, or it wraps on a desktop.
 - **hear:** the note already said "Do you hear me?" sounds stern; it now offers
   "Did you catch that?" as the polite way to ask.
 - **au:** a plain hint for /ɔː/ (NQ11): law and saw, or a long Russian о.
