@@ -9791,3 +9791,28 @@ almost as far from its own content as from the section above. They are 117,
 - **"Opens Telegram" gets more room, not less** (10 to 18px): the g of
   "English lesson" nearly touched it.
 - The space above and below a section is unchanged.
+
+## The contact headline is a speech bubble (2026-12-24, `feature/message-bubble`)
+
+Plan 7 of the twelve was a whole contact section in solid green. Mocked up on
+the real pages it had three faults: 1.4 screens of green (1.6 on a phone) ran
+straight into "Your move.", so the page ended loudly twice; on charcoal the
+footer is cream, so the page went charcoal, green, cream; and the headline
+still didn't look like a link. Igor asked for a compromise and saw the section
+in sage (small grey text falls to 4.3:1), sage with an underlined headline, a
+deeper green (a third colour), and the headline alone in a bubble. The bubble
+was built in solid green first, then compared with sage.
+
+- **The shape**: `.contact__cta` is the hero message button grown up, its tail
+  towards the portrait's face. Home has no portrait here, so its tail hangs
+  down towards the figure at the table.
+- **The colour**: `--sage` on cream, where a lighter one faded into the page.
+  On charcoal sage is 1.4:1 against the page and the bubble was hardly there,
+  so `--message` is a greener mix, 2:1. The words read 8:1 or better.
+- **Smaller type under 900px**, and smaller again in Russian: «скалолазанию» has
+  to fit beside the photo at 320px. On home's laptop layout it is a little
+  smaller too, so the English stays on two lines.
+- **The pointer dot is cream over it on charcoal** (`.on-message`): green
+  doesn't show there.
+- **The notes' ending is unchanged**, so the rules are scoped by
+  `.sec--contact:not(.sec--contact-note)`.
