@@ -9693,5 +9693,12 @@ charcoal, the colour portraits and the photo in the lightbox.
 Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
 English note, the notes page's description, and the home page's Russian title,
 description and JSON-LD. The home title now names both roles: "преподаватель
-английского, тренер по шахматам и скалолазанию". "Репетитор" still lives only
-in the head, for search. The English is unchanged.
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
