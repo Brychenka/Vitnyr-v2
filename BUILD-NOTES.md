@@ -9727,3 +9727,18 @@ adults. Nothing was added to its length: the lines that were there say more.
 - **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
   yes, school exams no. IELTS and TOEFL stay, for adults.
 - The words, both languages, are drafts for Igor.
+
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
