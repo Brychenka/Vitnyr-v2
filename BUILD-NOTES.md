@@ -9755,3 +9755,21 @@ request. All draft (NQ44).
 - **Agree is the exception** and the note says so: "I agreed to it" passes the
   check, but the verb is "agreed to help".
 - **Left out:** committed to, where both forms turn up.
+
+## In the content, amber means a mistake (2026-12-24, `feature/amber-means-mistake`)
+
+Plan 5 of the twelve, with two changes to it. The same amber bar marked "I am
+agree" and stood beside good advice in the method cards.
+
+- **Method cards (three discipline pages): the line is gone**, not grey as
+  planned. The cards already have a grey rule between them, and a second one
+  beside each example read as a table. The serif title and the grey text
+  separate the two parts, and the example gets the full width of its card.
+  `--page-ink`, meant to give each page its own colour there, was never set,
+  so climbing's line was amber too.
+- **`.more-link` is underlined in green**: "Find your level" was amber in the
+  English hero and green (`.page-cta`) further down the same page.
+- **Home's method intro: the phrase is plain bold.** "Right at the edge of what
+  you can already do" is no correction, and in green it looked like a link.
+- **Still amber on purpose**: the mark, the English and chess doors, the scroll
+  line and the pointer dot. They are the brand's ink, not a mark on the text.

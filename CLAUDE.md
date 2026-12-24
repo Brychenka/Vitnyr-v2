@@ -203,6 +203,12 @@ Two fixed pairs, swapped wholesale by `data-theme`:
   target (the correct form, interaction, an outcome). Use the semantic
   names `--ink-specimen` / `--ink-target` in component CSS.
 
+**In the content, amber means a mistake and nothing else** (Igor,
+2026-12-24): a link's underline is green, and a line that only separates is
+`--rule` or isn't there. Amber stays in the brand's own ink: the mark, the
+English and chess doors that echo its strokes, the scroll line that turns
+from amber to green, and the pointer dot.
+
 `--cursor-active-ink` (the pointer dot over a control) is amber on cream
 and green on charcoal: an alias to the two inks, not a third colour.
 
