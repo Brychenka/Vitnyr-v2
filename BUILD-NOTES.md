@@ -9706,6 +9706,28 @@ charcoal, the colour portraits and the photo in the lightbox.
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
 
+## School students on the English page (2026-12-24, `feature/english-school-exams`)
+
+Igor teaches school students too, and the page only spoke to
+adults. Nothing was added to its length: the lines that were there say more.
+
+- **The chess page's For me / For my child switch** now stands over the
+  English chain as well. It opens on "For me"; "For my child" turns all ten
+  links into a school student's version (one-word answers, behind the class,
+  freezing when called on, marks that won't go up), and the message to
+  Igor starts with "I'm looking for an English tutor for my child". `main.js`
+  needed no change: it is the same `.rows__kid` / `.row__kid` markup.
+- **Said without a click**: a sentence in §03's intro and one in the contact
+  text. §03's title is now "Where's the weak link?", as on chess, since it may
+  be the child's.
+- **Search**: the description names adults and school students, and the
+  structured data lists the school phrase. The title stays.
+- **The hero stays as it was.** It is for people who know English better than
+  they speak it, and that is still who the page is for first.
+- **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
+  yes, school exams no. IELTS and TOEFL stay, for adults.
+- The words, both languages, are drafts for Igor.
+
 ## In the content, amber means a mistake (2026-12-24, `feature/amber-means-mistake`)
 
 Plan 5 of the twelve, with two changes to it. The same amber bar marked "I am

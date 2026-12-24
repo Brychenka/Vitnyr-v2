@@ -10,7 +10,7 @@
      theme.js and the edge function.
      "репетитор" lives only in the RU description and the JSON-LD. -->
 <title data-head-ru="Репетитор по английскому в Ереване и онлайн — Игорь Шацев">English Tutor &amp; Coach in Yerevan and Online — Igor Shatsev</title>
-<meta name="description" content="English tutor and coach for Russian speakers who know English far better than they speak it. C2, 10 years, 100+ one-on-one clients. Lessons online or in Yerevan. Free trial." data-head-ru="Репетитор по английскому для тех, кто знает язык лучше, чем на нём говорит. C2, IELTS 9, 10 лет, 100+ учеников. Уроки онлайн или в Ереване. Пробное занятие бесплатно.">
+<meta name="description" content="English tutor and coach for Russian speakers, adults and school students: speaking, schoolwork, interviews, IELTS. C2, 10 years. Online or in Yerevan. Free trial." data-head-ru="Репетитор по английскому для взрослых и школьников: разговорный, школьная программа, собеседования, IELTS. C2, 10 лет практики. Онлайн и в Ереване. Пробное занятие бесплатно.">
 <meta name="theme-color" content="#EFEBE3">
 
 <meta property="og:title" content="Spoken English coaching — Igor Shatsev">
@@ -59,9 +59,9 @@
       "@type": "Service",
       "@id": "https://vitnyrcoach.com/english/#service",
       "name": "English coaching",
-      "alternateName": ["English tutor", "English lessons", "Репетитор по английскому", "Уроки английского"],
+      "alternateName": ["English tutor", "English lessons", "Репетитор по английскому", "Уроки английского", "Репетитор по английскому для школьников", "Подготовка к IELTS"],
       "serviceType": "English coaching",
-      "description": "One-on-one or group English coaching for Russian speakers who know English far better than they speak it. Online or in Yerevan.",
+      "description": "One-on-one or group English coaching for Russian speakers who know English far better than they speak it, and for school students. IELTS and TOEFL preparation. Online or in Yerevan.",
       "provider": { "@id": "https://vitnyrcoach.com/#igor" },
       "areaServed": [{ "@type": "City", "name": "Yerevan" }, "Online"],
       "availableLanguage": ["en", "ru"],
@@ -535,89 +535,168 @@
 <!-- The rows as a chain (2026-12-21): with JS each is one upright link of the
      ring initChain() draws, one at the front at a time, in the order a
      conversation goes wrong; the last two are what people prepare for, an
-     interview and an exam (2026-12-22). Without JS they are the plain rows. The words,
+     interview and an exam (2026-12-22). The first row (a parent looking for a
+     tutor) becomes the For me / For my child switch, as on the chess page: it
+     swaps every row for its .row__kid twin (2026-12-24). Without JS they are the plain rows. The words,
      both languages: drafts for Igor to confirm. -->
 <section class="sec sec--chain" id="who">
   <p class="label reveal"><span class="num">03</span><span data-en="Who this is for" data-ru="Для кого это">Who this is for</span></p>
   <div class="sec__head">
-    <h2 class="reveal" data-l="en">Where’s your weak link?</h2>
-    <h2 class="reveal" data-l="ru">Где у вас слабое звено?</h2>
+    <h2 class="reveal" data-l="en">Where’s the weak link?</h2>
+    <h2 class="reveal" data-l="ru">Где слабое звено?</h2>
     <div class="sec__lede">
-      <p class="reveal" data-l="en">For people who’ve studied English for years and still trip over the same things. Duolingo and Skyeng didn’t fix it. Got an interview coming up, or IELTS or TOEFL? We’ll prepare for that.</p>
-      <p class="reveal" data-l="ru">Для тех, кто учит английский годами и спотыкается на одном и том же. Duolingo и Skyeng не помогли. Впереди собеседование, IELTS или TOEFL? Подготовимся и к этому.</p>
+      <p class="reveal" data-l="en">For people who’ve studied English for years and still trip over the same things. Duolingo and Skyeng didn’t fix it. Got an interview coming up, or IELTS or TOEFL? We’ll prepare for that. I teach school students too: I help with schoolwork and get them talking.</p>
+      <p class="reveal" data-l="ru">Для тех, кто учит английский годами и спотыкается на одном и том же. Duolingo и Skyeng не помогли. Впереди собеседование, IELTS или TOEFL? Подготовимся и к этому. Со школьниками тоже занимаюсь: помогаю с программой и учу говорить.</p>
     </div>
   </div>
-  <p class="rows__hint reveal"><span data-en="Spin the chain and tick what’s yours: I’ll see it in your message." data-ru="Покрутите цепь и отметьте своё: я увижу это в вашем сообщении.">Spin the chain and tick what’s yours: I’ll see it in your message.</span></p>
+  <p class="rows__hint reveal"><span data-en="Spin the chain and tick what you recognise: I’ll see it in your message." data-ru="Покрутите цепь и отметьте, что узнали: я увижу это в вашем сообщении.">Spin the chain and tick what you recognise: I’ll see it in your message.</span></p>
   <ul class="rows" data-chain>
+    <li class="reveal rows__kid"
+        data-prefill-en="I'm looking for an English tutor for my child."
+        data-prefill-ru="Ищу репетитора по английскому для ребёнка.">
+      <h3 data-en="You’re looking for a tutor for your child" data-ru="Вы ищете репетитора для ребёнка">You’re looking for a tutor for your child</h3>
+      <p data-l="en">Schoolwork, speaking, or both. First we <strong class="mark">find what’s holding your child back</strong>, then we work on it.</p>
+      <p data-l="ru">Помогаю со школьной программой и с разговорным. Сначала <strong class="mark">находим, что мешает</strong>, потом над этим работаем.</p>
+    </li>
     <li class="reveal"
         data-prefill-en="By the time I've built my sentence, the conversation has moved on."
-        data-prefill-ru="Пока я собираю фразу, разговор уходит дальше.">
+        data-prefill-ru="Пока я собираю фразу, разговор уходит дальше."
+        data-kid-prefill-en="My child gives one-word answers in English."
+        data-kid-prefill-ru="На вопросы по-английски ребёнок отвечает одним словом.">
       <h3 data-en="You’re still building the sentence" data-ru="Пока вы собираете фразу, разговор уже о другом">You’re still building the sentence</h3>
       <p data-l="en">On a call you put the answer together in your head. By the time it’s ready, <strong class="mark">they’re on to something else</strong>.</p>
       <p data-l="ru">На созвоне вы складываете ответ в голове. Когда он готов, <strong class="mark">момент уже упущен</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="One-word answers" data-ru="Отвечает одним словом">One-word answers</h3>
+        <p data-l="en">Your child knows more than they say. Ask something in English and <strong class="mark">all you get is yes or no</strong>.</p>
+        <p data-l="ru">Ребёнок знает больше, чем говорит. Спросишь по-английски, а в ответ <strong class="mark">только yes или no</strong>.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I read well, but I lose the thread when people talk fast."
-        data-prefill-ru="Читаю хорошо, но быструю речь на слух не понимаю.">
+        data-prefill-ru="Читаю хорошо, но быструю речь на слух не понимаю."
+        data-kid-prefill-en="My child reads English well enough but gets lost in listening tasks."
+        data-kid-prefill-ru="Читает ребёнок хорошо, а на слух понимает плохо.">
       <h3 data-en="Reading is easy, listening isn’t" data-ru="На слух понимаете хуже, чем читаете">Reading is easy, listening isn’t</h3>
       <p data-l="en">You can read an article without a dictionary. Then someone talks fast, or with an accent, and <strong class="mark">you lose the thread</strong>.</p>
       <p data-l="ru">Статью вы прочтёте без словаря. Но стоит собеседнику заговорить быстро или с акцентом, и <strong class="mark">вы теряете нить</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Reads fine, gets lost listening" data-ru="Читает, а на слух не понимает">Reads fine, gets lost listening</h3>
+        <p data-l="en">Your child can work through a text in the textbook. In a listening task, <strong class="mark">they can’t keep up with the recording</strong>.</p>
+        <p data-l="ru">Текст из учебника ребёнок переведёт. А на аудировании <strong class="mark">не успевает за диктором</strong>.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I think in Russian first and then translate."
-        data-prefill-ru="Сначала думаю по-русски, потом перевожу.">
+        data-prefill-ru="Сначала думаю по-русски, потом перевожу."
+        data-kid-prefill-en="My child translates word for word from Russian."
+        data-kid-prefill-ru="Ребёнок переводит с русского слово в слово.">
       <h3 data-en="You think in Russian first" data-ru="Сначала думаете по-русски">You think in Russian first</h3>
       <p data-l="en">Then you translate, and out comes <strong class="mark">a Russian sentence in English words</strong>. A lot of your mistakes start there.</p>
       <p data-l="ru">Потом переводите, и выходит <strong class="mark">русская фраза английскими словами</strong>. Отсюда и многие ошибки.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Translates word for word" data-ru="Переводит слово в слово">Translates word for word</h3>
+        <p data-l="en">The sentence gets built in Russian, then each word is swapped for an English one. <strong class="mark">The word order stays Russian</strong>.</p>
+        <p data-l="ru">Сначала фраза складывается по-русски, потом каждое слово меняется на английское. <strong class="mark">А порядок слов остаётся русским</strong>.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I know the rules, but I make the same mistakes when I speak."
-        data-prefill-ru="Правила знаю, а в разговоре делаю те же ошибки.">
+        data-prefill-ru="Правила знаю, а в разговоре делаю те же ошибки."
+        data-kid-prefill-en="My child knows the rules but makes the same mistakes when speaking."
+        data-kid-prefill-ru="Правила ребёнок знает, а в разговоре делает те же ошибки.">
       <h3 data-en="You know the rule and still make the mistake" data-ru="Правило знаете, а ошибка всё та же">You know the rule and still make the mistake</h3>
       <p data-l="en">In an exercise you’d get it right. In a conversation there’s no time to think about rules, and <strong class="mark">the old habit comes out</strong>.</p>
       <p data-l="ru">В упражнении вы бы не ошиблись. А в разговоре думать о правилах некогда, и <strong class="mark">вылезает старая привычка</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Knows the rule, makes the mistake anyway" data-ru="Правило знает, а ошибка всё та же">Knows the rule, makes the mistake anyway</h3>
+        <p data-l="en">In an exercise it’s all correct. When your child speaks, <strong class="mark">the mistake comes back</strong>.</p>
+        <p data-l="ru">В упражнении всё верно. А когда ребёнок говорит сам, <strong class="mark">ошибка возвращается</strong>.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I understand almost everything, but I say very little."
-        data-prefill-ru="Понимаю почти всё, а говорю мало.">
+        data-prefill-ru="Понимаю почти всё, а говорю мало."
+        data-kid-prefill-en="My child understands English but won't speak."
+        data-kid-prefill-ru="Ребёнок понимает английский, но молчит.">
       <h3 data-en="You understand it all and say very little" data-ru="Всё понимаете, но молчите">You understand it all and say very little</h3>
       <p data-l="en">Reading and listening feel safer: nobody’s waiting for an answer. But <strong class="mark">that won’t teach you to speak</strong>.</p>
       <p data-l="ru">Читать и слушать спокойнее: ответа никто не ждёт. Но <strong class="mark">говорить так не научишься</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Understands, but won’t speak" data-ru="Всё понимает, но молчит">Understands, but won’t speak</h3>
+        <p data-l="en">Your child is afraid of getting it wrong, and <strong class="mark">saying nothing feels safer</strong>. In our lessons mistakes are fine: they’re what we work on.</p>
+        <p data-l="ru">Ребёнок боится ошибиться, и <strong class="mark">ему проще промолчать</strong>. На занятиях ошибаться можно: с ошибками мы и работаем.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="When I can't find a word, I switch to Russian."
-        data-prefill-ru="Когда не нахожу слово, перехожу на русский.">
+        data-prefill-ru="Когда не нахожу слово, перехожу на русский."
+        data-kid-prefill-en="My child has fallen behind in English at school."
+        data-kid-prefill-ru="Ребёнок отстал по английскому в школе.">
       <h3 data-en="You lose a word and switch to Russian" data-ru="Чуть что, переходите на русский">You lose a word and switch to Russian</h3>
       <p data-l="en">It’s easier, especially among friends. We practise <strong class="mark">getting around the missing word</strong> without leaving English.</p>
       <p data-l="ru">Забыли слово, и проще сказать по-русски, особенно среди своих. На занятиях учимся <strong class="mark">выкручиваться без него</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Behind the rest of the class" data-ru="Отстаёт от класса">Behind the rest of the class</h3>
+        <p data-l="en">Your child missed one topic, and the next ones build on it. We <strong class="mark">find where the gap started</strong> and work forward from there.</p>
+        <p data-l="ru">Одну тему ребёнок пропустил, а следующие на ней держатся. <strong class="mark">Находим, где начался пробел</strong>, и дальше идём по порядку.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I learn something new and a week later it's gone."
-        data-prefill-ru="Выучу новое, а через неделю уже не помню.">
+        data-prefill-ru="Выучу новое, а через неделю уже не помню."
+        data-kid-prefill-en="My child learns words for a test and forgets them a week later."
+        data-kid-prefill-ru="Ребёнок учит слова к контрольной, а через неделю их не помнит.">
       <h3 data-en="A week later, it’s gone" data-ru="Через неделю уже не помните">A week later, it’s gone</h3>
       <p data-l="en">It all made sense in the lesson, and then the word won’t come. <strong class="mark">We keep going back to it</strong> until it does.</p>
       <p data-l="ru">На уроке всё было понятно, а в разговоре слово не вспомнить. <strong class="mark">Мы возвращаемся к нему</strong>, пока оно не начнёт приходить само.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Learned for the test, then gone" data-ru="Помнит только до контрольной">Learned for the test, then gone</h3>
+        <p data-l="en">The words were there on test day and <strong class="mark">gone a week later</strong>. We keep bringing them back in conversation until they stay.</p>
+        <p data-l="ru">Контрольная написана, а <strong class="mark">через неделю слова забыты</strong>. Мы возвращаемся к ним в разговоре, пока они не запомнятся.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I've had years of English lessons and I still sound the same."
-        data-prefill-ru="Я занимаюсь английским годами, но прогресса нет.">
+        data-prefill-ru="Я занимаюсь английским годами, но прогресса нет."
+        data-kid-prefill-en="My child has studied English for years and still can't hold a conversation."
+        data-kid-prefill-ru="Ребёнок много лет учит английский, а говорить не может.">
       <h3 data-en="Years of lessons, and you still sound the same" data-ru="Занимаетесь годами, но прогресса нет">Years of lessons, and you still sound the same</h3>
       <p data-l="en">You’ve tried courses and apps and can’t hear a difference. <strong class="mark">It’s usually a few habits</strong>, and that’s where we start.</p>
       <p data-l="ru">Вы пробовали и курсы, и приложения, а <strong class="mark">разницы не видно</strong>.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Years of English, and still no conversation" data-ru="Учит годами, но не говорит">Years of English, and still no conversation</h3>
+        <p data-l="en">School lessons, clubs, apps, and your child <strong class="mark">still can’t keep a conversation going</strong>.</p>
+        <p data-l="ru">Уроки в школе, кружки, приложения, а <strong class="mark">поддержать разговор ребёнок не может</strong>.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="I go blank in job interviews in English."
-        data-prefill-ru="На собеседованиях на английском всё вылетает из головы.">
+        data-prefill-ru="На собеседованиях на английском всё вылетает из головы."
+        data-kid-prefill-en="My child freezes when the teacher asks something in English."
+        data-kid-prefill-ru="Ребёнок теряется, когда его спрашивают на уроке английского.">
       <h3 data-en="You go blank in interviews" data-ru="На собеседовании всё вылетает из головы">You go blank in interviews</h3>
       <p data-l="en">You know your job. Then someone asks about it in English and <strong class="mark">you give half the answer</strong>. We run mock interviews and go through every answer.</p>
       <p data-l="ru">Свою работу вы знаете, а по-английски <strong class="mark">выходит пол-ответа</strong>. Проводим пробные собеседования и разбираем каждый ответ.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="Freezes when called on in class" data-ru="Теряется у доски">Freezes when called on in class</h3>
+        <p data-l="en">The teacher asks a question and <strong class="mark">the words won’t come</strong>. We practise answering out loud until it feels normal.</p>
+        <p data-l="ru">Учитель задаёт вопрос, и <strong class="mark">всё вылетает из головы</strong>. Тренируемся отвечать вслух, пока это не войдёт в привычку.</p>
+      </div>
     </li>
     <li class="reveal"
         data-prefill-en="My IELTS or TOEFL score won't move."
-        data-prefill-ru="Балл IELTS или TOEFL не растёт.">
+        data-prefill-ru="Балл IELTS или TOEFL не растёт."
+        data-kid-prefill-en="My child does the homework, but the English marks won't go up."
+        data-kid-prefill-ru="Уроки ребёнок делает, а оценки по английскому не растут.">
       <h3 data-en="Your exam score won’t move" data-ru="Балл на экзамене не растёт">Your exam score won’t move</h3>
       <p data-l="en">You do practice tests for IELTS or TOEFL and <strong class="mark">get the same score again</strong>. We take the exam part by part: strategy first, then practice with feedback.</p>
       <p data-l="ru">Решаете пробные тесты IELTS или TOEFL, а <strong class="mark">результат тот же</strong>. Идём по частям экзамена: сначала стратегия, потом практика с разбором.</p>
+      <div class="row__kid" hidden>
+        <h3 data-en="The marks won’t go up" data-ru="Оценки не растут">The marks won’t go up</h3>
+        <p data-l="en">Your child does the homework and <strong class="mark">the marks stay the same</strong>. We go through their schoolwork and find the mistakes that keep coming back.</p>
+        <p data-l="ru">Уроки сделаны, правила выучены, а <strong class="mark">оценки те же</strong>. Разбираем школьные работы и находим ошибки, которые повторяются.</p>
+      </div>
     </li>
   </ul>
 </section>
@@ -790,8 +869,8 @@
     <p class="reveal" data-l="ru">Не готовы к занятию? <a class="lede__link" href="https://t.me/vitnyr?text=Hi%21%20Here%27s%20a%2060-second%20voice%20message%20about%20my%20work%2C%20in%20English." data-href-en="https://t.me/vitnyr?text=Hi%21%20Here%27s%20a%2060-second%20voice%20message%20about%20my%20work%2C%20in%20English." data-href-ru="https://t.me/vitnyr?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%92%D0%BE%D1%82%20%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%BD%D0%B0%20%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D1%83%20%D0%BE%20%D0%BC%D0%BE%D0%B5%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5%20%E2%80%94%20%D0%BF%D0%BE-%D0%B0%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8." target="_blank" rel="noopener" data-magnetic>Пришлите голосовое на минуту</a> — по-английски, о своей работе. Я отвечу, какую одну привычку слышу.</p>
   </div>
   <div class="sec__lede">
-    <p class="reveal" data-l="en">Tell me where your English lets you down: at work, on calls, in conversation. Or what you’re preparing for: an interview, IELTS, TOEFL. <strong class="mark">The 30-minute trial lesson is free</strong>, then <strong class="mark">from $20 a lesson</strong>. If we’re a good fit, we agree on a plan. Lessons run one-on-one or in a group, online or in person in Yerevan.</p>
-    <p class="reveal" data-l="ru">Напишите, где английский вас подводит: на работе, на созвонах, в разговоре. Или к чему готовитесь: к собеседованию, IELTS, TOEFL. <strong class="mark">Пробное занятие — 30 минут, бесплатно, без обязательств</strong>, дальше — <strong class="mark">от 20&nbsp;$ за урок</strong>. Если подойдём друг другу, составим план. Занятия — один на один или в группе, онлайн или очно в Ереване.</p>
+    <p class="reveal" data-l="en">Tell me where your English lets you down: at work, on calls, in conversation. Or what you’re preparing for: an interview, IELTS, TOEFL. If it’s for your child, tell me how old they are. <strong class="mark">The 30-minute trial lesson is free</strong>, then <strong class="mark">from $20 a lesson</strong>. If we’re a good fit, we agree on a plan. Lessons run one-on-one or in a group, online or in person in Yerevan.</p>
+    <p class="reveal" data-l="ru">Напишите, где английский вас подводит: на работе, на созвонах, в разговоре. Или к чему готовитесь: к собеседованию, IELTS, TOEFL. Если занятия для ребёнка, добавьте, в каком он классе. <strong class="mark">Пробное занятие — 30 минут, бесплатно, без обязательств</strong>, дальше — <strong class="mark">от 20&nbsp;$ за урок</strong>. Если подойдём друг другу, составим план. Занятия — один на один или в группе, онлайн или очно в Ереване.</p>
   </div>
   </div>
   <figure class="contact__portrait reveal">
