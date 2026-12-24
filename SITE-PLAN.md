@@ -96,17 +96,14 @@ nothing moves.
 1. Each reviewer's name links to their LinkedIn profile (their
    recommendation is already public there). Igor supplies the URLs and
    confirms it's fine.
-2. In each quote, mark the outcome phrase with the site's existing
-   `<strong class="mark">` (the same marking the rest of the site uses), for
-   example "a confident B2+ level", "mock interviews", "maximum practice
-   without fluff". The reviewer's own words only, nothing added. No new
-   component, no pull quotes.
+2. ~~Mark the outcome phrase.~~ Done 2026-12-24: two quotes, Artem's and
+   Shokhrukh's, have the "before" underlined in amber and the "after" in
+   green (`.voice__was`, `.voice__now`). The rest say no clear "before", so
+   they stay unmarked.
 
 Home and English pages.
 
-**Held (2026-11-20):** needs Igor's URLs. Also, `.mark` is invisible
-inside the quotes (they are already `--fg` at weight 500), so how to mark
-the outcome phrase needs a decision first.
+**Held (2026-11-20):** needs Igor's URLs.
 
 ### E5. Proof for the other numbers [new] · S · waits (Igor's material)
 

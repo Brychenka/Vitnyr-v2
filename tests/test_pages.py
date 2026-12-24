@@ -278,3 +278,28 @@ def test_translated_reviews_say_so(open_site, path):
     page, _ = open_site(path=path, lang="en")
     text = page.locator(".voices__band").inner_text()
     assert not re.search("[а-яА-Я]", text)
+
+
+@pytest.mark.parametrize("path", ["", "english/"])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, lang):
+    """Amber under the "before", green under the "after", only in the two
+    quotes that say both. Words inside the quote only, so the marks add nothing
+    to what the reviewer wrote. The strip's copy carries them too."""
+    page, _ = open_site(path=path, lang=lang)
+    page.wait_for_selector(".voices__list.is-clone", state="attached")
+    ink = page.evaluate("""() => ['--ink-specimen', '--ink-target'].map(v => {
+        const s = document.createElement('i'); s.style.color = `var(${v})`; document.body.append(s);
+        const c = getComputedStyle(s).color; s.remove(); return c; })""")
+    for which in (":not(.is-clone)", ".is-clone"):
+        got = page.locator(f".voices__list{which} .voice").evaluate_all("""els => els
+            .map(e => [...e.querySelectorAll('.voice__q .voice__was, .voice__q .voice__now')]
+                .filter(m => m.closest('p').offsetParent)
+                .map(m => [m.textContent, getComputedStyle(m).textDecorationColor]))
+            .filter(m => m.length)""")
+        words = {"en": [["basic A1–A2 level", "confident B2+ level"],
+                        ["kinda fumbling through conversations", "chat with ease"]],
+                 "ru": [["базового A1–A2", "уверенного B2+"],
+                        ["давались мне со скрипом", "болтаю легко"]]}[lang]
+        assert [[t for t, _ in m] for m in got] == words
+        assert [[c for _, c in m] for m in got] == [ink, ink]

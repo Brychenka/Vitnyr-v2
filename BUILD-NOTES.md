@@ -9589,3 +9589,20 @@ was changed. English and Russian changed together.
 - **redact:** the figure says «замазать, скрыть» in place of «цензурировать»,
   since the note goes on to redact passwords.
 - **will-be:** the two mistakes with будет, one sentence each.
+
+## Two reviews marked like homework (2026-12-24, `feature/marked-reviews`)
+
+- Artem's and Shokhrukh's quotes say where they started and where they got
+  to. The first is underlined in amber, the second in green, in both
+  languages, on home and `/english/`. Not a word of the quotes changed.
+- **Why an underline.** `.mark` can't be seen inside a quote (already `--fg`
+  at 500), which is what had held SITE-PLAN E4. 2px, so it isn't taken for a
+  link's 1px hairline.
+- **Written as longhands on purpose.** Older Safari drops the one-line
+  `text-decoration: underline 2px <colour>`, and the marks with it.
+- **Only a quote that says both.** Marking one with no clear "before" would be
+  reading something into it that the reviewer didn't write.
+- **No hidden "before" / "after" for screen readers.** It would be read out as
+  part of the quote, and the words already say it; the ink only points.
+- `initVoices()` copies the row with its marks, so nothing changed in
+  `main.js`. The page's length is the same to the pixel.

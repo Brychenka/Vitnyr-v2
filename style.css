@@ -2497,6 +2497,15 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
+/* Marked like homework: where the student started in amber, where they got to
+   in green. Only in a quote that says both itself, in the reviewer's own
+   words, so the words carry the meaning and the ink only points at it. 2px,
+   so it isn't taken for a link's hairline. */
+.voice__was, .voice__now {
+  text-decoration: underline; text-decoration-color: var(--ink-specimen);
+  text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.voice__now { text-decoration-color: var(--ink-target); }
 .voice__who {
   display: grid; grid-template-columns: 28px auto; column-gap: 12px; row-gap: 2px;
   align-items: baseline; justify-content: start;
