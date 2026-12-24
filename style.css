@@ -282,6 +282,9 @@
   --head: calc(var(--lockup) * 0.2762 + 2 * clamp(18px, 2.4vw, 30px));
   --maxw: 1320px;
   --measure: 62ch;
+  /* Under a section's heading, before its content. About half the padding
+     above the label, so a heading belongs to what follows it. */
+  --head-gap: clamp(48px, 4.4vw, 64px);
 
   /* One type scale: nine text steps, used by name. Display type (the hero
      lines, the footer line, the home doors, the contact headline, the notes'
@@ -833,7 +836,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   font-family: var(--sans); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
   line-height: 1.35;                 /* Russian labels wrap */
-  margin-bottom: clamp(28px, 4vw, 56px);
+  margin-bottom: clamp(18px, 2vw, 28px);
 }
 /* Section numbers are 12px text, so they must hold 4.5:1 in both pairs —
    amber is 3.07:1 on cream. Weight and the full-strength foreground carry the
@@ -882,7 +885,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec__head {
   display: grid; gap: clamp(24px, 4vw, 56px);
   align-items: start;
-  margin-bottom: clamp(48px, 7vw, 96px);
+  margin-bottom: var(--head-gap);
 }
 .sec__head h2 { font-size: clamp(27px, 3.6vw, 48px); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; }
 .sec__lede { max-width: var(--measure); color: var(--fg2); }
@@ -908,6 +911,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    under it whole, instead of breaking in two beside it. */
 #method > .label, #who > .label { justify-content: center; flex-wrap: wrap; row-gap: 4px; }
 #method .sec__head, #who .sec__head { text-align: center; }
+#method .sec__head { row-gap: clamp(24px, 2.2vw, 28px); }   /* stacked at every width, so the intro keeps a line's distance, not a column's */
 #method .sec__head h2, #who .sec__head h2 { max-width: var(--measure); margin-inline: auto; }
 #method .sec__lede, #who .sec__lede { margin-inline: auto; }
 @media (min-width: 900px) {
@@ -1244,7 +1248,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
    subpaths would stutter on a phone), then the accents ink in. Hidden
    states exist only under html.js with motion allowed. */
 .plate {
-  margin: calc(clamp(48px, 7vw, 96px) * -0.55) calc(var(--gut) * -1) clamp(18px, 2.5vw, 34px);
+  margin: calc(clamp(48px, 7vw, 96px) * .45 - var(--head-gap)) calc(var(--gut) * -1) clamp(18px, 2.5vw, 34px);   /* its sky sits closer to the head than --head-gap */
   height: clamp(190px, 27vw, 360px);
   color: var(--fg);
   pointer-events: none;
@@ -1902,7 +1906,6 @@ html:not(.js) .rows__hint { display: none; }
    real one under the text. Everything here hangs off .chain, which only JS
    adds: without it the rows are the plain list above. */
 .sec--chain { padding-top: clamp(64px, 9vh, 120px); }
-.sec--chain .label { margin-bottom: clamp(18px, 2vw, 28px); }
 .sec--chain .sec__head { gap: 0; margin-bottom: 10px; }   /* the hidden language's heading is a grid item too, so a gap would count twice */
 .sec--chain .sec__lede { margin-top: 14px; text-wrap: balance; }
 .sec--chain .rows__hint { margin: 0; }
@@ -2683,7 +2686,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .contact__via {
   font-family: var(--mono); font-size: var(--fs-label);
   color: var(--fg2); letter-spacing: .01em;
-  margin: calc(-1 * clamp(24px, 3vw, 40px) + 10px) 0 clamp(24px, 3vw, 40px);
+  margin: calc(-1 * clamp(24px, 3vw, 40px) + 18px) 0 clamp(24px, 3vw, 40px);   /* 18px clears the g of "English" */
 }
 /* The way in for a reader without Telegram, on the same quiet line. The
    ::before widens the tap target without moving the text. */
