@@ -9728,6 +9728,34 @@ adults. Nothing was added to its length: the lines that were there say more.
   yes, school exams no. IELTS and TOEFL stay, for adults.
 - The words, both languages, are drafts for Igor.
 
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
+
+## Look forward to (2026-12-24, `feature/note-look-forward`)
+
+A grammar note on `to` as a preposition, `/notes/look-forward-to/`, at Igor's
+request. All draft (NQ44).
+
+- **The library had one example already:** "He's used to working late" in the
+  used-to note, with no reason given. That note is about sound, so the grammar
+  got its own page, and the two link to each other.
+- **The check comes before the reason:** put "it" after to.
+- **Agree is the exception** and the note says so: "I agreed to it" passes the
+  check, but the verb is "agreed to help".
+- **Left out:** committed to, where both forms turn up.
+
 ## A heading belongs to what follows it (2026-12-24, `feature/closer-headings`)
 
 Plan 11 of the twelve, with three changes to it. Between the rule and the
