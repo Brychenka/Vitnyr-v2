@@ -74,7 +74,7 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 /* On a phone the button comes before the list of what the test tells: under
    it, "Start the test" was below the first screen (2026-12-25). */
 @media (max-width: 680px) {
-  .tintro .hero__title { margin-block: 24px 20px; }
+  .tintro .hero__title { margin-block: 24px 20px; font-size: min(40px, 11.2vw); }   /* at 320px the Russian first line still fits on one row */
   .tintro .go { margin-top: 24px; }
   .tintro__know, .parts { order: 1; }
   .tintro__know { margin-top: 32px; }
