@@ -2502,8 +2502,8 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    words, so the words carry the meaning and the ink only points at it. 2px,
    so it isn't taken for a link's hairline. */
 .voice__was, .voice__now {
-  text-decoration: underline 2px var(--ink-specimen);
-  text-underline-offset: .2em;
+  text-decoration: underline; text-decoration-color: var(--ink-specimen);
+  text-decoration-thickness: 2px; text-underline-offset: .2em;
 }
 .voice__now { text-decoration-color: var(--ink-target); }
 .voice__who {

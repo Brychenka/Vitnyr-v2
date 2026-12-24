@@ -9598,6 +9598,8 @@ was changed. English and Russian changed together.
 - **Why an underline.** `.mark` can't be seen inside a quote (already `--fg`
   at 500), which is what had held SITE-PLAN E4. 2px, so it isn't taken for a
   link's 1px hairline.
+- **Written as longhands on purpose.** Older Safari drops the one-line
+  `text-decoration: underline 2px <colour>`, and the marks with it.
 - **Only a quote that says both.** Marking one with no clear "before" would be
   reading something into it that the reviewer didn't write.
 - **No hidden "before" / "after" for screen readers.** It would be read out as
