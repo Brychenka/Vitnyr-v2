@@ -754,8 +754,14 @@ def test_specimen_note_link_sits_under_the_correction(open_site, lang):
 def test_a_section_ends_on_one_gap_after_its_last_row(open_site, path, section, width):
     """A list's last row gives back its padding with its rule, so the space
     from the last line of text to the next section is the section's own
-    padding, as everywhere else (it was 183-199px at 1280)."""
+    padding, as everywhere else (it was 183-199px at 1280).
+
+    main.js adds .rows__status, and the section's padding hangs off
+    `.sec:has(> .rows__status)`. Chrome restyles a :has() ancestor with the
+    next frame, so a read straight after load sometimes got the old 117px
+    (2026-12-24). Two frames, then measure."""
     page, _ = open_site(viewport={"width": width, "height": 900}, path=path, reduced_motion=True)
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
     gap = page.evaluate("""(id) => {
         const s = document.getElementById(id); let max = 0;
         const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
