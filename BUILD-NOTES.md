@@ -9655,6 +9655,24 @@ since the rest was a problem of the translation.
 - **will-be:** "base form" throughout, the term the paragraph starts with.
 - **word-order, passive, cook, third -s, café:** one line each.
 
+## Small additions (2026-12-24, `feature/notes-additions`)
+
+The last group from the teacher's read, six points. English and Russian changed
+together.
+
+- **could-you:** the strike was on ", please", as if please were the mistake.
+  It's on "Send me" now, and please stays in the corrected line. The index row
+  and the share card (`card_v=2`) match. `/english/` has its own copy of this
+  specimen and strikes the order too since `feature/please-strike`;
+  its corrected line leaves please out, or it wraps on a desktop.
+- **hear:** the note already said "Do you hear me?" sounds stern; it now offers
+  "Did you catch that?" as the polite way to ask.
+- **au:** a plain hint for /ɔː/ (NQ11): law and saw, or a long Russian о.
+- **api-key:** the R row said /ɑː/ beside «ар». It's /ɑːr/, American, and a
+  footnote gives the British one.
+- **café:** résumé is American; in Britain it's a CV.
+- **serial:** in Britain, series can also mean one season.
+
 ## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
 
 - "The method" and "Who this is for" have centred titles, and their small
@@ -9687,6 +9705,43 @@ charcoal, the colour portraits and the photo in the lightbox.
   arrive in one frame. Its snapshot now starts at the paper's lightness
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
+
+## School students on the English page (2026-12-24, `feature/english-school-exams`)
+
+Igor teaches school students too, and the page only spoke to
+adults. Nothing was added to its length: the lines that were there say more.
+
+- **The chess page's For me / For my child switch** now stands over the
+  English chain as well. It opens on "For me"; "For my child" turns all ten
+  links into a school student's version (one-word answers, behind the class,
+  freezing when called on, marks that won't go up), and the message to
+  Igor starts with "I'm looking for an English tutor for my child". `main.js`
+  needed no change: it is the same `.rows__kid` / `.row__kid` markup.
+- **Said without a click**: a sentence in §03's intro and one in the contact
+  text. §03's title is now "Where's the weak link?", as on chess, since it may
+  be the child's.
+- **Search**: the description names adults and school students, and the
+  structured data lists the school phrase. The title stays.
+- **The hero stays as it was.** It is for people who know English better than
+  they speak it, and that is still who the page is for first.
+- **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
+  yes, school exams no. IELTS and TOEFL stay, for adults.
+- The words, both languages, are drafts for Igor.
+
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". The English is
+unchanged.
+
+"Репетитор" is what people type, about twenty times as often as
+"преподаватель" ([Yandex Wordstat](https://wordstat.yandex.ru/), 24 December
+2026), and the English page already had it in its Russian title. It now says it
+in sight too, once: "Репетитор английского" above the hero, in place of "Уроки
+английского". "Репетитор по английскому" would take a third line at 360 and
+375px; this wraps as the old words did.
 
 ## Look forward to (2026-12-24, `feature/note-look-forward`)
 

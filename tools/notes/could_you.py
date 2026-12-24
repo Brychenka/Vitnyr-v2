@@ -45,7 +45,8 @@ def body(note):
         head2("Six requests, from order to request.", "Шесть просьб: от приказа к вопросу.",
               "Each line: the order with {{please}}, and [[what a colleague would actually say]].",
               "В каждой строке: приказ с {{please}} и [[как на самом деле сказал бы коллега]]."),
-        spec_pair(f"Send me the report today{D(', please')}.", f"{I('Could you')} send me the report today?"),
+        # The strike is on the order, not on please, which is fine in a question.
+        spec_pair(f"{D('Send me')} the report today, please.", f"{I('Could you send me')} the report today, please?"),
         register("Six requests: an order with please, and what English says", "Шесть просьб: приказ с please и как сказать по-английски",
                  [("With please", "С please"), ("What English says", "Как по-английски")],
                  [[w, ("register__w", r)] for w, r in REQUESTS], cls=" register--pairs"),
@@ -75,9 +76,10 @@ NOTE = dict(
     count_en="please · 6 requests", count_ru="please · 6 просьб",
     title_en="Please isn’t enough.", title_ru="Одного please мало.",
     short_en="Please isn’t enough", short_ru="Одного please мало",
-    ledger_spec=f'Send it{D(", please")} <span class="ledger__to" aria-hidden="true">→</span> {I("Could you")} send it?',
+    ledger_spec=f'{D("Send it")}, please <span class="ledger__to" aria-hidden="true">→</span> {I("Could you send it")}, please?',
+    card_v=2,  # the first card marked please, not the order
     card_en="Please <em>isn’t enough.</em>", card_ru="Одного please <em>мало.</em>",
-    card_spec='Send it<span class="x">, please</span><span class="to">→</span><span class="ok">Could you</span> send it?',
+    card_spec='<span class="x">Send it</span>, please<span class="to">→</span><span class="ok">Could you send it</span>, please?',
     h1_en=["Please", "isn’t enough."], h1_ru=["Одного please", "мало."],
     stand_en="“Send me the report today, please” is a mistake I hear all the time, and the grammar is fine. It still sounds like an order. In Russian, {{пожалуйста}} softens it; [[in English, {{please}} alone doesn’t]].",
     stand_ru="«Send me the report today, please» — эту ошибку я слышу постоянно, и дело не в грамматике: с ней всё в порядке, но фраза звучит как распоряжение. В русском его смягчает {{пожалуйста}}, [[а в английском одного {{please}} мало]].",

@@ -475,7 +475,7 @@ def test_the_phone_bar_holds_both_links(open_site, width, lang):
 def test_a_pick_reaches_the_phone_bars_message_and_not_its_test_link(open_site):
     page, _ = open_site(path="english/", reduced_motion=True, viewport=NARROW, has_touch=True)
     before = page.locator(".dock__msg").get_attribute("href")
-    page.locator(".row__pick").first.click()
+    page.locator(".chain .rows > li.is-front .row__pick").click()
     assert page.locator(".dock__msg").get_attribute("href") == page.locator(".contact__cta").get_attribute("href") != before
     assert page.locator(".dock__test").get_attribute("href") == "/english/test/"
 

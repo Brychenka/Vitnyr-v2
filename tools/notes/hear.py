@@ -9,7 +9,7 @@ Planned before building (reference/linkedin-posts/REVIEW.md): the hero is
 the mistake as serial's ladder; 01 is page 3's four answers; 02 is page 2's
 two anchors, then other verbs that work like hear; the test; the contact.
 """
-from lib import ear_test, head2, hit, ladder, pull, register, section, tg
+from lib import ear_test, head2, hit, ladder, pull, register, section, strong, tg
 
 D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
@@ -68,8 +68,8 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ24): not on the slides.
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Outside a mic check, I hear you usually means I get your point, often before a but.</span>'
-        '<span data-l="ru">Вне проверки микрофона I hear you обычно значит «я понимаю, о чём вы», и часто за ним следует but.</span></p>',
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Outside a mic check, I hear you usually means I get your point, often before a but. ' + strong("To check politely that someone got what you said, ask {{Did you catch that?}}") + '</span>'
+        '<span data-l="ru">Вне проверки микрофона I hear you обычно значит «я понимаю, о чём вы», и часто за ним следует but. ' + strong("Чтобы вежливо уточнить, всё ли расслышали, спросите {{Did you catch that?}}") + '</span></p>',
     ]))
     why = section("why", "\n".join([
         # Page 2, «Два якоря, которые тянут в разные стороны»; the post

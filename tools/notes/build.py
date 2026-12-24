@@ -424,7 +424,7 @@ def build_index(notes, every):
          title_en="Notes on English for Russian speakers — Igor Shatsev",
          title_ru="Заметки об английском для русскоязычных — Игорь Шацев",
          desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why Russian pulls them in and how it should sound. By Igor Shatsev, English coach.",
-         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, коуч по английскому.",
+         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, преподаватель английского.",
          og_title="Notes from the lessons — Igor Shatsev",
          og_desc="The English mistakes Russian speakers make, taken apart one at a time.",
          og_image="og-notes", og_alt="Notes from the lessons. Igor Shatsev, English coach in Yerevan.",
