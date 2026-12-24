@@ -8,7 +8,7 @@ The check is "put it after to": I look forward to it, but not I want to it.
 Agree is named as the exception (agreed to it, but agreed to help). Left out
 on purpose: committed to, where both forms turn up, and prefer X to Y, which is a different question.
 """
-from lib import both, ear_test, head2, hit, ladder, pull, register, section, tg
+from lib import both, ear_test, head2, hit, ladder, pull, register, section, strong, tg
 
 D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
@@ -71,17 +71,17 @@ def body(note):
         register("Four phrases with it after to", "Четыре фразы: it после to",
                  [("Put it after to", "Ставим it после to"), ("What you get", "Что получается")],
                  [[w, ("register__ipa", v)] for w, v in CHECK]),
-        # Teacher's read, 2026-12-24: "I agreed to it" passes the check, but
-        # the verb after agree to is plain.
-        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Agree breaks the rule. I agreed to it is fine, but with a verb it’s I agreed to help.</span>'
-        '<span data-l="ru">Agree — исключение. I agreed to it сказать можно, но с глаголом будет I agreed to help.</span></p>',
         '  <h3 class="practice__h reveal"><span data-l="en">Where it fits</span><span data-l="ru">Где it подходит</span> '
         '<span class="practice__rule" data-en="to + -ing" data-ru="to + -ing">to + -ing</span></h3>',
         register("Six phrases with to and a verb in -ing", "Шесть фраз, где после to идёт глагол с -ing",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In an email, I look forward to hearing from you is the formal version. I’m looking forward to hearing from you is warmer.</span>'
-        '<span data-l="ru">В письме I look forward to hearing from you звучит официально, а I’m looking forward to hearing from you — теплее.</span></p>',
+        # Teacher's read, 2026-12-24: "I agreed to it" passes the check, but
+        # the verb after agree to is plain.
+        strong('  <p class="note-cite note-cite--but reveal"><span data-l="en">{{agree}} breaks the rule. {{I agreed to it}} is fine, but with a verb it’s {{I agreed to help}}.</span>'
+        '<span data-l="ru">{{agree}} — исключение. {{I agreed to it}} сказать можно, но с глаголом будет {{I agreed to help}}.</span></p>'),
+        strong('  <p class="note-cite note-cite--also reveal"><span data-l="en">In an email, {{I look forward to}} is the formal version. {{I’m looking forward to}} is warmer.</span>'
+        '<span data-l="ru">В письме {{I look forward to}} звучит официально, а {{I’m looking forward to}} — теплее.</span></p>'),
     ]))
     why = section("why", "\n".join([
         head2("This to is a preposition.", "Это to — предлог.",
@@ -92,8 +92,8 @@ def body(note):
             (hit("близки к тому, чтобы подписать", "к тому, чтобы"), "close to signing", both("Russian has to add «тому, чтобы»", "приходится добавлять «тому, чтобы»")),
             ("привык работать", "used to working", both("no к in Russian, so nothing warns you", "здесь «к» нет, поэтому легко ошибиться")),
         ]),
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Don’t mix up the two: I used to work late means I did once and don’t now. I’m used to working late means it no longer bothers me. <a class="note-source__link" href="/notes/used-to/">How used to sounds</a>.</span>'
-        '<span data-l="ru">Не перепутайте: I used to work late — раньше работал допоздна, а теперь нет. I’m used to working late — привык, меня это уже не напрягает. <a class="note-source__link" href="/notes/used-to/">Как звучит used to</a>.</span></p>',
+        strong('  <p class="note-cite note-cite--also reveal"><span data-l="en">Don’t mix up the two. {{I used to work late}}: I did once, and don’t now. {{I’m used to working late}}: it no longer bothers me. <a class="note-source__link" href="/notes/used-to/">How used to sounds</a>.</span>'
+        '<span data-l="ru">Не перепутайте. {{I used to work late}} — раньше работал допоздна, а теперь нет. {{I’m used to working late}} — привык, меня это уже не напрягает. <a class="note-source__link" href="/notes/used-to/">Как звучит used to</a>.</span></p>'),
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
