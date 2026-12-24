@@ -3566,7 +3566,8 @@ html.js .collage .reveal.is-in .collage__slot {
 .more-link:hover svg, .more-link:focus-visible svg { transform: translateX(6px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-cta svg, .more-link svg, .page-cta::after, .more-link::after, .page-cta--msg::before { transition: none; }
+  .page-cta svg, .more-link svg, .page-cta::after, .more-link::after, .page-cta--msg::before,
+  .sec--contact:not(.sec--contact-note) .contact__cta::before { transition: none; }
 }
 
 /* ==========================================================================
