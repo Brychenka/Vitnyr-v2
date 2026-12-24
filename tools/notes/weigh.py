@@ -76,7 +76,7 @@ def body(note):
     why = section("why", "\n".join([
         # Cold review: the first heading said this noun doesn't work as a verb,
         # but to weight is a verb (weight the data); and "older" was loose.
-        head2("Nouns turn into verbs. Weighing has its own.", "Существительное становится глаголом. Но у «весить» своё слово.",
+        head2("Nouns turn into verbs. Here the verb came first.", "Существительные становятся глаголами. Но здесь глагол был первым.",
               "Nouns in English often work overtime as verbs: you {{email}} someone, you {{text}} them. So {{weight}} looks like the verb for weighing. [[It’s the other way round: weight comes from weigh.]]",
               "В английском существительные часто работают глаголами: {{to email}} — написать письмо, {{to text}} — написать сообщение. Вот и {{weight}} кажется глаголом «весить». [[На деле всё наоборот: weight происходит от weigh.]]"),
         # DRAFT for Igor: the post states the reason; the rows are the note's.

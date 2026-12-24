@@ -17,12 +17,12 @@ D = lambda w: f'<del class="mark--specimen">{w}</del>'
 I = lambda w: f'<ins class="mark--target">{w}</ins>'
 CUT = lambda w: f'<span class="ear__cut">{w}</span>'
 
-# Higher | upper. Rows 1-4 are page 06 (row 3's upper is page 04's jaw,
-# so the test can use the upper back); rows 5 and 6 are from the post,
+# Higher | upper. Rows 1-4 are page 06 (row 2 in plainer words; row 3's
+# upper is page 04's jaw, so the test can use the upper back); rows 5 and 6 are from the post,
 # their higher halves DRAFT for Igor (NQ29).
 PAIRS = [
     ("Place the artwork <b>higher</b> on the wall.", "Store it in the <b>upper</b> cabinet."),
-    ("He commands a <b>higher</b> salary.", "They belong to <b>upper</b> management."),
+    ("He earns a <b>higher</b> salary now.", "They’re in <b>upper</b> management."),
     ("Her cheekbones sit <b>higher</b> than average.", "She had surgery on her <b>upper</b> jaw."),
     ("Temperatures will be <b>higher</b> tomorrow.", "There’s a disturbance in the <b>upper</b> atmosphere."),
     ("We moved to a <b>higher</b> floor.", "The <b>upper</b> floors are all offices."),
@@ -120,9 +120,9 @@ NOTE = dict(
     card_spec='an <span class="x">upper</span> salary<span class="to">→</span>a <span class="ok">higher</span> salary',
     # DRAFT: from the post's hidden lower half.
     h1_en=["Every upper", "has a lower."], h1_ru=["У каждого upper", "есть lower."],
-    # The post's first lines. The English is a DRAFT.
-    stand_en="The most common gamer mistake in English? I often hear IT people and gamers use upper to mean “higher”. I think something like this goes on in their heads: up is вверх, so up plus -er must be выше. [[But upper can’t stand in for higher, or the other way round, even though both point upward.]]",
-    stand_ru="Самая частая ошибка геймеров в английском? Постоянно слышу upper в значении «выше» от айтишников и геймеров. Думаю, в голове происходит что-то такое: up — вверх, значит, up + er — выше. [[Но upper не может заменить higher, и наоборот, хотя оба указывают вверх.]]",
+    # The post's first lines, without its opening question. The English is a DRAFT.
+    stand_en="I often hear IT people and gamers use upper to mean “higher”. I think something like this goes on in their heads: up is вверх, so up plus -er must be выше. [[But upper can’t stand in for higher, or the other way round, even though both point upward.]]",
+    stand_ru="Постоянно слышу upper в значении «выше» от айтишников и геймеров. Думаю, в голове происходит что-то такое: up — вверх, значит, up + er — выше. [[Но upper не может заменить higher, и наоборот, хотя оба указывают вверх.]]",
     figure=FIGURE,
     comment="/notes/upper-higher/: Igor's LinkedIn post and carousel on upper and higher, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“I want an upper salary”? Upper vs higher — Igor Shatsev",
@@ -134,7 +134,7 @@ NOTE = dict(
     og_alt="Every upper has a lower. A note by Igor Shatsev on upper and higher.",
     ld_headline="Every upper has a lower: upper and higher",
     # Page 07's line, then DRAFT for Igor.
-    contact_lede_en="Mistakes like this are easier to hear from outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “upper” and “higher”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «upper» и «higher». Хочу записаться на бесплатное занятие по английскому.",

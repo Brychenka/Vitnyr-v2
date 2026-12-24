@@ -9633,6 +9633,28 @@ view's own. The photos it replaced are all still in the photo view.
 - The picture is the section's boundary, so the section gives back its bottom
   padding and the next one its rule.
 
+## Awkward phrasing (2026-12-24, `feature/notes-phrasing`)
+
+The third group from the teacher's read: fifteen lines a native speaker would
+trip on. The Russian changed only in weigh, drunk, upper / higher and café,
+since the rest was a problem of the translation.
+
+- **Thirteen contact texts:** "from the outside".
+- **fun-funny** has a new English title, "Fun isn't funny." "Train the pair, not
+  the correction" is Igor's slide put into English word for word, and nobody
+  trains a correction. The Russian keeps his line. Share card `card_v=2`.
+- **variant:** «Дело не в словаре» answers nothing in English; the heading now
+  comes from the same slide, "Sounds familiar, means something else."
+- **weigh:** "Here the verb came first", which is what the paragraph under it
+  says. Weigh isn't the only verb: to weight exists too.
+- **theme / topic:** not "a word for each meaning", since theme has two of them.
+- **drunk:** "he's drunk" right after "have, has" read as "he has drunk", so it
+  has its own sentence, with is in full.
+- **upper / higher:** the opening question about gamers was never answered.
+  "Commands a higher salary" is correct, but too advanced for a table of basics.
+- **will-be:** "base form" throughout, the term the paragraph starts with.
+- **word-order, passive, cook, third -s, café:** one line each.
+
 ## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
 
 - "The method" and "Who this is for" have centred titles, and their small
