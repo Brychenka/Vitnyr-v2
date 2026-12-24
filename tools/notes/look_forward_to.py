@@ -5,8 +5,8 @@ DRAFT for Igor (SITE-PLAN.md NQ44). The used-to note had one line of this
 (He's used to working late) without the reason; the two now link to each other.
 
 The check is "put it after to": I look forward to it, but not I want to it.
-Left out on purpose: committed to and agree to, where both forms turn up, and
-prefer X to Y, which is a different question.
+Agree is named as the exception (agreed to it, but agreed to help). Left out
+on purpose: committed to, where both forms turn up, and prefer X to Y, which is a different question.
 """
 from lib import both, ear_test, head2, hit, ladder, pull, register, section, tg
 
@@ -65,21 +65,23 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 
 def body(note):
     words = section("words", "\n".join([
-        head2("Try it after to.", "Подставьте it.",
+        head2("Does it fit?", "Подставьте it.",
               "Not sure which {{to}} you have? Put {{it}} after it. [[If {{it}} fits, the verb takes -\u2060ing. If it doesn’t, use the plain verb]].",
-              "Не знаете, какое перед вами {{to}}? Поставьте после него {{it}}. [[Если {{it}} подходит, глагол будет с -\u2060ing. Если нет — без изменений]]."),
+              "Не уверены, какое это {{to}}? Поставьте после него {{it}}. [[Если {{it}} подходит, глагол будет с -\u2060ing. Если нет — без изменений]]."),
         register("Four phrases with it after to", "Четыре фразы: it после to",
-                 [("Put it after to", "Ставим it после to"), ("So the verb is", "Значит, глагол")],
+                 [("Put it after to", "Ставим it после to"), ("What you get", "Что получается")],
                  [[w, ("register__ipa", v)] for w, v in CHECK]),
+        # Teacher's read, 2026-12-24: "I agreed to it" passes the check, but
+        # the verb after agree to is plain.
+        '  <p class="note-cite note-cite--but reveal"><span data-l="en">Agree breaks the rule. I agreed to it is fine, but with a verb it’s I agreed to help.</span>'
+        '<span data-l="ru">Agree — исключение. I agreed to it сказать можно, но с глаголом будет I agreed to help.</span></p>',
         '  <h3 class="practice__h reveal"><span data-l="en">Where it fits</span><span data-l="ru">Где it подходит</span> '
         '<span class="practice__rule" data-en="to + -ing" data-ru="to + -ing">to + -ing</span></h3>',
         register("Six phrases with to and a verb in -ing", "Шесть фраз, где после to идёт глагол с -ing",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In an email, I look forward to hearing from you is the formal version. I’m looking forward to hearing from you is warmer. '
-        'And used to hides both kinds of to: <a class="note-source__link" href="/notes/used-to/">I used to work, but I’m used to working</a>.</span>'
-        '<span data-l="ru">В письме I look forward to hearing from you звучит официально, а I’m looking forward to hearing from you — теплее. '
-        'А в used to встречаются оба to: <a class="note-source__link" href="/notes/used-to/">I used to work, но I’m used to working</a>.</span></p>',
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">In an email, I look forward to hearing from you is the formal version. I’m looking forward to hearing from you is warmer.</span>'
+        '<span data-l="ru">В письме I look forward to hearing from you звучит официально, а I’m looking forward to hearing from you — теплее.</span></p>',
     ]))
     why = section("why", "\n".join([
         head2("This to is a preposition.", "Это to — предлог.",
@@ -90,11 +92,13 @@ def body(note):
             (hit("близки к тому, чтобы подписать", "к тому, чтобы"), "close to signing", both("Russian has to add «тому, чтобы»", "приходится добавлять «тому, чтобы»")),
             ("привык работать", "used to working", both("no к in Russian, so nothing warns you", "здесь «к» нет, поэтому легко ошибиться")),
         ]),
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Don’t mix up the two: I used to work late means I did once and don’t now. I’m used to working late means it no longer bothers me. <a class="note-source__link" href="/notes/used-to/">How used to sounds</a>.</span>'
+        '<span data-l="ru">Не перепутайте: I used to work late — раньше работал допоздна, а теперь нет. I’m used to working late — привык, меня это уже не напрягает. <a class="note-source__link" href="/notes/used-to/">Как звучит used to</a>.</span></p>',
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
               "Pick every sentence that sounds right to you, then check. [[Both kinds of to are here]].",
-              "Отметьте все фразы, которые звучат правильно, и проверьте. [[Здесь есть оба to]]."),
+              "Отметьте все фразы, которые звучат правильно, и проверьте. [[Здесь встречаются оба to]]."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ44): the test sentences. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
     ]), cls=" sec--ear")
@@ -115,8 +119,8 @@ NOTE = dict(
     card_en="English has <em>two to’s.</em>", card_ru="В английском <em>два to.</em>",
     card_spec='look forward to <span class="x">hear</span><span class="to">→</span><span class="ok">hearing</span>',
     h1_en=["English has", "two to’s."], h1_ru=["В английском", "два to."],
-    stand_en="“I look forward to hear from you” looks right, because the first thing anyone learns is to go, to see, to hear. [[But this to is a preposition, like after or without, so the verb takes -\u2060ing: {{hearing}}.]]",
-    stand_ru="«I look forward to hear from you» выглядит правильно: все с первых уроков помнят to go, to see, to hear. [[Но здесь to — предлог, как after или without, и глагол после него идёт с -\u2060ing: {{hearing}}.]]",
+    stand_en="“I look forward to hear from you” looks right, because that’s how we all learned our verbs: to go, to see, to hear. [[But this to is a preposition, like after or without, so the verb takes -\u2060ing: {{hearing}}.]]",
+    stand_ru="«I look forward to hear from you» выглядит правильно: мы так и учили глаголы — to go, to see, to hear. [[Но здесь to — предлог, как after или without, и глагол после него идёт с -\u2060ing: {{hearing}}.]]",
     figure=FIGURE,
     comment="/notes/look-forward-to/: why look forward to takes -ing, and other phrases that do. Written for the site; a draft for Igor to confirm.",
     title="“Look forward to hear” or “hearing”? Why to takes -ing — Igor Shatsev",
