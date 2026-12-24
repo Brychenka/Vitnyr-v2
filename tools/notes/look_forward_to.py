@@ -88,7 +88,7 @@ def body(note):
               "In {{I want to go}}, to only introduces the verb. In {{look forward to}} it’s a preposition, the same one as in {{welcome to Yerevan}}. After a preposition English needs a noun, or a verb turned into one with -\u2060ing: {{after calling}}, {{without asking}}. [[Russian has the same limit]]: you can’t put an infinitive straight after {{к}} either.",
               "В {{I want to go}} это просто частица при глаголе. А в {{look forward to}} — предлог, тот же, что и в {{welcome to Yerevan}}. После предлога нужно существительное или глагол с\u00a0-\u2060ing, который ведёт себя как существительное: {{after calling}}, {{without asking}}. [[То же самое с русским {{к}}]]: инфинитив сразу после него не поставишь."),
         pull([
-            (f'близки {HIT("к")} подписанию', "close to signing", both("к + noun · to + -ing", "к + существительное · to + -ing")),
+            (f'близки {HIT("к")} подписанию', "close to signing", both("к + noun · to + -ing", "к + сущ. · to + -ing")),
             (hit("близки к тому, чтобы подписать", "к тому, чтобы"), "close to signing", both("Russian has to add «тому, чтобы»", "без «тому, чтобы» не обойтись")),
             ("привык работать", "used to working", both("no к in Russian, so nothing warns you", "тут нет «к», вот и хочется сказать work")),
         ]),
