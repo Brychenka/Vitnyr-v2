@@ -256,6 +256,9 @@ These came from Igor directly, so nothing in the code says them:
   fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
   Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
   visible.
+- **In Russian Igor is "преподаватель английского"**, not "коуч" (Igor,
+  2026-12-24); chess and climbing stay "тренер". The English keeps "coach"
+  and "tutor".
 - **Positioning: Framing B (broad), not Framing A (IT-first).**
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the

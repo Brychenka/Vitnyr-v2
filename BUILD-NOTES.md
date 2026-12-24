@@ -9687,3 +9687,11 @@ charcoal, the colour portraits and the photo in the lightbox.
   arrive in one frame. Its snapshot now starts at the paper's lightness
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
+
+## Преподаватель, not коуч (2026-12-24, `feature/ru-prepodavatel`)
+
+Igor's word for himself in Russian. It replaces "коуч" in the by-line of every
+English note, the notes page's description, and the home page's Russian title,
+description and JSON-LD. The home title now names both roles: "преподаватель
+английского, тренер по шахматам и скалолазанию". "Репетитор" still lives only
+in the head, for search. The English is unchanged.

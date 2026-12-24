@@ -205,15 +205,15 @@ def test_russian_url_is_its_own_canonical_with_russian_head(open_site):
     assert page.locator('link[rel="canonical"]').count() == 1
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/?lang=ru"
     assert page.locator("html").get_attribute("lang") == "ru"
-    assert page.title() == "Игорь Шацев — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
+    assert page.title() == "Игорь Шацев — преподаватель английского, тренер по шахматам и скалолазанию в Ереване | Vitnyr"
     desc = page.locator('meta[name="description"]').get_attribute("content")
-    assert "коуч" in desc and "Игорь Шацев" in desc
+    assert "преподаватель" in desc and "Игорь Шацев" in desc
     assert page.locator('meta[name="description"]').evaluate("el => el.textContent") == ""
     page.locator(".masthead .langswitch").click()
     page.wait_for_function("document.documentElement.lang === 'en'")
     assert page.title() == "Igor Shatsev — English, Chess & Climbing Coach in Yerevan | Vitnyr"
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/"
-    assert "коуч" not in page.locator('meta[name="description"]').get_attribute("content")
+    assert "преподаватель" not in page.locator('meta[name="description"]').get_attribute("content")
 
 
 def test_share_card_asset_is_actually_served(open_site, site_url):
