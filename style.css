@@ -298,8 +298,16 @@
   /* Collage photos go grayscale so their colour never competes with the two
      accents (no sepia or hue-rotate: those tint toward a reserved hue).
      contrast(1.08) gives a real black point; the dark block nudges brightness
-     so a photo weighs the same on both grounds. */
-  --collage-filter: grayscale(1) contrast(1.08) brightness(0.98);
+     so a photo weighs the same on both grounds.
+     On cream the photos are printed on the page: --photo-blend multiplies them
+     into --bg, so a photo's white is the paper's cream. The brightness makes up
+     for what the multiply takes from the greys. Charcoal doesn't blend: a
+     multiply there would turn the photo black. The lightbox shows the photo
+     itself, unblended, with its own filter. */
+  --collage-filter: grayscale(1) contrast(1.08) brightness(1.04);
+  --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
+  --photo-blend: multiply;
+  --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
 }
 
 /* ---------- charcoal pair ----------
@@ -320,6 +328,9 @@
   --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
   --sage-on: #2D3E2C;
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
+  --lightbox-filter: var(--collage-filter);
+  --photo-blend: normal;
+  --photo-lift: 1;
   --cursor-active-ink: var(--ink-target);   /* green over controls on charcoal */
 }
 
@@ -1975,13 +1986,18 @@ html.js .chain .rows > li.rows__kid { display: none; }   /* the switch above the
 .collage__fig--11 .collage__slot { aspect-ratio: 1 / 1; }
 .collage__fig--916 .collage__slot { aspect-ratio: 9 / 16; }
 
+/* Each photo blends into its own frame's paper, not the page behind it: a
+   reveal or a View Transition cuts an element off from its backdrop while it
+   runs, and the photo would show its raw white and then snap to cream. */
+.collage__slot, .proof__strip { background: var(--bg); isolation: isolate; }
+
 /* The photo fills the reserved ratio box; object-fit locks the crop, so
    nothing shifts on decode. Grayscale is --collage-filter. */
 .collage__slot:has(img) { padding: 0; }
 .collage img {
   display: block; width: 100%; height: 100%;
   object-fit: cover;
-  filter: var(--collage-filter);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
   /* Hover/focus scale on the image, never the grid item; the slot's
      overflow: hidden contains it. .6s tracks D.state in main.js. */
   transition: transform .6s var(--e);
@@ -2091,13 +2107,17 @@ html.js.collage-open, html.js.collage-open body { overflow: hidden; }
 /* The photo growing into the lightbox: a cropped tile becomes the whole
    frame, so both snapshots fill the moving box and crop to it (cover)
    instead of stretching between the two shapes. No crossfade of their own:
-   the tile hands straight over to the full photo. */
+   the tile hands straight over to the full photo. On cream the tile's white
+   is the paper's, so the photo starts at that lightness and brightens as it
+   grows; otherwise its white flashed on in one frame. */
 ::view-transition-old(lightbox-photo),
 ::view-transition-new(lightbox-photo) {
   width: 100%; height: 100%; object-fit: cover; overflow: clip;
   animation: none; mix-blend-mode: normal;
 }
 ::view-transition-old(lightbox-photo) { display: none; }
+::view-transition-new(lightbox-photo) { animation: photo-lift var(--t) var(--e) both; }
+@keyframes photo-lift { from { filter: brightness(var(--photo-lift)); } to { filter: brightness(1); } }
 @keyframes vt-out { 0% { opacity: 1; } 35%, 100% { opacity: 0; } }
 @keyframes vt-in { 0%, 35% { opacity: 0; } 100% { opacity: 1; } }
 /* Inside a route transition the view doesn't run its own fade too (main.js
@@ -2178,7 +2198,7 @@ html.vt-route.collage-open .tools__photos .tool__now { view-transition-name: too
   max-height: calc(100vh - 2 * var(--lb-pad) - var(--lb-meta));
   max-height: calc(100dvh - 2 * var(--lb-pad) - var(--lb-meta));
   width: auto; height: auto;
-  filter: var(--collage-filter);
+  filter: var(--lightbox-filter);
   /* .6s tracks D.state in main.js */
   transition: filter .6s var(--e);
 }
@@ -2427,7 +2447,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
 .proof__strip img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover;
-  filter: var(--collage-filter);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
 /* climb-07 is landscape: keep Igor, not the wall, in the 4:5 window */
 .proof__strip .proof__img--left { object-position: 25% 50%; }
@@ -3358,7 +3378,7 @@ html.js .collage .reveal.is-in .collage__slot {
    ratio box), without the collage's lightbox or hover zoom. */
 .page-hero__photo img {
   display: block; width: 100%; height: 100%;
-  object-fit: cover; filter: var(--collage-filter);
+  object-fit: cover; filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
 .page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
