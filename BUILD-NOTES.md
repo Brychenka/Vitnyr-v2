@@ -9727,3 +9727,21 @@ adults. Nothing was added to its length: the lines that were there say more.
 - **ЕГЭ and ОГЭ were in the first draft** and came out at Igor's word: school
   yes, school exams no. IELTS and TOEFL stay, for adults.
 - The words, both languages, are drafts for Igor.
+
+## A heading belongs to what follows it (2026-12-24, `feature/closer-headings`)
+
+Plan 11 of the twelve, with three changes to it. Between the rule and the
+content, a section's gaps were 117, 51 and 90px at 1280: the heading stood
+almost as far from its own content as from the section above. They are 117,
+26 and 56 now, the label gap that the who section already had.
+
+- **`--head-gap`** is the space under a heading, one name because the plates
+  subtract it: a plate's sky keeps the distance it had.
+- **A phone keeps the 48px under the heading.** The plan had 36, too near the
+  24 between a heading and its intro to tell the two apart. Only the label
+  moves there (28 to 18px).
+- **The method's intro on home sits 28px under its heading, not 77.** That gap
+  was the two-column heads' gutter, used as a row gap in a stacked head.
+- **"Opens Telegram" gets more room, not less** (10 to 18px): the g of
+  "English lesson" nearly touched it.
+- The space above and below a section is unchanged.
