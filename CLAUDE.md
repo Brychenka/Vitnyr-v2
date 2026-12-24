@@ -257,6 +257,11 @@ These came from Igor directly, so nothing in the code says them:
   Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
   visible.
 - **Positioning: Framing B (broad), not Framing A (IT-first).**
+- **English is for adults first, and for school students too** (Igor,
+  2026-12-24): school English and exams, ЕГЭ and ОГЭ included. The hero and
+  the reviews speak to adults; §03's For me / For my child switch, its intro,
+  the contact text and the search description say the rest. No exam result is
+  claimed.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   only page with testimonials (all real, from Igor's LinkedIn
