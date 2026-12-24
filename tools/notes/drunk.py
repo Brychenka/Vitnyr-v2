@@ -107,6 +107,7 @@ NOTE = dict(
     title_en="I drank. I’ve drunk.", title_ru="Выпил — drank. Drunk — после have.",
     short_en="I drank. I’ve drunk", short_ru="Выпил — drank, drunk — после have",
     ledger_spec=f'I {D("drunk")} coffee <span class="ledger__to" aria-hidden="true">→</span> I {I("drank")} coffee',
+    wall=f'I {D("drunk")} {I("drank")} coffee',
     card_en="I drank. <em>I’ve drunk.</em>", card_ru="Выпил — drank. <em>Drunk — после have.</em>",
     card_spec='I <span class="x">drunk</span> coffee<span class="to">→</span>I <span class="ok">drank</span> coffee',
     # DRAFT in both languages.

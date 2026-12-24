@@ -104,6 +104,7 @@ NOTE = dict(
     title_en="The final boss is one letter.", title_ru="Финальный босс — одна буква.",
     short_en="The final boss is one letter", short_ru="Финальный босс — одна буква",
     ledger_spec=f'she {D("work")} <span class="ledger__to" aria-hidden="true">→</span> she {I("works")}',
+    wall=f'she {D("work")} {I("works")}',
     card_en="The final boss <em>is one letter.</em>", card_ru="Финальный босс — <em>одна буква.</em>",
     card_spec='she <span class="x">work</span><span class="to">→</span>she <span class="ok">works</span>',
     # DRAFT in both languages; the final boss is his.

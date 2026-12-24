@@ -113,6 +113,7 @@ NOTE = dict(
     title_en="Real, not current.", title_ru="Настоящий, а не актуальный.",
     short_en="Real, not current", short_ru="Настоящий, а не актуальный",
     ledger_spec=f'still {D("actual")}? <span class="ledger__to" aria-hidden="true">→</span> still {I("relevant")}?',
+    wall=f'still {D("actual")} {I("relevant")}?',
     card_en="Real, <em>not current.</em>", card_ru="Настоящий, <em>а не актуальный.</em>",
     card_spec='still <span class="x">actual</span>?<span class="to">→</span>still <span class="ok">relevant</span>?',
     h1_en=["Real,", "not current."], h1_ru=["Настоящий,", "а не актуальный."],

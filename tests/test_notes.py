@@ -521,7 +521,8 @@ def test_a_notes_test_scores_and_names_its_note_in_the_message(open_site):
 
 # ---------------------------------------------------------------------------
 # The notes strip (2026-11-30, feature/notes-strip): the newest notes as cards
-# on the home and English pages, written by tools/notes/build.py.
+# on the home, chess and climbing pages, written by tools/notes/build.py. The
+# English page has the wall of mistakes in its place (below).
 
 def _order():
     import re
@@ -530,24 +531,16 @@ def _order():
     return [n.strip().strip('"').replace("_", "-") for n in names.split(",")]
 
 
-@pytest.mark.parametrize("path", ["index.html", "english/"])
-def test_the_strip_shows_the_three_newest_notes(open_site, path):
-    """Home shows the newest note of each shelf, so English is always there
-    (2026-12-16); the English page its own shelf only, and not the notes its
-    specimens already link to (2026-12-15)."""
-    page, _ = open_site(path=path, reduced_motion=True)
-    order = _order() if path == "index.html" else [s for s in _order() if SHELF_OF[s] == "english"]
+def test_the_strip_shows_the_newest_note_of_each_shelf(open_site):
+    """So English is always on the home page (2026-12-16)."""
+    page, _ = open_site(reduced_motion=True)
+    order = _order()
     hrefs = page.locator(".nstrip__card").evaluate_all("els => els.map(e => e.getAttribute('href'))")
-    linked = page.locator("#specimen a.more-link").evaluate_all("els => els.map(e => e.getAttribute('href'))")
-    want = [s for s in order if f"/notes/{s}/" not in linked]
-    if path == "index.html":
-        want = [s for i, s in enumerate(want) if SHELF_OF[s] not in {SHELF_OF[t] for t in want[:i]}]
-        assert {SHELF_OF[s] for s in want} == {"english", "chess", "climbing"}
+    want = [s for i, s in enumerate(order) if SHELF_OF[s] not in {SHELF_OF[t] for t in order[:i]}]
+    assert {SHELF_OF[s] for s in want} == {"english", "chess", "climbing"}
     assert hrefs == [f"/notes/{s}/" for s in want][:3]
     assert page.locator(".nstrip__head").get_attribute("href") == "/notes/"
-    count = len(order)
-    what = "notes" if path == "index.html" else "English notes"
-    assert page.locator(".nstrip__count").inner_text().strip() == f"{count} {what}"
+    assert page.locator(".nstrip__count").inner_text().strip() == f"{len(order)} notes"
 
 
 def test_the_strip_count_is_good_russian(open_site):
@@ -590,7 +583,7 @@ def test_the_strip_scrolls_sideways_on_a_phone(open_site, lang, width):
 
 
 def test_the_strip_is_three_across_on_desktop(open_site):
-    page, _ = open_site(path="english/", reduced_motion=True)
+    page, _ = open_site(reduced_motion=True)
     row = page.locator(".nstrip__row")
     assert not row.evaluate("r => r.scrollWidth > r.clientWidth + 1")
     tops = page.locator(".nstrip__card").evaluate_all("els => els.map(e => Math.round(e.getBoundingClientRect().top))")
@@ -604,3 +597,94 @@ def test_the_strip_marks_wrong_and_right_for_screen_readers(open_site):
     assert card.locator(".vh").first.inner_text().strip().startswith("Incorrect")
     assert card.locator("del.mark--specimen").count() == 1
     assert card.locator("ins.mark--target").count() == 1
+
+
+# ---------------------------------------------------------------------------
+# The wall of mistakes (2026-12-24, feature/wall-of-mistakes): on the English
+# page, in the strip's place. Written by tools/notes/build.py (WALL).
+
+WALL_ROWS = [3, 2, 3, 3, 3]   # the last brick, "all 30 notes", ends the fifth line
+
+# the visible bricks, line by line: each one's ink as [left, right]
+_WALL_LINES = """() => {
+  const lines = new Map();
+  for (const li of document.querySelectorAll('.wall > li')) {
+    if (!li.getClientRects().length) continue;
+    const ink = [...li.querySelectorAll('.wall__brick > :not(.vh)')].map(e => e.getBoundingClientRect());
+    const top = Math.round(li.getBoundingClientRect().top);
+    if (!lines.has(top)) lines.set(top, []);
+    lines.get(top).push([Math.min(...ink.map(b => b.left)), Math.max(...ink.map(b => b.right))]);
+  }
+  return [...lines.values()];
+}"""
+
+
+def _wall_module():
+    import sys
+    sys.path.insert(0, str(REPO_ROOT / "tools" / "notes"))
+    import build
+    return build
+
+
+def test_the_wall_links_each_mistake_to_its_note(open_site):
+    """The bricks are the hand-set list, none of them a note the page's own
+    specimens link to, and the last one opens the library and counts it."""
+    page, _ = open_site(path="english/", reduced_motion=True)
+    hrefs = page.locator(".wall__brick").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    assert hrefs == [f"/notes/{s}/" for s in _wall_module().WALL] + ["/notes/"]
+    linked = page.locator("#specimen a.more-link").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    assert linked and not set(linked) & set(hrefs)
+    count = len([s for s in _order() if SHELF_OF[s] == "english"])
+    assert page.locator(".wall__all").inner_text().strip() == f"all {count} notes"
+    assert page.locator(".nstrip__card").count() == 0
+
+
+def test_the_wall_says_what_the_notes_say():
+    """A brick's mistake is the one its note leads with, word for word."""
+    import re
+    build = _wall_module()
+    plain = lambda html: " ".join(re.sub(r"<[^>]+>", "", html).split())
+    notes = {n["slug"]: n for n in build.load()}
+    for slug in build.WALL:
+        brick, lead = notes[slug]["wall"], notes[slug]["ledger_spec"].split(build.LEDGER_TO)[0]
+        without_fix = plain(re.sub(r"<ins\b.*?</ins>", "", brick)).replace(" ?", "?")
+        assert without_fix == plain(lead), slug
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [720, 768, 1024, 1280, 1440, 1920])
+def test_the_wall_fills_every_line(open_site, lang, width):
+    """The same five lines at every width, both edges straight, and a gap
+    between two mistakes wide enough to tell them apart. If this fails after a
+    phrase changed, the order in WALL has to be fitted again."""
+    page, _ = open_site(path="english/", viewport={"width": width, "height": 900}, lang=lang,
+                        reduced_motion=True)
+    lines = page.evaluate(_WALL_LINES)
+    assert [len(line) for line in lines] == WALL_ROWS
+    box = page.locator(".nstrip--wall").bounding_box()
+    size = float(page.locator(".wall").evaluate("e => parseFloat(getComputedStyle(e).fontSize)"))
+    for line in lines:
+        assert abs(line[0][0] - box["x"]) <= 1.5
+        assert abs(line[-1][1] - (box["x"] + box["width"])) <= 1.5
+        gaps = [b[0] - a[1] for a, b in zip(line, line[1:])]
+        assert all(size <= gap <= 2.5 * size for gap in gaps), gaps
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("width", [320, 375, 430])
+def test_the_wall_is_one_paragraph_on_a_phone(open_site, lang, width):
+    page, _ = open_site(path="english/", viewport={"width": width, "height": 780}, has_touch=True,
+                        lang=lang, reduced_motion=True)
+    assert page.locator(".wall > li:visible").count() == 9   # eight mistakes and the way to the rest
+    assert page.locator(".wall__all").is_visible()
+    assert page.locator(".wall > li").first.evaluate("e => getComputedStyle(e, '::after').content").find("/") > 0
+    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+
+
+def test_the_wall_reads_as_wrong_then_right(open_site):
+    """The struck line alone would be read as "my chef manager"."""
+    page, _ = open_site(path="english/", reduced_motion=True)
+    assert page.get_by_role("link", name="Incorrect: my chef. Correct: my manager", exact=True).count() == 1
+    page, _ = open_site(path="english/", lang="ru", reduced_motion=True)
+    assert page.get_by_role("link", name="Неверно: my chef. Верно: my manager", exact=True).count() == 1
+    assert page.locator(".wall del.mark--specimen").count() == len(_wall_module().WALL)

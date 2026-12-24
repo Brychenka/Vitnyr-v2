@@ -9705,3 +9705,28 @@ charcoal, the colour portraits and the photo in the lightbox.
   arrive in one frame. Its snapshot now starts at the paper's lightness
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
+
+## The wall of mistakes (2026-12-24, `feature/wall-of-mistakes`)
+
+On `/english/`, the three newest-note cards under the specimens are now a wall
+(plan 9 of the twelve): thirteen mistakes from the notes, struck and corrected
+in one line each, every one a link. Home, chess and climbing keep their cards.
+
+- **Not the plan's version.** Eighteen at nearly the title's size (40px against
+  46) competed with the title, ended ragged with one phrase stranded, and on a
+  phone became a plain list. Igor liked the look, so the look stayed and the
+  setting changed: a small title, thirteen phrases, five full lines.
+- **How the lines stay full.** The type is a share of the block's width
+  (`100cqw / 29.5`), so the lines break in the same places at every width from
+  720px; `text-align-last: justify` opens the gaps between phrases, and each
+  phrase is an unbreakable box. The order was searched for so that no gap is
+  over 2.2em, in both languages (the last brick is longer in Russian).
+- **A new note doesn't join by itself.** The list is `WALL` in
+  `tools/notes/build.py`, each phrase the note's own `wall`. Changing one means
+  fitting the lines again; the tests say when they no longer fit. The count in
+  "all 30 notes" follows by itself. The build stops if the page's specimens
+  link to a note that is also on the wall.
+- **Phones** show the first eight as one paragraph with slashes between.
+- **Screen readers** get two sentences ("Incorrect: my chef. Correct: my
+  manager"), not the merged line, which would read "my chef manager".
+- **Given up:** the notes' titles, which the cards showed.
