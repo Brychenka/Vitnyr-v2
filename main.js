@@ -24,9 +24,8 @@
      calls are scroll physics.
        micro: a thing appearing or disappearing outright
        state: a hover, a magnet, a theme settling (--t in the sheet)
-       hero:  the opening phrase, used once: the headline lines rise and the
-              masthead mark draws on the same frame, both in by ~1.1s
-     The reveal's own 0.9s lives in the stylesheet, where the transition is. */
+       hero:  the slow one, a turn of the chain
+     The reveal's and the headline's own 0.9s live in the stylesheet. */
   var D = { micro: 0.3, state: 0.6, hero: 0.9 };
   var STAGGER = 0.08;
 
@@ -211,7 +210,6 @@
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
-    gsap.set('.line__inner', { y: '0%' });
     root.classList.add('hero-done');
     // Reduced motion drops the animation, not the content: the mark's hover
     // and focus still work (initOrigin gates its own idle hint).
@@ -238,81 +236,24 @@
     };
   }
 
-  /* ---------- hero: line masks, once, on load ---------- */
-  var heroTween = null, heroLang = null, heroStarted = false, heroGuard = 0;
-
-  // Reads what is actually on screen rather than what GSAP believes it set,
-  // which is the only reading that can catch a tween that never rendered.
-  function translateY(el) {
-    var m = getComputedStyle(el).transform;
-    if (!m || m === 'none') return 0;
-    var p = m.match(/matrix(3d)?\(([^)]+)\)/);
-    if (!p) return 0;
-    var v = p[2].split(',').map(parseFloat);
-    return v.length === 6 ? v[5] : v[13];
-  }
-
-  /* Re-armed on every play, not just the first. The hero is the h1, it is the
-     only thing above the fold, and a language switch starts a fresh tween that
-     the one-shot page failsafe below has already come and gone for. */
-  function armHeroGuard() {
-    clearTimeout(heroGuard);
-    heroGuard = setTimeout(function () {
-      var stuck = false;
-      document.querySelectorAll('.line__inner').forEach(function (el) {
-        if (el.offsetParent !== null && Math.abs(translateY(el)) > 0.5) stuck = true;
-      });
-      if (stuck) showHeroNow();
-    }, 2500);
-  }
-
-  function playHero() {
-    var lang = root.getAttribute('data-lang') || 'en';
-    if (heroStarted && heroLang === lang) return;   // nothing actually changed
-    heroLang = lang;
-    heroStarted = true;
-
-    var visible = [], parked = [];
-    document.querySelectorAll('.line__inner').forEach(function (el) {
-      (el.offsetParent !== null ? visible : parked).push(el);
-    });
-    if (!visible.length) return;
-
-    // Kill the outgoing run first, or its set() would snap live lines back.
-    if (heroTween) heroTween.kill();
+  /* ---------- hero: when the headline has landed ----------
+     The lines rise by themselves, in CSS, from the first paint (.line__inner
+     in style.css). This only says when they are in: .hero-done, and the event
+     the home mark waits for (initOrigin). Asked again after a language switch
+     in place, which starts the other language's lines. */
+  var heroRun = 0;
+  function watchHero() {
+    var run = ++heroRun, rising = [];
     root.classList.remove('hero-done');
-    /* Only ever the lines that are actually showing. y is a percentage of the
-       element's own height, and the twins in the other language are display:none
-       — measuring a zero-height box leaves NaN in GSAP's transform cache, and
-       every later tween on that element then renders nothing at all. The parked
-       twins are handed back to the stylesheet, which already masks them, so they
-       are measured fresh the next time they are the ones on screen. */
-    if (parked.length) gsap.set(parked, { clearProps: 'transform' });
-    gsap.set(visible, { y: '110%' });
-    startLockmark();   // the mark is part of the same phrase, not a beat after it
-    heroTween = gsap.to(visible, {
-      y: '0%', duration: D.hero, ease: EASE, stagger: STAGGER,
-      onComplete: function () {
-        root.classList.add('hero-done');
-        // The mark sequences its own draw-in after this, listening for the event
-        // rather than reaching into this tween.
-        document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
-      }
-    });
-    armHeroGuard();
-  }
-
-  function showHeroNow() {
-    clearTimeout(heroGuard);
-    if (heroTween) heroTween.kill();
-    var live = [];
     document.querySelectorAll('.line__inner').forEach(function (el) {
-      if (el.offsetParent !== null) live.push(el);
+      if (el.getAnimations) el.getAnimations().forEach(function (a) { rising.push(a.finished); });
     });
-    if (live.length) gsap.set(live, { y: '0%' });
-    root.classList.add('hero-done');
-    heroStarted = true;
-    document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
+    function landed() {
+      if (run !== heroRun) return;   // a newer switch took over
+      root.classList.add('hero-done');
+      document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
+    }
+    Promise.all(rising).then(landed, landed);
   }
 
   /* ---------- the reveal rhythm ----------
@@ -766,8 +707,7 @@
     var DRAW_HOLD = 1.0;
     // The mark waits for the hero to land (the vitnyr:heroin event), with a
     // fixed fallback in case that one-time event fired before the mark was
-    // seen. Never reach into playHero() itself: see the NaN-transform note
-    // in BUILD-NOTES.
+    // seen.
     var HERO_WAIT_MS = 1800;
     function drawThenHint() {
       if (engaged || mark.classList.contains('is-in')) return;
@@ -1022,29 +962,6 @@
         qx(0); qy(0);   // the same tween, retargeted — not a second one fighting it
       });
     });
-  }
-
-  /* ---------- masthead mark: draw-in ----------
-     The V/Y assembles from its three strokes once per visit, then holds; no
-     hover replay. On a page with a hero it starts on the hero's first frame
-     (playHero calls startLockmark), so the mark and the headline land
-     together as one phrase; a page without one draws it after a short beat. Later pages of the
-     visit open with it drawn (theme.js reads the flag set here and stamps
-     .mark-drawn before first paint). Past the reduced-motion return (the
-     stylesheet pins it open there). .is-drawing is all the CSS needs and is
-     never removed. */
-  var LOCKMARK_INTRO = 150;
-  function startLockmark() {
-    var lockup = document.querySelector('.lockup');
-    if (!lockup || root.classList.contains('mark-drawn') || lockup.classList.contains('is-drawing')) return;
-    lockup.classList.add('is-drawing');
-    try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
-  }
-  function initLockmark() {
-    if (document.querySelector('.line__inner')) return;   // playHero starts it
-    // A short beat, not frame 0, so it reads as deliberate. failsafe() is the
-    // backstop if this never fires.
-    setTimeout(startLockmark, LOCKMARK_INTRO);
   }
 
   /* ---------- a note's figures, full screen ----------
@@ -2058,15 +1975,18 @@
      touches a reveal. Under reduced motion the second hand is hidden and the
      dial moves once a minute. */
   function initFootClock(foot) {
-    var hands = foot.querySelectorAll('.vig__hand[data-side="you"]');
-    if (!hands.length || !window.Intl) return;
+    if (!window.Intl) return;
     var fmt;
     try {
       fmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Yerevan', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'
       });
     } catch (err) { return; }
-    var tick = function () {
+    // Looked up each time: on the live site the drawing arrives after the page
+    // (tools/build/engravings.js), and says so with vitnyr:engraved.
+    var set = function () {
+      var hands = foot.querySelectorAll('.vig__hand[data-side="you"]');
+      if (!hands.length) return;
       var t = {};
       fmt.formatToParts(new Date()).forEach(function (p) { t[p.type] = +p.value; });
       var deg = {
@@ -2077,10 +1997,14 @@
       Array.prototype.forEach.call(hands, function (g) {
         g.setAttribute('transform', 'rotate(' + deg[g.getAttribute('data-hand')].toFixed(1) + ' ' + g.getAttribute('data-c') + ')');
       });
+    };
+    var tick = function () {
+      set();
       var step = reduce ? 60000 : 1000;
       setTimeout(tick, step - (Date.now() % step) + 20);
     };
     tick();
+    document.addEventListener('vitnyr:engraved', set);
   }
 
   /* ---------- "Test yourself" (English page) ----------
@@ -2259,14 +2183,6 @@
       if (r.top < line && r.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 0.05) stuck.push(el);
     });
     stuck.forEach(function (el) { el.classList.add('is-in'); });
-    // The hero has no .reveal class, so the sweep can't reach it; armHeroGuard()
-    // covers it.
-    if (!heroStarted) showHeroNow();
-    // The masthead mark isn't a .reveal either. If initLockmark() never armed
-    // the draw, its clip rects are still collapsed under html.js: show it
-    // outright. A mark that drew normally is left alone.
-    var lm = document.querySelector('.lockup');
-    if (lm && !lm.classList.contains('is-drawing')) lm.classList.add('is-drawing');
   }
   // Re-armed rather than one-shot: a language switch brings a different set of
   // elements on screen, all of them after this sweep would have come and gone.
@@ -2275,25 +2191,18 @@
   /* ---------- go ---------- */
   buildReveals();
   initOrigin();
-  initLockmark();
   initCursor();
   initMagnetic();
   initVoices();
 
-  whenRendering(function () {
-    /* Hold the hero until the display face is real, so the lines don't rise in
-       a fallback and reflow, but never longer than 1.5s. */
-    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    var timeout = new Promise(function (r) { setTimeout(r, 1500); });
-    Promise.race([ready, timeout]).then(playHero);
-    armFailsafe();
-  });
+  // The mark draws itself in CSS on the visit's first page; from here on
+  // theme.js reads this and it is simply there.
+  try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
 
-  // Switching language swaps in a different set of hero lines — replay them.
-  // Ignored before the hero has run once: theme.js fires this at
-  // DOMContentLoaded to stamp the initial language, which is not a change.
+  watchHero();
+  whenRendering(armFailsafe);
   document.addEventListener('vitnyr:langchange', function () {
-    if (!heroStarted) return;
-    whenRendering(function () { playHero(); armFailsafe(); });
+    watchHero();
+    whenRendering(armFailsafe);
   });
 })();

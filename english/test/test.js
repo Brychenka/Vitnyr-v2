@@ -1119,7 +1119,9 @@ function render(moved) {
   const hint = document.querySelector('.tools__hint'); if (hint) hint.setAttribute('href', S.sc === 'result' ? '#contact' : HINT);
   const was = document.activeElement, had = $('app').contains(was);
   const same = !had ? '' : was.id ? '#' + was.id : Object.keys(was.dataset).map(k => `[data-${k}="${was.dataset[k]}"]`).join('');
-  $('app').innerHTML = SCREENS[S.sc]() + (S.sc !== 'intro' && S.sc !== 'result' ? `<p class="quick restart">${canUndo() ? `<button class="tlink" id="undo">← ${esc(t().prev)}</button>` : ''}<button class="tlink" id="restart">${esc(t().back)}</button></p>` : '');
+  // The opening screen is already on the page, its title rising: leave it be.
+  if (drawn || S.sc !== 'intro') $('app').innerHTML = SCREENS[S.sc]() + (S.sc !== 'intro' && S.sc !== 'result' ? `<p class="quick restart">${canUndo() ? `<button class="tlink" id="undo">← ${esc(t().prev)}</button>` : ''}<button class="tlink" id="restart">${esc(t().back)}</button></p>` : '');
+  drawn = true;
   // Keep keyboard and screen-reader users in place: the new question, the Next button, or the control they just used.
   const spot = moved ? 'h1,h2' : !had ? '' : S.sc === 'rf' ? '.word' : S.sc === 'sen' ? '.ctx' : S.sc === 'hab' ? 'h2' : S.sc === 'bug' ? (S.bugTap !== null ? '#nx' : 'h2') : (S.sc === 'log' && S.logDone) || (S.sc === 'recall' && S.recDone) ? '#nx' : same;
   if (spot) { const h = $('app').querySelector(spot) || $('app').querySelector('h1,h2'); if (h) { if (!h.matches('button,input,textarea,a')) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
@@ -1128,14 +1130,14 @@ function render(moved) {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 2 && Date.now() - d.t0 < 7 * 864e5) return d; } catch (e) {} return null; }
 /* The opening screen is written in the page, in both languages, so it reads without scripts; here it is only put back. */
-let INTRO = $('app').innerHTML;
+let INTRO = $('app').innerHTML, drawn = false;
 const HINT = document.querySelector('.tools__hint')?.getAttribute('href') || '/english/#contact';
 S = load() || fresh();
 if (!S.goals) { S.goals = S.goal ? [S.goal] : []; delete S.goal; if (S.sc === 'role') keepGoals(); }   // saved when the test took one goal
 ROOT.classList.add('has-test');
 bind(); render();
-/* main.js raises the title once, on load. Put back later, it is simply there. */
-INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="transform:none"');
+/* The title rises once, on load (style.css). Put back later, it is simply there. */
+INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="animation:none"');
 /* The static files swap language in place; the live site opens the other address, and the saved answers carry over. */
 let drawnIn = lang();   // theme.js also fires this once on load, which changes nothing
 document.addEventListener('vitnyr:langchange', () => { if (lang() !== drawnIn) { drawnIn = lang(); render(); } });

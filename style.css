@@ -468,8 +468,8 @@ html.js.collage-open .masthead {
 .lockup .wm { opacity: 0; transition: opacity .3s var(--e); }
 html.lora-ready .lockup .wm { opacity: 1; }
 
-/* The V/Y mark draws itself once per visit, a beat after the first page
-   loads (initLockmark() adds .is-drawing): left arm, right arm, stem, on
+/* The V/Y mark draws itself once per visit, from the first paint and with the
+   headline (.line__inner), no script needed: left arm, right arm, stem, on
    the home mark's own rhythm (.45s each on --e, .22s apart, ~.9s in all;
    see .origin__mark). It used to run 1s per stroke, back to back, on every
    page, so each click cost the reader 3s of a mark they had already seen.
@@ -480,9 +480,9 @@ html.lora-ready .lockup .wm { opacity: 1; }
 html.js:not(.mark-drawn) .lockup #lockClipLeft  rect { height: 0; }
 html.js:not(.mark-drawn) .lockup #lockClipRight rect { y: 57px; height: 0; }
 html.js:not(.mark-drawn) .lockup #lockClipStem  rect { height: 0; }
-html.js:not(.mark-drawn) .lockup.is-drawing #lockClipLeft  rect { animation: lockmark-arm-l  .45s var(--e) 0s forwards; }
-html.js:not(.mark-drawn) .lockup.is-drawing #lockClipRight rect { animation: lockmark-arm-r  .45s var(--e) .22s forwards; }
-html.js:not(.mark-drawn) .lockup.is-drawing #lockClipStem  rect { animation: glyph-draw-stem .45s var(--e) .44s forwards; }
+html.js:not(.mark-drawn) .lockup #lockClipLeft  rect { animation: lockmark-arm-l  .45s var(--e) 0s forwards; }
+html.js:not(.mark-drawn) .lockup #lockClipRight rect { animation: lockmark-arm-r  .45s var(--e) .22s forwards; }
+html.js:not(.mark-drawn) .lockup #lockClipStem  rect { animation: glyph-draw-stem .45s var(--e) .44s forwards; }
 @keyframes lockmark-arm-l { from { height: 0; }             to { height: 42px; } }
 @keyframes lockmark-arm-r { from { y: 57px; height: 0; }    to { y: 15px; height: 42px; } }
 
@@ -1007,10 +1007,15 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    the padding back so line spacing is unchanged. */
 .line { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.13em; }
 .line__inner { display: block; }
-/* will-change is a standing request for a compositor layer, so it is granted
-   only for the one second the lines are actually moving. main.js sets
-   .hero-done when the tween finishes (and immediately, under reduced motion). */
-html.js:not(.hero-done) .line__inner { will-change: transform; }
+/* The headline rises in its masks from the first paint. A CSS animation, not
+   a tween: it used to wait for the fonts and every script, which left the
+   headline blank for over a second on a slow phone (2026-12-25). The lines of
+   the other language are display: none, so a switch in place starts theirs. */
+html.js .line__inner { animation: line-rise .9s var(--e) both; }
+html.js .line:nth-child(2) > .line__inner { animation-delay: .08s; }
+html.js .line:nth-child(3) > .line__inner { animation-delay: .16s; }
+html.js .line:nth-child(n+4) > .line__inner { animation-delay: .24s; }
+@keyframes line-rise { from { transform: translateY(110%); } }
 
 .hero__foot {
   display: grid; gap: clamp(28px, 4vw, 56px);
@@ -3302,7 +3307,6 @@ html.js .reveal.is-in {
   transition: opacity .9s var(--e), transform .9s var(--e);
   transition-delay: var(--d, 0s);
 }
-html.js .line__inner { transform: translateY(110%); }
 
 /* Collage tiles wipe in with clip-path instead of rising: the same .9s, --e
    and --d stagger, only the channel changes. transform stays none, leaving
@@ -3316,10 +3320,11 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .reveal, html.js .line__inner { opacity: 1 !important; transform: none !important; }
+  html.js .reveal { opacity: 1 !important; transform: none !important; }
+  html.js .line__inner { animation: none !important; }
   html.js .collage .reveal .collage__slot { clip-path: none !important; }
   .scrollcue:hover svg { animation: none; }
-  .cursor, .line__inner { will-change: auto !important; }
+  .cursor { will-change: auto !important; }
   /* initMagnetic never runs under reduced motion; drop the layer hint too. */
   .tool:hover, .origin__mark:hover { will-change: auto !important; }
   .tool { transform: none !important; }
@@ -3337,8 +3342,7 @@ html.js .collage .reveal.is-in .collage__slot {
   /* sigils: a straight visibility cut, no fade */
   .origin__sigil { transition: none !important; }
 
-  /* the masthead mark too: .is-drawing is never added under reduced motion, so
-     the ink-bound clips (arms y 15..57, stem y 42 h 44) are pinned or the mark
+  /* the masthead mark too: the ink-bound clips (arms y 15..57, stem y 42 h 44) are pinned or the mark
      would stay clipped away */
   html.js .lockup #lockClipLeft rect { height: 42px !important; animation: none !important; }
   html.js .lockup #lockClipRight rect { y: 15px !important; height: 42px !important; animation: none !important; }

@@ -22,3 +22,7 @@ for f in style.css main.js theme.js english/test/test.css english/test/test.js; 
   minify "dist/$f" --minify --allow-overwrite --outfile="dist/$f" --log-level=warning \
     || echo "build.sh: minifying $f failed; shipping it unminified"
 done
+
+# One language per page, engravings in files of their own, CSS and JS named by
+# their content. Unlike the minifier it has to work: the pages need it.
+python3 tools/build/site.py dist

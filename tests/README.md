@@ -17,6 +17,7 @@ site itself stays a no-build, no-`package.json` static site. A throwaway
 python3 -m venv tests/.venv
 tests/.venv/bin/pip install -r tests/requirements.txt
 tests/.venv/bin/python -m playwright install chromium
+npm install --prefix tests --no-save wrangler@4.177.0   # Cloudflare's runner, for the edge-function tests
 
 # every run (from the repo root)
 tests/.venv/bin/pytest tests -q
@@ -28,6 +29,7 @@ Useful flags:
 tests/.venv/bin/pytest tests -q -m "not slow"   # skip animation-timing tests
 tests/.venv/bin/pytest tests/test_collage.py -q  # one file
 tests/.venv/bin/pytest tests -q --headed --slowmo 250   # watch it drive
+for i in 1 2 3 4 5 6; do SHARD=$i/6 tests/.venv/bin/pytest tests -q & done; wait   # side by side, as on GitHub
 ```
 
 ## Choosing the pair
@@ -42,6 +44,8 @@ testing nothing.
 
 | file | covers |
 |---|---|
+| `test_build.py` | the deploy build: both languages, page weight, engravings moved out and put back, content-named CSS/JS |
+| `test_one_language.py` | the built site under Cloudflare's runner: language per address, redirects, ETag, cache headers |
 | `test_smoke.py` | load, title, same-origin resources, CDN libs present |
 | `test_i18n.py` | language switch, persistence, `?lang=`, both translation mechanisms |
 | `test_theme.py` | cream default (OS pref ignored), charcoal opt-in, persistence, button label, `theme-color` |

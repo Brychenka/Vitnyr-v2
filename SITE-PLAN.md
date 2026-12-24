@@ -36,9 +36,8 @@ change them, unless the step says so in words.
 The pages share no template. Anything in the masthead, footer or contact
 section is changed **four times**: `index.html`, `english/index.html`,
 `chess/index.html`, `climbing/index.html`. Tick all four in the commit
-message. When you change `style.css`, bump its `?v=` cache key on all four
-pages (same new value everywhere, e.g. `?v=20261121a`). Same for
-`main.js` / `theme.js` when they change.
+message. The `?v=` cache keys need no bumping: the build names CSS and JS by
+their content (`tools/build/site.py`).
 
 ### 0.3 The routine for every step
 
