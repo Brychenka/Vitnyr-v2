@@ -17,6 +17,9 @@ source files, into what the live site sends.
 3. CSS and JS named by their content (assets/app/style.<hash>.css), so they
    can be cached for good and an old file can never sit under a new name.
 
+4. The time of the build goes into _headers as Last-Modified, which is how
+   _middleware.js knows that a returning browser already has the page.
+
 Standard library only. Anything unexpected raises: a failed build leaves the
 live site as it is."""
 
@@ -24,6 +27,7 @@ import hashlib
 import posixpath
 import re
 import sys
+from email.utils import formatdate
 from pathlib import Path
 
 SITE = "https://vitnyrcoach.com"
@@ -214,6 +218,8 @@ def build(dist):
                 body.kids.append(f"<script>{loader}</script>\n")
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(root.html(), encoding="utf-8")
+    with (dist / "_headers").open("a", encoding="utf-8") as f:
+        f.write(f"  Last-Modified: {formatdate(usegmt=True)}\n")      # joins the last rule, /*
     print(f"site.py: {len(pages)} pages in two languages, "
           f"{len(list((dist / APP).glob('*.svg')))} engravings, {len(names)} shared files")
 

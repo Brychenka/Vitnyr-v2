@@ -180,13 +180,18 @@ def ask(url, **headers):
 
 @pytest.mark.parametrize("path", ["/", "/?lang=ru", "/chess/", "/chess/?lang=ru"])
 def test_a_returning_browser_does_not_download_the_page_again(edge, path):
-    """The function once rewrote every page as it went out, which dropped the
-    ETag: each visit cost the whole page again (2026-12-25)."""
+    """The function once rewrote every page as it went out, so each visit cost
+    the whole page again (2026-12-25). Cloudflare takes the ETag off HTML on
+    the real site, which this runner doesn't show: Last-Modified has to do."""
     status, headers, body = ask(edge + path)
-    # weak on purpose: Cloudflare strips a strong one from HTML on the real site
-    assert status == 200 and body and headers["ETag"].startswith('W/"'), dict(headers)
-    status, _, body = ask(edge + path, **{"If-None-Match": headers["ETag"]})
-    assert (status, body) == (304, b"")
+    assert status == 200 and body and headers["Last-Modified"], dict(headers)
+    again = ask(edge + path, **{"If-Modified-Since": headers["Last-Modified"]})
+    assert (again[0], again[2]) == (304, b"")
+    assert again[1]["Cache-Control"] == headers["Cache-Control"]
+    # any other build, newer or older, sends the page
+    for other in ("Mon, 01 Jan 2024 00:00:00 GMT", "Fri, 01 Jan 2100 00:00:00 GMT"):
+        assert ask(edge + path, **{"If-Modified-Since": other})[0] == 200
+    assert ask(edge + path, **{"If-None-Match": headers["ETag"]})[0] == 304
 
 
 @pytest.mark.parametrize("asked,to", [

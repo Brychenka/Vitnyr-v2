@@ -9927,8 +9927,8 @@ the site arrives sooner. Measured with the CPU slowed 4x on a 1.6 Mbit/s,
   stay).
 - **Both languages are written at build time**, `dist/<page>` and
   `dist/_ru/<page>`; no address changed. The edge function used to rewrite
-  every page on its way out, and Cloudflare drops the ETag of a rewritten
-  page, so every visit downloaded the whole page again. Now it only picks the
+  every page on its way out, and nothing told a returning browser that it had
+  the page already, so every visit downloaded it all again. Now it only picks the
   file, and a returning browser gets "304, not modified". `/_ru/...` redirects
   to the public address. All 88 page-and-language pairs were compared, tag by
   tag, with what the old function sent: identical apart from the changes here.
@@ -9938,16 +9938,15 @@ the site arrives sooner. Measured with the CPU slowed 4x on a 1.6 Mbit/s,
   neither does the trap of asking for a new key before its deploy is live.
   Plain `/style.css`, `/theme.js` and `/main.js` still answer, for browsers
   holding an older page.
-- **The ETag has to be weak** (`W/"..."`, set in the edge function). The first
-  preview had none on its pages although the local runner showed one:
-  Cloudflare drops a strong ETag from HTML. Check this on a preview, not
-  locally.
+- **Pages are recognised by the build's time, not their ETag.** The first
+  preview sent no ETag on its pages although the local runner did: Cloudflare
+  removes it from HTML after the function, strong or weak. So the build writes
+  `Last-Modified` into `_headers` and the function answers 304 to it. Check
+  this on a preview, not locally.
 - **The edge function is tested on every pull request**
   (`.github/workflows/tests.yml`, six parts side by side). Its tests used to
   be skipped wherever wrangler was missing, which was everywhere; on GitHub a
   missing wrangler now fails.
-- Cloudflare's Email Obfuscation rewrites pages on `vitnyrcoach.com` (not on
-  `pages.dev`) and may drop the ETag again: it is a switch in the dashboard.
 
 Old build against new, both under Cloudflare's local runner, median of three,
 milliseconds (repeatable with any throttled browser; no Safari or real phone
