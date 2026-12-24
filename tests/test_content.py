@@ -205,15 +205,15 @@ def test_russian_url_is_its_own_canonical_with_russian_head(open_site):
     assert page.locator('link[rel="canonical"]').count() == 1
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/?lang=ru"
     assert page.locator("html").get_attribute("lang") == "ru"
-    assert page.title() == "Игорь Шацев — коуч по английскому, шахматам и скалолазанию в Ереване | Vitnyr"
+    assert page.title() == "Игорь Шацев — преподаватель английского, тренер по шахматам и скалолазанию в Ереване | Vitnyr"
     desc = page.locator('meta[name="description"]').get_attribute("content")
-    assert "коуч" in desc and "Игорь Шацев" in desc
+    assert "преподаватель" in desc and "Игорь Шацев" in desc
     assert page.locator('meta[name="description"]').evaluate("el => el.textContent") == ""
     page.locator(".masthead .langswitch").click()
     page.wait_for_function("document.documentElement.lang === 'en'")
     assert page.title() == "Igor Shatsev — English, Chess & Climbing Coach in Yerevan | Vitnyr"
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://vitnyrcoach.com/"
-    assert "коуч" not in page.locator('meta[name="description"]').get_attribute("content")
+    assert "преподаватель" not in page.locator('meta[name="description"]').get_attribute("content")
 
 
 def test_share_card_asset_is_actually_served(open_site, site_url):
@@ -250,15 +250,19 @@ def test_person_json_ld_carries_only_confirmed_facts(open_site):
     ]
 
 
-def test_repetitor_is_search_only_never_visible_copy(open_site):
+def test_repetitor_is_visible_on_the_english_page_only(open_site):
     """2026-09-23: "репетитор" is what Russian searchers type, but Igor
-    wants it off the page — it may live in the RU meta description and the
-    JSON-LD, never in rendered text, in either language."""
+    wanted it off the page. Since 2026-12-24 (Igor) the English page says it
+    once, in the line above the hero; home keeps it in the RU description
+    and the JSON-LD."""
     for lang in ("en", "ru"):
         page, _ = open_site(lang=lang)
         assert "репетитор" not in page.locator("body").inner_text().lower()
     page, _ = open_site(query="?lang=ru")
     assert "репетитор" in page.locator('meta[name="description"]').get_attribute("content")
+    page, _ = open_site(path="english/", lang="ru")
+    assert "репетитор английского" in page.locator(".hero .eyebrow").inner_text().lower()
+    assert page.locator("body").inner_text().lower().count("репетитор") == 1
 
 
 def test_real_chess_photos_carry_alt_text(open_site):
