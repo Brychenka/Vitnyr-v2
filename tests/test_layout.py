@@ -499,7 +499,7 @@ def _decoded_text(page, href):
 def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
     page, _ = open_site(path="climbing/")
     default_href = page.locator(_CTA).get_attribute("href")
-    row = page.locator(".rows > li").nth(1)
+    row = page.locator(".rows > li:not(.rows__kid)").nth(1)
     bring_who_row(page, 1)
     row.locator(".row__pick").click()
 
@@ -517,7 +517,7 @@ def test_selecting_a_row_rewrites_the_cta_prefill(open_site):
 def test_deselecting_restores_the_default_prefill(open_site):
     page, _ = open_site(path="english/")
     default_href = page.locator(_CTA).get_attribute("href")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.click()
     assert page.locator(_CTA).get_attribute("href") != default_href
     pick.click()   # toggle the selected row off
@@ -530,7 +530,7 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     """Every ticked row goes into the message, in the page's order whatever
     the order of the ticks; unticking one takes only its own clause out."""
     page, _ = open_site(path="climbing/")
-    rows = page.locator(".rows > li")
+    rows = page.locator(".rows > li:not(.rows__kid)")
     text = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
     c = [rows.nth(i).get_attribute("data-prefill-en") for i in range(3)]
     bring_who_row(page, 2)
@@ -567,10 +567,10 @@ def test_rows_are_keyboard_operable(open_site):
     """Tab to a row button, press Enter — it toggles, natively, because it is
     a real <button> (the origin mark's hit-regions are the house precedent)."""
     page, _ = open_site(path="english/")
-    pick = page.locator(".rows > li").first.locator(".row__pick")
+    pick = page.locator(".rows > li:not(.rows__kid)").first.locator(".row__pick")
     pick.focus()
     assert page.evaluate(
-        "document.activeElement === document.querySelector('.rows > li .row__pick')"
+        "document.activeElement === document.querySelector('.rows > li:not(.rows__kid) .row__pick')"
     )
     page.keyboard.press("Enter")
     assert pick.get_attribute("aria-pressed") == "true"
@@ -605,7 +605,7 @@ def test_who_rows_show_a_mark_only_when_picked(open_site):
     was a third edge beside the full-width rules; it is gone, and the ink
     rule shows only on the picked row."""
     page, _ = open_site(path="climbing/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
     row.locator(".row__pick").click()
     page.wait_for_timeout(700)   # the opacity transition is --t (.6s)
@@ -618,7 +618,7 @@ def test_who_rows_resting_mark_is_absent_without_js(open_site):
     degrade with it, or a no-JS reader gets a mark for an interaction that
     isn't there."""
     page, _ = open_site(java_script_enabled=False, path="english/")
-    row = page.locator(".rows > li").first
+    row = page.locator(".rows > li:not(.rows__kid)").first
     assert _before_style(page, row)["opacity"] == "0"
 
 
@@ -777,8 +777,8 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     page, _ = open_site(viewport=WIDE, path="climbing/", reduced_motion=True)
     nxt = page.locator("#contact")
     before = nxt.evaluate("el => el.getBoundingClientRect().top + scrollY")
-    bring_who_row(page, page.locator("#who .rows > li").count() - 1)
-    page.locator("#who .rows > li").last.locator(".row__pick").click()
+    bring_who_row(page, page.locator("#who .rows > li:not(.rows__kid)").count() - 1)
+    page.locator("#who .rows > li:not(.rows__kid)").last.locator(".row__pick").click()
     page.wait_for_timeout(300)
     assert page.locator("#who .rows__status a").is_visible()
     assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before
