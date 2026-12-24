@@ -9655,18 +9655,6 @@ since the rest was a problem of the translation.
 - **will-be:** "base form" throughout, the term the paragraph starts with.
 - **word-order, passive, cook, third -s, café:** one line each.
 
-## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
-
-- "The method" and "Who this is for" have centred titles, and their small
-  labels sat at the left edge. They are centred now, as the label over the
-  home page's three doors already was.
-- The reviews' title was centred over a label at the left. The title moved
-  left instead: the row of quotes under it reads from the left edge.
-- **Russian at 320px.** "Как я тренирую шахматистов" and "…скалолазов" don't
-  fit beside their number. They broke in two there, and so did the number's
-  dash. `flex-wrap` now drops the words under the number, whole.
-- Only layout moved (no `transform`), and only in `style.css`.
-
 ## Small additions (2026-12-24, `feature/notes-additions`)
 
 The last group from the teacher's read, six points. English and Russian changed
@@ -9683,3 +9671,36 @@ together.
   footnote gives the British one.
 - **café:** résumé is American; in Britain it's a CV.
 - **serial:** in Britain, series can also mean one season.
+
+## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
+
+- "The method" and "Who this is for" have centred titles, and their small
+  labels sat at the left edge. They are centred now, as the label over the
+  home page's three doors already was.
+- The reviews' title was centred over a label at the left. The title moved
+  left instead: the row of quotes under it reads from the left edge.
+- **Russian at 320px.** "Как я тренирую шахматистов" and "…скалолазов" don't
+  fit beside their number. They broke in two there, and so did the number's
+  dash. `flex-wrap` now drops the words under the number, whole.
+- Only layout moved (no `transform`), and only in `style.css`.
+
+## Photos printed on the page's paper (2026-12-24, `feature/photos-on-paper`)
+
+On cream, a black-and-white photo's white is now the page's cream, not a
+brighter white beside it (plan 3 of the twelve): the discipline pages' hero
+photos, home's strip and the photo view. The files are untouched, and so are
+charcoal, the colour portraits and the photo in the lightbox.
+
+- **How**: `--photo-blend: multiply` on cream, `normal` on charcoal, where a
+  multiply would turn the photo black. No tint: sepia drifts toward amber.
+- **Brightness 0.98 -> 1.04** in cream's `--collage-filter`. The multiply takes
+  about 7% of the light; this gives most of it back to the greys. At 1.06 the
+  forearm in the chess photo started to lose its detail.
+- **Each photo blends into its own frame**, which carries `--bg` and
+  `isolation: isolate`, not into the page behind it. A reveal or a View
+  Transition cuts an element off from its backdrop while it runs, so a photo
+  blended into the page would show raw white and then snap to cream.
+- **Opening a photo.** The lightbox has the photo's real white, so it used to
+  arrive in one frame. Its snapshot now starts at the paper's lightness
+  (`--photo-lift`) and brightens as it grows, on the same curve and time.
+- `--lightbox-filter` keeps the lightbox at the old values.

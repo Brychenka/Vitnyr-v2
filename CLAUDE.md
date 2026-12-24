@@ -128,7 +128,10 @@ Shared files, each with one job, plus one HTML file per page:
   spacing) feeding every rule; no other file defines a colour or a
   duration.
 - **`assets/collage/`**: the photo view's photographs, two widths each,
-  grayscaled at display time by `--collage-filter`. **Every image is a real
+  grayscaled at display time by `--collage-filter`. On cream they are also
+  multiplied into the page (`--photo-blend`), so a photo's white is `--bg`;
+  a new place for photos needs its own `--bg` ground and `isolation:
+  isolate` on the frame (`tests/test_photos_on_paper.py`). **Every image is a real
   photo of Igor**; never add stock. Each JPEG has a WebP beside it where
   that is clearly smaller, served through a `<picture>`: after adding or
   replacing a photo, run `python3 tools/images/webp.py` (then the notes
