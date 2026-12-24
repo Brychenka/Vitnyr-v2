@@ -9773,3 +9773,22 @@ agree" and stood beside good advice in the method cards.
   you can already do" is no correction, and in green it looked like a link.
 - **Still amber on purpose**: the mark, the English and chess doors, the scroll
   line and the pointer dot. They are the brand's ink, not a mark on the text.
+
+## Home: three large photos (2026-12-24, `feature/three-photos`)
+
+Plan 8 of the twelve, without its engravings. "See me at work" had five small
+crops of one weight. It has three now, edge to edge, one per discipline and
+English first: the club, the bench, the board.
+
+- **Photographs, not engravings.** The row promises to show Igor, and in the
+  engraved mockup his face was hard to read. English and climbing already
+  close their method on engravings of the same photos.
+- **No names under them.** The headline and the three doors say them already.
+- **Three across on a phone too**, cropped 2:3 so they gain height. One large
+  photo with two below was mocked up: 460px longer, and most of the large one
+  was the backs of two heads.
+- **Never taller than the screen** under the masthead, as `.engraved`.
+- The park board and the coaching photo left the row; both are in the photo
+  view. The link, its name and the way into `#collage` are unchanged.
+- **The arrow stays beside the title.** In Russian on a phone it had dropped
+  onto a line of its own.
