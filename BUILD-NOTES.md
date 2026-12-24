@@ -9606,3 +9606,15 @@ was changed. English and Russian changed together.
   part of the quote, and the words already say it; the ink only points.
 - `initVoices()` copies the row with its marks, so nothing changed in
   `main.js`. The page's length is the same to the pixel.
+
+## A label stands where its title stands (2026-12-24, `feature/labels-in-line`)
+
+- "The method" and "Who this is for" have centred titles, and their small
+  labels sat at the left edge. They are centred now, as the label over the
+  home page's three doors already was.
+- The reviews' title was centred over a label at the left. The title moved
+  left instead: the row of quotes under it reads from the left edge.
+- **Russian at 320px.** "Как я тренирую шахматистов" and "…скалолазов" don't
+  fit beside their number. They broke in two there, and so did the number's
+  dash. `flex-wrap` now drops the words under the number, whole.
+- Only layout moved (no `transform`), and only in `style.css`.
