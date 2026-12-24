@@ -71,6 +71,9 @@ def body(note):
         register("Six pairs: used to and used", "Шесть пар: used to и used",
                  [("Hisses: s", "Шипит: s"), ("Buzzes: z", "Звенит: z")],
                  [[cell(a, b), ("register__w", cell(c, d))] for a, b, c, d in PAIRS], cls=" register--pairs"),
+        # 2026-12-24: why working, and not work, has its own note.
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Be used to takes working, not work. <a class="note-source__link" href="/notes/look-forward-to/">Here’s why</a>.</span>'
+        '<span data-l="ru">После be used to идёт working, а не work. <a class="note-source__link" href="/notes/look-forward-to/">Вот почему</a>.</span></p>',
     ]))
     why = section("why", "\n".join([
         # The post's "why". DRAFT for Igor: сказка, and the three rows.

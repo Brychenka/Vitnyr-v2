@@ -9654,3 +9654,14 @@ since the rest was a problem of the translation.
   "Commands a higher salary" is correct, but too advanced for a table of basics.
 - **will-be:** "base form" throughout, the term the paragraph starts with.
 - **word-order, passive, cook, third -s, café:** one line each.
+
+## Look forward to (2026-12-24, `feature/note-look-forward`)
+
+A grammar note on `to` as a preposition, `/notes/look-forward-to/`, at Igor's
+request. All draft (NQ44).
+
+- **The library had one example already:** "He's used to working late" in the
+  used-to note, with no reason given. That note is about sound, so the grammar
+  got its own page, and the two link to each other.
+- **The check comes before the reason:** put "it" after to.
+- **Left out:** committed to and agree to, where both forms turn up.
