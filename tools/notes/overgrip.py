@@ -7,10 +7,10 @@ had punctuation fixed. Shelf: climbing (build.py SHELVES), so its frame
 (masthead, contact, Telegram prefills) is the climbing page's.
 
 The plates are Igor's PNGs (assets/notes/overgrip/), one per language,
-WebP beside each. PLACEHOLDER: the studies are named in the text only; a
-numbered source list waits on the exact references (Danion 2007, the 2020
-Frontiers in Psychology paper, the Dutch traverse study, the elite-climber
-reoxygenation test)."""
+WebP beside each. The studies were identified on 2026-12-25
+and the abstracts read (PubMed, OpenAlex; Fuss 2020 only in a summary): Danion's margins were 155%
+and 148% on top of the minimum, so about two and a half times the force
+needed, not one and a half."""
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "engraving"))
@@ -22,6 +22,24 @@ SECTIONS = []   # (id, label_en, label_ru, h_en, h_ru, html)
 def P(en, ru, cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'    <p{c} data-l="en">{en}</p>\n    <p{c} data-l="ru">{ru}</p>'
+
+
+def source(text, doi):
+    return f'<li><span lang="en">{text}</span> <a href="https://doi.org/{doi}" target="_blank" rel="noopener">doi.org/{doi}</a></li>'
+
+
+SOURCES = """  <div class="essay__src">
+    <p class="label"><span data-en="The studies" data-ru="Исследования">The studies</span></p>
+    <ul>
+      """ + "\n      ".join([
+    source("Fryer, Stoner, Lucero et al. Haemodynamic kinetics and intermittent finger flexor performance in rock climbers. <i>International Journal of Sports Medicine</i> 36, 2015.", "10.1055/s-0034-1385887"),
+    source("Danion. Grip force safety margin in rock climbers. <i>International Journal of Sports Medicine</i> 29, 2008 (online 2007).", "10.1055/s-2007-965112"),
+    source("Fuss, Weizman, Niegl, Tan. Climbers’ perception of hold surface properties: roughness versus slip resistance. <i>Frontiers in Psychology</i> 11, 2020.", "10.3389/fpsyg.2020.00252"),
+    source("Pijpers, Oudejans, Bakker. Anxiety-induced changes in movement behaviour during the execution of a complex whole-body task. <i>Quarterly Journal of Experimental Psychology A</i> 58, 2005.", "10.1080/02724980343000945"),
+    source("Pijpers, Oudejans, Bakker, Beek. The role of anxiety in perceiving and realizing affordances. <i>Ecological Psychology</i> 18, 2006.", "10.1207/s15326969eco1803_1"),
+]) + """
+    </ul>
+  </div>"""
 
 
 def UL(items, ordered=False):
@@ -57,7 +75,7 @@ INTRO = "\n".join([
       "Оказалось, не нужны. Нужно было перестать так давить. <strong class=\"mark mark--target\">Большинству зацепок хватало примерно половины того, что я им отдавал.</strong> Остальное просто сжигал страх."),
     P("That habit has a name: <strong class=\"mark mark--specimen\">overgripping</strong>. It held me back for a long time, and I see it in almost every climber who comes to me stuck at one grade.",
       "У этой привычки есть название: <strong class=\"mark mark--specimen\">пережим (овергрип)</strong>. Она долго держала меня на одном уровне, и я вижу её почти у каждого, кто приходит ко мне, застряв на одной категории."),
-    P("A quick honest note before we start. There’s very little research on overgripping itself. But there’s plenty on the parts around it: how gripping works, why forearms pump out, how experienced climbers hold, and what fear does to your climbing. Put those together and the picture gets pretty clear.",
+    P("One caveat before we start. There’s very little research on overgripping itself. But there’s plenty on the parts around it: how gripping works, why forearms pump out, how experienced climbers hold, and what fear does to your climbing. Put those together and the picture gets pretty clear.",
       "Именно про пережим исследований почти нет. Зато много про всё вокруг: как устроен хват, почему забиваются предплечья, как держат зацепки опытные скалолазы и что с нами делает страх. На это и будем опираться."),
 ])
 
@@ -92,10 +110,10 @@ SECTIONS += [
     ("skill", "The skill", "Навык", "Holding light is a skill", "Разница в опыте", "\n".join([
         P("How much force does a hold actually need? Your body is bad at guessing, and it guesses high.",
           "Сколько силы на самом деле нужно зацепке? Тело угадывает плохо и всегда с запасом."),
-        P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. Climbers and non-climbers alike used about one and a half times more than needed when the load was heavy. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
-          "В 2007 году Фредерик Даньон измерил, насколько люди сжимают сильнее, чем нужно, чтобы предмет не выскользнул. И скалолазы, и обычные люди под большой нагрузкой давили примерно в полтора раза сильнее необходимого. Его вывод: под большой нагрузкой хват настроен грубо, особенно если собираешься держать долго, и это повышает риск травм кисти у скалолазов."),
-        P("A 2020 study in Frontiers in Psychology mentions earlier work showing that experienced climbers press on holds with less force than less experienced ones. Over years on the wall they learn to hold closer to the point where the hold would actually slip.",
-          "В исследовании 2020 года в Frontiers in Psychology упоминаются более ранние работы: опытные скалолазы давят на зацепки слабее, чем новички. С годами на стене они учатся держать ближе к той точке, где зацепка правда начнёт выскальзывать."),
+        P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. When the load was heavy, climbers and non-climbers alike squeezed about two and a half times as hard as they needed to. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
+          "В 2007 году Фредерик Даньон измерил, насколько люди сжимают сильнее, чем нужно, чтобы предмет не выскользнул. Тяжёлый предмет и скалолазы, и обычные люди сжимали примерно в два с половиной раза сильнее, чем нужно. Его вывод: под большой нагрузкой хват настроен грубо, особенно если собираешься держать долго, и это повышает риск травм кисти у скалолазов."),
+        P("A 2020 study in Frontiers in Psychology mentions earlier work showing that experienced climbers press on holds with less force than less experienced ones. Over years on the wall they learn to hold closer to the point where their fingers would actually slip.",
+          "В исследовании 2020 года в Frontiers in Psychology упоминаются более ранние работы: опытные скалолазы давят на зацепки слабее, чем новички. С годами на стене они учатся держать ближе к той точке, где пальцы правда начнут соскальзывать."),
         P("So the climber at your gym who looks relaxed on everything is often not stronger than you on that hold. <strong class=\"mark mark--target\">They have just learned to give it less.</strong>",
           "Так что тот, кто в твоём зале висит на всём расслабленно, часто не сильнее тебя на этой зацепке. <strong class=\"mark mark--target\">Он просто научился отдавать ей меньше.</strong>"),
     ])),
@@ -124,7 +142,7 @@ SECTIONS += [
             alt=("Engraving of a finger from the side: the FDP and FDS tendons held to the bone by the pulleys A1 to A5, with A2 and A4 marked as taking the most load, and the thin cruciate pulleys C1 to C3 between them. FDS splits and ends on the middle bone; FDP passes through it and runs on to the fingertip.",
                  "Гравюра пальца сбоку: сухожилия FDP и FDS прижаты к кости кольцевыми связками A1–A5; A2 и A4 выделены как самые нагруженные, между ними тонкие крестообразные связки C1–C3. FDS раздваивается и крепится к средней фаланге, FDP проходит сквозь него до кончика.")),
         P("And it doesn’t stop at the fingers. The shallow flexor and several of its neighbours start at a bony point on the inner side of your elbow. Squeeze everything at 120% for months and that’s where the bill arrives. I learned that one the hard way: rehabbing my own elbows, plus a trigger finger and a bone spur on top of the usual finger pulley trouble.",
-          "И всё не заканчивается на пальцах. Поверхностный сгибатель и несколько соседних мышц начинаются от костного выступа на внутренней стороне локтя. Пережимай всё на 120% несколько месяцев, и счёт придёт именно туда. Я это проверил на себе: щёлкающий палец и костный шип, помимо обычных проблем со связками пальцев."),
+          "И всё не заканчивается на пальцах. Поверхностный сгибатель и несколько соседних мышц начинаются от костного выступа на внутренней стороне локтя. Пережимай всё на 120% несколько месяцев, и счёт придёт именно туда. Я это проверил на себе, когда восстанавливал свои локти. Плюс щёлкающий палец и костный шип, помимо обычных проблем со связками пальцев."),
     ])),
     ("habit", "The fix", "Что делать", "How to break the habit", "Как избавиться от пережима", "\n".join([
         UL([("Go a few grades easier and hold everything as lightly as you can. Try to find the point where you almost slip. That’s the real amount of force the hold needs.",
@@ -139,6 +157,7 @@ SECTIONS += [
              "На каждом хорошем отдыхе проверяй хват. Ослабь его специально, потом стряхни руки.")], ordered=True),
         P("Stronger fingers help. But for most climbers stuck at one grade, the fix is not more strength. <strong class=\"mark mark--target\">It’s spending less of the strength they already have.</strong>",
           "Сильные пальцы помогают. Но большинству из тех, кто застрял на одной категории, нужно не больше силы. <strong class=\"mark mark--target\">Нужно тратить меньше той, что уже есть.</strong>"),
+        SOURCES,
     ])),
 ]
 

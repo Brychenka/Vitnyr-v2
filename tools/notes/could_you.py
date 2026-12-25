@@ -42,7 +42,7 @@ FIGURE = ladder([
 
 def body(note):
     words = section("words", "\n".join([
-        head2("Six requests, from order to request.", "Шесть просьб: от приказа к вопросу.",
+        head2("Six orders, turned into requests.", "Шесть приказов, которые стали просьбами.",
               "Each line: the order with {{please}}, and [[what a colleague would actually say]].",
               "В каждой строке: приказ с {{please}} и [[как на самом деле сказал бы коллега]]."),
         # The strike is on the order, not on please, which is fine in a question.
@@ -93,8 +93,8 @@ NOTE = dict(
     og_desc="An order with please is still an order. Six requests, and how English softens them.",
     og_alt="Please isn’t enough. A note by Igor Shatsev on polite requests.",
     ld_headline="Please isn’t enough: how to make a request in English",
-    contact_lede_en="How a request lands is hard to judge from the inside. Bring a few of yours to the trial lesson, and I’ll tell you how they sound to a native ear. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Как звучит ваша просьба, изнутри не понять. Принесите на пробное занятие пару своих — скажу, как их слышит носитель. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="How a request lands is hard to judge from the inside. Bring a few of yours to the trial lesson, and I’ll tell you how they come across. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Как ваша просьба звучит со стороны, самому понять трудно. Принесите на пробное занятие пару своих, и я скажу, как они звучат для собеседника. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “please”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «please». Хочу записаться на бесплатное занятие по английскому.",
     body=body,

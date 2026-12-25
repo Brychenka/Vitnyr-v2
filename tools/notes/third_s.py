@@ -74,7 +74,7 @@ def body(note):
         # The post's three reasons.
         head2("Easy to skip, hard to unlearn.", "Пропустить легко, переучиться трудно.",
               "The -s keeps slipping, for three reasons. Without it you’re still understood, so nothing forces you to fix it. You learn it at A1, and the habit of leaving it off forms right then. An old habit is hard to break. [[And while you speak, your working memory is busy with bigger things than one letter.]] When you write it, the spelling has traps of its own:",
-              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что ничто не заставляет её исправлять. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
+              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что исправляться ничто не заставляет. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
         pull([
             ("смотреть", "watch → watches", both("-es after s, sh, ch, x, z", "-es после s, sh, ch, x, z")),
             ("ходить", "go → goes", both("-es after o, as in does", "-es после o, как в does")),
@@ -110,7 +110,7 @@ NOTE = dict(
     # DRAFT in both languages; the final boss is his.
     h1_en=["The final boss", "is one letter."], h1_ru=["Финальный босс —", "одна буква."],
     # The post's opening, cleaned. The English is a DRAFT.
-    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 isn’t the future perfect continuous. It’s the most basic tense, present simple, or more exactly the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
+    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 isn’t the future perfect continuous. It’s the most basic tense, present simple, or, to be exact, the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
     stand_ru="За 10 лет преподавания английского я понял: неожиданный финальный босс для всех от A2 до C1 — не какой-нибудь future perfect continuous, а самый базовый present simple. Точнее, {{-s}} на конце глагола после he, she и it. [[Её теряют даже те, кто говорит свободно.]]",
     figure=FIGURE,
     comment="/notes/third-s/: Igor's LinkedIn post on the third-person -s, set as a note. The Russian standfirst is his post, lightly cleaned; the rest is a draft for Igor to confirm.",

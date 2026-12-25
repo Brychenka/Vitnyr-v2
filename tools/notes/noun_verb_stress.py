@@ -82,7 +82,7 @@ NOTE = dict(
     card_spec='my current pro<span class="x">JECT</span><span class="to">→</span><span class="ok">PRO</span>ject',
     h1_en=["The weight", "of stress."], h1_ru=["О весе", "ударения."],
     # "my students" replaces "my IT clients" (Igor, 2026-11-27: not IT-first).
-    stand_en="My students trip over pairs like {{PROject}} and {{proJECT}}, {{CONflict}} and {{conFLICT}}. [[As a noun, the weight sits on the first syllable. As a verb, it moves to the second.]]",
+    stand_en="My students trip over pairs like {{PROject}} and {{proJECT}}, {{CONflict}} and {{conFLICT}}. [[In the noun, the weight sits on the first syllable. In the verb, it moves to the second.]]",
     stand_ru="Мои ученики спотыкаются на парах вроде {{PROject}} и {{proJECT}}, {{CONflict}} и {{conFLICT}}. [[У существительного вес на первом слоге, у глагола — на втором.]]",
     figure=FIGURE,
     comment="/notes/noun-verb-stress/: Igor's LinkedIn post on noun/verb stress, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",

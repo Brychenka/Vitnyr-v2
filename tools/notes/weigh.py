@@ -51,7 +51,7 @@ T = "".join(tile(c) for c in "WEIGH")
 FIGURE = f"""    <figure class="note-fig tiles reveal" aria-labelledby="fig-weigh">
       <div class="tiles__row" aria-hidden="true">{T}{tile('T', ' tile--specimen')}</div>
       <div class="tiles__row" aria-hidden="true">{"".join(tile(c, ' tile--target') for c in "WEIGH")}</div>
-      <figcaption id="fig-weigh"><span data-l="en">{strong("Fig. 1. Weighing has no t.")} I {D("weighted")} → I {I("weighed")} 80 kg.</span><span data-l="ru">{strong("Рис. 1. У «весить» нет t.")} I {D("weighted")} → I {I("weighed")} 80 kg.</span></figcaption>
+      <figcaption id="fig-weigh"><span data-l="en">{strong("Fig. 1. The verb weigh has no t.")} I {D("weighted")} → I {I("weighed")} 80 kg.</span><span data-l="ru">{strong("Рис. 1. В глаголе weigh нет t.")} I {D("weighted")} → I {I("weighed")} 80 kg.</span></figcaption>
     </figure>"""
 
 MSG_EN = "Hi! I took the test in your note about “weigh”: {n}/{t}. I’d like a free trial English lesson."

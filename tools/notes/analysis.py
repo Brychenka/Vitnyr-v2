@@ -96,7 +96,7 @@ INTRO = "\n".join([
       "Мне это знакомо. После 1600 я играл 3+0, дошёл до 2100 на Lichess и там застрял."),
     P("Now I’m at 10,000+ games. Guess how many of them I’ve checked. This might be the biggest problem. Playing is fun, studying is usually boring or hard (for many, both).",
       "Сейчас у меня 10 000+ партий. Попробуй угадать, сколько из них я разобрал. Возможно, в этом и есть главная проблема. Играть весело, а заниматься обычно скучно или тяжело (многим и то и другое)."),
-    P("I decided to figure out if analyzing games really makes that much of a difference. Just to persuade myself to do it more often. This is what I found.",
+    P("I decided to figure out if analysing games really makes that much of a difference. Just to persuade myself to do it more often. This is what I found.",
       "Я решил выяснить, правда ли от разбора партий так много толку. Просто чтобы уговорить себя делать это почаще. Вот что я узнал."),
 ])
 
@@ -113,7 +113,7 @@ SECTIONS += [
           "Получается, на час разбора приходилось " + fix("в пять с лишним раз больше пунктов") + ", чем на час игры. На час видеоуроков ещё больше, по крайней мере у новичков. Мотивации разбирать партии у меня прибавилось, но до конца меня это не убедило."),
     ])),
     ("alone", "Alone", "В одиночку", "Five thousand hours alone", "Пять тысяч часов в одиночку", "\n".join([
-        P("So I looked at another study. Neil Charness and colleagues asked about 400 tournament players how many hours they’d spent studying alone and playing in tournaments, and how many years they’d taken lessons. By studying they meant the hard kind, when you sit by yourself with a book or a database and analyze positions. The grandmasters had done about 5,000 hours of that in their first ten years of serious chess, almost five times as much as intermediate players.",
+        P("So I looked at another study. Neil Charness and colleagues asked about 400 tournament players how many hours they’d spent studying alone and playing in tournaments, and how many years they’d taken lessons. By studying they meant the hard kind, when you sit by yourself with a book or a database and analyse positions. The grandmasters had done about 5,000 hours of that in their first ten years of serious chess, almost five times as much as intermediate players.",
           "Тогда я взялся за другое исследование. Нил Чарнесс с коллегами опросил около 400 турнирных игроков: сколько часов они занимались сами, сколько часов провели за турнирными партиями и сколько лет брали уроки. Речь о серьёзных занятиях, когда сидишь один с книгой или базой партий и анализируешь позиции. У гроссмейстеров за первые десять лет серьёзных шахмат таких часов набралось около пяти тысяч, почти в пять раз больше, чем у игроков среднего уровня."),
         P("Here’s how closely each thing was linked to a player’s peak rating (0 is no link at all, 1 is a perfect one):",
           "Вот насколько тесно всё это связано с пиком рейтинга (от 0, когда связи нет, до 1, когда она полная):"),
@@ -150,7 +150,7 @@ SECTIONS += [
             "Fig. 5. Three hours, to scale.", "Рис. 5. Три часа в масштабе.",
             alt=("Three hours as one bar: an hour for two games, an hour for going over both, half an hour of puzzles, half an hour for a lesson.",
                  "Три часа одной полосой: час на две партии, час на разбор обеих, полчаса на пазлы, полчаса на урок.")),
-        P("This is just my split, and you can adjust it the way you want. It’d be a total of 3 hours of your time a week, which is manageable, and if you’re an enthusiast, you probably already spend much more just playing.",
+        P("This is just my split, and you can adjust it the way you want. That’s three hours a week in total, which is manageable, and if you’re an enthusiast, you probably already spend much more just playing.",
           "Это просто мой вариант, подстрой его под себя. Всего выходит три часа в неделю, вполне подъёмно. А если ты увлечён шахматами, на одни только партии у тебя, скорее всего, и так уходит гораздо больше."),
         P("If you only play blitz and you’re not going to change that, fine. After each session, pick one loss and do the same thing with it. With ten thousand games, you won’t run out :)",
           "Если ты играешь только блиц и менять это не собираешься, ладно. Тогда после каждой сессии бери одну проигранную партию и делай с ней то же самое. При десяти тысячах партий материал не кончится)"),
@@ -188,7 +188,7 @@ NOTE = dict(
                      "Гравюра: пешки поднимаются по лестнице, которая ведёт только вверх и возвращает туда же.") + "\n",
     sections=SECTIONS,
     comment="/notes/analysis/: playing against going over your games, the second chess note.",
-    title="Does analyzing your chess games help? What two studies say — Igor Shatsev",
+    title="Does analysing your chess games help? What two studies say — Igor Shatsev",
     title_ru_head="Нужно ли разбирать свои партии в шахматах: что говорят исследования — Игорь Шацев",
     desc_en="Ten thousand blitz games and the same rating. What two studies say about playing and studying, how to go over a lost game in five minutes, and a three-hour week. By Igor Shatsev, chess coach in Yerevan.",
     desc_ru="Десять тысяч партий в блиц, а рейтинг тот же. Что два исследования говорят об игре и занятиях, как разобрать проигранную партию за пять минут и что делать, если есть три часа в неделю. Игорь Шацев, тренер по шахматам в Ереване.",

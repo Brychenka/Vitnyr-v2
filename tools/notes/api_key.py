@@ -86,7 +86,7 @@ def body(note):
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
               "Abbreviations go letter by letter, with the stress on the last letter: эй-пи-{{АЙ}}. Every {{key}} is {{ки}}, in hotkey and keynote too.",
-              "Аббревиатуры — по буквам, с ударением на последнюю букву: эй-пи-{{АЙ}}. Любой {{key}} — это {{ки}}, и в hotkey, и в keynote."),
+              "Аббревиатуры — по буквам, с ударением на последней букве: эй-пи-{{АЙ}}. Любой {{key}} — это {{ки}}, и в hotkey, и в keynote."),
         practice(PRACTICE, "DRAFT for Igor (SITE-PLAN.md NQ15): these six sentences are not from the LinkedIn posts."),
     ]))
     return "\n\n".join([words, why, say])

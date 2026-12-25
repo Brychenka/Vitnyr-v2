@@ -48,17 +48,17 @@ def body(note):
               "The same extra word slips into questions, negatives, the past and every person. Each line: [[what comes out, and what English says]].",
               "Одно и то же лишнее слово пролезает в вопросы, отрицания, прошедшее время и во все лица. В каждой строке — [[как говорят и как правильно]]."),
         spec_pair(f"I {D('am')} agree with you.", f"I {I('agree')} with you."),
-        register("Six forms of “I am agree”, and what English says", "Шесть форм «I am agree» и как по-английски",
+        register("Six forms of “I am agree”, and what English says", "Шесть форм «I am agree» и как правильно",
                  [("What comes out", "Как говорят"), ("What English says", "Как правильно")],
                  [[w, ("register__w", r)] for w, r in FORMS], cls=" register--pairs"),
         # DRAFT for Igor (NQ38): where be + agreed is right.
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Agreed does turn up after be: We’re agreed (formal), It was agreed that we’d wait. But am before plain agree never works.</span>'
-        '<span data-l="ru">Agreed после be бывает: We’re agreed (в официальной речи), It was agreed that we’d wait. А вот am перед agree в начальной форме не ставят никогда.</span></p>',
+        '<span data-l="ru">Agreed после be бывает: We’re agreed (в официальной речи), It was agreed that we’d wait. А вот перед самим agree am не ставят никогда.</span></p>',
     ]))
     why = section("why", "\n".join([
         head2("Russian says it with an adjective.", "По-русски это прилагательное.",
               "In Russian, {{уверен}}, {{готов}}, {{прав}} and {{согласен}} are all adjectives. The first three are adjectives in English too, with am, so the fourth gets an am out of habit. [[But agree is a verb]].",
-              "«Уверен», «готов», «прав», «согласен» — по-русски это всё прилагательные. Первые три и в английском прилагательные, перед ними нужен am. Вот его по привычке и ставят перед четвёртым. [[А agree — глагол]]."),
+              "«Уверен», «готов», «прав», «согласен» — по-русски это всё прилагательные. Первые три и в английском прилагательные, перед ними нужен am. Вот am по привычке и ставят перед четвёртым. [[А agree — глагол]]."),
         pull(LOOKALIKES),
     ]))
     say = section("practice", "\n".join([
@@ -85,7 +85,7 @@ NOTE = dict(
     card_v=2,  # the first card said "A state or an action?"
     card_spec='I <span class="x">am</span> agree<span class="to">→</span>I <span class="ok">agree</span>',
     h1_en=["An adjective", "or a verb?"], h1_ru=["Прилагательное", "или глагол?"],
-    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] Add am anyway and you’re still understood, so nobody catches the mistake, and it lives on for years.",
+    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] People still understand you, so nobody corrects it, and the mistake lives on for years.",
     stand_ru="«I am agree» я слышу очень часто. Русское {{согласен}} — прилагательное, вот и хочется добавить am. [[А agree — глагол, никакого am ему не нужно.]] Вас всё равно понимают, поэтому никто не поправляет, и ошибка живёт годами.",
     figure=FIGURE,
     comment="/notes/agree/: the English page's first specimen as a note.",

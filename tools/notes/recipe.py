@@ -40,7 +40,7 @@ TEST = [
     (f"The doctor gave me a {CUT('recipe')} for antibiotics.", False, "«рецепт от врача»", "«рецепт от врача»",
      f"The doctor gave me a {I('prescription')} for antibiotics."),
     ("Please keep your receipt.", True, "", "", ""),
-    (f"Could you send me the {CUT('receipt')} for your banana bread? I want to bake it.", False, "«рецепт банановой выпечки»", "«рецепт банановой выпечки»",
+    (f"Could you send me the {CUT('receipt')} for your banana bread? I want to bake it.", False, "«рецепт бананового хлеба»", "«рецепт бананового хлеба»",
      f"Could you send me the {I('recipe')} for your banana bread? I want to bake it."),
     ("Please confirm receipt of this email.", True, "", "", ""),
     (f"Send me the taxi {CUT('recipe')} so I can expense it.", False, "«чек за такси»", "«чек за такси»",
@@ -70,7 +70,7 @@ def body(note):
     why = section("why", "\n".join([
         # DRAFT for Igor: the Latin root and the three rows.
         head2("Рецепт looks like receipt.", "«Рецепт» похож на receipt.",
-              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but is spelled almost like receipt, so the two get mixed up. [[Learn them by sound]]:",
+              "Recipe, receipt and рецепт all come from the Latin recipere, to receive. Рецепт means recipe but looks more like receipt, so the two get mixed up. [[Learn them by sound]]:",
               "Recipe, receipt и «рецепт» — все от латинского recipere, «получать». «Рецепт» по смыслу — recipe, а на вид — почти receipt, вот их и путают. [[Запоминайте их на слух]]:"),
         pull([
             ("рецепт блюда", "recipe", f'{ipa("/ˈresəpi/")} {both("three syllables", "три слога")}'),
@@ -105,7 +105,7 @@ NOTE = dict(
     # DRAFT in both languages.
     h1_en=["A recipe", "is for cooking."], h1_ru=["Recipe —", "это про кухню."],
     # His story, cleaned; the English is a DRAFT.
-    stand_en="At my hostel, the owner’s son was checking a guest in and kept repeating “{{recipe, recipe, recipe}}” while she looked puzzled. Later he told me he’d always thought чек was recipe. [[In English, чек is a receipt.]]",
+    stand_en="At the hostel where I was staying, the owner’s son was checking a guest in and kept repeating “{{recipe, recipe, recipe}}”, and she just looked puzzled. Later he told me he’d always thought чек was recipe. [[In English, чек is a receipt.]]",
     stand_ru="В хостеле, где я остановился, сын владельца заселял гостью и повторял: «{{recipe, recipe, recipe}}», а она смотрела на него с недоумением. Потом он признался мне, что всю жизнь думал: чек — это recipe. [[Чек по-английски — receipt.]]",
     figure=FIGURE,
     comment="/notes/recipe/: Igor's LinkedIn post on recipe and receipt, set as a note. The Russian standfirst is his story, lightly cleaned; the rest is a draft for Igor to confirm.",

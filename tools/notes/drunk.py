@@ -74,10 +74,10 @@ def body(note):
     why = section("why", "\n".join([
         # The post's two reasons and Fix A; Fix B's chain as the pull rows.
         head2("Drop your jaw for drank.", "На drank опустите челюсть.",
-              f"The first reason is sound: the {ipa('[ʌ]')} in drunk comes more naturally to a Russian speaker than the open {ipa('[æ]')} in drank, and the brain takes the easy way. It’s also the word you hear all the time in films and memes, where it means пьяный, so it’s the first form that comes to mind. The verb table and the way you make a sound live in different kinds of memory, so tie the form to the muscle. [[If your jaw didn’t drop, you said drunk.]] Other verbs follow the same i → a → u pattern:",
+              f"The first reason is sound: the {ipa('[ʌ]')} in drunk comes more naturally to a Russian speaker than the open {ipa('[æ]')} in drank, and the brain takes the easy way out. It’s also the word you hear all the time in films and memes, where it means пьяный, so it’s the first form that comes to mind. The verb table and the movements of your mouth live in different kinds of memory, so tie the form to the movement. [[If your jaw didn’t drop, you said drunk.]] Other verbs follow the same i → a → u pattern:",
               f"Первая причина — звук: {ipa('[ʌ]')} в drunk привычнее для русского речевого аппарата, чем открытый {ipa('[æ]')} в drank, и мозг выбирает путь наименьшего сопротивления. К тому же drunk постоянно звучит в фильмах и мемах в значении «пьяный», поэтому оно первым приходит в голову. Таблица глаголов и произношение живут в разных типах памяти, так что форму надо связать с мышечной памятью. [[Если челюсть не опустилась, вы сказали drunk.]] По той же схеме i → a → u меняются и другие глаголы:"),
         pull([
-            ("пить", "drink · drank · drunk", both("the one to fix", "тот, что надо исправить")),
+            ("пить", "drink · drank · drunk", both("the one people get wrong", "с ним и сбиваются")),
             ("начинать", "begin · began · begun", both("the same i → a → u", "та же схема i → a → u")),
             ("петь", "sing · sang · sung", both("the same i → a → u", "та же схема i → a → u")),
             ("плавать", "swim · swam · swum", both("the same i → a → u", "та же схема i → a → u")),

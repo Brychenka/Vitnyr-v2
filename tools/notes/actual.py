@@ -74,7 +74,7 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         head2("Eight phrases. Not one actual.", "Восемь фраз. Ни одного actual.",
-              "Wherever Russian says {{актуальный}}, English names what you mean: [[relevant, current, up to date, still on]].",
+              "Wherever Russian says {{актуальный}}, English gets more specific: [[relevant, current, up to date, still on]].",
               "Там, где по-русски {{актуальный}}, по-английски говорят точнее: [[relevant, current, up to date, still on]]."),
         register("Eight phrases with актуальный, and what English says", "Восемь фраз с «актуальный» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
@@ -131,8 +131,8 @@ NOTE = dict(
     og_desc="actual means real. For актуальный, English says relevant, current or up to date. Eight phrases and a test.",
     og_alt="Real, not current. A note by Igor Shatsev on the word actual.",
     ld_headline="Real, not current: actual is not актуальный",
-    contact_lede_en="Words like actual slip into English unnoticed. In the trial lesson we’ll find the ones that slip into yours. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Слова вроде actual пролезают в английский незаметно. На пробном занятии найдём те, что пролезают в ваш. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_en="Words like actual slip in unnoticed. In the trial lesson we’ll find yours. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+    contact_lede_ru="Слова вроде actual проскакивают незаметно. На пробном занятии найдём те, что проскакивают у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “actual”. I'd like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «actual». Хочу записаться на бесплатное занятие по английскому.",
     body=body,

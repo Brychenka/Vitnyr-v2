@@ -81,7 +81,7 @@ def body(note):
         # The Russian heading is slide 2's kicker, the English one its line
         # «Слово звучит знакомо — и мозг перестаёт проверять»; the lede is the post's "why" and
         # its two uses. DRAFT for Igor: the A/B test row.
-        head2("Sounds familiar, means something else.", "Дело не в словаре.",
+        head2("Sounds familiar, means something else.", "Звучит знакомо, значит другое.",
               "The brain grabs the familiar word and stops checking. And вариант is so useful, and so common in Russian, that we reach for its look-alike in English. But {{variant}} is a narrow word: [[a form of something that differs from the standard one]]. Here’s where you’ll meet it, the few places where вариант really is variant:",
               "Главный виновник — созвучие: мозг сразу хватается за родное слово и перестаёт проверять. Второй — то, что «вариант» в русском повсюду: слово настолько полезное и частое, что мы сами тянемся к похожему в английском. А у английского {{variant}} значение нишевое: [[форма чего-то, которая отличается от основной]]. Вот где оно встречается — в этих немногих случаях «вариант» и правда variant:"),
         pull([
@@ -117,8 +117,8 @@ NOTE = dict(
     # The post's pun; the English is a DRAFT with the same joke.
     h1_en=["Variant", "isn’t an option."], h1_ru=["Variant —", "не вариант."],
     # The post's opening, cleaned, then slide 1's answer. The English is a DRAFT.
-    stand_en="When you say {{variant}}, a native speaker pictures a mutation, a strain of a virus. Here’s why variant can’t stand in for вариант. [[For вариант, English says option, version or idea.]]",
-    stand_ru="Услышав от вас {{variant}}, носители языка представляют мутацию, штамм вируса. Разберём, почему variant — не вариант. [[Там, где мы говорим «вариант», по-английски говорят option, version или idea.]]",
+    stand_en="Say {{variant}}, and a native speaker may well think of a mutation or a strain of a virus. Here’s why variant can’t stand in for вариант. [[For вариант, English says option, version or idea.]]",
+    stand_ru="Услышав от вас {{variant}}, носитель скорее представит мутацию или штамм вируса. Разберём, почему variant — не вариант. [[Там, где мы говорим «вариант», по-английски говорят option, version или idea.]]",
     figure=FIGURE,
     comment="/notes/variant/: Igor's LinkedIn post and slides on variant, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“We have two variants”? Variant vs option — Igor Shatsev",
