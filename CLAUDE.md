@@ -12,7 +12,10 @@ framework, no package.json. Live at `vitnyrcoach.com` on Cloudflare Pages:
 `build.sh` copies the publishable files into `dist/`, minifies the CSS
 and JS there and runs `tools/build/site.py`, which writes each page once per
 language; `functions/_middleware.js` picks the one to send, Russian at
-`?lang=ru` and English elsewhere.
+`?lang=ru` and English elsewhere. The build also writes the
+Content-Security-Policy: anything new from another address (a script, an
+embed, a font) is blocked on the live site until `POLICY` in `site.py` names
+it, and only there, not on the tests' static server.
 
 Repo: https://github.com/Brychenka/Vitnyr-v2 (branch `main`). This
 `site-v2/` folder is the repo root. It has disappeared from local disk twice
@@ -117,7 +120,7 @@ Shared files, each with one job, plus one HTML file per page:
 - **`theme.js`**: loaded synchronously in `<head>`, render-blocking on
   purpose. Stamps `data-theme` (from the OS setting, or the reader's stored
   choice) and `data-lang` on `<html>` before first paint, writes the
-  per-language canonical and Russian head tags, gates the wordmark on Lora
+  Russian head tags (and the canonical, where the build hasn't), gates the wordmark on Lora
   having loaded, and fires `vitnyr:langchange` on a language switch.
 - **`main.js`**: everything else, in one IIFE. Lenis smooth scroll on
   GSAP's ticker, the IntersectionObserver reveal, the pointer dot (one dot that is the cursor on a fine pointer
@@ -179,6 +182,10 @@ Match internal links in CSS or JS by `href^=`, since Russian pages add
   starts the other language's rise by itself.
 - Links whose target differs by language carry `data-href-en` /
   `data-href-ru` (the Telegram prefills).
+- `alt` and `aria-label` are English in the file, with the Russian beside
+  them in `data-alt-ru` / `data-label-ru`. A photo or label without its twin
+  fails `tests/test_build.py`. A button made in `main.js` gets its name from
+  `hiddenWords(en, ru)`.
 
 Match whichever pattern the surrounding block uses; don't invent a third.
 
@@ -253,10 +260,11 @@ held at `opacity: 0` until `theme.js` confirms Lora has loaded
 
 Search for `PLACEHOLDER`: the chess and climbing pages have no testimonials
 yet, and some note fields wait on Igor. `SITE-PLAN.md` lists what is open
-and the questions for Igor. There is deliberately **no static canonical**:
-`theme.js` writes a self-referencing one per language (`/` or `/?lang=ru`)
-off the x-default alternate; a static `/` canonical contradicted the
-`?lang=ru` alternate.
+and the questions for Igor. There is deliberately **no
+canonical in the source files**: the build writes each language's own (`/`
+or `/?lang=ru`) off the x-default alternate, and `theme.js` does the same
+where a page isn't built; one `/` for both contradicted the `?lang=ru`
+alternate.
 
 ## Content and positioning decisions (already made, don't re-litigate)
 

@@ -9961,3 +9961,36 @@ was measured):
 
 Ten pages in both languages, themes and widths (375, 1280) were compared
 pixel by pixel with the old build: 78 of 80 identical, two differ by one pixel.
+
+## The audit's later list (2026-12-25, `feature/audit-later-list`)
+
+The five smaller items left over from the audit behind "Faster pages".
+Nothing looks different.
+
+- **Security headers.** `_headers` has HTTPS-only for a year (no preload, no
+  subdomains: both are hard to take back), no framing, and no camera,
+  microphone, location, payment or USB. The build adds a
+  Content-Security-Policy, because it names each script written into a page
+  by its hash (`POLICY`, `inline_scripts` in `tools/build/site.py`). Inline
+  styles stay allowed: the drawings and GSAP both use `style=""`. Cloudflare
+  adds two things on the real domain only, never on a preview: its email
+  script (same address, so allowed) and Web Analytics (named in the policy).
+- **Russian pages speak Russian to a screen reader.** Photo descriptions, the
+  menu's name, the mark's link and the photo view's buttons were English
+  there. `data-alt-ru` and `data-label-ru` are the twins.
+- **Each page carries its canonical as sent.** Only Russian pages did;
+  English ones got theirs from `theme.js`, which a crawler has to run. The
+  404 has none (the Russian one had).
+- **The next page is fetched before the click**, when the pointer rests on
+  its link or a finger lands on it (speculation rules, `PREFETCH`). Chrome and
+  Edge do it; a browser that doesn't know the rule ignores it.
+- **Gone:** the first overgrip plates (eight bitmaps, 1.1 MB, replaced by
+  drawings long ago) with the code that placed them, the one-note shelf card,
+  the mistakes' label links (no page has had one since 2026-12-21) and the
+  styles of all three. The old share cards of re-carded notes (`og-note-feel`
+  and four others) stay: links already shared may still show them.
+
+A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
+its weight, and `.essay > .puzzle { max-width: none }`, which had never
+applied, began to. The chess note grew 21px. Only the pixel comparison with
+the old build saw it.

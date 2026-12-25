@@ -35,18 +35,6 @@ SWIPE = ('<span class="essay__swipe" aria-hidden="true" data-en="Swipe the figur
          'data-ru="Рисунок шире экрана — сдвинь его вбок.">Swipe the figure sideways.</span>')
 
 
-def PLATE(name, w, h, alt_en, alt_ru, cap_en, cap_ru):
-    def pic(lang, alt):
-        base = f"/assets/notes/overgrip/{name}-{lang}"
-        sz = "(min-width: 1024px) 60vw, (min-width: 600px) 100vw, 640px"
-        return (f'<picture><source type="image/webp" srcset="{base}.webp {w}w" sizes="{sz}">'
-                f'<img data-l="{lang}" src="{base}.png" srcset="{base}.png {w}w" sizes="{sz}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"></picture>')
-    return f"""  <figure class="essay__plate reveal">
-    <div class="essay__scroll">{pic("en", alt_en)}{pic("ru", alt_ru)}</div>
-    <figcaption>{SWIPE}<span data-l="en">{cap_en}</span><span data-l="ru">{cap_ru}</span></figcaption>
-  </figure>"""
-
-
 def VIG(svg, cap_en, cap_ru, cls="", alt=None):
     """A spot engraving from tools/engraving/vignettes.py: drawn inline, so it
     follows the theme; its hand-written notes carry both languages and the
@@ -174,7 +162,6 @@ NOTE = dict(
     title_en="Half the strength would do.", title_ru="Хватит и половины.",
     short_en="Half the strength would do", short_ru="Хватит и половины",
     sub_en="Why you overgrip and what it costs you", sub_ru="Почему ты пережимаешь зацепки и чего это стоит",
-    thumb="forearm",
     h1_en=["Half the strength", "would do."], h1_ru=["Хватит", "и половины."],
     stand_en="Why you overgrip, and what it costs your forearms, your fingers and your elbows.",
     stand_ru="Почему ты пережимаешь зацепки и чем за это платят предплечья, пальцы и локти.",
