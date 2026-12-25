@@ -10028,3 +10028,14 @@ Two traps. A regular expression with a lookbehind makes Safari before 16.4
 refuse the whole script, so `glue` has none (a test checks). And a grid row
 left at `auto` grows to a tall photo: the box was 3:2 but showed the photo's
 top, until the row was `minmax(0, 1fr)`.
+
+## Fewer words on the discipline pages (2026-12-26, `feature/small-tweaks`)
+
+Igor's small cuts, no layout change.
+
+- **No captions under the photos** on `/english/`, `/chess/` and
+  `/climbing/`: neither the hero photo nor the engraving that closes the
+  method. The photo view on the home page keeps its own.
+- **The contact line doesn't name the discipline:** "Message me for a free
+  trial lesson." (climbing: "session") / «Напишите мне — первое занятие
+  бесплатно.», on the notes too. The Telegram prefill still names it.
