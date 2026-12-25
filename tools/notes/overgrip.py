@@ -7,8 +7,8 @@ had punctuation fixed. Shelf: climbing (build.py SHELVES), so its frame
 (masthead, contact, Telegram prefills) is the climbing page's.
 
 The plates are Igor's PNGs (assets/notes/overgrip/), one per language,
-WebP beside each. The studies were identified and their
-abstracts read on 2026-12-25 (PubMed, OpenAlex): Danion's margins were 155%
+WebP beside each. The studies were identified on 2026-12-25
+and the abstracts read (PubMed, OpenAlex; Fuss 2020 only in a summary): Danion's margins were 155%
 and 148% on top of the minimum, so about two and a half times the force
 needed, not one and a half."""
 import sys as _sys

@@ -10014,7 +10014,8 @@ note changed its point, its headline or its share card.
   margin on top of the minimum: 155% for climbers, 148% for others. That is
   about two and a half times the force needed. The Russian said one and a
   half; the English could be read both ways.
-- **The overgrip note has its sources**, five studies, each abstract read.
+- **The overgrip note has its sources**, five studies. Four
+  abstracts were read; Fuss 2020 only through a search summary.
   Igor's elbows are back in the Russian: both of his own drafts have them.
 - **Aagaard is «Огард» in Russian**, as on his Russian editions.
 - Still not readable from here: McVittie's elbow article (NQ40).
