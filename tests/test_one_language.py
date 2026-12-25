@@ -243,6 +243,8 @@ def test_the_security_headers_let_the_page_work(edge, reader, path):
             page.evaluate("p => scrollTo(0, document.documentElement.scrollHeight * p)", part)
             page.wait_for_timeout(150)
         assert page.evaluate("stopped") == [] and page.errors == [], path + query
+        # one, after theme.js has run: it writes its own where it finds none
+        assert page.locator('link[rel="canonical"]').count() == (path != "/nope"), path + query
 
 
 def test_a_script_the_site_does_not_own_is_stopped(edge, reader):

@@ -132,10 +132,12 @@ def one_language(root, lang):
             if ru and lang == "ru":
                 n.attrs[attr] = ru
     # each language is its own page to a search engine; the 404 is none
-    base = next((n.attrs["href"] for n in nodes if n.attrs.get("hreflang") == "x-default"), None)
-    url = base and base + ("?lang=ru" if lang == "ru" else "")
+    base = next((n for n in nodes if n.attrs.get("hreflang") == "x-default"), None)
+    url = base and base.attrs["href"] + ("?lang=ru" if lang == "ru" else "")
     if url:
-        next(n for n in nodes if n.tag == "head").kids.append(f'<link rel="canonical" href="{url}">')
+        # beside the alternates, so above theme.js, which writes one if it finds none
+        kids = base.parent.kids
+        kids.insert(kids.index(base) + 1, f'<link rel="canonical" href="{url}">')
     if lang == "en":
         return
     html.attrs.update({"lang": "ru", "data-lang": "ru"})
