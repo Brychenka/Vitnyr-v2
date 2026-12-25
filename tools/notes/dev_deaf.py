@@ -114,7 +114,7 @@ NOTE = dict(
     card_spec='I’m a de<span class="x">f</span><span class="to">→</span>I’m a de<span class="ok">v</span>',
     h1_en=["I’m a dev,", "not deaf."], h1_ru=["Dev,", "а не deaf."],
     # The post, lightly cleaned. The English is a DRAFT.
-    stand_en="A client of mine is a developer. When he says “I’m a dev”, it comes out as “I’m deaf”. If native speakers smile in a meeting, it isn’t always because they’re such friendly people: maybe you just made them laugh. [[Watch the voiced and voiceless sounds at the ends of words.]]",
+    stand_en="A client of mine is a developer. When he says “I’m a dev”, it comes out as “I’m deaf”. If native speakers smile in a meeting, it isn’t always because they’re friendly. Maybe you just made them laugh. [[Watch the voiced and voiceless sounds at the ends of words.]]",
     stand_ru="Мой клиент — разработчик. Когда он говорит «I’m a dev», слышится «I’m deaf». Если носители улыбаются на встрече, это не всегда потому, что они очень дружелюбные ребята: может, вы их просто рассмешили. [[Аккуратнее со звонкими и глухими звуками на конце слов.]]",
     figure=FIGURE,
     comment="/notes/dev-deaf/: Igor's LinkedIn post on dev and deaf, with the slides he made for it, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",

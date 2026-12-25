@@ -68,7 +68,7 @@ def body(note):
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         # DRAFT for Igor (NQ33): not in the post.
-        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Cooker for the stove is British. Americans say stove or range, but rice cooker, pressure cooker and slow cooker are used everywhere.</span>'
+        '  <p class="note-cite note-cite--also reveal"><span data-l="en">Cooker meaning stove is British. Americans say stove or range, but rice cooker, pressure cooker and slow cooker are used everywhere.</span>'
         '<span data-l="ru">Cooker в значении «плита» — британское слово. Американцы говорят stove или range, а rice cooker, pressure cooker и slow cooker так называют везде.</span></p>',
     ]))
     why = section("why", "\n".join([
@@ -113,7 +113,7 @@ NOTE = dict(
     # DRAFT in both languages.
     h1_en=["A cooker", "is a stove."], h1_ru=["Cooker —", "это плита."],
     # The post, cleaned. The English is a DRAFT.
-    stand_en="A mistake that will make the person you’re talking to laugh. In small talk I’ve more than once seen a native speaker smile when someone said “I’m a {{cooker}}.” [[In English, повар is a cook.]]",
+    stand_en="This mistake will make the person you’re talking to laugh. More than once I’ve seen a native speaker smile when someone said, in small talk, “I’m a {{cooker}}.” [[In English, повар is a cook.]]",
     stand_ru="Ошибка, которая рассмешит собеседника. Во время small talk я не раз видел улыбку носителей языка, когда кто-то говорил «I’m a {{cooker}}». [[Повар по-английски — cook.]]",
     figure=FIGURE,
     comment="/notes/cook/: Igor's LinkedIn post and slide on cook and cooker, set as a note. The Russian standfirst is his post, lightly cleaned; the rest is a draft for Igor to confirm.",

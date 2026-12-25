@@ -110,7 +110,7 @@ NOTE = dict(
     # DRAFT in both languages; the final boss is his.
     h1_en=["The final boss", "is one letter."], h1_ru=["Финальный босс —", "одна буква."],
     # The post's opening, cleaned. The English is a DRAFT.
-    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 isn’t the future perfect continuous. It’s the most basic tense, present simple, or more exactly the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
+    stand_en="In ten years of teaching English, I’ve found that the surprise final boss for learners from A2 to C1 isn’t the future perfect continuous. It’s the most basic tense, present simple, or, to be exact, the {{-s}} at the end of the verb after he, she and it. [[Even fluent speakers drop it.]]",
     stand_ru="За 10 лет преподавания английского я понял: неожиданный финальный босс для всех от A2 до C1 — не какой-нибудь future perfect continuous, а самый базовый present simple. Точнее, {{-s}} на конце глагола после he, she и it. [[Её теряют даже те, кто говорит свободно.]]",
     figure=FIGURE,
     comment="/notes/third-s/: Igor's LinkedIn post on the third-person -s, set as a note. The Russian standfirst is his post, lightly cleaned; the rest is a draft for Igor to confirm.",

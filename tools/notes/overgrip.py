@@ -57,7 +57,7 @@ INTRO = "\n".join([
       "Оказалось, не нужны. Нужно было перестать так давить. <strong class=\"mark mark--target\">Большинству зацепок хватало примерно половины того, что я им отдавал.</strong> Остальное просто сжигал страх."),
     P("That habit has a name: <strong class=\"mark mark--specimen\">overgripping</strong>. It held me back for a long time, and I see it in almost every climber who comes to me stuck at one grade.",
       "У этой привычки есть название: <strong class=\"mark mark--specimen\">пережим (овергрип)</strong>. Она долго держала меня на одном уровне, и я вижу её почти у каждого, кто приходит ко мне, застряв на одной категории."),
-    P("A quick honest note before we start. There’s very little research on overgripping itself. But there’s plenty on the parts around it: how gripping works, why forearms pump out, how experienced climbers hold, and what fear does to your climbing. Put those together and the picture gets pretty clear.",
+    P("One caveat before we start. There’s very little research on overgripping itself. But there’s plenty on the parts around it: how gripping works, why forearms pump out, how experienced climbers hold, and what fear does to your climbing. Put those together and the picture gets pretty clear.",
       "Именно про пережим исследований почти нет. Зато много про всё вокруг: как устроен хват, почему забиваются предплечья, как держат зацепки опытные скалолазы и что с нами делает страх. На это и будем опираться."),
 ])
 
@@ -92,7 +92,7 @@ SECTIONS += [
     ("skill", "The skill", "Навык", "Holding light is a skill", "Разница в опыте", "\n".join([
         P("How much force does a hold actually need? Your body is bad at guessing, and it guesses high.",
           "Сколько силы на самом деле нужно зацепке? Тело угадывает плохо и всегда с запасом."),
-        P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. Climbers and non-climbers alike used about one and a half times more than needed when the load was heavy. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
+        P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. When the load was heavy, climbers and non-climbers alike squeezed about two and a half times as hard as they needed to. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
           "В 2007 году Фредерик Даньон измерил, насколько люди сжимают сильнее, чем нужно, чтобы предмет не выскользнул. И скалолазы, и обычные люди под большой нагрузкой давили примерно в полтора раза сильнее необходимого. Его вывод: под большой нагрузкой хват настроен грубо, особенно если собираешься держать долго, и это повышает риск травм кисти у скалолазов."),
         P("A 2020 study in Frontiers in Psychology mentions earlier work showing that experienced climbers press on holds with less force than less experienced ones. Over years on the wall they learn to hold closer to the point where the hold would actually slip.",
           "В исследовании 2020 года в Frontiers in Psychology упоминаются более ранние работы: опытные скалолазы давят на зацепки слабее, чем новички. С годами на стене они учатся держать ближе к той точке, где зацепка правда начнёт выскальзывать."),

@@ -117,7 +117,7 @@ NOTE = dict(
     # The post's pun; the English is a DRAFT with the same joke.
     h1_en=["Variant", "isn’t an option."], h1_ru=["Variant —", "не вариант."],
     # The post's opening, cleaned, then slide 1's answer. The English is a DRAFT.
-    stand_en="When you say {{variant}}, a native speaker pictures a mutation, a strain of a virus. Here’s why variant can’t stand in for вариант. [[For вариант, English says option, version or idea.]]",
+    stand_en="Say {{variant}}, and a native speaker may well think of a mutation or a strain of a virus. Here’s why variant can’t stand in for вариант. [[For вариант, English says option, version or idea.]]",
     stand_ru="Услышав от вас {{variant}}, носители языка представляют мутацию, штамм вируса. Разберём, почему variant — не вариант. [[Там, где мы говорим «вариант», по-английски говорят option, version или idea.]]",
     figure=FIGURE,
     comment="/notes/variant/: Igor's LinkedIn post and slides on variant, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",

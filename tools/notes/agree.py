@@ -85,7 +85,7 @@ NOTE = dict(
     card_v=2,  # the first card said "A state or an action?"
     card_spec='I <span class="x">am</span> agree<span class="to">→</span>I <span class="ok">agree</span>',
     h1_en=["An adjective", "or a verb?"], h1_ru=["Прилагательное", "или глагол?"],
-    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] Add am anyway and you’re still understood, so nobody catches the mistake, and it lives on for years.",
+    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] People still understand you, so nobody corrects it, and the mistake lives on for years.",
     stand_ru="«I am agree» я слышу очень часто. Русское {{согласен}} — прилагательное, вот и хочется добавить am. [[А agree — глагол, никакого am ему не нужно.]] Вас всё равно понимают, поэтому никто не поправляет, и ошибка живёт годами.",
     figure=FIGURE,
     comment="/notes/agree/: the English page's first specimen as a note.",

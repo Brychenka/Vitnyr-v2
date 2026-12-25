@@ -118,7 +118,7 @@ SECTIONS += [
           "Они нашли спёртый мат и застряли на нём. Говорили, что искали что-то получше. Детектор движения глаз говорил об обратном. Глаза снова и снова возвращались к полям уже найденного мата. Им казалось, что они ищут новое, а они ходили по кругу."),
         P("Psychologists call this the Einstellung effect. A familiar idea comes to mind first, grabs your attention and makes a better one harder to see.",
           "В психологии это называют эффектом установки. Знакомая идея приходит в голову первой, забирает внимание и мешает увидеть идею получше."),
-        P("Dan Heisman has a name for how many club players play: " + hot("hope chess") + ". You make a move without checking whether you can handle your opponent’s most dangerous reply, and you hope for the best. When I read that, I recognized my entire style. “Let’s try it, maybe it’ll work.”",
+        P("Dan Heisman has a name for how many club players play: " + hot("hope chess") + ". You make a move without checking whether you can handle your opponent’s most dangerous reply, and you hope for the best. When I read that, I recognised my entire style. “Let’s try it, maybe it’ll work.”",
           "Дэн Хейсман называет то, как играют многие клубные игроки, " + hot("hope chess") + ". По-нашему, шахматы с надеждой: делаешь ход, не проверив, справишься ли ты с самым опасным ответом соперника, и надеешься на лучшее. Когда я это прочитал, узнал весь свой стиль. «Давай попробую, вдруг прокатит»."),
         P("So what do you do about it?", "Как с этим работать?"),
         UL([("Found a good move? " + fix("Look for a better one.") + " (Usually credited to Lasker, but the idea is older.)",
