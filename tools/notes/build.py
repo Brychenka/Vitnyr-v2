@@ -150,20 +150,6 @@ def minutes(n):
     return (f"{n['minutes']} min read", f"{n['minutes']} мин чтения")
 
 
-PLATE_W = {"forearm": 1600, "pulleys": 1560}
-
-
-def plate_pic(slug, name, sizes="(min-width: 900px) 50vw, 100vw"):
-    """A plate in both languages (each has its own lettering); theme.js
-    shows the reader's."""
-    out = []
-    for lang in ("en", "ru"):
-        base = f"/assets/notes/{slug}/{name}-{lang}"
-        w = PLATE_W[name]
-        out.append(f'<picture><source type="image/webp" srcset="{base}.webp {w}w" sizes="{sizes}"><img data-l="{lang}" src="{base}.png" srcset="{base}.png {w}w" sizes="{sizes}" alt="" loading="lazy" decoding="async"></picture>')
-    return "".join(out)
-
-
 def byline(sh):
     """Who writes this shelf's notes: only facts the discipline page states."""
     sep = '\n        <span class="sep" aria-hidden="true">·</span>\n'
@@ -650,27 +636,13 @@ def essay_row(n):
 
 
 def build_shelf(every, sid):
-    """A shelf other than English: /notes/<shelf>/. One note shows as a
-    feature (the plate, the title, a way in); from two on, the same ruled
-    rows as the English shelf, without chapters."""
+    """A shelf other than English: /notes/<shelf>/, the same ruled rows as the
+    English shelf, without chapters."""
     sh = SHELF[sid]
     notes = shelf_notes(every, sid)
     if not notes:
         return []
-    if len(notes) == 1:
-        n = notes[0]
-        m_en, m_ru = minutes(n)
-        listing = f"""  <a class="feature reveal" href="/notes/{n['slug']}/">
-    <span class="feature__plate{'' if isinstance(n['thumb'], str) else ' vig'}">{plate_pic(n['slug'], n['thumb']) if isinstance(n['thumb'], str) else n['thumb']()}</span>
-    <span class="feature__text">
-      <span class="ledger__count" data-en="{m_en}" data-ru="{m_ru}">{m_en}</span>
-      <span class="feature__title" data-en="{n['title_en']}" data-ru="{n['title_ru']}">{n['title_en']}</span>
-      <span class="feature__sub" data-en="{n['sub_en']}" data-ru="{n['sub_ru']}">{n['sub_en']}</span>
-      <span class="feature__more"><span data-en="Read the note" data-ru="Читать заметку">Read the note</span>{ARROW}</span>
-    </span>
-  </a>"""
-    else:
-        listing = '  <ol class="ledger">\n' + "\n".join(essay_row(n) for n in notes) + "\n  </ol>"
+    listing = '  <ol class="ledger">\n' + "\n".join(essay_row(n) for n in notes) + "\n  </ol>"
     path = sh["path"]
     jsonld = f"""{{
   "@context": "https://schema.org",

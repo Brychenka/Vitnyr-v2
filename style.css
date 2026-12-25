@@ -1647,33 +1647,6 @@ html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto
 .res__src a:focus-visible { outline: 2px solid var(--ink-target); outline-offset: 2px; }
 
 .spec__lines { min-width: 0; position: relative; }   /* positioning context for .spec__perform */
-.spec__label {
-  font-family: var(--sans); font-size: var(--fs-small); font-weight: 500;
-  letter-spacing: .01em; text-transform: none; color: var(--fg2);
-  line-height: 1.4;
-  padding-bottom: 16px; margin-bottom: 18px;
-  border-bottom: 1px solid var(--rule);
-}
-/* The label is a permalink to the specimen's own id: a mono # in secondary
-   ink, the label underlined only on hover/focus, and a mono confirmation for
-   about 1.8s. No accent as text. */
-.spec__permalink { color: inherit; text-decoration: none; }
-.spec__permalink-mark { font-family: var(--mono); font-weight: 400; margin-right: .45em; }
-.spec__permalink:hover .spec__permalink-text,
-.spec__permalink:focus-visible .spec__permalink-text {
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  text-decoration-thickness: 1px;
-}
-/* :not([hidden]) so the attribute still hides it — a bare `display` here
-   would out-specify the UA [hidden] rule and leak the text on load. */
-.spec__permalink-status:not([hidden]) {
-  display: inline-block;                 /* wrap as a unit, never mid-phrase */
-  white-space: nowrap;
-  font-family: var(--mono); font-size: var(--fs-label); font-weight: 400;
-  letter-spacing: .02em; text-transform: none; color: var(--fg2);
-  margin-left: .7em;
-}
 /* The border and the marker glyph carry the wrong/right signal in non-text
    ink; only the culprit word and the fix word are coloured (.mark--specimen
    / .mark--target), so the sentence as a whole holds 4.5:1. */
@@ -3646,7 +3619,6 @@ html.js .collage .reveal.is-in .collage__slot {
 /* "The full note" and the way into the notes (English page): small caps,
    an arrow, an underline that grows from the left. Green, as .page-cta:
    in the content amber means a mistake. */
-.more-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px clamp(32px, 5vw, 64px); margin-top: clamp(24px, 3vw, 36px); }
 .more-link {
   position: relative; display: inline-flex; align-items: center; gap: 12px;
   font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
@@ -4294,29 +4266,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 }
 .shelf__n { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; color: var(--fg2); font-variant-numeric: tabular-nums; }
 
-/* A shelf of one: the note as a feature, its plate beside the title (one
-   card reads as chosen; a list of one reads as unfinished). From two notes
-   the shelf is ruled rows like English. */
 .sec.sec--shelf { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(56px, 8vh, 110px); }
-.feature {
-  display: grid; gap: clamp(20px, 3vw, 32px); align-items: center; color: var(--fg);
-  border-top: 1px solid var(--rule); padding-top: clamp(24px, 3vw, 40px);
-}
-.feature__plate img, .feature__plate .vig__svg { display: block; width: 100%; height: auto; }
-.feature__text { display: grid; gap: 12px; justify-items: start; }
-.feature__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-title); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
-.feature__sub { color: var(--fg2); max-width: 34ch; }
-.feature__more {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
-  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em;
-  transition: text-decoration-color var(--t) var(--e);
-}
-.feature__more svg { width: 26px; height: 8px; overflow: visible; transition: transform var(--t) var(--e); }
-.feature:hover .feature__more, .feature:focus-visible .feature__more { text-decoration-color: currentColor; }
-.feature:hover .feature__more svg, .feature:focus-visible .feature__more svg { transform: translateX(6px); }
-@media (min-width: 900px) {
-  .feature { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); }
-}
 /* a long-form note's title in a row or card: the serif, upright, as a heading */
 .nstrip__essay { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-m); line-height: 1.15; color: var(--fg); }
 
@@ -4329,9 +4279,9 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .sec--essay .sec__head { margin-bottom: clamp(24px, 3vw, 40px); }
 .sec--essay-lead { border-top: 0; padding-top: clamp(24px, 4vh, 48px); }
 .essay { display: grid; gap: 1.1em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; }
-/* the plates and the spot figures take the column's full width, past the
+/* the figures take the column's full width, past the
    measure, so every figure shares one right edge */
-.essay > :not(.essay__plate):not(.essay__vig) { max-width: var(--measure); }
+.essay > :not(.essay__vig) { max-width: var(--measure); }
 .essay .mark { font-weight: 500; }
 .essay__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
 .essay__list li { padding: 12px 0 12px 1.6em; border-bottom: 1px solid var(--rule); position: relative; }
@@ -4348,15 +4298,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    (.mark--specimen) on the habit and what it costs (overgripping, 120%,
    A2 and A4, as on the plate), green (.mark--target) on the fix and on
    FDP, the plate's green tendon. Text-safe shades, as everywhere. */
-.essay__plate { margin: clamp(16px, 2vw, 28px) 0; }
-.essay__plate img { display: block; width: 100%; height: auto; }
-.essay__plate figcaption { margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em; }
-/* The plates are bitmaps drawn on cream. On charcoal they are inverted and
-   turned back round the colour wheel, so the paper goes dark, the ink
-   light, and the amber and green keep their hue. */
-:root[data-theme="dark"] .essay__plate img,
-:root[data-theme="dark"] .feature__plate img { filter: invert(1) hue-rotate(180deg) brightness(.92); }
-/* The spot figures between the plates (vignettes.py grip-trace, traverse,
+/* The spot figures (vignettes.py grip-trace, traverse,
    crimp-open): inline engravings that follow the theme on their own (no
    filter), with the plates' hand-written notes in both languages (the
    [data-l] rule shows one). The notes sit on a --bg halo over the ruling;
@@ -4451,7 +4393,7 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 /* Fig. 1 asks before the text tells: the board, its question beside it, and
    the answer folded under both (a plain <details>, so it needs no script).
    Opened, the two mates stand side by side. */
-.essay > .puzzle { max-width: none; margin: clamp(16px, 2vw, 28px) 0; }
+.essay > .puzzle { margin: clamp(16px, 2vw, 28px) 0; }
 .puzzle__ask { display: grid; gap: 20px; }
 .puzzle .essay__vig { margin: 0; }
 .puzzle .essay__vig figcaption { padding-inline: 0; }
@@ -4519,15 +4461,13 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
    figure runs edge to edge instead (its notes are at the line ends, which
    a sideways scroll would hide), its notes at about 12.5px. */
 @media (max-width: 599px) {
-  .essay__plate { margin-inline: calc(var(--gut) * -1); }
   .essay__vig { margin-inline: calc(var(--gut) * -1); }
   /* Fig. 1 has notes all over it: it keeps the plates' readable width and
      scrolls sideways, and the full-screen view is a tap away. */
   .essay__scroll { overflow-x: auto; }
-  .essay__plate, .essay__vig { min-width: 0; }   /* grid items: the scroll is inside, not the page */
+  .essay__vig { min-width: 0; }   /* grid items: the scroll is inside, not the page */
   .essay__vig--wide .vig__svg { width: 640px; max-width: none; }
-  .essay__plate picture { display: block; width: 640px; }
-  .essay__plate figcaption, .essay__vig figcaption { padding-inline: var(--gut); }
+  .essay__vig figcaption { padding-inline: var(--gut); }
 }
 /* says that a figure in .essay__scroll goes on past the edge */
 .essay__swipe { display: none; font-family: var(--mono); font-size: var(--fs-label); margin-bottom: 6px; }

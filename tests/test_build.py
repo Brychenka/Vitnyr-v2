@@ -1,6 +1,7 @@
 """The deploy build (build.sh, tools/build/site.py): what it does to the pages
 on their way to the live site. How they are served is test_one_language.py's."""
 
+import base64
 import gzip
 import hashlib
 import re
@@ -69,6 +70,63 @@ def test_css_and_js_are_named_by_their_content(dist):
         assert refs, page
         for r in refs:
             assert r.startswith(("/assets/app/", "/assets/vendor/")) and (dist / r[1:]).is_file(), (page, r)
+
+
+def test_each_page_names_its_own_address(dist):
+    """The canonical is in the page as sent, so a search engine needn't run a
+    script to find it. The 404 is no address of its own."""
+    seen = set()
+    for page in pages(dist):
+        html = page.read_text(encoding="utf-8")
+        found = re.findall(r'<link rel="canonical" href="([^"]+)">', html)
+        rel = page.relative_to(dist).as_posix()
+        if rel.endswith("404.html"):
+            assert found == [], rel
+            continue
+        ru = rel.startswith("_ru/")
+        address = rel.replace("_ru/", "", 1) if ru else rel
+        want = "https://vitnyrcoach.com/" + address[:-len("index.html")] + ("?lang=ru" if ru else "")
+        assert found == [want], rel
+        lang = "ru" if ru else "en"
+        assert f'hreflang="{lang}" href="{want}"' in html, rel
+        seen.add(want)
+    assert len(seen) == len(pages(dist)) - 2
+
+
+# words that are the same in both languages: the name on the mark
+SAME = {"Vitnyr"}
+
+
+def test_a_russian_page_says_everything_in_russian(dist):
+    """Photo descriptions and labels were English on the Russian pages: only a
+    screen reader's user could tell. theme.js names the theme button itself."""
+    for page in pages(dist):
+        html = page.read_text(encoding="utf-8")
+        assert "data-alt-ru" not in html and "data-label-ru" not in html, page
+        said = [w for tag in re.findall(r"<[a-z][^>]*>", html) if "themeswitch" not in tag
+                for w in re.findall(r'\s(?:alt|aria-label)="([^"]+)"', tag) if w not in SAME]
+        assert said, page
+        russian = "_ru" in page.parts
+        wrong = [w for w in said if bool(re.search("[а-яё]", w, re.I)) != russian]
+        assert not wrong, (page, wrong)
+
+
+def test_the_policy_names_every_script_in_the_pages(dist):
+    """Content-Security-Policy: a script written into a page runs only if its
+    hash is in the header, so a changed one must change the header with it."""
+    rule = (dist / "_headers").read_text(encoding="utf-8").split("\n/*\n")[1]
+    policy = re.search(r"Content-Security-Policy: (.+)", rule)[1]
+    assert "Last-Modified: " in rule and len(policy) < 1900      # Cloudflare's limit is 2000 a line
+    assert "'unsafe-inline'" not in policy.split("script-src")[1].split(";")[0]
+    named = set(re.findall(r"'sha256-([^']+)'", policy))
+    used = set()
+    for page in pages(dist):
+        html = page.read_text(encoding="utf-8")
+        assert not re.search(r"<[^>]+\son[a-z]+=\"", html), page      # onclick= and the like never run under it
+        for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", html, re.S):
+            if " src=" not in attrs and "ld+json" not in attrs:
+                used.add(base64.b64encode(hashlib.sha256(body.encode()).digest()).decode())
+    assert used == named
 
 
 @pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/", "notes/", "notes/analysis/", "english/test/"])

@@ -221,3 +221,56 @@ def test_what_is_named_by_its_content_is_kept_for_a_year(edge):
     assert len(files) == 6, files
     for f in files:
         assert ask(edge + f)[1]["Cache-Control"] == "public, max-age=31536000, immutable", f
+
+
+@pytest.mark.parametrize("path", PAGES + ["/nope"])
+def test_the_security_headers_let_the_page_work(edge, reader, path):
+    """The policy stops anything the page doesn't own; nothing of ours may
+    be among it, on any page, in either language, down to the footer."""
+    for query in ("", "?lang=ru"):
+        headers = ask(edge + path + query)[1]
+        assert headers["Strict-Transport-Security"] == "max-age=31536000"
+        assert headers["X-Frame-Options"] == "DENY"
+        assert headers["X-Content-Type-Options"] == "nosniff"
+        assert "camera=()" in headers["Permissions-Policy"]
+        assert headers["Content-Security-Policy"].count("default-src") == 1
+        page = reader("about:blank")
+        page.add_init_script("""window.stopped = [];
+            document.addEventListener('securitypolicyviolation',
+                e => stopped.push(e.violatedDirective + ' ' + e.blockedURI));""")
+        page.goto(edge + path + query, wait_until="load")
+        for part in (.25, .5, .75, 1):
+            page.evaluate("p => scrollTo(0, document.documentElement.scrollHeight * p)", part)
+            page.wait_for_timeout(150)
+        assert page.evaluate("stopped") == [] and page.errors == [], path + query
+
+
+def test_a_script_the_site_does_not_own_is_stopped(edge, reader):
+    page = reader(edge + "/")
+    assert page.evaluate("""() => new Promise(done => {
+        document.addEventListener('securitypolicyviolation', e => done(e.violatedDirective), { once: true });
+        const s = document.createElement('script');
+        s.textContent = 'window.foreign = 1';
+        document.body.append(s);
+        setTimeout(() => done('ran: ' + window.foreign), 1500);
+    })""").startswith("script-src")
+
+
+def test_the_next_page_is_fetched_before_the_click(edge, reader):
+    """On a pointer's rest. The browser fetches outside the page, so it is
+    asked directly; the click then opens the copy it has."""
+    page = reader(edge + "/?lang=ru")
+    seen = []
+    cdp = page.context.new_cdp_session(page)
+    cdp.on("Preload.prefetchStatusUpdated", lambda e: seen.append((e["prefetchUrl"], e["status"])))
+    cdp.send("Preload.enable")
+    page.locator('.masthead a[href^="/chess/"]').first.hover()
+    want = (edge + "/chess/?lang=ru", "Ready")
+    for _ in range(50):
+        if want in seen:
+            break
+        page.wait_for_timeout(100)
+    assert want in seen, seen
+    page.locator('.masthead a[href^="/chess/"]').first.click()
+    page.wait_for_url("**/chess/?lang=ru")
+    assert page.evaluate("performance.getEntriesByType('navigation')[0].deliveryType") == "navigational-prefetch"

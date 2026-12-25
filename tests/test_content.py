@@ -329,7 +329,7 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
                 """() => {
                     const sec = document.getElementById('specimen');
                     const sel = '.sec__head h2, .sec__lede [data-l],'
-                              + ' .spec__label, .spec__why';
+                              + ' .spec__why';
                     return [...sec.querySelectorAll(sel)]
                         .map(el => el.textContent).join('  ');
                 }"""
@@ -347,25 +347,15 @@ def test_no_invented_count_beside_the_finite_list_claim(open_site):
 
 
 def test_each_specimen_is_addressable_by_its_own_permalink(open_site):
-    """Every .spec carries a stable, language-neutral id and a
-    label that links to exactly that id — so a reader can send one specific
-    error, not the whole section. The ids survived the split unchanged, which
-    is what the home page's old-link redirect relies on."""
+    """Every .spec carries a stable, language-neutral id, so a link can point
+    at one specific error, not the whole section. The ids survived the split
+    unchanged, which is what the home page's old-link redirect relies on."""
     ids = []
     for path in PAGES:
         page, _ = open_site(path=path)
-        pairs = page.evaluate(
-            """() => [...document.querySelectorAll('.specs .spec')].map(a => ({
-                id: a.id,
-                href: a.querySelector('.spec__permalink') &&
-                      a.querySelector('.spec__permalink').getAttribute('href'),
-            }))"""
-        )
-        # the ledger and the chess and climbing rows keep the ids but have no
-        # label links (2026-12-20, 2026-12-21)
-        want = [None] * 3
-        assert [p["href"] for p in pairs] == want
-        ids += [p["id"] for p in pairs]
+        found = page.evaluate("[...document.querySelectorAll('.specs .spec')].map(a => a.id)")
+        assert len(found) == 3, path
+        ids += found
     assert ids == SPECIMEN_IDS
 
 

@@ -35,6 +35,17 @@
      itself is the test, because it is what the tweens need. */
   function whenRendering(fn) { requestAnimationFrame(function () { fn(); }); }
 
+  // A name for an icon-only button: hidden words, not aria-label, so theme.js
+  // changes them with the language like any other [data-en].
+  function hiddenWords(en, ru) {
+    var s = document.createElement('span');
+    s.className = 'vh';
+    s.setAttribute('data-en', en);
+    s.setAttribute('data-ru', ru);
+    s.textContent = root.getAttribute('data-lang') === 'ru' ? ru : en;
+    return s;
+  }
+
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (window.Lenis && !reduce) {
@@ -152,7 +163,6 @@
     if (!a) return;
     if (a.hasAttribute('data-collage-open')) return;   // the collage router owns this one
     if (a.hasAttribute('data-collage-link')) return;   // and these
-    if (a.hasAttribute('data-permalink')) return;      // initSpecimenPermalinks owns these
     if (a.hasAttribute('data-collage-jump')) return;   // and the view's own contents line
     if (scroller) return;   // the photo view is open: initCollageView takes the masthead's two
     var id = a.getAttribute('href');
@@ -424,20 +434,20 @@
     meta.appendChild(count);
     meta.appendChild(caption);
 
-    // Icon-only controls: plain English aria-label, like the masthead icons.
-    function iconButton(cls, label, path) {
+    // Icon-only controls, named in both languages.
+    function iconButton(cls, en, ru, path) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = cls;
-      b.setAttribute('aria-label', label);
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+      b.appendChild(hiddenWords(en, ru));
       return b;
     }
-    var closeBtn = iconButton('lightbox__close', 'Close',
+    var closeBtn = iconButton('lightbox__close', 'Close', 'Закрыть',
       '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>');
-    var prevBtn = iconButton('lightbox__prev', 'Previous photograph',
+    var prevBtn = iconButton('lightbox__prev', 'Previous photograph', 'Предыдущая фотография',
       '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
-    var nextBtn = iconButton('lightbox__next', 'Next photograph',
+    var nextBtn = iconButton('lightbox__next', 'Next photograph', 'Следующая фотография',
       '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
 
     box.appendChild(closeBtn);
@@ -965,25 +975,15 @@
   }
 
   /* ---------- a note's figures, full screen ----------
-     The long-form notes' plates and engravings open full screen on a click
+     The long-form notes' engravings open full screen on a click
      (or the corner button, for the keyboard): a native modal <dialog>, so
      Escape, the focus trap and the top layer come from the browser. The
-     engravings are cloned as vectors and the plates as their full-width
-     bitmaps, so the notes on them are sharp at screen size; both languages
-     come along and the page's [data-l] rule shows one. Focus returns to the
+     engravings are cloned as vectors, so the notes on them are sharp at
+     screen size; both languages come along and the page's [data-l] rule shows one. Focus returns to the
      figure's button on close. Not motion: works under reduced motion. */
   function initFigureZoom() {
-    var figs = document.querySelectorAll('.essay .essay__plate, .essay .essay__vig');
+    var figs = document.querySelectorAll('.essay .essay__vig');
     if (!figs.length || typeof HTMLDialogElement !== 'function') return;
-    function isRu() { return root.getAttribute('data-lang') === 'ru'; }
-    function label(en, ru) {
-      var s = document.createElement('span');
-      s.className = 'vh';
-      s.setAttribute('data-en', en);
-      s.setAttribute('data-ru', ru);
-      s.textContent = isRu() ? ru : en;
-      return s;
-    }
     var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
@@ -994,7 +994,7 @@
     close.type = 'button';
     close.className = 'figzoom__close';
     close.innerHTML = ICON_CLOSE;
-    close.appendChild(label('Close', 'Закрыть'));
+    close.appendChild(hiddenWords('Close', 'Закрыть'));
     var media = document.createElement('div');
     var cap = document.createElement('p');
     cap.className = 'figzoom__cap';
@@ -1008,20 +1008,8 @@
     function open(fig, btn) {
       opener = btn;
       media.innerHTML = '';
-      var svg = fig.querySelector('svg.vig__svg');
-      media.className = 'figzoom__media' + (svg ? ' vig' : '');
-      if (svg) {
-        media.appendChild(svg.cloneNode(true));
-      } else {
-        fig.querySelectorAll('picture').forEach(function (pic) {
-          var c = pic.cloneNode(true);
-          var lang = pic.querySelector('img[data-l]');
-          if (lang) c.setAttribute('data-l', lang.getAttribute('data-l'));   // so the other language's takes no room
-          c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; im.removeAttribute('sizes'); });
-          c.querySelectorAll('source').forEach(function (so) { so.setAttribute('sizes', '100vw'); });
-          media.appendChild(c);
-        });
-      }
+      media.className = 'figzoom__media vig';
+      media.appendChild(fig.querySelector('svg.vig__svg').cloneNode(true));
       var fc = fig.querySelector('figcaption');
       cap.innerHTML = fc ? fc.innerHTML : '';
       root.classList.add('figzoom-open');
@@ -1044,7 +1032,7 @@
       btn.type = 'button';
       btn.className = 'figzoom__open';
       btn.innerHTML = ICON_OPEN;
-      btn.appendChild(label('Open the figure full screen', 'Открыть рисунок на весь экран'));
+      btn.appendChild(hiddenWords('Open the figure full screen', 'Открыть рисунок на весь экран'));
       fig.appendChild(btn);
       fig.classList.add('is-zoomable');
       btn.addEventListener('click', function (e) { e.stopPropagation(); open(fig, btn); });
@@ -1056,39 +1044,9 @@
   }
 
   /* ---------- specimen permalinks ----------
-     Each specimen has a stable id and its label links to it, so a reader can
-     share the one mistake that is theirs. A click also copies the URL and
-     says so briefly. With this file absent the label is still a plain anchor.
-     The English ledger has no labels, only the ids: a link to one opens its row.
-     Navigation, not motion: reduced motion only makes the scroll instant. */
+     Each specimen has a stable id, so a reader can be sent to the one mistake
+     that is theirs; a link to one opens its row. */
   function initSpecimenPermalinks() {
-    var links = document.querySelectorAll('.spec__permalink[data-permalink]');
-    links.forEach(function (a) {
-      var status = a.parentNode.querySelector('.spec__permalink-status');
-      var clearStatus = null;
-      a.addEventListener('click', function (e) {
-        var id = (a.getAttribute('href') || '').slice(1);
-        var target = id && document.getElementById(id);
-        if (!target) return;   // nothing to route to — let the browser decide
-        e.preventDefault();
-        /* pushState keeps Back working and doesn't fire hashchange, so the collage
-           router stays out of it. */
-        if (window.history.pushState) window.history.pushState(null, '', '#' + id);
-        else location.hash = id;
-        if (lenis) lenis.scrollTo(target, { offset: -headerHeight(), duration: 1.2 });
-        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });   // land inside the specimen, not just near it
-        if (status && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(location.href).then(function () {
-            status.hidden = false;               // role="status" announces the visible language
-            clearTimeout(clearStatus);
-            clearStatus = setTimeout(function () { status.hidden = true; }, 1800);
-          }).catch(function () {});               // clipboard blocked — the URL bar still carries it
-        }
-      });
-    });
-
     /* A cold load of a specimen permalink lands on the specimen and moves focus
        into it; scroll alone is not navigation. Measured from offsetTop, since
        the .reveal's box still carries part of its rise. The jump runs twice

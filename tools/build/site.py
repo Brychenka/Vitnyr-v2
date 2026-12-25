@@ -16,13 +16,17 @@ source files, into what the live site sends.
    as the reader gets near. Drawings in the hero stay in the page.
 3. CSS and JS named by their content (assets/app/style.<hash>.css), so they
    can be cached for good and an old file can never sit under a new name.
-
-4. The time of the build goes into _headers as Last-Modified, which is how
+4. A prefetch rule (PREFETCH): where the browser can, it fetches the next page
+   when the reader's pointer rests on its link or a finger touches it.
+5. The time of the build goes into _headers as Last-Modified, which is how
    _middleware.js knows that a returning browser already has the page.
+6. The Content-Security-Policy goes there too (POLICY): it names each script
+   written into a page by its hash, so it has to be made after them.
 
 Standard library only. Anything unexpected raises: a failed build leaves the
 live site as it is."""
 
+import base64
 import hashlib
 import posixpath
 import re
@@ -30,10 +34,17 @@ import sys
 from email.utils import formatdate
 from pathlib import Path
 
-SITE = "https://vitnyrcoach.com"
 SHARED = ["style.css", "theme.js", "main.js", "english/test/test.css", "english/test/test.js"]
 APP = "assets/app"            # where the hashed files go; _headers caches assets/* for a year
 ENGRAVING_MIN = 4000          # characters; anything smaller is cheaper left in the page
+PREFETCH = ('{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}}]},'
+            '"eagerness":"moderate"}]}')
+# What a page may load. Cloudflare adds the two insights addresses (Web
+# Analytics) and a script under /cdn-cgi/ on the real domain. style="" is all
+# over the drawings and GSAP's work, so inline styles stay allowed.
+POLICY = ("default-src 'self'; script-src 'self' {hashes} https://static.cloudflareinsights.com; "
+          "style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; "
+          "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 LOADER = Path(__file__).with_name("engravings.js")
 
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
@@ -107,7 +118,7 @@ def parse(text, name):
     return root
 
 
-def one_language(root, lang, address):
+def one_language(root, lang):
     other = "en" if lang == "ru" else "ru"
     nodes = list(root.walk())
     html = next(n for n in nodes if n.tag == "html")
@@ -115,6 +126,16 @@ def one_language(root, lang, address):
     for n in nodes:
         if n.attrs.get("data-l") == other:
             n.parent.kids.remove(n)
+        # what a screen reader says; the twin has done its work here
+        for attr, twin in (("alt", "data-alt-ru"), ("aria-label", "data-label-ru")):
+            ru = n.attrs.pop(twin, None)
+            if ru and lang == "ru":
+                n.attrs[attr] = ru
+    # each language is its own page to a search engine; the 404 is none
+    base = next((n.attrs["href"] for n in nodes if n.attrs.get("hreflang") == "x-default"), None)
+    url = base and base + ("?lang=ru" if lang == "ru" else "")
+    if url:
+        next(n for n in nodes if n.tag == "head").kids.append(f'<link rel="canonical" href="{url}">')
     if lang == "en":
         return
     html.attrs.update({"lang": "ru", "data-lang": "ru"})
@@ -123,7 +144,6 @@ def one_language(root, lang, address):
     title = next(n for n in nodes if n.tag == "title")
     ru_title = title.attrs.get("data-head-ru")
     ru_desc = meta["description"].attrs.get("data-head-ru") if "description" in meta else None
-    url = SITE + address + "?lang=ru"
     for n in nodes:
         a = n.attrs
         if "data-en" in a and "data-ru" in a:
@@ -143,7 +163,6 @@ def one_language(root, lang, address):
                        "og:image": card, "twitter:image": card}.items():
         if value and key in meta:
             meta[key].attrs["content"] = value
-    next(n for n in nodes if n.tag == "head").kids.append(f'<link rel="canonical" href="{url}">')
 
 
 def hashed(name, suffix, data):
@@ -200,10 +219,19 @@ def point_at(root, names, address):
                 raise ValueError(f"{address}: {ref} is not in SHARED, so it would never be cached right")
 
 
+def inline_scripts(text):
+    """The policy's name for each script written into a page. JSON-LD is data,
+    which a policy doesn't stop."""
+    return {"'sha256-" + base64.b64encode(hashlib.sha256(m[2].encode()).digest()).decode() + "'"
+            for m in re.finditer(r"<script\b([^>]*)>(.*?)</script>", text, re.S)
+            if " src=" not in m[1] and "ld+json" not in m[1]}
+
+
 def build(dist):
     pages = sorted(p for p in dist.rglob("*.html"))
     (dist / APP).mkdir(parents=True)
     names = name_shared_files(dist)
+    scripts = set()
     loader = re.sub(r"/\*[\s\S]*?\*/|^\s*//.*\n", "", LOADER.read_text(encoding="utf-8"), flags=re.M).strip()
     for page in pages:
         rel = page.relative_to(dist).as_posix()
@@ -211,15 +239,20 @@ def build(dist):
         source = page.read_text(encoding="utf-8")
         for lang, out in (("en", page), ("ru", dist / "_ru" / rel)):
             root = parse(source, rel)
-            one_language(root, lang, address)
+            one_language(root, lang)
             point_at(root, names, address)
+            body = next(n for n in root.walk() if n.tag == "body")
             if engravings_out(root, dist):
-                body = next(n for n in root.walk() if n.tag == "body")
                 body.kids.append(f"<script>{loader}</script>\n")
+            body.kids.append(f'<script type="speculationrules">{PREFETCH}</script>\n')
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(root.html(), encoding="utf-8")
+            text = root.html()
+            out.write_text(text, encoding="utf-8")
+            scripts |= inline_scripts(text)
     with (dist / "_headers").open("a", encoding="utf-8") as f:
-        f.write(f"  Last-Modified: {formatdate(usegmt=True)}\n")      # joins the last rule, /*
+        # these join the last rule, /*
+        f.write(f"  Last-Modified: {formatdate(usegmt=True)}\n")
+        f.write(f"  Content-Security-Policy: {POLICY.format(hashes=' '.join(sorted(scripts)))}\n")
     print(f"site.py: {len(pages)} pages in two languages, "
           f"{len(list((dist / APP).glob('*.svg')))} engravings, {len(names)} shared files")
 

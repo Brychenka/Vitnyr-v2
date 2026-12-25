@@ -43,7 +43,7 @@ def test_masthead_is_the_same_on_all_four_pages():
         h = _common(_block(path, r'<header class="masthead">.*?</header>'))
         # the current page is marked; the lockup is named for where it goes
         h = re.sub(r'\saria-current="page"', "", h)
-        h = re.sub(r'\saria-label="[^"]*"', "", h)
+        h = re.sub(r'\s(?:aria-label|data-label-ru)="[^"]*"', "", h)
         return re.sub(r"\s+", " ", h).strip()
     base = norm(PAGES[0])
     # the level test carries the same bar (it shows before and after the questions)

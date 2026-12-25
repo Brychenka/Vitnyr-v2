@@ -127,6 +127,13 @@
         JSON.stringify({ path: location.pathname, at: scrollY > 4 ? at : null, key: byKey }));
     } catch (e) {}
   }
+  function twin(attr, ru, l) {
+    var en = ru.replace(/-ru$/, '-en'), nodes = document.querySelectorAll('[' + ru + ']');
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].hasAttribute(en)) nodes[i].setAttribute(en, nodes[i].getAttribute(attr));
+      nodes[i].setAttribute(attr, nodes[i].getAttribute(l === 'ru' ? ru : en));
+    }
+  }
   function applyLang(l) {
     var d = document.documentElement;
     d.setAttribute('data-lang', l);
@@ -139,6 +146,10 @@
     for (var h = 0; h < hrefNodes.length; h++) {
       hrefNodes[h].setAttribute('href', hrefNodes[h].dataset['href' + (l === 'ru' ? 'Ru' : 'En')]);
     }
+    /* Words only a screen reader says: a photo's description, a link's or the
+       menu's name. The attribute itself is English, its twin is Russian. */
+    twin('alt', 'data-alt-ru', l);
+    twin('aria-label', 'data-label-ru', l);
     /* One today, in the masthead; a loop, like .themeswitch's. */
     var sws = document.querySelectorAll('.langswitch');
     for (var j = 0; j < sws.length; j++) {
@@ -155,9 +166,10 @@
 
   /* The <head> follows the language too. The HTML carries the English
      title/description with data-head-ru twins and no canonical of its own (a
-     static "/" canonical contradicted the ?lang=ru alternate). The canonical
-     is written here, self-referencing per language, off the x-default
-     alternate's href, the one place the domain lives. */
+     static "/" canonical contradicted the ?lang=ru alternate). The live site's
+     pages come with theirs, written by the build; anywhere else it is written
+     here, self-referencing per language, off the x-default alternate's href,
+     the one place the domain lives. */
   var headEn = null;   /* the static English title/description. Their Russian
                           twins are data-head-ru, not data-ru, so applyLang's
                           [data-en][data-ru] textContent loop never touches them */

@@ -181,7 +181,6 @@ NOTE = dict(
     title_en="Rest alone won’t fix your finger.", title_ru="Одним отдыхом палец не вылечишь.",
     short_en="Rest alone won’t fix your finger", short_ru="Одним отдыхом палец не вылечишь",
     sub_en="Why “just rest it” works badly, and what to do instead", sub_ru="Почему «просто отдохни» плохо работает и что делать вместо этого",
-    thumb=vignettes.gap,
     h1_en=["Rest alone", "won’t fix your finger."], h1_ru=["Одним отдыхом", "палец не вылечишь."],
     stand_en="Why does “just rest it” work badly and often get you injured again?",
     stand_ru="Почему «просто отдохни» плохо работает и часто приводит к повторной травме?",

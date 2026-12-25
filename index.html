@@ -31,9 +31,9 @@
 <meta name="twitter:image" content="https://vitnyrcoach.com/assets/share/og-share.png">
 
 <!-- hreflang alternates point at the ?lang= URLs theme.js reads and writes.
-     No static canonical on purpose: theme.js writes a self-referencing one per
-     language from the x-default href below (a static "/" told Google ?lang=ru
-     was a duplicate). -->
+     No canonical in the source on purpose (a static "/" told Google ?lang=ru
+     was a duplicate): the build writes each language's own from the x-default
+     href below, and theme.js does the same where the page isn't built. -->
 <link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/">
 <link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/?lang=ru">
 <link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/">
@@ -171,7 +171,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
 <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
 
 <header class="masthead">
-  <a class="lockup" href="#top" aria-label="Vitnyr — top of page">
+  <a class="lockup" href="#top" aria-label="Vitnyr — top of page" data-label-ru="Vitnyr — к началу страницы">
     <!-- Mark pasted from the pack master; fills are pair tokens, so one copy
          works on both grounds. Never regenerate or redraw this. The amber V's d=
          sits in <defs> as #lockV and is used twice, each half clipped at x=50
@@ -203,7 +203,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
     </svg>
   </a>
 
-  <nav class="tools" aria-label="Site">
+  <nav class="tools" aria-label="Site" data-label-ru="Сайт">
     <!-- Two clusters: the toggles (theme, language), then the nav. Toggles first
          on purpose: the theme switch's width isn't pinned, so it must sit upstream
          of everything that holds position on a language switch. The three icons
@@ -328,7 +328,7 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
          srcset="/assets/portrait/igor.jpg 480w, /assets/portrait/igor-600.jpg 600w, /assets/portrait/igor-720.jpg 720w, /assets/portrait/igor@2x.jpg 960w"
          sizes="(min-width: 900px) clamp(240px, 25vw, 340px), (min-width: 681px) 240px, 90vw"
          width="960" height="1200" decoding="async"
-         alt="Игорь Шацев, тренер по английскому, шахматам и скалолазанию, в Ереване"></picture>
+         alt="Игорь Шацев, преподаватель английского, тренер по шахматам и скалолазанию, в Ереване"></picture>
   </figure>
 
   <div class="hero__foot">
@@ -1053,8 +1053,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
             <picture><source type="image/webp" data-srcset="assets/collage/en-01-anywhere.webp 450w, assets/collage/en-01-anywhere@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img data-src="assets/collage/en-01-anywhere@2x.jpg"
                  data-srcset="assets/collage/en-01-anywhere.jpg 450w, assets/collage/en-01-anywhere@2x.jpg 900w"
                  sizes="(min-width: 1024px) 57vw, 100vw"
-                 width="900" height="600" decoding="async" alt="Igor Shatsev on a stone bench in a Yerevan square, laptop on his knees, waving at the screen at the start of an online lesson."></picture>
-            <noscript><picture><source type="image/webp" srcset="assets/collage/en-01-anywhere.webp 450w, assets/collage/en-01-anywhere@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/en-01-anywhere@2x.jpg" srcset="assets/collage/en-01-anywhere.jpg 450w, assets/collage/en-01-anywhere@2x.jpg 900w" sizes="(min-width: 1024px) 57vw, 100vw" width="900" height="600" loading="lazy" decoding="async" alt="Igor Shatsev on a stone bench in a Yerevan square, laptop on his knees, waving at the screen at the start of an online lesson."></picture></noscript>
+                 width="900" height="600" decoding="async" alt="Igor Shatsev on a stone bench in a Yerevan square, laptop on his knees, waving at the screen at the start of an online lesson." data-alt-ru="Игорь Шацев на каменной скамейке на ереванской площади, с ноутбуком на коленях, машет в экран в начале онлайн-урока."></picture>
+            <noscript><picture><source type="image/webp" srcset="assets/collage/en-01-anywhere.webp 450w, assets/collage/en-01-anywhere@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/en-01-anywhere@2x.jpg" srcset="assets/collage/en-01-anywhere.jpg 450w, assets/collage/en-01-anywhere@2x.jpg 900w" sizes="(min-width: 1024px) 57vw, 100vw" width="900" height="600" loading="lazy" decoding="async" alt="Igor Shatsev on a stone bench in a Yerevan square, laptop on his knees, waving at the screen at the start of an online lesson." data-alt-ru="Игорь Шацев на каменной скамейке на ереванской площади, с ноутбуком на коленях, машет в экран в начале онлайн-урока."></picture></noscript>
           </div>
           <figcaption><span class="fig__no" aria-hidden="true">01</span> <span data-en="Starting an online lesson from a bench in a Yerevan square." data-ru="Начинаю онлайн-урок на скамейке на ереванской площади.">Starting an online lesson from a bench in a Yerevan square.</span></figcaption>
         </figure>
@@ -1064,8 +1064,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/en-03-club.webp 450w, assets/collage/en-03-club@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img data-src="assets/collage/en-03-club@2x.jpg"
                    data-srcset="assets/collage/en-03-club.jpg 450w, assets/collage/en-03-club@2x.jpg 900w"
                    sizes="(min-width: 1024px) 30vw, 50vw"
-                   width="900" height="1125" decoding="async" alt="Igor Shatsev leading an English conversation club in a café at night, listening to a participant; two others sit with their backs to the camera."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/en-03-club.webp 450w, assets/collage/en-03-club@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/en-03-club@2x.jpg" srcset="assets/collage/en-03-club.jpg 450w, assets/collage/en-03-club@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev leading an English conversation club in a café at night, listening to a participant; two others sit with their backs to the camera."></picture></noscript>
+                   width="900" height="1125" decoding="async" alt="Igor Shatsev leading an English conversation club in a café at night, listening to a participant; two others sit with their backs to the camera." data-alt-ru="Игорь Шацев ведёт разговорный клуб по английскому вечером в кафе и слушает участницу; двое других сидят спиной к камере."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/en-03-club.webp 450w, assets/collage/en-03-club@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/en-03-club@2x.jpg" srcset="assets/collage/en-03-club.jpg 450w, assets/collage/en-03-club@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev leading an English conversation club in a café at night, listening to a participant; two others sit with their backs to the camera." data-alt-ru="Игорь Шацев ведёт разговорный клуб по английскому вечером в кафе и слушает участницу; двое других сидят спиной к камере."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">02</span> <span data-en="Running the English club." data-ru="Веду разговорный клуб по английскому.">Running the English club.</span></figcaption>
           </figure>
@@ -1074,8 +1074,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/en-06-article.webp 450w, assets/collage/en-06-article@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img data-src="assets/collage/en-06-article@2x.jpg"
                    data-srcset="assets/collage/en-06-article.jpg 450w, assets/collage/en-06-article@2x.jpg 900w"
                    sizes="(min-width: 1024px) 30vw, 50vw"
-                   width="900" height="1125" decoding="async" alt="Igor Shatsev at a laptop in a co-working loft, chin in hand, reading a Wall Street Journal article on screen."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/en-06-article.webp 450w, assets/collage/en-06-article@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/en-06-article@2x.jpg" srcset="assets/collage/en-06-article.jpg 450w, assets/collage/en-06-article@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev at a laptop in a co-working loft, chin in hand, reading a Wall Street Journal article on screen."></picture></noscript>
+                   width="900" height="1125" decoding="async" alt="Igor Shatsev at a laptop in a co-working loft, chin in hand, reading a Wall Street Journal article on screen." data-alt-ru="Игорь Шацев за ноутбуком в коворкинге, подперев подбородок рукой, читает на экране статью из Wall Street Journal."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/en-06-article.webp 450w, assets/collage/en-06-article@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/en-06-article@2x.jpg" srcset="assets/collage/en-06-article.jpg 450w, assets/collage/en-06-article@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev at a laptop in a co-working loft, chin in hand, reading a Wall Street Journal article on screen." data-alt-ru="Игорь Шацев за ноутбуком в коворкинге, подперев подбородок рукой, читает на экране статью из Wall Street Journal."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">03</span> <span data-en="Breaking down an article for a lesson." data-ru="Разбираю статью к уроку.">Breaking down an article for a lesson.</span></figcaption>
           </figure>
@@ -1107,8 +1107,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
             <picture><source type="image/webp" data-srcset="assets/collage/chess-01-board.webp 450w, assets/collage/chess-01-board@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img data-src="assets/collage/chess-01-board@2x.jpg"
                  data-srcset="assets/collage/chess-01-board.jpg 450w, assets/collage/chess-01-board@2x.jpg 900w"
                  sizes="(min-width: 1024px) 57vw, 100vw"
-                 width="900" height="600" decoding="async" alt="Igor Shatsev reaching across a tournament board to make a move, other players watching."></picture>
-            <noscript><picture><source type="image/webp" srcset="assets/collage/chess-01-board.webp 450w, assets/collage/chess-01-board@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/chess-01-board@2x.jpg" srcset="assets/collage/chess-01-board.jpg 450w, assets/collage/chess-01-board@2x.jpg 900w" sizes="(min-width: 1024px) 57vw, 100vw" width="900" height="600" loading="lazy" decoding="async" alt="Igor Shatsev reaching across a tournament board to make a move, other players watching."></picture></noscript>
+                 width="900" height="600" decoding="async" alt="Igor Shatsev reaching across a tournament board to make a move, other players watching." data-alt-ru="Игорь Шацев тянется через турнирную доску, чтобы сделать ход; другие игроки смотрят."></picture>
+            <noscript><picture><source type="image/webp" srcset="assets/collage/chess-01-board.webp 450w, assets/collage/chess-01-board@2x.webp 900w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/chess-01-board@2x.jpg" srcset="assets/collage/chess-01-board.jpg 450w, assets/collage/chess-01-board@2x.jpg 900w" sizes="(min-width: 1024px) 57vw, 100vw" width="900" height="600" loading="lazy" decoding="async" alt="Igor Shatsev reaching across a tournament board to make a move, other players watching." data-alt-ru="Игорь Шацев тянется через турнирную доску, чтобы сделать ход; другие игроки смотрят."></picture></noscript>
           </div>
           <figcaption><span class="fig__no" aria-hidden="true">04</span> <span data-en="Over the board, mid-game." data-ru="За доской, в середине партии.">Over the board, mid-game.</span></figcaption>
         </figure>
@@ -1118,8 +1118,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/chess-04-reset.webp 450w, assets/collage/chess-04-reset@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img data-src="assets/collage/chess-04-reset@2x.jpg"
                    data-srcset="assets/collage/chess-04-reset.jpg 450w, assets/collage/chess-04-reset@2x.jpg 900w"
                    sizes="(min-width: 1024px) 30vw, 50vw"
-                   width="900" height="1125" decoding="async" alt="Igor Shatsev placing a white piece on the board mid-game, eyes on the position."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-04-reset.webp 450w, assets/collage/chess-04-reset@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/chess-04-reset@2x.jpg" srcset="assets/collage/chess-04-reset.jpg 450w, assets/collage/chess-04-reset@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev placing a white piece on the board mid-game, eyes on the position."></picture></noscript>
+                   width="900" height="1125" decoding="async" alt="Igor Shatsev placing a white piece on the board mid-game, eyes on the position." data-alt-ru="Игорь Шацев ставит белую фигуру на доску посреди партии, взгляд на позиции."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-04-reset.webp 450w, assets/collage/chess-04-reset@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/chess-04-reset@2x.jpg" srcset="assets/collage/chess-04-reset.jpg 450w, assets/collage/chess-04-reset@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev placing a white piece on the board mid-game, eyes on the position." data-alt-ru="Игорь Шацев ставит белую фигуру на доску посреди партии, взгляд на позиции."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">05</span> <span data-en="Mid-move, on the clock." data-ru="Делаю ход, часы идут.">Mid-move, on the clock.</span></figcaption>
           </figure>
@@ -1128,8 +1128,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img data-src="assets/collage/chess-02-clock@2x.jpg"
                    data-srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.jpg 900w"
                    sizes="(min-width: 1024px) 30vw, 50vw"
-                   width="900" height="900" decoding="async" alt="A giant outdoor chessboard with waist-high pieces in a tree-lined park."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/chess-02-clock@2x.jpg" srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="A giant outdoor chessboard with waist-high pieces in a tree-lined park."></picture></noscript>
+                   width="900" height="900" decoding="async" alt="A giant outdoor chessboard with waist-high pieces in a tree-lined park." data-alt-ru="Огромная уличная шахматная доска с фигурами по пояс в парке среди деревьев."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.webp 900w" sizes="(min-width: 1024px) 30vw, 50vw"><img src="assets/collage/chess-02-clock@2x.jpg" srcset="assets/collage/chess-02-clock.jpg 450w, assets/collage/chess-02-clock@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="A giant outdoor chessboard with waist-high pieces in a tree-lined park." data-alt-ru="Огромная уличная шахматная доска с фигурами по пояс в парке среди деревьев."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">06</span> <span data-en="A life-size board, out in the park." data-ru="Уличные шахматы в парке.">A life-size board, out in the park.</span></figcaption>
           </figure>
@@ -1140,8 +1140,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/chess-07-floor.webp 450w, assets/collage/chess-07-floor@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img data-src="assets/collage/chess-07-floor@2x.jpg"
                    data-srcset="assets/collage/chess-07-floor.jpg 450w, assets/collage/chess-07-floor@2x.jpg 900w"
                    sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"
-                   width="900" height="900" decoding="async" alt="Igor Shatsev thinking over a travel chess set on a stone floor, hand to his head, his opponent at the edge of the frame."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-07-floor.webp 450w, assets/collage/chess-07-floor@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/chess-07-floor@2x.jpg" srcset="assets/collage/chess-07-floor.jpg 450w, assets/collage/chess-07-floor@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="Igor Shatsev thinking over a travel chess set on a stone floor, hand to his head, his opponent at the edge of the frame."></picture></noscript>
+                   width="900" height="900" decoding="async" alt="Igor Shatsev thinking over a travel chess set on a stone floor, hand to his head, his opponent at the edge of the frame." data-alt-ru="Игорь Шацев думает над дорожными шахматами на каменном полу, приложив руку к голове; соперник у края кадра."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-07-floor.webp 450w, assets/collage/chess-07-floor@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/chess-07-floor@2x.jpg" srcset="assets/collage/chess-07-floor.jpg 450w, assets/collage/chess-07-floor@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="Igor Shatsev thinking over a travel chess set on a stone floor, hand to his head, his opponent at the edge of the frame." data-alt-ru="Игорь Шацев думает над дорожными шахматами на каменном полу, приложив руку к голове; соперник у края кадра."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">07</span> <span data-en="A travel set, on the stones." data-ru="Дорожные шахматы, прямо на камнях.">A travel set, on the stones.</span></figcaption>
           </figure>
@@ -1150,8 +1150,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/chess-09-cascade.webp 450w, assets/collage/chess-09-cascade@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img data-src="assets/collage/chess-09-cascade@2x.jpg"
                    data-srcset="assets/collage/chess-09-cascade.jpg 450w, assets/collage/chess-09-cascade@2x.jpg 900w"
                    sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"
-                   width="900" height="1125" decoding="async" alt="Igor Shatsev on a wooden bench at the Cascade in Yerevan, hand in his hair, smiling down at a chess board and a phone clock; a hand-lettered “Let’s Play Chess” sign beside him, his opponent at the edge of the frame."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-09-cascade.webp 450w, assets/collage/chess-09-cascade@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/chess-09-cascade@2x.jpg" srcset="assets/collage/chess-09-cascade.jpg 450w, assets/collage/chess-09-cascade@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev on a wooden bench at the Cascade in Yerevan, hand in his hair, smiling down at a chess board and a phone clock; a hand-lettered “Let’s Play Chess” sign beside him, his opponent at the edge of the frame."></picture></noscript>
+                   width="900" height="1125" decoding="async" alt="Igor Shatsev on a wooden bench at the Cascade in Yerevan, hand in his hair, smiling down at a chess board and a phone clock; a hand-lettered “Let’s Play Chess” sign beside him, his opponent at the edge of the frame." data-alt-ru="Игорь Шацев на деревянной скамейке у Каскада в Ереване, запустив руку в волосы, с улыбкой смотрит на доску и часы в телефоне; рядом написанная от руки табличка “Let’s Play Chess”, соперник у края кадра."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/chess-09-cascade.webp 450w, assets/collage/chess-09-cascade@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/chess-09-cascade@2x.jpg" srcset="assets/collage/chess-09-cascade.jpg 450w, assets/collage/chess-09-cascade@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev on a wooden bench at the Cascade in Yerevan, hand in his hair, smiling down at a chess board and a phone clock; a hand-lettered “Let’s Play Chess” sign beside him, his opponent at the edge of the frame." data-alt-ru="Игорь Шацев на деревянной скамейке у Каскада в Ереване, запустив руку в волосы, с улыбкой смотрит на доску и часы в телефоне; рядом написанная от руки табличка “Let’s Play Chess”, соперник у края кадра."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">08</span> <span data-en="Blitz at the Cascade — anyone can sit down." data-ru="Блиц у Каскада — сесть может любой.">Blitz at the Cascade — anyone can sit down.</span></figcaption>
           </figure>
@@ -1160,8 +1160,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <img data-src="assets/collage/chess-05-pieces@2x.jpg"
                    data-srcset="assets/collage/chess-05-pieces.jpg 450w, assets/collage/chess-05-pieces@2x.jpg 900w"
                    sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw"
-                   width="900" height="900" decoding="async" alt="A hand-carved wooden chess set on an ornately carved board, pieces mid-game.">
-              <noscript><img src="assets/collage/chess-05-pieces@2x.jpg" srcset="assets/collage/chess-05-pieces.jpg 450w, assets/collage/chess-05-pieces@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw" width="900" height="900" loading="lazy" decoding="async" alt="A hand-carved wooden chess set on an ornately carved board, pieces mid-game."></noscript>
+                   width="900" height="900" decoding="async" alt="A hand-carved wooden chess set on an ornately carved board, pieces mid-game." data-alt-ru="Деревянные шахматы ручной работы на резной доске, партия в разгаре.">
+              <noscript><img src="assets/collage/chess-05-pieces@2x.jpg" srcset="assets/collage/chess-05-pieces.jpg 450w, assets/collage/chess-05-pieces@2x.jpg 900w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw" width="900" height="900" loading="lazy" decoding="async" alt="A hand-carved wooden chess set on an ornately carved board, pieces mid-game." data-alt-ru="Деревянные шахматы ручной работы на резной доске, партия в разгаре."></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">09</span> <span data-en="A hand-carved set, mid-game." data-ru="Резные фигуры, партия в разгаре.">A hand-carved set, mid-game.</span></figcaption>
           </figure>
@@ -1194,8 +1194,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
             <picture><source type="image/webp" data-srcset="assets/collage/climb-07-coaching.webp 600w, assets/collage/climb-07-coaching@2x.webp 1200w" sizes="(min-width: 1024px) 57vw, 100vw"><img data-src="assets/collage/climb-07-coaching@2x.jpg"
                  data-srcset="assets/collage/climb-07-coaching.jpg 600w, assets/collage/climb-07-coaching@2x.jpg 1200w"
                  sizes="(min-width: 1024px) 57vw, 100vw"
-                 width="1200" height="800" decoding="async" alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera."></picture>
-            <noscript><picture><source type="image/webp" srcset="assets/collage/climb-07-coaching.webp 600w, assets/collage/climb-07-coaching@2x.webp 1200w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/climb-07-coaching@2x.jpg" srcset="assets/collage/climb-07-coaching.jpg 600w, assets/collage/climb-07-coaching@2x.jpg 1200w" sizes="(min-width: 1024px) 57vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera."></picture></noscript>
+                 width="1200" height="800" decoding="async" alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera." data-alt-ru="Игорь Шацев на тренировке в скалодроме, с телефоном в руке, показывает зацепку скалолазке, которая стоит спиной к камере."></picture>
+            <noscript><picture><source type="image/webp" srcset="assets/collage/climb-07-coaching.webp 600w, assets/collage/climb-07-coaching@2x.webp 1200w" sizes="(min-width: 1024px) 57vw, 100vw"><img src="assets/collage/climb-07-coaching@2x.jpg" srcset="assets/collage/climb-07-coaching.jpg 600w, assets/collage/climb-07-coaching@2x.jpg 1200w" sizes="(min-width: 1024px) 57vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev coaching at an indoor climbing wall, phone in one hand, pointing out a hold to a climber who stands with her back to the camera." data-alt-ru="Игорь Шацев на тренировке в скалодроме, с телефоном в руке, показывает зацепку скалолазке, которая стоит спиной к камере."></picture></noscript>
           </div>
           <figcaption><span class="fig__no" aria-hidden="true">10</span> <span data-en="Coaching at the wall, reading the route." data-ru="Тренировка у стены: читаем трассу.">Coaching at the wall, reading the route.</span></figcaption>
         </figure>
@@ -1205,8 +1205,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/climb-01-board.webp 450w, assets/collage/climb-01-board@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img data-src="assets/collage/climb-01-board@2x.jpg"
                    data-srcset="assets/collage/climb-01-board.jpg 450w, assets/collage/climb-01-board@2x.jpg 900w"
                    sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"
-                   width="900" height="1125" decoding="async" alt="Igor Shatsev mid-move on an indoor bouldering wall, reaching for the next hold."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-01-board.webp 450w, assets/collage/climb-01-board@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-01-board@2x.jpg" srcset="assets/collage/climb-01-board.jpg 450w, assets/collage/climb-01-board@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev mid-move on an indoor bouldering wall, reaching for the next hold."></picture></noscript>
+                   width="900" height="1125" decoding="async" alt="Igor Shatsev mid-move on an indoor bouldering wall, reaching for the next hold." data-alt-ru="Игорь Шацев посреди движения на боулдеринговой стене в зале, тянется к следующей зацепке."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-01-board.webp 450w, assets/collage/climb-01-board@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-01-board@2x.jpg" srcset="assets/collage/climb-01-board.jpg 450w, assets/collage/climb-01-board@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1125" loading="lazy" decoding="async" alt="Igor Shatsev mid-move on an indoor bouldering wall, reaching for the next hold." data-alt-ru="Игорь Шацев посреди движения на боулдеринговой стене в зале, тянется к следующей зацепке."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">11</span> <span data-en="Reaching for the next hold." data-ru="Тянусь к следующему зацепу.">Reaching for the next hold.</span></figcaption>
           </figure>
@@ -1215,8 +1215,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/climb-02-chalk.webp 450w, assets/collage/climb-02-chalk@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img data-src="assets/collage/climb-02-chalk@2x.jpg"
                    data-srcset="assets/collage/climb-02-chalk.jpg 450w, assets/collage/climb-02-chalk@2x.jpg 900w"
                    sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"
-                   width="900" height="1600" decoding="async" alt="A hand at the harness belay loop, threading the rope before a climb."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-02-chalk.webp 450w, assets/collage/climb-02-chalk@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-02-chalk@2x.jpg" srcset="assets/collage/climb-02-chalk.jpg 450w, assets/collage/climb-02-chalk@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1600" loading="lazy" decoding="async" alt="A hand at the harness belay loop, threading the rope before a climb."></picture></noscript>
+                   width="900" height="1600" decoding="async" alt="A hand at the harness belay loop, threading the rope before a climb." data-alt-ru="Рука у петли страховочной системы: верёвку продевают перед лазанием."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-02-chalk.webp 450w, assets/collage/climb-02-chalk@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-02-chalk@2x.jpg" srcset="assets/collage/climb-02-chalk.jpg 450w, assets/collage/climb-02-chalk@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="1600" loading="lazy" decoding="async" alt="A hand at the harness belay loop, threading the rope before a climb." data-alt-ru="Рука у петли страховочной системы: верёвку продевают перед лазанием."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">12</span> <span data-en="Checking the harness before setting off." data-ru="Проверяю обвязку перед стартом.">Checking the harness before setting off.</span></figcaption>
           </figure>
@@ -1225,8 +1225,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/climb-05-rest.webp 450w, assets/collage/climb-05-rest@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img data-src="assets/collage/climb-05-rest@2x.jpg"
                    data-srcset="assets/collage/climb-05-rest.jpg 450w, assets/collage/climb-05-rest@2x.jpg 900w"
                    sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"
-                   width="900" height="900" decoding="async" alt="Igor Shatsev at the foot of an outdoor crag, laughing mid-gesture, two climbing partners nearby with their backs to the camera."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-05-rest.webp 450w, assets/collage/climb-05-rest@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-05-rest@2x.jpg" srcset="assets/collage/climb-05-rest.jpg 450w, assets/collage/climb-05-rest@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="Igor Shatsev at the foot of an outdoor crag, laughing mid-gesture, two climbing partners nearby with their backs to the camera."></picture></noscript>
+                   width="900" height="900" decoding="async" alt="Igor Shatsev at the foot of an outdoor crag, laughing mid-gesture, two climbing partners nearby with their backs to the camera." data-alt-ru="Игорь Шацев у подножия скалы, смеётся и жестикулирует; рядом двое напарников, спиной к камере."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-05-rest.webp 450w, assets/collage/climb-05-rest@2x.webp 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw"><img src="assets/collage/climb-05-rest@2x.jpg" srcset="assets/collage/climb-05-rest.jpg 450w, assets/collage/climb-05-rest@2x.jpg 900w" sizes="(min-width: 1024px) 20vw, (min-width: 600px) 33vw, 50vw" width="900" height="900" loading="lazy" decoding="async" alt="Igor Shatsev at the foot of an outdoor crag, laughing mid-gesture, two climbing partners nearby with their backs to the camera." data-alt-ru="Игорь Шацев у подножия скалы, смеётся и жестикулирует; рядом двое напарников, спиной к камере."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">13</span> <span data-en="At the crag, between climbs." data-ru="У скалы, между попытками.">At the crag, between climbs.</span></figcaption>
           </figure>
@@ -1237,8 +1237,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <img data-src="assets/collage/climb-04-crimp@2x.jpg"
                    data-srcset="assets/collage/climb-04-crimp.jpg 600w, assets/collage/climb-04-crimp@2x.jpg 1200w"
                    sizes="(min-width: 1024px) 30vw, 50vw"
-                   width="1200" height="800" decoding="async" alt="Igor Shatsev climbing an outdoor rock face on a top rope, reaching for a hold.">
-              <noscript><img src="assets/collage/climb-04-crimp@2x.jpg" srcset="assets/collage/climb-04-crimp.jpg 600w, assets/collage/climb-04-crimp@2x.jpg 1200w" sizes="(min-width: 1024px) 30vw, 50vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev climbing an outdoor rock face on a top rope, reaching for a hold."></noscript>
+                   width="1200" height="800" decoding="async" alt="Igor Shatsev climbing an outdoor rock face on a top rope, reaching for a hold." data-alt-ru="Игорь Шацев лезет по скале с верхней страховкой, тянется к зацепке.">
+              <noscript><img src="assets/collage/climb-04-crimp@2x.jpg" srcset="assets/collage/climb-04-crimp.jpg 600w, assets/collage/climb-04-crimp@2x.jpg 1200w" sizes="(min-width: 1024px) 30vw, 50vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev climbing an outdoor rock face on a top rope, reaching for a hold." data-alt-ru="Игорь Шацев лезет по скале с верхней страховкой, тянется к зацепке."></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">14</span> <span data-en="On rock, mid-route." data-ru="На скале, в середине маршрута.">On rock, mid-route.</span></figcaption>
           </figure>
@@ -1247,8 +1247,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
               <picture><source type="image/webp" data-srcset="assets/collage/climb-06-wide.webp 600w, assets/collage/climb-06-wide@2x.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw"><img data-src="assets/collage/climb-06-wide@2x.jpg"
                    data-srcset="assets/collage/climb-06-wide.jpg 600w, assets/collage/climb-06-wide@2x.jpg 1200w"
                    sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw"
-                   width="1200" height="800" decoding="async" alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor."></picture>
-              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-06-wide.webp 600w, assets/collage/climb-06-wide@2x.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw"><img src="assets/collage/climb-06-wide@2x.jpg" srcset="assets/collage/climb-06-wide.jpg 600w, assets/collage/climb-06-wide@2x.jpg 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor."></picture></noscript>
+                   width="1200" height="800" decoding="async" alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor." data-alt-ru="Игорь Шацев посреди движения на крутой нависающей боулдеринговой стене, снято с пола."></picture>
+              <noscript><picture><source type="image/webp" srcset="assets/collage/climb-06-wide.webp 600w, assets/collage/climb-06-wide@2x.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw"><img src="assets/collage/climb-06-wide@2x.jpg" srcset="assets/collage/climb-06-wide.jpg 600w, assets/collage/climb-06-wide@2x.jpg 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Igor Shatsev mid-move on a steep overhanging bouldering wall, shot from the floor." data-alt-ru="Игорь Шацев посреди движения на крутой нависающей боулдеринговой стене, снято с пола."></picture></noscript>
             </div>
             <figcaption><span class="fig__no" aria-hidden="true">15</span> <span data-en="The board, from the floor." data-ru="Борд, вид снизу.">The board, from the floor.</span></figcaption>
           </figure>
