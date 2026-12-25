@@ -50,11 +50,11 @@ FIGURE = ladder([
     # DRAFT: the first sentence, and the first row (the z said as spelt,
     # the house figure's mistake). The last sentence is the post's.
     ("I used to work. " + ipa(f"/ˈjuː{D('z')}d tə/"), "en", "by the spelling", "по написанию"),
-    ("I used to work. " + ipa(f"/ˈjuː{I('s')} tə/"), "en", "hisses · used to", "шипит · раньше"),
+    ("I used to work. " + ipa(f"/ˈjuː{I('s')} tə/"), "en", "hisses · used to", "свистит · раньше"),
     (f"I used a laptop. {ipa('/juːzd/')}", "en", "buzzes · used", "звенит · использовал"),
 ], "Fig. 1. A hiss means used to, a buzz means used.",
    # The post's last line.
-   "Рис. 1. Шипит — раньше. Звенит — использовал.", "fig-used-to")
+   "Рис. 1. Свистит — раньше. Звенит — использовал.", "fig-used-to")
 
 
 def cell(phrase, ru):
@@ -65,11 +65,11 @@ def cell(phrase, ru):
 def body(note):
     words = section("words", "\n".join([
         # The post's middle paragraphs.
-        head2("A hiss or a buzz.", "Шипит или звенит.",
+        head2("A hiss or a buzz.", "Свистит или звенит.",
               "Used to is said with a voiceless s, " + ipa("/ˈjuːs tə/") + ", and so is be used to: [[the used to in I used to and in I’m used to sounds the same]]. Used as an ordinary verb keeps its voiced z: use " + ipa("/juːz/") + ", used " + ipa("/juːzd/") + ".",
               "Used to произносится с глухим s, «юстə», " + ipa("/ˈjuːs tə/") + ", и be used to тоже: [[used to в I used to и в I’m used to звучит одинаково]]. А used как обычный глагол сохраняет звонкий z, «юзд»: use " + ipa("/juːz/") + ", used " + ipa("/juːzd/") + "."),
         register("Six pairs: used to and used", "Шесть пар: used to и used",
-                 [("Hisses: s", "Шипит: s"), ("Buzzes: z", "Звенит: z")],
+                 [("Hisses: s", "Свистит: s"), ("Buzzes: z", "Звенит: z")],
                  [[cell(a, b), ("register__w", cell(c, d))] for a, b, c, d in PAIRS], cls=" register--pairs"),
         # 2026-12-24: why working, and not work, has its own note.
         '  <p class="note-cite note-cite--also reveal"><span data-l="en">Be used to takes working, not work. <a class="note-source__link" href="/notes/look-forward-to/">Here’s why</a>.</span>'
@@ -92,9 +92,9 @@ def body(note):
     say = section("practice", "\n".join([
         head2("Say it out loud.", "Скажите вслух.",
               "Left column: hiss the s and keep the to short and unstressed. Right column: let the z buzz into a light d.",
-              "Левая колонка: s пусть шипит, to — коротко, без ударения. Правая: z звенит и переходит в лёгкое d."),
+              "Левая колонка: s пусть свистит, to — коротко, без ударения. Правая: z звенит и переходит в лёгкое d."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ25): these twelve sentences are not from the post. -->",
-        practice_pair(("It hisses", "Шипит", "used to, be used to", "раньше, привык", HISS),
+        practice_pair(("It hisses", "Свистит", "used to, be used to", "раньше, привык", HISS),
                       ("It buzzes", "Звенит", "use, used: the verb", "use, used — глагол", BUZZ)),
     ]))
     return "\n\n".join([words, why, say])
@@ -118,7 +118,7 @@ NOTE = dict(
     h1_en=["Listen", "for the s."], h1_ru=["Слушайте", "звук s."],
     # The post's first paragraph, then its cue. The English is a DRAFT.
     stand_en="A student recently asked me how to tell used to (раньше) from used (использовал). Used meaning “made use of” usually has no to after it, but you can’t rely on hearing the to: in fast speech it’s easy to miss. [[Listen for the s instead: in used to it hisses, in used it buzzes.]]",
-    stand_ru="Недавно ученик спросил, как отличить used to («раньше») от used («использовал»). После «использовал» to обычно не бывает, но полагаться на to нельзя: в беглой речи его легко не услышать. [[Слушайте s: в used to он шипит, в used звенит.]]",
+    stand_ru="Недавно ученик спросил, как отличить used to («раньше») от used («использовал»). После «использовал» to обычно не бывает, но полагаться на to нельзя: в беглой речи его легко не услышать. [[Слушайте s: в used to он свистит, в used звенит.]]",
     figure=FIGURE,
     comment="/notes/used-to/: Igor's LinkedIn post on hearing used to and used, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="Used to or used? How to hear the difference — Igor Shatsev",

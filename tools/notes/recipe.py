@@ -40,7 +40,7 @@ TEST = [
     (f"The doctor gave me a {CUT('recipe')} for antibiotics.", False, "«рецепт от врача»", "«рецепт от врача»",
      f"The doctor gave me a {I('prescription')} for antibiotics."),
     ("Please keep your receipt.", True, "", "", ""),
-    (f"Could you send me the {CUT('receipt')} for your banana bread? I want to bake it.", False, "«рецепт банановой выпечки»", "«рецепт банановой выпечки»",
+    (f"Could you send me the {CUT('receipt')} for your banana bread? I want to bake it.", False, "«рецепт бананового хлеба»", "«рецепт бананового хлеба»",
      f"Could you send me the {I('recipe')} for your banana bread? I want to bake it."),
     ("Please confirm receipt of this email.", True, "", "", ""),
     (f"Send me the taxi {CUT('recipe')} so I can expense it.", False, "«чек за такси»", "«чек за такси»",

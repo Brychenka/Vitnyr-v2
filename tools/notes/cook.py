@@ -75,7 +75,7 @@ def body(note):
         # The post's "why" and the slide's line as the heading.
         head2("Appliances, not professions.", "Приборы, а не профессии.",
               "Russian speakers tend to read -er as a job, and they’re often right: {{builder}}, {{dancer}}, {{singer}}. But English also uses -er for machines, and cooker is one of them. A few more like it:",
-              "У носителей русского есть привычка связывать -er с профессией, и во многом они правы: {{builder}}, {{dancer}}, {{singer}}. Но в английском -er бывает и у приборов, и cooker — из их числа. Ещё несколько таких:"),
+              "Носители русского привыкли, что -er — это профессия, и часто так и есть: {{builder}}, {{dancer}}, {{singer}}. Но в английском -er бывает и у приборов, и cooker — из их числа. Ещё несколько таких:"),
         pull([
             ("тостер", "toaster", both("in the kitchen", "на кухне")),
             ("принтер", "printer", both("in the office", "в офисе")),

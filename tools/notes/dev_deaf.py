@@ -70,7 +70,7 @@ def body(note):
         # in leave, prize and code the last letter is a silent e, so "sound".
         head2("The vowel gives it away.", "Выдаёт гласная.",
               "It isn’t only the last sound. [[Before a voiced consonant the vowel stretches]], and the listener hears it before the consonant itself.",
-              "Дело не только в последнем звуке. [[Перед звонким согласным гласная тянется]], и это слышно раньше, чем сам согласный."),
+              "Дело не только в последнем звуке. [[Перед звонкой согласной гласная тянется]], и это слышно раньше, чем сама согласная."),
         register("Seven pairs: a voiced ending and a voiceless one", "Семь пар: звонкий конец и глухой",
                  [("Voiced (v d g z)", "Звонкий (v d g z)"), ("Voiceless (f t k s)", "Глухой (f t k s)")],
                  [[cell(f"<b>{a}</b>", b), ("register__w", cell(f"<b>{c}</b>", d))]
@@ -80,7 +80,7 @@ def body(note):
         # From slide 06-dub; the loanword rows are DRAFT (cold review: код and приз came from French).
         head2("Russian devoices the end of a word. English doesn’t.", "Русский оглушает конец слова. Английский — нет.",
               "In Russian {{дуб}} is said [дуп], {{код}} [кот], {{глаз}} [глас]: a voiced consonant at the end of a word goes voiceless, and you never hear yourself do it. [[The habit comes with you into English]], where the last sound can change the word. Words Russian borrowed from English bring it straight in:",
-              "По-русски {{дуб}} звучит как [дуп], {{код}} — [кот], {{глаз}} — [глас]: звонкий на конце слова оглушается, и мы этого не замечаем. [[Эта привычка переходит и в английский]], а там от последнего звука может зависеть смысл. Легче всего она проскальзывает в словах, пришедших из английского:"),
+              "По-русски {{дуб}} звучит как [дуп], {{код}} — [кот], {{глаз}} — [глас]: звонкая согласная на конце слова оглушается, и мы этого не замечаем. [[Эта привычка переходит и в английский]], а там от последнего звука может зависеть смысл. Легче всего она проскальзывает в словах, пришедших из английского:"),
         pull([
             ("баг [бак]", "bug", "≠ buck"),
             ("лог [лок]", "log", "≠ lock"),

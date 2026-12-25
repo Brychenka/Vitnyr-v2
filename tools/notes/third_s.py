@@ -74,7 +74,7 @@ def body(note):
         # The post's three reasons.
         head2("Easy to skip, hard to unlearn.", "Пропустить легко, переучиться трудно.",
               "The -s keeps slipping, for three reasons. Without it you’re still understood, so nothing forces you to fix it. You learn it at A1, and the habit of leaving it off forms right then. An old habit is hard to break. [[And while you speak, your working memory is busy with bigger things than one letter.]] When you write it, the spelling has traps of its own:",
-              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что ничто не заставляет её исправлять. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
+              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что исправляться ничто не заставляет. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
         pull([
             ("смотреть", "watch → watches", both("-es after s, sh, ch, x, z", "-es после s, sh, ch, x, z")),
             ("ходить", "go → goes", both("-es after o, as in does", "-es после o, как в does")),

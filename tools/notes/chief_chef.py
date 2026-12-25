@@ -70,7 +70,7 @@ def body(note):
         # Slide 5, «Правило на созвон».
         head2("Chief is a title. Chef is a cook.", "Chief — должность. Chef — повар.",
               "The word {{chief}} means whoever is in charge, and it lives in titles: chief engineer, chief of staff, the C in CEO. A {{chef}} works in a kitchen and nowhere else. In an office, the person you report to is your boss or your manager. [[Never my chief.]]",
-              "Слово {{chief}} — про того, кто во главе, и живёт оно в названиях должностей: chief engineer, chief of staff, буква C в CEO. А {{chef}} — только кухня, и больше нигде. В офисе своего начальника называют boss или manager. [[Но не my chief.]]"),
+              "Слово {{chief}} — про того, кто во главе, и живёт оно в названиях должностей: chief engineer, chief of staff, буква C в CEO. А {{chef}} — только кухня, и больше нигде. В офисе своего начальника называют boss или manager. [[My chief не говорят.]]"),
         register("Who’s who: eight titles in Russian and English", "Кто есть кто: восемь должностей по-русски и по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in ROLES], cls=" register--pairs"),
@@ -117,7 +117,7 @@ NOTE = dict(
     h1_en=["My boss", "is not a cook."], h1_ru=["Мой шеф —", "не повар."],
     # The post, cleaned, then slide 5 in one line. The English is a DRAFT.
     stand_en="When I ask clients what CEO stands for, I often hear that the C is for chef, a cook. It’s Chief Executive Officer: chief and chef are one letter apart and easy to mix up. [[A chief is in charge, a chef cooks, and the person you report to is your boss or your manager.]]",
-    stand_ru="Когда я спрашиваю клиентов, как расшифровывается CEO, часто слышу, что C — это chef, повар. На самом деле — Chief Executive Officer. Chief и chef отличаются одной буквой, и разницу легко не заметить. [[Chief — тот, кто во главе, chef — повар, а своего начальника называют boss или manager.]]",
+    stand_ru="Когда я спрашиваю клиентов, как расшифровывается CEO, часто слышу, что C — это chef, повар. На самом деле это Chief Executive Officer. Chief и chef отличаются одной буквой, и разницу легко не заметить. [[Chief — тот, кто во главе, chef — повар, а своего начальника называют boss или manager.]]",
     figure=FIGURE,
     comment="/notes/chief-chef/: Igor's LinkedIn post and carousel on chief and chef, set as a note. The Russian is his post and slides, lightly cleaned; the English is a translation, a draft for Igor to confirm.",
     title="“My chef told me…”? Chief vs chef — Igor Shatsev",

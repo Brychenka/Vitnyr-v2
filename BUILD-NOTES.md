@@ -9994,3 +9994,27 @@ A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
 its weight, and `.essay > .puzzle { max-width: none }`, which had never
 applied, began to. The chess note grew 21px. Only the pixel comparison with
 the old build saw it.
+
+## Every note, edited twice (2026-12-25, `feature/notes-line-edit`)
+
+Igor asked for two passes over the 36 notes instead of approving each line:
+one as an English editor, one as a Russian editor. About 80 small changes; no
+note changed its point, its headline or its share card.
+
+- **English:** lines translated word for word from Russian ("the one to fix",
+  "how they sound to a native ear"), a dangling "as a noun, the weight…",
+  "Finally I managed to" (which reads as relief) to "In the end". One
+  spelling for the whole library, British: analyse, recognise. A bare `)` as a
+  smile is Russian; the English has `:)`.
+- **Russian:** phrases built on English ones («разная работа», «наслушанный
+  паттерн»), the report tone in the calculation note, missing dashes before
+  «это», and phonetics words: consonants are feminine throughout, and s is a
+  свистящий, so used to «свистит», not «шипит».
+- **A number was wrong.** Danion's grip study (PubMed 17879895) gives the
+  margin on top of the minimum: 155% for climbers, 148% for others. That is
+  about two and a half times the force needed. The Russian said one and a
+  half; the English could be read both ways.
+- **The overgrip note has its sources**, five studies, each abstract read.
+  Igor's elbows are back in the Russian: both of his own drafts have them.
+- **Aagaard is «Огард» in Russian**, as on his Russian editions.
+- Still not readable from here: McVittie's elbow article (NQ40).

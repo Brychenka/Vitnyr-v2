@@ -76,13 +76,13 @@ def body(note):
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Angry at a person is common too, especially in American English (Are you angry at me?), where mad at is the everyday word. '
         'On never introduces who or what you’re angry with: angry on someone’s behalf means angry for them.</span>'
         '<span data-l="ru">Angry at о человеке тоже встречается, особенно в американском английском (Are you angry at me?), где в разговоре говорят mad at. '
-        'On никогда не вводит того, на кого злятся: angry on someone’s behalf — «злиться за кого-то, переживая за него».</span></p>',
+        'А с on никогда не называют того, на кого злятся: angry on someone’s behalf — «злиться за кого-то, переживая за него».</span></p>',
     ]))
     why = section("why", "\n".join([
         # Page 2, "Why your brain defaults to ON", and the post's advice.
         head2("НА isn’t ON.", "НА — не ON.",
               "In Russian, anger lands on its target: {{злюсь на тебя}}. Word for word that’s {{angry on you}}. Prepositions rarely translate one to one. [[With most of them, switch off intuition until you’ve seen enough English, or the brain falls back on Russian.]] The same на hides behind other words:",
-              "По-русски злость направлена на цель: {{злюсь на тебя}}. Дословно это {{angry on you}}. Предлоги редко переводятся один в один. [[С большинством из них лучше отключить интуицию, пока не насмотритесь английского, иначе мозг подставит русский.]] То же «на» прячется и в других словах:"),
+              "По-русски злость направлена на цель: {{злюсь на тебя}}. Дословно это {{angry on you}}. Предлоги редко переводятся один в один. [[С большинством из них лучше отключить интуицию, пока не наслушаетесь и не начитаетесь английского, иначе мозг подставит русский.]] То же «на» прячется и в других словах:"),
         pull([
             ("жаловаться на что-то", "complain about something", both("about: a thing", "about — повод")),
             ("кричать на кого-то", "shout at someone", both("at: a target", "at — цель")),

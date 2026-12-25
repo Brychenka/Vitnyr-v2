@@ -75,7 +75,7 @@ def body(note):
     words = section("words", "\n".join([
         head2("Edit changes a text. Redact hides parts of it.", "Edit правит текст. Redact скрывает его части.",
               "Almost everything you’d say with редактировать, редактор or редакция, English says with [[edit, editor or the editors]]. In everyday English, redact does one job: hiding parts of a document before other people see it.",
-              "Почти всё, что по-русски «редактировать», «редактор» или «редакция», по-английски — [[edit, editor или the editors]]. В обычном английском redact нужен для одного: убрать что-то из документа, прежде чем его увидят другие."),
+              "Почти всё, что по-русски «редактировать», «редактор» или «редакция», по-английски — [[edit, editor или the editors]]. В обычном английском redact нужен для одного: скрыть часть документа, прежде чем его увидят другие."),
         register("Eight phrases with редакт-, and what English says", "Восемь фраз с корнем «редакт-» и как сказать по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
