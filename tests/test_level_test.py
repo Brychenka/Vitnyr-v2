@@ -355,6 +355,19 @@ def test_start_is_on_a_laptops_first_screen(open_site, lang, size):
         assert know["y"] > start["y"] + start["height"]
 
 
+def test_russian_lines_break_well_in_the_screens_the_script_writes(open_site):
+    page, _ = open_site(path=PATH, lang="ru", reduced_motion=True)
+    sit(page, until="self")
+    text = page.locator("#app").evaluate("e => e.textContent")
+    assert "\u00a0" in text
+    assert not re.search(r"(?<![\w-])[а-яё] \w|\w [—–] ", text, re.I), text
+
+
+def test_no_lookbehind_in_the_script():
+    """Safari before 16.4 refuses a whole file that has one."""
+    assert "(?<" not in (REPO_ROOT / PATH / "test.js").read_text()
+
+
 def test_a_phones_result_offers_the_lesson_under_the_level(open_site):
     page, _ = open_site(path=PATH, lang="en", viewport={"width": 390, "height": 664}, has_touch=True, reduced_motion=True)
     sit(page)

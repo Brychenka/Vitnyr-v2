@@ -680,7 +680,10 @@ const tt = key => { const v = t()[key]; return v && typeof v === 'object' && !Ar
 const li = () => (lang() === 'ru' ? 1 : 0);
 const raw = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* For anything shown: curly quotes and apostrophes, as on the rest of the site. What the reader types keeps its own (raw). */
-const esc = s => raw(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’'));
+const esc = s => raw(glue(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’')));
+/* The build's rule for Russian line breaks (no_stranded_words in tools/build/site.py), for words written here: в, и, с stay
+   with the next word and a dash with the one before. No lookbehind: before 16.4 Safari would refuse the whole file. */
+const glue = s => s.replace(/(^|[^\wа-яё-])((?:[а-яё]\s+)+)(?=\S)/gi, (m, before, words) => before + words.replace(/\s+/g, '\u00a0')).replace(/(\S)\s+(?=[—–](?:\s|$))/g, '$1\u00a0');
 const blank = s => esc(s).replace('___', '<span class="gap">&nbsp;</span>');
 /* ---------- measurement ---------- */
 const GRID = []; for (let x = 0; x <= 7.0001; x += 0.05) GRID.push(x);
