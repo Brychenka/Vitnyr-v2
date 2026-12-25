@@ -340,6 +340,21 @@ def test_start_is_on_a_phones_first_screen(open_site, lang, size):
     assert first["y"] > start["y"] + start["height"]
 
 
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(768, 700), (1024, 600), (1280, 600), (1440, 780)])
+def test_start_is_on_a_laptops_first_screen(open_site, lang, size):
+    """In a 1280x600 window its foot was at 719px, 824 in Russian, beside an
+    empty half. From 900px the list stands there."""
+    page, _ = open_site(path=PATH, lang=lang, viewport=dict(zip(("width", "height"), size)), reduced_motion=True)
+    start, know = page.locator("#start").bounding_box(), page.locator(".tintro__know").bounding_box()
+    assert start["y"] + start["height"] <= size[1]
+    if size[0] >= 900:
+        lede = page.locator(".tintro > .tlede").bounding_box()
+        assert abs(know["y"] - lede["y"]) < 1 and know["x"] > lede["x"] + lede["width"]
+    else:
+        assert know["y"] > start["y"] + start["height"]
+
+
 def test_a_phones_result_offers_the_lesson_under_the_level(open_site):
     page, _ = open_site(path=PATH, lang="en", viewport={"width": 390, "height": 664}, has_touch=True, reduced_motion=True)
     sit(page)
