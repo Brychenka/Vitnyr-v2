@@ -298,6 +298,19 @@ def test_a_discipline_photo_stands_beside_its_title(open_site, path, lang, vp):
     assert r["cta"] <= vp[1]
 
 
+@pytest.mark.parametrize("vp", [(744, 1026), (768, 1024), (820, 1180)])
+def test_a_tablets_first_screen_shows_igor_not_a_plant(open_site, vp):
+    """The English photo is upright: across a tablet it was 864px tall, and the
+    first screen ended at his hair. Face: 31-51% of the photo's height."""
+    page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, path="english/", reduced_motion=True)
+    slot, img = [page.locator(f".page-hero__photo {s}").bounding_box() for s in (".collage__slot", "img")]
+    assert abs(slot["width"] / slot["height"] - 1.5) < .01
+    assert abs(img["height"] - slot["height"]) < 1      # cropped by object-fit, not cut off below
+    drawn = slot["width"] * 1.25
+    chin = slot["y"] - (drawn - slot["height"]) * .48 + drawn * .51
+    assert slot["y"] < chin < vp[1]
+
+
 @pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
 def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
     """At the 52px phone floor it took four lines, «это» alone on the third."""

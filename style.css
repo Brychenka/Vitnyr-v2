@@ -317,6 +317,10 @@
      multiply there would turn the photo black. The lightbox shows the photo
      itself, unblended, with its own filter. */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.04);
+  /* For a dim photo that has to show a face small, on both grounds: the English
+     page's, taken in a café at night. A figure takes it as its own
+     --collage-filter. Past about 1.4 the lit wall in it turns blank. */
+  --collage-filter-lit: grayscale(1) contrast(1.04) brightness(1.25);
   --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
   --photo-blend: multiply;
   --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
@@ -3488,7 +3492,6 @@ html.js .collage .reveal.is-in .collage__slot {
   .hero--discipline .page-hero__text { grid-area: text; align-self: start; }
   .hero--discipline .page-hero__photo { grid-area: face; align-self: start; }
   .hero--discipline .page-hero__photo .collage__slot { aspect-ratio: 4 / 5; }
-  .hero--discipline .page-hero__photo img { object-position: var(--crop, 50% 50%); }
   html[data-lang="ru"] .hero--discipline .hero__title {
     font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
   }
@@ -3496,7 +3499,12 @@ html.js .collage .reveal.is-in .collage__slot {
 .page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
 .page-hero__photo { margin: 0; min-width: 0; }
-.page-hero__photo .collage__slot { aspect-ratio: 3 / 2; }
+/* The row is held to the box: left to itself it grows to a photo taller than
+   the box, which then shows the photo's top and cuts the rest off. */
+.page-hero__photo .collage__slot { aspect-ratio: 3 / 2; grid-template-rows: minmax(0, 1fr); }
+/* An upright photo keeps its shape on a phone. On a tablet it was 864px tall,
+   and the first screen ended at Igor's hair. */
+@media (max-width: 680px) { .page-hero__photo--tall .collage__slot { aspect-ratio: 4 / 5; } }
 /* A phone on its side: the photo at its own shape, no taller than the screen
    under the masthead. At the full width it was nearly three screens tall. */
 @media (max-width: 899.98px) and (max-height: 480px) and (orientation: landscape) {
@@ -3511,7 +3519,8 @@ html.js .collage .reveal.is-in .collage__slot {
    ratio box), without the collage's lightbox or hover zoom. */
 .page-hero__photo img {
   display: block; width: 100%; height: 100%;
-  object-fit: cover; filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
+  object-fit: cover; object-position: var(--crop, 50% 50%);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
 .page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
