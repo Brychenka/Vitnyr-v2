@@ -26,14 +26,13 @@ def tap(page, selector):
     page.locator(selector).first.click()
 
 
-def sit(page, until="result", role="dev", goal="interview", level="4"):
+def sit(page, until="result", field="it", goal="interview", level="4"):
     """Answers everything right up to a screen (or to the end)."""
     def at():
         return page.evaluate(STATE)["sc"] if page.evaluate(STATE) else "intro"
     steps = {
         "intro": lambda: tap(page, "#start"),
-        "role": lambda: (tap(page, f"[data-role={role}]"), role == "nonit" and tap(page, "[data-field=health]"),
-                         tap(page, f"[data-goal={goal}]"), tap(page, "#nx")),
+        "role": lambda: (tap(page, f"[data-field={field}]"), tap(page, f"[data-goal={goal}]"), tap(page, "#nx")),
         "self": lambda: tap(page, f"[data-self='{level}']"),
         "study": lambda: tap(page, "#nx"),
         "rf": lambda: tap(page, "[data-rf='%d']" % page.evaluate(
@@ -80,16 +79,44 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
 def test_a_russian_sitting_outside_it(open_site, console_guard):
     page, _ = open_site(path=PATH, lang="ru", reduced_motion=True, viewport=NARROW, has_touch=True)
     console_guard.watch(page)
-    sit(page, role="nonit", goal="travel", level="2")
+    sit(page, field="health", goal="travel", level="2")
     assert "Ваши навыки" in page.locator("#app").inner_text()
     assert not horizontal_overflow(page)
     console_guard.assert_clean()
 
 
+def test_everyone_answers_one_question_about_what_they_do(open_site):
+    """It used to open with eight IT jobs and "Not in IT", and never used the
+    job: a student had to say what they weren't before finding themselves."""
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True, viewport=NARROW, has_touch=True)
+    sit(page, until="role")
+    fields = page.locator("[data-field]")
+    assert fields.evaluate_all("b => b.map(x => x.dataset.field)")[:2] == ["it", "student"]
+    goals = lambda: page.locator("[data-goal]").evaluate_all("b => b.map(x => x.dataset.goal)")
+    for i in range(fields.count()):
+        tap(page, f"[data-field] >> nth={i}")
+        assert page.locator("[data-field][aria-pressed=true]").count() == 1
+        assert ("interview" in goals()) == (i == 0)      # the IT goals are for IT
+
+
+@pytest.mark.parametrize("role,field,now", [("dev", "", "it"), ("new", "", "it"), ("nonit", "health", "health"), ("nonit", "", ""), ("", "", "")])
+def test_a_sitting_saved_before_the_one_question_carries_on(open_site, role, field, now):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="self")
+    page.evaluate("""([role, field]) => { const s = JSON.parse(localStorage.getItem('vitnyr-test-v2'));
+        s.role = role; s.field = field; localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""", [role, field])
+    page.reload()
+    tap(page, "#undo")
+    state = page.evaluate(STATE)
+    assert (state["field"], state["sc"], "role" in state) == (now, "role", False)
+    pressed = page.locator("[data-field][aria-pressed=true]").evaluate_all("b => b.map(x => x.dataset.field)")
+    assert pressed == ([now] if now else [])
+
+
 def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
     sit(page, until="role")
-    tap(page, "[data-role=dev]")
+    tap(page, "[data-field=it]")
     offered = page.locator("[data-goal]").all_inner_texts()
     goals = ["life", "interview", "own"]
     for goal in goals:
@@ -290,7 +317,7 @@ def test_it_runs_when_the_animation_scripts_never_arrive(open_site):
     assert page.evaluate("!window.gsap && !document.documentElement.classList.contains('js')")
     assert not page.locator(".nojs").is_visible()
     tap(page, "#start")
-    assert page.locator("[data-role=dev]").is_visible()
+    assert page.locator("[data-field=it]").is_visible()
 
 
 @pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
