@@ -9994,3 +9994,37 @@ A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
 its weight, and `.essay > .puzzle { max-width: none }`, which had never
 applied, began to. The chess note grew 21px. Only the pixel comparison with
 the old build saw it.
+
+## The test's start, Russian line breaks, a lighter photo (2026-12-25, `feature/test-start-breaks-photo`)
+
+Four changes Igor picked from the design review, each built in the simplest
+of the ways compared.
+
+- **The level test asks one thing about you.** It opened with eight IT jobs
+  and "Not in IT", which led to a second list. The job was never used: only
+  IT or not picks the questions. Now one list of nine, IT first, students
+  second. `S.role` is gone and `S.field` says it all; a sitting saved
+  before carries on. "School or university" alone could be a teacher's
+  answer, so it says "School or university student" / «Учусь в школе или
+  вузе».
+- **"Start the test" is on the first screen everywhere.** In a 1280x600
+  window its foot was at 719px (Russian 824), now 480 (585). The button
+  comes before "At the end you'll know" in the HTML itself, so the phone's
+  `order` rules went; from 900px that list stands in the empty right half.
+- **Russian lines break well.** A one-letter word doesn't end a line, a dash
+  doesn't start one: the build puts a non-breaking space there
+  (`no_stranded_words` in `tools/build/site.py`), about 44 bytes a page and
+  no script. On 44 pages at 320, 390 and 1440px, 759 bad breaks became 9,
+  letters that the notes quote as letters among them. Write ordinary spaces;
+  the static files and the artifact don't show it. The test writes its own
+  screens, so `glue` in `test.js` repeats the rule.
+- **The English photo is printed lighter, and wide on a tablet.** The figure
+  takes `--collage-filter-lit`; the same photo elsewhere is unchanged. A tone
+  curve saved into the file kept more of the tiles but left the face as grey
+  as the wall behind it. Between 681 and 899px the photo is 3:2 like the
+  other two pages', so the first screen shows Igor and not the plant.
+
+Two traps. A regular expression with a lookbehind makes Safari before 16.4
+refuse the whole script, so `glue` has none (a test checks). And a grid row
+left at `auto` grows to a tall photo: the box was 3:2 but showed the photo's
+top, until the row was `minmax(0, 1fr)`.
