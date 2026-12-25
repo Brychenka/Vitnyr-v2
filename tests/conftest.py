@@ -63,6 +63,15 @@ def tool(name):
 
 
 @pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args):
+    """On Linux (GitHub) headless Chromium rounds each letter to whole pixels,
+    so text came out up to a pixel or more narrower or wider than on a Mac and
+    the tests that measure it failed. Other systems ignore the flag."""
+    args = [*browser_type_launch_args.get("args", []), "--font-render-hinting=none"]
+    return {**browser_type_launch_args, "args": args}
+
+
+@pytest.fixture(scope="session")
 def deploy(tmp_path_factory):
     """The deploy build (build.sh) of this working tree, in a folder of its own:
     what Cloudflare publishes, dist/ and functions/."""
