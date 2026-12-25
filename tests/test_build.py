@@ -4,11 +4,16 @@ on their way to the live site. How they are served is test_one_language.py's."""
 import base64
 import gzip
 import hashlib
+import importlib.util
 import re
 
 import pytest
 
-from conftest import NARROW, WIDE
+from conftest import NARROW, REPO_ROOT, WIDE
+
+_spec = importlib.util.spec_from_file_location("build_site", REPO_ROOT / "tools/build/site.py")
+site = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(site)
 
 MAIN = ["index.html", "english/index.html", "chess/index.html", "climbing/index.html"]
 
@@ -109,6 +114,35 @@ def test_a_russian_page_says_everything_in_russian(dist):
         russian = "_ru" in page.parts
         wrong = [w for w in said if bool(re.search("[а-яё]", w, re.I)) != russian]
         assert not wrong, (page, wrong)
+
+
+def test_russian_lines_break_well(dist):
+    """A one-letter word never ends a line and a dash never starts one."""
+    for page in (dist / "_ru").rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        body = re.sub(r"<(script|style|svg)\b.*?</\1>", "", html[html.index("<body"):], flags=re.S)
+        # theme.js writes data-ru into the page again on load
+        for text in re.findall(r">([^<]+)", body) + re.findall(r'data-ru="([^"]+)"', body):
+            bad = re.search(r"(?<![\w-])[а-яё][ \t\n]+\S|\S[ \t\n]+[—–](\s|$)", text, re.I)
+            assert not bad, (page, text)
+    for f in MAIN:       # the English page is left as written
+        built, written = [(d / f).read_text(encoding="utf-8").count("\u00a0") for d in (dist, REPO_ROOT)]
+        assert built == written, f
+
+
+@pytest.mark.parametrize("html,want", [
+    ("<p>Я и в дом, а потом — нет</p>", "<p>Я~и~в~дом, а~потом~— нет</p>"),
+    ("<p>знаете, а\n   говорите</p>", "<p>знаете, а~говорите</p>"),
+    ("<p>живу в <b>Ереване</b> — и рад</p>", "<p>живу в~<b>Ереване</b>~— и~рад</p>"),
+    ("<p>\n  — Привет\n</p>", "<p>\n  — Привет\n</p>"),            # nothing before the dash: no indent
+    ("<p>какой-то, из-за, C1–C2</p>", "<p>какой-то, из-за, C1–C2</p>"),
+    ("<pre>в дом</pre>", "<pre>в дом</pre>"),
+    ('<i data-ru="в дом">x</i>', '<i data-ru="в~дом">x</i>'),
+])
+def test_the_line_break_rule(html, want):
+    root = site.parse(html, "test")
+    site.no_stranded_words(root)
+    assert root.html().replace("\u00a0", "~") == want
 
 
 def test_the_policy_names_every_script_in_the_pages(dist):

@@ -154,10 +154,10 @@ def test_the_level_test_keeps_its_answers_across_the_switch(edge, reader):
     page = reader(edge + "/english/test/", reduced_motion="reduce")
     page.locator("#start").click()
     page.wait_for_timeout(450)
-    page.locator("[data-role=dev]").click()
+    page.locator("[data-field=it]").click()
     page.locator(".langswitch").click()
     page.wait_for_url("**/english/test/?lang=ru")
-    assert page.locator("[data-role=dev]").get_attribute("aria-pressed") == "true"
+    assert page.locator("[data-field=it]").get_attribute("aria-pressed") == "true"
     assert page.locator("h2").first.inner_text() == "Чем вы занимаетесь?"
     page.evaluate("localStorage.removeItem('vitnyr-test-v2')")
     page.reload()

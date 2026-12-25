@@ -189,6 +189,10 @@ Match internal links in CSS or JS by `href^=`, since Russian pages add
 
 Match whichever pattern the surrounding block uses; don't invent a third.
 
+In Russian write ordinary spaces: the build glues one-letter words and dashes to
+their neighbours (`no_stranded_words` in `tools/build/site.py`), so the static
+files don't show it.
+
 ### The reveal/motion system
 
 One easing curve: `cubic-bezier(.16, 1, .3, 1)`, defined once as `--e` in
