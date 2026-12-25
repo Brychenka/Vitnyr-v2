@@ -1,44 +1,40 @@
 """The live site sends one language per page (functions/_middleware.js,
-2026-12-19): these run the deploy layout under Cloudflare's own local runner,
+2026-12-19): these run the deploy build under Cloudflare's own local runner,
 because the static server the other tests use never runs the edge function.
 
-Skipped unless wrangler is there: `npm i -g wrangler@4`, or point WRANGLER at
-its binary."""
+They need wrangler (README.md: `npm install --prefix tests --no-save
+wrangler@4.177.0`). Without it they are skipped here and fail on GitHub, so
+the one piece of server code can't go untested unnoticed."""
 
 import os
 import re
-import shutil
 import socket
 import subprocess
+import urllib.error
 import urllib.request
 
 import pytest
 
-from conftest import NARROW, REPO_ROOT, _wait_for_port
+from conftest import NARROW, _wait_for_port, tool
 
-WRANGLER = os.environ.get("WRANGLER") or shutil.which("wrangler")
-pytestmark = pytest.mark.skipif(not WRANGLER, reason="wrangler not installed (set WRANGLER)")
+WRANGLER = tool("wrangler")
+pytestmark = pytest.mark.skipif(not WRANGLER and not os.environ.get("CI"),
+                                reason="wrangler not installed (tests/README.md)")
 
 PAGES = ["/", "/english/", "/chess/", "/climbing/", "/notes/", "/notes/feel/", "/notes/overgrip/", "/notes/climbing/",
          "/english/test/"]
 
 
 @pytest.fixture(scope="module")
-def edge(tmp_path_factory):
-    site = tmp_path_factory.mktemp("edge")
-    dist = site / "dist"
-    dist.mkdir()
-    for f in ("index.html", "style.css", "theme.js", "main.js", "404.html", "_headers"):
-        shutil.copy(REPO_ROOT / f, dist / f)
-    for d in ("assets", "english", "chess", "climbing", "notes"):
-        shutil.copytree(REPO_ROOT / d, dist / d)
-    shutil.copytree(REPO_ROOT / "functions", site / "functions")
+def edge(deploy):
+    assert WRANGLER, "wrangler is missing: see tests/README.md"
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     proc = subprocess.Popen(
-        [WRANGLER, "pages", "dev", "dist", "--port", str(port), "--ip", "127.0.0.1", "--compatibility-date", "2026-01-01"],
-        cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        [WRANGLER, "pages", "dev", "dist", "--port", str(port), "--ip", "127.0.0.1", "--compatibility-date", "2026-01-01",
+         "--inspector-port", "0"],     # its fixed default stops two runs side by side
+        cwd=deploy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         env={**os.environ, "WRANGLER_SEND_METRICS": "false", "CI": "1"})
     try:
         _wait_for_port("127.0.0.1", port, 60)
@@ -168,3 +164,60 @@ def test_the_level_test_keeps_its_answers_across_the_switch(edge, reader):
     assert page.locator("h1").inner_text().startswith("Каждое плато")
     assert page.locator(".tools__hint").get_attribute("href") == "/english/?lang=ru#contact"
     assert not page.errors
+
+
+def ask(url, **headers):
+    """Status, headers and body, redirects not followed."""
+    class Stay(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a):
+            return None
+    try:
+        r = urllib.request.build_opener(Stay).open(urllib.request.Request(url, headers=headers))
+    except urllib.error.HTTPError as e:
+        r = e
+    return r.status, r.headers, r.read()
+
+
+@pytest.mark.parametrize("path", ["/", "/?lang=ru", "/chess/", "/chess/?lang=ru"])
+def test_a_returning_browser_does_not_download_the_page_again(edge, path):
+    """The function once rewrote every page as it went out, so each visit cost
+    the whole page again (2026-12-25). Cloudflare takes the ETag off HTML on
+    the real site, which this runner doesn't show: Last-Modified has to do."""
+    status, headers, body = ask(edge + path)
+    assert status == 200 and body and headers["Last-Modified"], dict(headers)
+    again = ask(edge + path, **{"If-Modified-Since": headers["Last-Modified"]})
+    assert (again[0], again[2]) == (304, b"")
+    assert again[1]["Cache-Control"] == headers["Cache-Control"]
+    # any other build, newer or older, sends the page
+    for other in ("Mon, 01 Jan 2024 00:00:00 GMT", "Fri, 01 Jan 2100 00:00:00 GMT"):
+        assert ask(edge + path, **{"If-Modified-Since": other})[0] == 200
+    assert ask(edge + path, **{"If-None-Match": headers["ETag"]})[0] == 304
+
+
+@pytest.mark.parametrize("asked,to", [
+    ("/english?lang=ru", "/english/?lang=ru"),
+    ("/english/index.html?lang=ru", "/english/?lang=ru"),
+    ("/_ru/english/", "/english/?lang=ru"),        # the build's own folder is not an address
+    ("/_ru/", "/?lang=ru"),
+    ("/notes/finger-injury/?lang=ru", "/notes/rest-alone/?lang=ru"),
+])
+def test_redirects_keep_the_language_and_hide_the_folder(edge, asked, to):
+    status, headers, _ = ask(edge + asked)
+    assert status in (301, 308) and headers["Location"].replace(edge, "") == to
+
+
+def test_a_wrong_address_answers_in_its_language(edge):
+    for path, words in (("/nope", "This page isn’t here"), ("/nope?lang=ru", "Этой страницы нет")):
+        status, headers, body = ask(edge + path)
+        assert status == 404 and words in body.decode(), path
+        assert headers["Cache-Control"] == "no-store"
+
+
+def test_what_is_named_by_its_content_is_kept_for_a_year(edge):
+    """One rule per file: two matching rules in _headers are joined, and the
+    vendor scripts were kept for minutes instead of a year."""
+    page = ask(edge + "/")[2].decode()
+    files = re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"', page)
+    assert len(files) == 6, files
+    for f in files:
+        assert ask(edge + f)[1]["Cache-Control"] == "public, max-age=31536000, immutable", f

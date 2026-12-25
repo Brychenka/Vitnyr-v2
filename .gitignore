@@ -33,3 +33,7 @@ reference/linkedin-posts/older/shoe-1.jpg
 
 # Site audit screenshots: local only
 reference/site-audit-2026-12/shots/
+
+# Cloudflare's local runner, for the edge-function tests (tests/README.md)
+tests/node_modules/
+.wrangler/

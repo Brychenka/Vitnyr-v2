@@ -23,8 +23,8 @@
      still renders complete. main.js removes it if GSAP failed to load. */
   document.documentElement.classList.add('js');
 
-  /* The masthead mark draws itself once per visit (initLockmark in
-     main.js); on every later page it is there from the first frame. */
+  /* The masthead mark draws itself once per visit (style.css, .lockup);
+     on every later page it is there from the first frame. */
   try { if (sessionStorage.getItem('vitnyr-mark-drawn')) document.documentElement.classList.add('mark-drawn'); } catch (e) {}
 
   /* The page being left, in a page-to-page view transition: name what

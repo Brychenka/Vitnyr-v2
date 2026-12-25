@@ -11,7 +11,9 @@ The site is static (no build, no framework). These fixtures:
   * expose `console_guard` to assert a page produced no console errors.
 """
 
+import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -41,9 +43,60 @@ def _wait_for_port(host: str, port: int, timeout: float = 15.0) -> None:
     raise RuntimeError(f"server on {host}:{port} never came up")
 
 
+def pytest_collection_modifyitems(items):
+    """SHARD=2/6 runs every sixth test from the second on, so the suite can be
+    split into parts that run side by side (README.md, .github/workflows)."""
+    if os.environ.get("SHARD"):
+        part, of = map(int, os.environ["SHARD"].split("/"))
+        items[:] = items[part - 1::of]
+
+
+# Cloudflare's local runner and the minifier, from
+#   npm install --prefix tests --no-save wrangler@4.177.0
+_BIN = Path(__file__).resolve().parent / "node_modules" / ".bin"
+
+
+def tool(name):
+    """A command-line tool: $WRANGLER / $ESBUILD, else tests/node_modules, else PATH."""
+    local = _BIN / name
+    return os.environ.get(name.upper()) or (str(local) if local.exists() else shutil.which(name))
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args):
+    """On Linux (GitHub) headless Chromium rounds each letter to whole pixels,
+    so text came out up to a pixel or more narrower or wider than on a Mac and
+    the tests that measure it failed. Other systems ignore the flag."""
+    args = [*browser_type_launch_args.get("args", []), "--font-render-hinting=none"]
+    return {**browser_type_launch_args, "args": args}
+
+
+@pytest.fixture(scope="session")
+def deploy(tmp_path_factory):
+    """The deploy build (build.sh) of this working tree, in a folder of its own:
+    what Cloudflare publishes, dist/ and functions/."""
+    site = tmp_path_factory.mktemp("deploy") / "site"
+    shutil.copytree(REPO_ROOT, site, ignore=lambda d, names: {
+        n for n in names if n in ("tests", "reference", "dist", "node_modules") or n.startswith(".")})
+    # without a minifier the build ships unminified, which is all these tests need
+    subprocess.run(["sh", "build.sh"], cwd=site, check=True,
+                   env={**os.environ, "ESBUILD": tool("esbuild") or "false"})
+    return site
+
+
 @pytest.fixture(scope="session")
 def http_server():
     """`python -m http.server` rooted at the repo, on a free port."""
+    yield from _serve(REPO_ROOT)
+
+
+@pytest.fixture(scope="session")
+def deploy_server(deploy):
+    """The built pages on a plain static server: English, no edge function."""
+    yield from _serve(deploy / "dist")
+
+
+def _serve(folder):
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
     port = sock.getsockname()[1]
@@ -51,7 +104,7 @@ def http_server():
 
     proc = subprocess.Popen(
         [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
-        cwd=str(REPO_ROOT),
+        cwd=str(folder),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

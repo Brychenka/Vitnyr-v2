@@ -8806,7 +8806,8 @@ under Russian too, and the home snippet read "Where do you want to start?С
   finished "Test yourself" do not: it is a new page.
 - **CSS that matches a link by its address must use `^=`**: the masthead's
   icon labels matched `[href="/chess/"]` and would have died on Russian pages.
-- **The rewritten page keeps the static file's ETag**, so a change to the
+- **The rewritten page keeps the static file's ETag** (wrong: it lost it, see
+  2026-12-25), so a change to the
   middleware alone needs a `?v=` bump to reach returning readers.
 - `tests/test_one_language.py` runs the real function under wrangler; skipped
   without it (`WRANGLER=/path/to/wrangler`).
@@ -9901,3 +9902,62 @@ paragraph, which is two paragraphs now.
 - **Small**: the hero's message button takes the whole column; links inside a
   paragraph answer a 44px finger; the boards' coordinates are 12px, were 10;
   the overgrip figures that scroll say so.
+
+## Faster pages (2026-12-25, `feature/faster-pages`)
+
+Five fixes from a technical audit of the live site. Nothing looks different;
+the site arrives sooner. Measured with the CPU slowed 4x on a 1.6 Mbit/s,
+150 ms line: see the table at the end.
+
+- **The headline rises from the first paint.** It waited for the fonts, GSAP
+  and `main.js`, so on a slow phone the page stood without its headline for
+  over a second. Same rise, curve and stagger, now a CSS animation
+  (`line-rise`); the masthead mark draws with it the same way. `main.js` only
+  reports the landing (`watchHero`: `.hero-done`, `vitnyr:heroin`, which the
+  home mark waits for). The guard against a stuck tween went with the tween.
+  The level test no longer rewrites its opening screen on load, which would
+  start the title twice.
+- **Large engravings left the HTML** (`tools/build/`). They were 80% of the
+  home page. Each becomes a file named by its content; `engravings.js` puts
+  it back into the same `<svg>` about a screen before the reader gets there,
+  and fetches the rest once the page has loaded. Drawings in a hero stay in
+  the page. The footer clock looks its hands up on each tick, because its
+  drawing can now come after `main.js`. Without scripts a reader gets all the
+  text but not these drawings (they are `aria-hidden`; their descriptions
+  stay).
+- **Both languages are written at build time**, `dist/<page>` and
+  `dist/_ru/<page>`; no address changed. The edge function used to rewrite
+  every page on its way out, and nothing told a returning browser that it had
+  the page already, so every visit downloaded it all again. Now it only picks the
+  file, and a returning browser gets "304, not modified". `/_ru/...` redirects
+  to the public address. All 88 page-and-language pairs were compared, tag by
+  tag, with what the old function sent: identical apart from the changes here.
+- **CSS and JS are named by their content** and kept for a year. Two rules in
+  `_headers` matched the vendor scripts, and Cloudflare joins the values
+  instead of choosing one. The `?v=` keys no longer matter to the live site;
+  neither does the trap of asking for a new key before its deploy is live.
+  Plain `/style.css`, `/theme.js` and `/main.js` still answer, for browsers
+  holding an older page.
+- **Pages are recognised by the build's time, not their ETag.** The first
+  preview sent no ETag on its pages although the local runner did: Cloudflare
+  removes it from HTML after the function, strong or weak. So the build writes
+  `Last-Modified` into `_headers` and the function answers 304 to it. Check
+  this on a preview, not locally.
+- **The edge function is tested on every pull request**
+  (`.github/workflows/tests.yml`, six parts side by side). Its tests used to
+  be skipped wherever wrangler was missing, which was everywhere; on GitHub a
+  missing wrangler now fails.
+
+Old build against new, both under Cloudflare's local runner, median of three,
+milliseconds (repeatable with any throttled browser; no Safari or real phone
+was measured):
+
+| Page | first paint | headline starts | headline is in | scripts ready |
+|---|---|---|---|---|
+| Home | 1165 → 953 | 2373 → 1008 | 2937 → 1558 | 2280 → 1756 |
+| Home, Russian | 1175 → 968 | 2756 → 1023 | 3309 → 1588 | 2660 → 1740 |
+| English | 1102 → 959 | 2377 → 1014 | 2927 → 1564 | 1932 → 1794 |
+| A long note | 1250 → 1039 | 2348 → 1091 | 2827 → 1575 | 2247 → 1869 |
+
+Ten pages in both languages, themes and widths (375, 1280) were compared
+pixel by pixel with the old build: 78 of 80 identical, two differ by one pixel.

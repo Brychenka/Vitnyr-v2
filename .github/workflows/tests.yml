@@ -1,0 +1,39 @@
+# The whole test suite on every pull request, in six parts side by side.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -r tests/requirements.txt
+      - run: playwright install --with-deps chromium
+      # Cloudflare's local runner, for the edge-function tests
+      - run: npm install --prefix tests --no-save --no-package-lock wrangler@4.177.0
+      - run: pytest tests -q
+        env:
+          SHARD: ${{ matrix.part }}/6
