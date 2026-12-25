@@ -9994,3 +9994,11 @@ A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
 its weight, and `.essay > .puzzle { max-width: none }`, which had never
 applied, began to. The chess note grew 21px. Only the pixel comparison with
 the old build saw it.
+
+## One canonical, not two (2026-12-25, `feature/canonical-once`)
+
+The build put each page's canonical at the end of the head, after `theme.js`.
+That script runs on the spot, found none yet and added its own, so every live
+page named its address twice (the same address, so harmless). The build now
+writes it beside the alternates, above the script. The old test read the page
+as sent and saw one; the new check counts them after the scripts have run.

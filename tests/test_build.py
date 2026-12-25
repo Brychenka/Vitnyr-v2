@@ -87,6 +87,8 @@ def test_each_page_names_its_own_address(dist):
         address = rel.replace("_ru/", "", 1) if ru else rel
         want = "https://vitnyrcoach.com/" + address[:-len("index.html")] + ("?lang=ru" if ru else "")
         assert found == [want], rel
+        # above theme.js, which runs on the spot and would add a second
+        assert html.index('rel="canonical"') < html.index("/assets/app/theme."), rel
         lang = "ru" if ru else "en"
         assert f'hreflang="{lang}" href="{want}"' in html, rel
         seen.add(want)
