@@ -3871,6 +3871,14 @@ html.js .collage .reveal.is-in .collage__slot {
   text-decoration: underline; text-decoration-color: var(--ink-target);
   text-decoration-thickness: 2px; text-underline-offset: .28em;
 }
+/* Trial, on /notes/recipe/ only: the two words a row is about are set in the
+   headline's italic, the Russian in full ink and the English in green, with no
+   line under either. line-height keeps the taller serif from growing the row. */
+main:has(#fig-recipe) .register--pairs :is(.hit, ins) {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 1.16em; line-height: 1; text-decoration: none;
+}
+main:has(#fig-recipe) .register--pairs .hit { color: var(--fg); }
 
 /* Why: the Russian look-alikes, each beside the English word it drags:
    Russian under the heading's column, English under the lede's. */
