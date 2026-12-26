@@ -322,7 +322,7 @@ const HABITS = [
     [['I reread my notes or the list', 'Перечитываю записи или список'], 'h', 'reread'],
     [['I cover the translation and try to recall', 'Закрываю перевод и вспоминаю'], 'g', 'retrieval'],
     [['Flashcards in an app', 'Карточки в приложении'], 'g', 'retrieval'],
-    [['I don\'t really review', 'Особо не повторяю'], 'h', 'noreview']] },
+    [['I don\'t really review', 'Особо не повторяю'], 'h', 'norevisit']] },
   { q: ['When do you practise English?', 'Когда вы занимаетесь английским?'], o: [
     [['A little, most days', 'Понемногу почти каждый день'], 'g', 'spacing'],
     [['One or two long sessions a week', 'Один-два раза в неделю, зато долго'], '', ''],
@@ -374,6 +374,7 @@ const HABITS = [
 const HABIT_INFO = {
   reread: { n: ['Rereading instead of remembering', 'Перечитываете, а не вспоминаете'], w: ['Rereading feels like work, but you remember far more when you try to recall (Roediger & Karpicke, 2006).', 'Кажется, что перечитывать полезно, но лучше запоминается то, что вы пытались вспомнить сами (Roediger & Karpicke, 2006).'], f: ['Cover the translation, say the phrase, then check.', 'Закройте перевод, скажите фразу, потом проверьте.'] },
   noreview: { n: ['No regular practice', 'Занимаетесь нерегулярно'], w: ['If you don\'t go back to new words, most are gone in a few days. One lesson a week won\'t save them.', 'Если к новым словам не возвращаться, большинство забудется за несколько дней. Одним уроком в неделю их не спасти.'], f: ['Ten minutes four days a week is better than one long evening.', 'Десять минут четыре раза в неделю лучше, чем один длинный вечер.'] },
+  norevisit: { n: ['You don\'t go back to new words', 'Не возвращаетесь к новым словам'], w: ['Without review, most new words are gone in a few days.', 'Без повторения большинство новых слов забудется за несколько дней.'], f: ['Go back to a new word the next day, then once more a few days later.', 'Вернитесь к новому слову на следующий день, а потом ещё раз через несколько дней.'] },
   cram: { n: ['Cramming at the last minute', 'Зубрите в последний момент'], w: ['The same amount of practice stays with you longer if you spread it over several days (Cepeda et al., 2006).', 'Выученное держится дольше, если растянуть занятия на несколько дней (Cepeda et al., 2006).'], f: ['Take the time you already spend and split it into short daily sessions.', 'Возьмите то же время и разбейте его на короткие занятия каждый день.'] },
   avoid: { n: ['Going quiet when you\'re not sure', 'Молчите, когда не уверены'], w: ['You learn to speak by speaking and correcting yourself (Swain, 1985). Staying quiet feels safer, but then you don\'t practise.', 'Говорить учатся, когда говорят и поправляют себя (Swain, 1985). Молчать спокойнее, только практики тогда нет.'], f: ['Say it wrong, then correct yourself. That sounds natural.', 'Скажите как получится, потом поправьтесь. Это звучит естественно.'] },
   translate: { n: ['Building sentences in Russian first', 'Сначала строите фразу по-русски'], w: ['You do the work twice, and Russian grammar ends up in your English.', 'Работы вдвое больше, а русская грамматика переезжает в английский.'], f: ['Start from short English phrases you already know.', 'Начинайте с коротких английских фраз, которые уже знаете.'] },
@@ -625,7 +626,7 @@ const ARCH = {
   autopilot: [['The Autopilot', 'A translator, AI or a colleague writes for you, so they get the practice. Write it yourself first, then let them check it.'], ['Автопилот', 'За вас пишет переводчик, ИИ или коллега, и практика достаётся им. Сначала напишите сами, а они пусть проверяют.']],
   wanderer: [['The Wanderer', 'You practise, but you haven\'t picked what to work on. So it\'s hard to see if anything is changing.'], ['Странник', 'Вы занимаетесь, но не выбрали, над чем именно. Поэтому и не видно, меняется ли что-то.']]
 };
-const GROUP = { pretend: 'silent', passive: 'collector', nocapture: 'collector', words: 'collector', avoid: 'silent', translate: 'silent', reread: 'sprinter', noreview: 'sprinter', cram: 'sprinter', offload: 'autopilot', vague: 'wanderer', forget: 'wanderer' };
+const GROUP = { pretend: 'silent', passive: 'collector', nocapture: 'collector', words: 'collector', avoid: 'silent', translate: 'silent', reread: 'sprinter', noreview: 'sprinter', norevisit: 'sprinter', cram: 'sprinter', offload: 'autopilot', vague: 'wanderer', forget: 'wanderer' };
 const GOALLINE = {
   interview: ['Mock interviews in English. We go through every answer.', 'Пробные собеседования на английском. Разбираем каждый ответ.'],
   meetings: ['Phrases for getting a word in, asking what someone meant and disagreeing on calls, until you don\'t have to think about them.', 'Фразы, чтобы вклиниться в разговор, переспросить и возразить на созвоне, — пока не начнут слетать с языка сами.'],
@@ -652,8 +653,8 @@ const SKILLLINE = [
 ];
 /* A habit the result names, or the type over it, can say the opposite of a good point: they come from different questions.
    The habit or the type stays, and the good point is left out. */
-const AGAINST = { output: ['avoid', 'silent'], wtc: ['avoid', 'silent'], spacing: ['noreview', 'sprinter'], noticing: ['nocapture', 'words'], target: ['wanderer'] };
-const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
+const AGAINST = { output: ['avoid', 'silent'], wtc: ['avoid', 'silent'], noticing: ['nocapture', 'words'], target: ['wanderer'] };
+const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'norevisit', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
 /* The scale stops at C1, which here means "C1 or above" (2026-12-22): each track has two mistakes to find at C2 and no phrasing
    question, and nothing here is speaking or listening, so the test can't tell the two apart. */
 const L = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -920,11 +921,13 @@ function compute() {
   const d = ((S.predB - bOk) / 6 + (S.predC - cOk) / ng) / 2;
   const cal = Math.abs(d) < 0.17 ? 0 : d < 0 ? 1 : 2;
   // habits
-  const bad = [], good = new Set(); const grp = {};
-  HABITS.forEach((h, i) => { const a = S.hab[i]; if (a === undefined) return; const [, kind, key] = h.o[a]; if (kind === 'h') { bad.push(key); grp[GROUP[key]] = (grp[GROUP[key]] || 0) + 1; } if (kind === 'g') good.add(key); });
+  let bad = []; const good = new Set(), grp = {};
+  HABITS.forEach((h, i) => { const a = S.hab[i]; if (a === undefined) return; const [, kind, key] = h.o[a]; if (kind === 'h' && !(key === 'noreview' && good.has('spacing'))) { bad.push(key); grp[GROUP[key]] = (grp[GROUP[key]] || 0) + 1; } if (kind === 'g') good.add(key); });
+  if (bad.includes('noreview')) bad = bad.map(k => k === 'norevisit' ? 'noreview' : k);   // no regular practice covers the words too
   // The plateau type weighs habits first, then what the test itself saw.
   const selfGap = (S.self || 0) - o.mean;
   if (stick === 2) grp.sprinter = (grp.sprinter || 0) + 1;
+  if (good.has('spacing')) delete grp.sprinter;   // "a little, most days" is their own answer: no habit above and no type may deny it
   if (selfGap <= -1) grp.silent = (grp.silent || 0) + 1;
   /* Each type is fed by a different number of questions, so raw counts favour the type with the most questions.
      Compare each count with what random answers would give (in standard deviations) and take the one that stands out most. */

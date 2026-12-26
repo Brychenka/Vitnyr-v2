@@ -165,11 +165,17 @@ def test_a_result_never_praises_the_opposite_of_what_it_says(open_site, lang):
         ({1: 0, 2: 0, 7: 0, 9: 0}, [], ("The Engineer", "Инженер"),
          ["retrieval", "spacing", "output", "errorlog", "chunks", "noticing", "target", "wtc"]),
         ({2: 0, 3: 1, 9: 0}, ["avoid"], ("The Engineer", "Инженер"), ["retrieval", "chunks", "noticing"]),
-        ({0: 3, 1: 0}, ["noreview"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        ({1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["retrieval", "errorlog", "chunks", "noticing"]),
         ({4: 1}, ["words"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
         ({4: 2}, ["nocapture"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
+        # not reviewing words has a line of its own, unless "no regular practice" already covers it
+        ({0: 3}, ["norevisit"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        ({0: 3, 1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        # whoever practises a little most days is told neither "no regular practice" nor "you study in bursts"
+        ({0: 3, 1: 0}, ["norevisit"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({0: 0, 1: 0}, ["reread"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({1: 0, 5: 3}, [], ("The Engineer", "Инженер"), ["retrieval", "spacing", "errorlog", "chunks"]),
         # here only the type says the opposite
-        ({0: 0, 1: 0}, ["reread"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
         ({3: 2, 7: 0}, ["forget"], ("The Wanderer", "Странник"), ["retrieval", "chunks", "noticing"]),
         ({5: 2, 8: 1}, ["pretend"], ("The Silent Expert", "Молчаливый эксперт"), ["retrieval", "errorlog", "chunks"]),
     ]
