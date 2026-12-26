@@ -10081,3 +10081,18 @@ gauge is his pick of four sketches.
 - **A teaser carries its own line weights** (`TEASER_INK`, `Teaser`), since it
   stands outside `.vig`. At 290 units wide its lines match the notebook's on
   screen. Don't hatch closer than 2.8: at 116px on a phone it turns grey.
+
+## The perspective note, in English (2026-12-26, `feature/note-perspective`)
+
+`/notes/perspective/`, from Igor's post; the post and the brief are in
+`reference/linkedin-posts/perspective.md`. The parts are the other word notes'
+(ladder, table, pull rows, test), nothing new in the CSS.
+
+- **The fix comes before the explanation**, the other way round from the post:
+  a reader arrives with "perspective job" and wants the phrase.
+- **English first, then the Russian, written from the post** and not from the
+  English page. The lines differ where the languages do: in Russian what the
+  native speaker hears is said in Russian, as on the serial and cook notes.
+- **The newest note isn't always the index's first row.** It opens its own
+  chapter; Grammar stays on top. The chapters test had it the other way, which
+  only held while the newest notes were Grammar.

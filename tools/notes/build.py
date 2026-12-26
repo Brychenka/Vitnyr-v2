@@ -27,7 +27,7 @@ import vignettes  # noqa: E402  (the notebooks in the index's and the climbing s
 from lib import (ARROW, PERSON, RIGHT_VH, ROOT, SITE, WRONG_VH, article_ld, breadcrumb, hero, hero_lines,
                  page, pager, strong)
 
-ORDER = ["look_forward_to", "analysis", "talon_grip", "rest_alone", "calculation", "overgrip", "passive", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
+ORDER = ["perspective", "look_forward_to", "analysis", "talon_grip", "rest_alone", "calculation", "overgrip", "passive", "agree", "will_be", "word_order", "third_s", "drunk", "cook", "angry", "recipe", "redact", "upper_higher", "percent", "fun_funny", "theme_topic", "used_to", "hear", "normal", "chief_chef", "variant", "cafe", "dev_deaf", "manage", "weigh", "api_key", "serial", "actual", "feel", "could_you", "au", "noun_verb_stress"]  # newest first
 # agree.py ("I am agree") is parked on feature/notes-agree until Igor decides (2026-11-20).
 
 
@@ -253,8 +253,8 @@ def ledger_spec(n):
 
 
 # The index in chapters (2026-12-06, feature/notes-chapters): one chapter
-# per family of mistake, in this order. Grammar comes first so the newest
-# note stays the page's first row. A note's own kind shows on its row only
+# per family of mistake, in this order, whichever chapter the newest note
+# is in: it opens its own. A note's own kind shows on its row only
 # where it isn't its chapter's main (first) kind: Register in Words, Stress
 # in Sound. A kind that no chapter claims stops the build.
 CHAPTERS = [
