@@ -10039,3 +10039,28 @@ Igor's small cuts, no layout change.
 - **The contact line doesn't name the discipline:** "Message me for a free
   trial lesson." (climbing: "session") / «Напишите мне — первое занятие
   бесплатно.», on the notes too. The Telegram prefill still names it.
+
+## The reviews can be taken by hand (2026-12-26, `feature/reviews-grab`)
+
+The row on home and `/english/` only answered the page's own scroll, so a
+review that had gone by couldn't be brought back. It is the same drifting
+marquee (Igor kept it over a still swipe row on 2026-12-05), and now a
+sideways trackpad swipe, a drag with the mouse or a finger, and two arrows
+beside Pause move it too. It then rests 6 seconds (`REST`) and drifts on the
+way it was last sent; under the pointer it holds as before.
+
+- **One `x`.** Drift, swipe, throw and arrow all move the same number in
+  `initVoices()`, so the loop has no end either way. A native scroller was
+  not used: jumping `scrollLeft` at the seam kills the swipe's own glide.
+- **A swipe keeps the axis it began on**, so a slanted one doesn't move the
+  page and the row together. Sideways, `preventDefault` stops the browser
+  going Back and `stopPropagation` keeps Lenis out.
+- **On touch** the row has `touch-action: pan-y pinch-zoom`: up and down is
+  still the browser's.
+- **The arrows** are the way to do it without dragging (WCAG 2.5.7). They
+  bring the next review's words to the page's left edge.
+- The words in the row can't be selected any more, since a drag moves it.
+
+A trap: `x` wraps at the loop's end but a running arrow tween doesn't, so a
+quick second press started from the wrong side and ran a whole loop. `stepAt`
+and `stepTo` keep the unwrapped numbers.

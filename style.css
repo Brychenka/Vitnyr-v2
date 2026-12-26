@@ -2606,6 +2606,12 @@ html[data-lang="ru"] #origin .proof__text {
 }
 
 /* marquee state */
+/* The row is a thing to grab: sideways is ours, up and down stays the page's. */
+.voices__band.is-marquee {
+  touch-action: pan-y pinch-zoom; cursor: grab;
+  user-select: none; -webkit-user-select: none;
+}
+.voices__band.is-dragging { cursor: grabbing; }
 .voices__band.is-marquee .voices__track {
   display: flex; width: max-content; padding-inline: 0;
   will-change: transform;
@@ -2635,7 +2641,17 @@ html[data-lang="ru"] #origin .proof__text {
   gap: 16px; margin-top: 18px;
 }
 .voices__actions { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-left: auto; }
-.voices__hint[hidden], .voices__toggle[hidden] { display: none; }
+.voices__hint[hidden], .voices__toggle[hidden], .voices__steps[hidden] { display: none; }
+.voices__steps { display: flex; flex: none; gap: 4px; }
+.voices__step {
+  appearance: none; background: none; border: 0; margin: 0; padding: 7px;
+  position: relative;               /* its hidden name */
+  color: var(--fg2); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color var(--t) var(--e);
+}
+.voices__step:hover, .voices__step:focus-visible { color: var(--fg); }
+.voices__step svg { width: 22px; height: 22px; display: block; }
+@media (pointer: coarse) { .voices__step { padding: 11px; } }
 .voices__hint {
   font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
