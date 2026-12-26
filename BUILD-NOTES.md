@@ -10096,3 +10096,30 @@ gauge is his pick of four sketches.
 - **The newest note isn't always the index's first row.** It opens its own
   chapter; Grammar stays on top. The chapters test had it the other way, which
   only held while the newest notes were Grammar.
+
+## The climbers on §01's wall get a body (2026-12-27, `feature/climber-anatomy`)
+
+Igor, from his phone: the "quads push, hips in" figure "doesn't look like real
+anatomy". It didn't: the knee bent backwards, away from the wall, with the shin
+level behind it, and nobody had hands, feet or a neck. The same pose stood in
+both overgripping drawings, and "where now?" had the same knee.
+
+- **All six drawings are one person now**, `man()` in `mistakes_r5.py`: an
+  outline round each bone, with segment lengths at a real body's share of its
+  height. `ik()` places the elbow and the knee, and a pose out of reach stops
+  the generator.
+- **The muscle is drawn on the limb, where it is** (quads on the front of the
+  thigh, biceps, the finger flexors on the wall side of the forearm), not as an
+  oval round a stick.
+- **The holds moved with the poses.** Long arms and long legs need a taller
+  span than bent ones, so each pose names its own two holds.
+- **One path per part.** Its paper edge is the same path's stroke under the
+  fill (`paint-order`), and the curves are relative: written twice in absolute
+  numbers they added 100 KB to the page, this way about 40 KB (7 KB compressed).
+- The finger notes and the plates keep their own stroke figures (`.person`).
+- **Inked as an engraving, not a silhouette** (`feature/climber-engraved`). Solid
+  bodies were the loudest thing in the section, louder than the muscle they
+  were there to show. Now a contour with paper inside, a few strokes on the
+  shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
+  separate at 150px on a phone), the far limbs fainter, the shoulder an open
+  line, and the muscle the only solid shape.
