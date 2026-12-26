@@ -3300,17 +3300,17 @@ html.js .reveal.is-in {
   transition: opacity .9s var(--e), transform .9s var(--e);
   transition-delay: var(--d, 0s);
 }
-/* What belongs to a revealed line waits for it and rises with it, one beat
-   behind, so no control stands alone on an empty screen: the For me / For my
-   child switch (the hint above it), the numbers (the link they turn), the
-   review controls (the reviews), "Opens Telegram" and the drafted message (the
-   contact headline). Keyboard focus shows one at once. Here and not as
-   .reveal in the markup: the notes copy the contact section. */
+/* What belongs to a revealed line waits for it and rises behind it, so no
+   control stands alone on an empty screen: the For me / For my child switch
+   (the hint above it), the numbers (the link they turn), the review controls
+   (the reviews), "Opens Telegram" and the drafted message (the contact
+   headline). .32s is the stagger's last beat, so none gets ahead of its line
+   when a whole section arrives at once. Keyboard focus shows one at once.
+   Here and not as .reveal in the markup: the notes copy the contact section. */
 @media (prefers-reduced-motion: no-preference) {
   .chain__for, .chain__dots, .voices__foot, .contact__via {
-    transition: opacity .9s var(--e) .08s, transform .9s var(--e) .08s;
+    transition: opacity .9s var(--e) .32s, transform .9s var(--e) .32s;
   }
-  .chain__for { transition-delay: .24s; }   /* the hint is the fourth beat when the page jumps here */
   html.js .rows__hint.reveal:not(.is-in) ~ .chain > .chain__for:not(:focus-within),
   html.js .chain__stage.reveal:not(.is-in) ~ .chain__dots:not(:focus-within),
   html.js .voices__band.reveal:not(.is-in) ~ .voices__foot:not(:focus-within),
