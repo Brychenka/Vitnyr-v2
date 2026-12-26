@@ -66,3 +66,30 @@ phone screen.
 **Checked.** Merriam-Webster and Oxford Learner's for the three meanings;
 Merriam-Webster for down the line; Etymonline for per- "through" and pro-
 "forward".
+
+## Two reads of the draft (2026-12-26)
+
+**Round 1, the editor.** You are a native-English editor. Read it aloud. Mark
+what you'd say yourself, and cut whatever repeats, explains the layout or
+sounds translated. No claim the source doesn't make.
+
+**Round 2, the teacher.** You are an English teacher with a B1 to C1 Russian
+speaker. What do they remember tomorrow? One rule, one new word, few extras.
+Practice must need the idea, not the memory of the page. Nothing taught may
+have to be untaught later.
+
+**Search.** The words people type must be in the title, the description and
+the headings, once, where they read naturally.
+
+| Finding | Who | Done |
+| --- | --- | --- |
+| "Perspective has no prospects", "make it promising", the three real uses | both | kept |
+| "They hear: a point-of-view job" was invented, and the figure repeated the standfirst | both | the figure is the post's own "I have some perspectives" |
+| That sentence then stood in the why as well | editor | cut there |
+| "it does look like" had no clear "it" | editor | "the word looks just like" |
+| The spellchecker line: a claim nobody checked | editor | cut |
+| Seven new phrases, three side notes: too much for one note | teacher | a promising idea and down the line are out |
+| "For a job, talk about prospects" suggests a promising job is wrong; it isn't | teacher | "when you mean the career ahead" |
+| Three test sentences were copied from the page | teacher | new ones |
+| Title: prospects and prospective were missing | search | in the title |
+| Description: 198 characters, cut off in results | search | about 160 |
