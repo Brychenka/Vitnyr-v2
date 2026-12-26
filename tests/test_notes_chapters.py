@@ -34,8 +34,10 @@ def test_chapters_come_in_order_and_newest_first_inside_each(open_site):
         assert hrefs == [f"/notes/{n['slug']}/" for n in ns], c["id"]
         seen += hrefs
     assert sorted(seen) == sorted(f"/notes/{n['slug']}/" for n in NOTES)
-    # the newest note is still the page's first row
-    assert seen[0] == f"/notes/{NOTES[0]['slug']}/"
+    # The newest note opens its own chapter. It was the page's first row while
+    # the newest notes were Grammar; a word note (perspective, 2026-12-26)
+    # opens Words, and the chapters keep their order.
+    assert f"/notes/{NOTES[0]['slug']}/" in [f"/notes/{ns[0]['slug']}/" for _, ns in GROUPS]
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])

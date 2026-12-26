@@ -10093,3 +10093,6 @@ gauge is his pick of four sketches.
 - **English first, then the Russian, written from the post** and not from the
   English page. The lines differ where the languages do: in Russian what the
   native speaker hears is said in Russian, as on the serial and cook notes.
+- **The newest note isn't always the index's first row.** It opens its own
+  chapter; Grammar stays on top. The chapters test had it the other way, which
+  only held while the newest notes were Grammar.

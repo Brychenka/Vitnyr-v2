@@ -253,8 +253,8 @@ def ledger_spec(n):
 
 
 # The index in chapters (2026-12-06, feature/notes-chapters): one chapter
-# per family of mistake, in this order. Grammar comes first so the newest
-# note stays the page's first row. A note's own kind shows on its row only
+# per family of mistake, in this order, whichever chapter the newest note
+# is in: it opens its own. A note's own kind shows on its row only
 # where it isn't its chapter's main (first) kind: Register in Words, Stress
 # in Sound. A kind that no chapter claims stops the build.
 CHAPTERS = [
