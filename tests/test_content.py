@@ -29,15 +29,19 @@ PAGES = ("english/", "chess/", "climbing/")
 
 
 def test_chess_rating_is_a_peak_stated_without_fide(open_site):
-    # Igor's wording: 2100 is his peak (his live rating moves around
-    # 1950-2100), never "FIDE". \b so this doesn't trip on "confidence".
+    # 2100 is his peak (his live rating moves around 1950-2100), never
+    # "FIDE". \b so this doesn't trip on "confidence". Beside the number the
+    # reader sees where it's from, so nobody takes it for a FIDE rating.
     # The figure is on the home page's chess door and in /chess/'s hero.
-    for path in ("index.html", "chess/"):
-        for lang, peak in (("en", "peak rating"), ("ru", "пик рейтинга")):
+    for path, figure, wording in (
+        ("index.html", ".door--chess .door__facts", {"en": "lichess peak 2100", "ru": "пик 2100 на lichess"}),
+        ("chess/", ".creds__link", {"en": "2100 lichess peak", "ru": "2100 пик на lichess"}),
+    ):
+        for lang, peak in wording.items():
             page, _ = open_site(lang=lang, path=path)
             text = visible_text(page).replace("\xa0", " ")
-            assert "2100" in text, (path, lang)
-            assert peak in text.lower(), (path, lang)
+            fact = " ".join(page.locator(figure).inner_text().split()).lower()
+            assert peak in fact, (path, lang, fact)
             assert not re.search(r"\bFIDE\b", text, re.I), "'FIDE' must not appear"
 
 
