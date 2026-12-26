@@ -3300,6 +3300,24 @@ html.js .reveal.is-in {
   transition: opacity .9s var(--e), transform .9s var(--e);
   transition-delay: var(--d, 0s);
 }
+/* What belongs to a revealed line waits for it and rises with it, one beat
+   behind, so no control stands alone on an empty screen: the For me / For my
+   child switch (the hint above it), the numbers (the link they turn), the
+   review controls (the reviews), "Opens Telegram" and the drafted message (the
+   contact headline). Keyboard focus shows one at once. Here and not as
+   .reveal in the markup: the notes copy the contact section. */
+@media (prefers-reduced-motion: no-preference) {
+  .chain__for, .chain__dots, .voices__foot, .contact__via {
+    transition: opacity .9s var(--e) .08s, transform .9s var(--e) .08s;
+  }
+  html.js .rows__hint.reveal:not(.is-in) ~ .chain > .chain__for:not(:focus-within),
+  html.js .chain__stage.reveal:not(.is-in) ~ .chain__dots:not(:focus-within),
+  html.js .voices__band.reveal:not(.is-in) ~ .voices__foot:not(:focus-within),
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__via:not(:focus-within) {
+    opacity: 0; transform: translateY(24px);
+  }
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__draft { opacity: 0; }
+}
 
 /* Collage tiles wipe in with clip-path instead of rising: the same .9s, --e
    and --d stagger, only the channel changes. transform stays none, leaving
