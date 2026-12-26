@@ -10081,3 +10081,16 @@ gauge is his pick of four sketches.
 - **A teaser carries its own line weights** (`TEASER_INK`, `Teaser`), since it
   stands outside `.vig`. At 290 units wide its lines match the notebook's on
   screen. Don't hatch closer than 2.8: at 116px on a phone it turns grey.
+
+## The perspective note, in English (2026-12-26, `feature/note-perspective`)
+
+`/notes/perspective/`, from Igor's post; the post and the brief are in
+`reference/linkedin-posts/perspective.md`. The parts are the other word notes'
+(ladder, table, pull rows, test), nothing new in the CSS.
+
+- **The fix comes before the explanation**, the other way round from the post:
+  a reader arrives with "perspective job" and wants the phrase.
+- **English first, at Igor's word.** `SOON` in `tools/notes/perspective.py`
+  fills every Russian field with «По-русски — скоро», so an unfinished note
+  can't pass for a finished one. Grep for it before merging; the Russian share
+  card has to be exported again too.

@@ -1,0 +1,68 @@
+# "Perspective": the post, and the brief for its note
+
+## The post (Igor, final version, December 2026)
+
+> It's a perspective job? He is a perspective developer? I have some perspectives?
+> Часто слышу такие фразы. «Перспективный» классное слово, и, когда говоришь про работу, возможности, проекты, оно часто приходит на ум. Очевидным вариантом для сотен людей, которых я обучал, всегда было слово perspective. Звучит так же => имеет то же значение... Nope.
+> Что значит perspective?
+> 1. Точка зрения. From my perspective, it's a bad idea.
+> 2. Трезвый взгляд, когда видишь реальный масштаб вещей. It's one failed interview. Keep it in perspective.
+> 3. Перспектива в рисунке. The perspective in this drawing is off.
+> Так что I have some perspectives нейтив поймет как «у меня есть несколько точек зрения».
+> Что говорить вместо?
+> Перспективная работа => a job with good prospects
+> Перспективный разработчик => a promising developer
+> Перспективный проект => a promising project
+> У меня есть перспективы => I have good prospects
+> В перспективе => in the long run
+> Если запоминать одно слово, бери promising. Оно подходит к людям, проектам и идеям.
+
+## The brief
+
+**Job.** Turn the post into `/notes/perspective/`, English first. The Russian
+text waits; every Russian field says «По-русски — скоро», so nobody can take
+it for finished. Not for merging until the Russian is in.
+
+**Reader.** A Russian speaker who has just typed "perspective job" into a CV
+or a search box. They want the right phrase in ten seconds, and the reason
+only after that.
+
+**Place.** Words chapter, top row (newest), beside variant and actual: same
+kind of mistake, a Russian word that looks English. So the newest card on the
+home page too. Not on the English page's wall: that list is Igor's.
+
+**Order. The post explains first and fixes second; the note turns it round.**
+1. Title: a joke that teaches the right word. "Perspective has no prospects."
+   It also works in Russian later («У perspective нет перспектив»).
+2. Standfirst: his line about hearing it often, then the answer.
+3. Figure: Russian, what people say, what is heard, what to say.
+4. The fix: his five swaps as a table, promising first, since that is the one
+   he says to remember.
+5. Why: one Russian word, two English ones. His three real meanings of
+   perspective, with his own examples.
+6. Practice: eight sentences, some right, so "perspective is always wrong"
+   doesn't pass.
+
+**Add** (each one earns its place):
+- *pro-*: prospects, promising and prospective all start with the Latin for
+  "forward". One look at the start of the word tells you which is the future.
+- *prospective*: the word a spellchecker offers. A prospective client is one
+  you may get, so a prospective job isn't a good one either.
+- *in the long run* covers only part of «в перспективе». For "some day",
+  English says down the line.
+- two table rows: a promising idea (the post names ideas), a dead-end job
+  (the opposite people need next).
+
+**Remove:**
+- "hundreds of people I've taught": the site says 100+ clients, one figure.
+- the arrows, the numbered list and "Nope": the layout does that work.
+- "sounds the same => means the same": the why says it in one line.
+
+**Rules.** His voice: short, spoken, no hype. No invented scenes or numbers.
+Every sentence that isn't his is a DRAFT (SITE-PLAN.md). No new layout, colour
+or script; the parts every English note has. The figure starts on the first
+phone screen.
+
+**Checked.** Merriam-Webster and Oxford Learner's for the three meanings;
+Merriam-Webster for down the line; Etymonline for per- "through" and pro-
+"forward".
