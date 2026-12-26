@@ -42,7 +42,7 @@ CLIMB=[
 # Round 4: what happens in the body or the head, with sources (new wording for approval)
 HEAD=('In your head','Что происходит в голове'); BODY=('In the body','Что происходит в теле')
 RES={
-'specimen-chess-calculation':(HEAD,('Blunders often come from never looking at the opponent’s forcing moves. Coaches teach players to run through them before every move: checks, captures and threats.',
+'specimen-chess-calculation':(HEAD,('Blunders often come from never looking at the opponent’s forcing moves. Coaches teach a simple routine: before every move, look for your opponent’s checks, captures and threats.',
   'Зевки часто случаются, когда не смотрят на форсирующие ходы соперника. Тренеры учат перед каждым ходом коротко проверять его шахи, взятия и угрозы.'),
   [(('Wikipedia: Blunder (chess), on Dan Heisman’s rule','Википедия: Blunder (chess), о правиле Дэна Хейсмана'),'https://en.wikipedia.org/wiki/Blunder_(chess)')]),
 'specimen-chess-memory':(HEAD,('Psychologists call it the Einstellung effect. In an eye-tracking study, experts who recognised a familiar five-move mate kept looking at its squares and missed a three-move mate, while saying they were searching for something better.',
@@ -62,7 +62,7 @@ RES={
    (('Dech and Kittel, Journal of Functional Morphology and Kinesiology, 2026','Дех и Киттель, Journal of Functional Morphology and Kinesiology, 2026'),'https://doi.org/10.3390/jfmk11010103'),
    (('Gresham and Tappin, Posture in Climbing, UKClimbing','Грешэм и Таппин, Posture in Climbing, UKClimbing'),'https://www.ukclimbing.com/articles/page.php?id=12297')]),
 'specimen-climbing-beta':(BODY,('Every stop to think is more time hanging on your forearms. In a study of indoor sport climbers, looking the route over first meant fewer stops, and experts also made shorter ones. It didn’t change who finished the route: reading makes the climb flow, it doesn’t replace strength.',
-  'Пока вы стоите и думаете, предплечья продолжают работать. В исследовании на скалодроме те, кто сначала осматривал трассу, останавливались реже, а у опытных и сами остановки были короче. А вот кто долез до топа, от этого не зависело: чтение трассы делает лазание плавнее, но силу не заменяет.'),
+  'Пока вы висите и думаете, предплечья забиваются. В исследовании на скалодроме те, кто сначала осматривал трассу, останавливались реже, а у опытных и сами паузы были короче. А вот кто долез до топа, от этого не зависело: чтение трассы делает лазание плавнее, но силу не заменяет.'),
   [(('Sanchez et al., Scandinavian Journal of Medicine & Science in Sports, 2012','Санчес и др., Scandinavian Journal of Medicine & Science in Sports, 2012'),'https://coachsci.sdsu.edu/csa/vol185/sanchez1.htm')]),
 }
 

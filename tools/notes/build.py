@@ -52,7 +52,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the board."], "h1_ru": ["Заметки", "за доской."],
      # DRAFT for Igor: the chess shelf's intro
      "stand_en": "What I see in games, my students’ and my own, taken apart one habit at a time: what loses them, why, and what to do instead.",
-     "stand_ru": "Разбираю привычки, которые вижу в партиях, своих и учеников: как из-за них проигрывают, откуда они берутся и что с ними делать.",
+     "stand_ru": "Разбираю привычки, которые вижу в своих партиях и в партиях учеников: почему из-за них проигрывают, откуда они берутся и что с ними делать.",
      "all_en": "All chess notes", "all_ru": "Все заметки о шахматах",
      "title_en": "Chess notes: calculation and the habits that cost games — Igor Shatsev",
      "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Игорь Шацев",
@@ -71,7 +71,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],
      # DRAFT for Igor: the climbing shelf's intro
      "stand_en": "What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.",
-     "stand_ru": "Разбираю привычки, которые вижу на стене: чем они мешают расти, откуда берутся и что с ними делать.",
+     "stand_ru": "Разбираю привычки, которые вижу на тренировках: чем они мешают расти, откуда берутся и что с ними делать.",
      "all_en": "All climbing notes", "all_ru": "Все заметки о скалолазании",
      "title_en": "Climbing notes: technique, grip and fear — Igor Shatsev",
      "title_ru": "Заметки о скалолазании: техника, хват и страх — Игорь Шацев",
