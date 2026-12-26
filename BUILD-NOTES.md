@@ -10064,3 +10064,20 @@ way it was last sent; under the pointer it holds as before.
 A trap: `x` wraps at the loop's end but a running arrow tween doesn't, so a
 quick second press started from the wrong side and ran a whole loop. `stepAt`
 and `stepTo` keep the unwrapped numbers.
+
+## The climbing teasers, engraved (2026-12-26, `feature/overgrip-gauge`)
+
+Igor saw that the three teasers on `/notes/climbing/` don't speak the
+notebook's language: even outlines, no hatching, solid blocks of colour. They
+were drawn by hand outside the generator. Same three ideas, redrawn in it; the
+gauge is his pick of four sketches.
+
+- **`vignettes.py gauge`, `hammock` and `claw`** write `overgrip.svg`,
+  `rest-alone.svg` and `talon-grip.svg` in `tools/notes/covers/`. Shaded on
+  one side, ruled behind, the colours as strokes.
+- **A finger alone reads as a sausage or a trunk.** In the hammock it has a
+  whole nail, creases and a blanket over its base; the claw has a thumb and
+  two more fingers.
+- **A teaser carries its own line weights** (`TEASER_INK`, `Teaser`), since it
+  stands outside `.vig`. At 290 units wide its lines match the notebook's on
+  screen. Don't hatch closer than 2.8: at 116px on a phone it turns grey.
