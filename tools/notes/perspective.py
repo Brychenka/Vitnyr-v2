@@ -77,7 +77,7 @@ def body(note):
         pull([
             ("точка зрения", "From my perspective, it’s a bad idea.", "how you see it"),
             ("трезвый взгляд", "It’s one failed interview. Keep it in perspective.", "how big it really is"),
-            ("в рисунке", "The perspective in this drawing is off.", "перспектива in Russian too"),
+            ("в\u00a0рисунке", "The perspective in this drawing is off.", "перспектива in Russian too"),
         ]),
         cite("also", "To keep them apart, look at how the word starts. {{Pro-}} is Latin for “forward”, and the three words here about the future all have it: {{prospects}}, {{promising}}, {{prospective}}."),
     ]))
