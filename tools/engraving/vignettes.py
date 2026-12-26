@@ -16,7 +16,8 @@ chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
 (the figures of /notes/calculation/; trap-corner is its plate on the shelf), gap,
 two-starts and floor-pull (the figures of /notes/rest-alone/; gap-card is
 the first one on the share card), and two-tips and incut (the figures of
-/notes/talon-grip/; talon-card is its claw alone)."""
+/notes/talon-grip/; talon-card is its claw alone), and gauge (the overgrip
+note's teaser on the climbing shelf, tools/notes/covers/overgrip.svg)."""
 import functools, math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -2292,6 +2293,86 @@ def talon_card():
     return p.svg()
 
 
+# ---------------------------------------------------------------- the climbing shelf's teasers
+
+# A teaser stands outside .vig, so it carries its own weights. It is shown at
+# 218px on a computer and 116px on a phone: 290 units wide puts its lines at
+# the notebook's size on screen, and nothing is hatched closer than 2.8.
+TEASER_INK = {"rule": (.7, .36), "crease": (.9, .55), "hatch": (1, .72), "inner": (1.2, .8), "outline": (1.9, .92),
+              "needle": (3, 1), "target": (2.1, 1), "specimen": (2.1, 1)}
+
+
+@fine
+def gauge():
+    """Overgrip note's teaser: a hand hangs on a strength gauge and the needle
+    is far past the green, in the amber. The palm is to us, as in
+    elbow_sides; the zones are strokes, not blocks of colour."""
+    p = Plate(290, 181, 5)
+    out = []
+    def draw(ink, d):
+        w, o = TEASER_INK[ink]
+        tone = f' style="stroke:var(--ink-{ink})"' if ink in ("target", "specimen") else ""
+        out.append(f'<path{tone} stroke-width="{w}"' + (f' stroke-opacity="{o}"' if o < 1 else "") + f' d="{d}"/>')
+    def paper(q): out.append(f'<path style="fill:var(--bg)" stroke="none" d="{poly_d(q)}"/>')
+    def shape(q, *hatch, ink="outline", **kw):
+        paper(q)
+        if hatch: draw("hatch", p.hatch(q, *hatch, **kw))
+        draw(ink, poly_d(q))
+
+    p.ruled(8, 176, p.vignette(145, 84, 160, 96, .55), 7)
+    draw("rule", "".join(p.o["sky"] + p.o["alt"]))
+
+    # the case, its right side in shade, and the two rods the bar hangs from
+    x0, x1, y0, y1 = 86, 204, 9, 82
+    shape([(x1, y0), (x1 + 13, y0 - 6), (x1 + 13, y1 - 8), (x1, y1)], 90, 2.8)
+    shape([(x0, y0), (x0 + 13, y0 - 6), (x1 + 13, y0 - 6), (x1, y0)])
+    for x in (103, 182): shape(rect(x, y1, x + 5, 101), ink="inner")
+    shape(rect(x0, y0, x1, y1))
+
+    # the dial
+    cx, cy, r = 145, 71, 52
+    at = lambda q, a: (cx + q * math.sin(math.radians(a)), cy - q * math.cos(math.radians(a)))
+    draw("inner", smooth(ellipse(cx, cy, r, r, 180, 360, 24)) + "".join(
+        line_d(at(r, a), at(r - (10 if a % 45 == 0 else 6), a)) for a in range(-90, 91, 15)))
+    for ink, a0, a1, n in (("target", -16, 16, 7), ("specimen", 52, 88, 8)):
+        draw(ink, "".join(line_d(at(26, a0 + (a1 - a0) * k / (n - 1)), at(40, a0 + (a1 - a0) * k / (n - 1))) for k in range(n)))
+    draw("needle", line_d(at(-8, 77), at(43, 77)))
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="4.4" fill="currentColor" stroke="none"/>')
+
+    # the hand: palm and wrist, then the bar, then the fingers closed over it
+    by = 99
+    left = _resample([(112, by + 17), (112, by + 38), (118, by + 54), (123, by + 66), (123, by + 82)], 20)
+    right = _resample([(178, by + 17), (178, by + 40), (172, by + 54), (167, by + 66), (167, by + 82)], 20)
+    paper(left + right[::-1])
+    shade, y = "", by + 47
+    for q, e in zip(right, right[1:]):              # short strokes that go round the wrist
+        while q[1] <= y < e[1]:
+            n = p.rng.uniform(9, 14)
+            shade += f"M{f(q[0] - n)} {f(y + 1.6)}Q{f(q[0] - n * .4)} {f(y + 1.6)} {f(q[0] - 1)} {f(y)}"
+            y += p.rng.uniform(3.2, 3.9)
+    draw("hatch", shade)
+    draw("crease", f"M164 {by + 34}Q151 {by + 42} 150 {by + 60}M120 {by + 40}Q134 {by + 45} 148 {by + 39}M129 {by + 70}Q139 {by + 74} 150 {by + 71}")
+    draw("outline", smooth(left[::2]) + smooth(right[::2]))
+    bar = rect(90, by, 200, by + 15)
+    shape(bar, 0, 3.2, minlen=8, bow=.2, keep=lambda x, y: y > by + 5)
+    for x, top, tip in ((121, 0, 19), (137, -5, 24), (153, -6, 25), (169, -3, 21)):
+        c = _capsule((x, by + top), (x, by + tip), 7.7, 16)
+        paper(c)
+        draw("hatch", p.hatch([(max(a, x + 3.8), min(b, by + tip - 7)) for a, b in c], 0, 3.4, minlen=2, bow=.4))
+        draw("outline", poly_d(c))
+        ny = by + tip - 3
+        nail = ellipse(x, ny + 2, 3.8, 4.7, n=16)
+        paper(nail); draw("inner", smooth(nail))
+        draw("crease", f"M{f(x - 4.3)} {f(by + top + 9)}q4.3 -2.2 8.6 0")
+    thumb = _capsule((175, by + 43), (187, by + 17), 7.6, 16)
+    paper(thumb)
+    mid = lambda y: 181 - (y - by - 30) * .46 + 1.5       # the thumb's own middle line
+    draw("hatch", p.hatch([(max(x, mid(y)), y) for x, y in thumb], 8, 3.4, minlen=2, bow=.4))
+    draw("outline", poly_d(thumb))
+    return ('<svg viewBox="0 0 290 181" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true" focusable="false">' + "".join(out) + "</svg>\n")
+
+
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
           "mirror": mirror, "empty-chair": empty_chair, "chess-clock": chess_clock,
           "chess-table": chess_table, "training-board": training_board, "notebook": notebook,
@@ -2300,7 +2381,8 @@ MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loo
           "trap": trap, "trap-five": trap_five, "trap-three": trap_three, "trap-corner": trap_corner,
           "tree": tree, "think-time": think_time, "scorebook": scorebook,
           "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull, "elbow-sides": elbow_sides,
-          "two-tips": two_tips, "incut": incut, "talon-card": talon_card}
+          "two-tips": two_tips, "incut": incut, "talon-card": talon_card,
+          "gauge": gauge}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())

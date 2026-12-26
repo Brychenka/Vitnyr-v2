@@ -10039,3 +10039,18 @@ Igor's small cuts, no layout change.
 - **The contact line doesn't name the discipline:** "Message me for a free
   trial lesson." (climbing: "session") / «Напишите мне — первое занятие
   бесплатно.», on the notes too. The Telegram prefill still names it.
+
+## The overgrip teaser, engraved (2026-12-26, `feature/overgrip-gauge`)
+
+Igor saw that the three teasers on `/notes/climbing/` don't speak the
+notebook's language: even outlines, no hatching, solid blocks of colour. They
+were drawn by hand outside the generator. The gauge is the first one redrawn,
+his pick of four sketches; the hammock and the claw are still the old ones.
+
+- **`vignettes.py gauge`** writes `tools/notes/covers/overgrip.svg`. Same
+  idea: a hand hangs on a strength gauge, the needle far past the green.
+  Shaded on the right, ruled behind, the hand from the elbow figure, the two
+  zones as strokes.
+- **A teaser carries its own line weights** (`TEASER_INK`), since it stands
+  outside `.vig`. At 290 units wide its lines match the notebook's on screen.
+  Don't hatch closer than 2.8: at 116px on a phone it turns grey.
