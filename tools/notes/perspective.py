@@ -62,7 +62,7 @@ def cite(kind, en, ru):
 
 def body(note):
     words = section("words", "\n".join([
-        head2("If you learn one word, make it promising.", "Если запоминать одно слово, берите promising.",
+        head2("If you learn one word, make it promising.", "Если запоминать одно слово, говорите promising.",
               "{{Promising}} works for people, projects and ideas. [[When you mean the career ahead, say {{good prospects}}]].",
               "Так можно сказать и о человеке, и о проекте, и об идее. [[А когда речь о карьере, нужны {{good prospects}}]]."),
         register("Six phrases with перспектива, and what English says", "Шесть фраз про перспективы и как сказать это по-английски",
@@ -74,7 +74,7 @@ def body(note):
     why = section("why", "\n".join([
         head2("One word in Russian, two in English.", "В русском одно слово, в английском два.",
               "Перспектива is the depth in a drawing and also the future ahead of you. English uses two words: [[{{perspective}} for the drawing and for how you see things, {{prospects}} for the future]]. Here’s where {{perspective}} is right:",
-              "У нас перспектива бывает и в рисунке, и в жизни. А в английском [[в рисунке — {{perspective}}, в жизни — {{prospects}}]]. И ещё {{perspective}} — это взгляд на вещи. Вот три случая, когда слово на своём месте:"),
+              "У нас перспектива бывает и на рисунке, и в жизни. По-английски [[рисунок и взгляд на вещи — это {{perspective}}, а говоря про будущее, используем {{prospects}}]]. Вот где {{perspective}} к месту:"),
         pull([
             ("точка зрения", "From my perspective, it’s a bad idea.", both("how you see it", "на мой взгляд")),
             ("трезвый взгляд", "It’s one failed interview. Keep it in perspective.", both("how big it really is", "не делайте из мухи слона")),
@@ -108,7 +108,7 @@ NOTE = dict(
     card_spec='a <span class="x">perspective</span> project<span class="to">→</span>a <span class="ok">promising</span> project',
     h1_en=["Perspective", "has no prospects."], h1_ru=["У perspective", "нет перспектив."],
     stand_en="“It’s a perspective job.” I hear this a lot: the word looks just like перспективный. [[But {{perspective}} is about how you see things. For the future, say {{promising}} or {{good prospects}}.]]",
-    stand_ru="Часто слышу: «It’s a perspective job». Логика понятна: слова почти одинаковые. Только {{perspective}} — это точка зрения. [[«Перспективный» по-английски будет {{promising}}, а «перспективы» — {{prospects}}.]]",
+    stand_ru="Часто слышу: «It’s a perspective job». Слово похоже на «перспективный», но имеет другие значения. [[{{Perspective}} — это точка зрения. «Перспективный» по-английски будет {{promising}}, а «перспективы» — {{prospects}}.]]",
     figure=FIGURE,
     comment="/notes/perspective/: Igor's LinkedIn post on perspective, set as a note. The Russian is a draft for Igor to confirm.",
     title="“Perspective job”? Promising, prospects or prospective — Igor Shatsev",

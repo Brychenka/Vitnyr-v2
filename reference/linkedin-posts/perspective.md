@@ -134,3 +134,12 @@ in anybody's article, rewrite it. If it's good, leave it alone.
 
 Left alone: the title, «Если запоминать одно слово, берите promising», «не
 делайте из мухи слона», the table, the figure.
+
+## Igor's edits to the Russian (2026-12-26)
+
+These three win over the tables above.
+
+- Opening: «Слово похоже на «перспективный», но имеет другие значения.»
+- 01: «Если запоминать одно слово, говорите promising.»
+- 02: «По-английски рисунок и взгляд на вещи — это perspective, а говоря про
+  будущее, используем prospects.»
