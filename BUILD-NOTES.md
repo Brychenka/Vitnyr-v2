@@ -10115,5 +10115,11 @@ both overgripping drawings, and "where now?" had the same knee.
   span than bent ones, so each pose names its own two holds.
 - **One path per part.** Its paper edge is the same path's stroke under the
   fill (`paint-order`), and the curves are relative: written twice in absolute
-  numbers they added 100 KB to the page, this way 31 KB (5 KB compressed).
+  numbers they added 100 KB to the page, this way about 40 KB (7 KB compressed).
 - The finger notes and the plates keep their own stroke figures (`.person`).
+- **Inked as an engraving, not a silhouette** (`feature/climber-engraved`). Solid
+  bodies were the loudest thing in the section, louder than the muscle they
+  were there to show. Now a contour with paper inside, a few strokes on the
+  shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
+  separate at 150px on a phone), the far limbs fainter, the shoulder an open
+  line, and the muscle the only solid shape.

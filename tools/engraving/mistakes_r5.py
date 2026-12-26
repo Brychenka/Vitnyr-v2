@@ -199,8 +199,21 @@ THIGH=[(-.2,3.4,5),(-.04,7,9.4),(.16,8,9.6),(.42,7.8,7.8),(.75,6.1,5.4),(.97,5.2
 SHIN=[(-.1,3.2,2.4),(.04,4.9,4.2),(.28,4.1,6.6),(.55,3.4,5.2),(.85,2.9,3),(1.05,2.6,2.6)]
 UPPER=[(-.16,2.6,3),(.02,5,5.2),(.4,4.7,4.2),(.8,3.7,3.6),(1.06,2.4,2.6)]
 FORE=[(-.1,2.2,2.2),(.08,3.7,3.7),(.32,4.1,4.3),(.7,2.9,3),(1.04,2.1,2.2)]
-def torso(sh,hip):
-    return along(sh,hip,[(-.2,3.2,4.6),(-.02,7.4,8),(.25,9.6,9),(.55,8,7.6),(.78,7.6,8.4),(.96,7.8,11.2),(1.1,6.4,10.4),(1.2,3,5)])
+TRUNK=[(-.2,3.2,4.6),(-.02,7.4,8),(.25,9.6,9),(.55,8,7.6),(.78,7.6,8.4),(.96,7.8,11.2),(1.1,6.4,10.4),(1.2,3,5)]
+def torso(sh,hip): return along(sh,hip,TRUNK)
+def shade(a,b,prof,t0,t1,step=3.3,deep=.62):
+    """the engraver's strokes on the shaded side, behind the bone: from the contour inwards, longest in the middle"""
+    L=math.dist(a,b); ux,uy=(b[0]-a[0])/L,(b[1]-a[1])/L; nx,ny=uy,-ux; out=''
+    def back(t):
+        for (p,_,k),(q,_,m) in zip(prof,prof[1:]):
+            if p<=t<=q: return k+(m-k)*(t-p)/(q-p)
+        return 0
+    n=max(2,round((t1-t0)*L/step))
+    for i in range(n+1):
+        t=t0+(t1-t0)*i/n; k=back(t); w=k*deep*(.3+.7*math.sin(math.pi*(i+.5)/(n+1)))*(1,.72,.9,.6)[i%4]
+        q=lambda t,w:(a[0]+ux*L*t-nx*w,a[1]+uy*L*t-ny*w)
+        out+=line_d(q(t,k-.2),q(t+w*1.25/L,k-w))
+    return out
 def head_d(c,tilt):
     prof=[(-.5,.62),(-.8,.1),(-.76,-.5),(-.32,-.94),(.24,-.96),(.62,-.6),(.7,-.2),(.91,.16),(.73,.28),(.72,.5),(.6,.76),(.34,.86),(.08,.86)]
     r=H*.13/2; k,z=math.cos(tilt),math.sin(tilt)
@@ -227,16 +240,28 @@ def man(sh,hip,hands,feet,grip=(True,True),tilt=-.25,mus=(),neck=(3,-19)):
     hd=(sh[0]+neck[0],sh[1]+neck[1])
     arm=lambda n:along(A[n][0],A[n][1],UPPER)+along(A[n][1],A[n][2],FORE)+hand_d(A[n][2],A[n][3],grip[n])
     leg=lambda n:along(G[n][0],G[n][1],THIGH)+along(G[n][1],G[n][2],SHIN)+foot_d(G[n][2],G[n][3])
-    trunk=torso(sh,hip)+along((sh[0]-1,sh[1]-1),(hd[0]-2,hd[1]+5),[(-.1,6.4,7),(.3,4.8,5.4),(.7,4.7,5.6),(1,4.4,6)])+head_d(hd,tilt)
-    part=lambda d:f'<path style="stroke:var(--bg);stroke-width:3.2;paint-order:stroke" d="{d}"/>'   # a paper edge, then the ink
+    trunk=torso(sh,hip)+along((sh[0]-1,sh[1]-1),(hd[0]-2,hd[1]+5),[(-.1,6.4,5.4),(.3,4.8,5),(.7,4.7,5.2),(1,4.4,5.6)])+head_d(hd,tilt)
+    # drawn like the plates: a contour (the stroke lies under the paper fill, so
+    # the parts of one limb share one line), a few strokes of shade, and the
+    # muscle the row is about as the only solid shape
+    part=lambda d,w=3:f'<path fill="var(--bg)" stroke-width="{w}" style="paint-order:stroke" d="{d}"/>'
+    fine=lambda d,w=.8:f'<path stroke-width="{w}" d="{d}"/>'
+    armshade=lambda n:shade(A[n][0],A[n][1],UPPER,.35,.75,deep=.75)+shade(A[n][1],A[n][2],FORE,.12,.5,deep=.75)
+    legshade=lambda n:shade(G[n][0],G[n][1],THIGH,.16,.72,deep=.95)+shade(G[n][1],G[n][2],SHIN,.1,.55,deep=1.05)
+    r=H*.13/2; k,z=math.cos(tilt),math.sin(tilt); on=lambda x,y:(hd[0]+r*(x*k-y*z),hd[1]+r*(x*z+y*k))
+    hair=''.join(line_d(on(*u),on(*v)) for u,v in (((-.3,-.86),(-.02,-.5)),((-.55,-.66),(-.22,-.28)),((-.7,-.36),(-.38,-.02)),((-.72,-.02),(-.46,.26))))   # cropped hair
     M=''
-    for kind,i,tone in mus:   # drawn on the limb, where the muscle is
-        a,b,prof={'thigh':(G[i][0],G[i][1],[(.1,5.6,-1),(.3,6.8,1),(.6,5.9,1),(.88,3.9,-1)]),
-                  'upper':(A[i][0],A[i][1],[(.14,3,-.4),(.4,4.4,1.4),(.66,3.8,1.2),(.94,1.6,0)]),
-                  'fore':(A[i][1],A[i][2],[(0,1.4,1.4),(.28,2.4,3.4),(.62,1.4,2.6),(1,.3,1)])}[kind]
-        M+=f'<path style="fill:var(--ink-{tone});stroke:var(--bg);stroke-width:1" d="{along(a,b,prof)}"/>'
-    far=''.join(part(f(n)) for f,q in ((leg,G),(arm,A)) for n in range(1,len(q)))
-    return f'<g class="climber" fill="currentColor">{far}{part(trunk+leg(0))}{part(arm(0))}{M}</g>'
+    for kind,i,tone in mus:   # on the limb, where the muscle is
+        a,b,prof={'thigh':(G[i][0],G[i][1],[(.06,6,-1),(.3,7.4,1.4),(.6,6.4,1.4),(.9,4.4,-1)]),
+                  'upper':(A[i][0],A[i][1],[(.2,3.8,-.4),(.44,5,1.4),(.7,4,1.2),(.96,2,0)]),
+                  'fore':(A[i][1],A[i][2],[(0,2.4,1.6),(.28,3.4,2.6),(.62,2.4,1.8),(1,1,.6)])}[kind]
+        M+=f'<path style="fill:var(--ink-{tone});stroke:none" d="{along(a,b,prof)}"/>'
+    far=''.join(part(f(n),2.4) for f,q in ((leg,G),(arm,A)) for n in range(1,len(q)))
+    trunkshade=shade(sh,hip,TRUNK,.2,.98,deep=.85)
+    # the shoulder stays open: paper over the arm's rounded end, inside the chest
+    cap=f'<circle fill="var(--bg)" stroke="none" cx="{F(sh[0])}" cy="{F(sh[1])}" r="7.7"/>'
+    return (f'<g class="climber" fill="none" stroke="currentColor"><g stroke-opacity=".62">{far}</g>{part(trunk+leg(0))}{fine(trunkshade+legshade(0)+hair)}'
+            f'{part(arm(0))}{cap}{fine(armshade(0))}{M}</g>')
 def hold(p,X,y):
     p.paper.append(poly_d([(X,y-4),(X-10,y-2),(X-10,y+3),(X,y+6)])); p.line.append(poly_d([(X,y-4),(X-10,y-2),(X-10,y+3),(X,y+6)]))
 def wall_strip(p,X,y0,y1,w=16):
@@ -244,7 +269,7 @@ def wall_strip(p,X,y0,y1,w=16):
 def foot(X,y,back=17,lift=6): return ((X-6-back,y-4.8-lift),(X-6,y-4.8))   # the toe on the hold at y
 STRAIGHT,BENT=(22,204),(30,186)   # the hand hold and the foot hold of each pose
 def straight(X,**k):   # hips in, arms long, standing on the legs
-    t,f=STRAIGHT; return man((X-44,72),(X-24,115),[(X-6,t-2),(X-6,t-2)],[foot(X,f),foot(X,f,13,9)],neck=(-1,-19),tilt=-.35,**k)
+    t,f=STRAIGHT; return man((X-44,72),(X-24,115),[(X-6,t-2),(X-6,t-2)],[foot(X,f),foot(X,f,13,9)],neck=(-4.5,-19),tilt=-.35,**k)
 def bent(X,**k):       # hanging off bent arms, hips out
     t,f=BENT; return man((X-45,64),(X-62,108.5),[(X-6,t-2),(X-6,t-2)],[foot(X,f),foot(X,f,14,8)],**k)
 def gauge(p,x,top_fill,tone,need=150,y0=40,y1=200,w=16):
