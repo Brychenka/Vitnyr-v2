@@ -172,35 +172,81 @@ def mini_tilt():
     return p.svg()
 
 # ---------- climbing ----------
-UA=FA=30; TH=SH=44; TORSO=56
+# One person, side on, facing the wall on the right. Segment lengths are a real
+# body's share of its height (shoulder to hip .29, thigh and shin .245 each,
+# upper arm .186, forearm .146, head .13), so a pose that can't be held can't be
+# drawn either: ik() places the elbow and the knee, and they only bend the way
+# they do on a person (the knee towards the wall, the elbow down).
+H=165; UA,FA,TH,SH,TORSO=(round(H*k,1) for k in (.186,.146,.245,.245,.288))
 def ik(a,c,l1,l2,side):
     d=max(1e-6,math.dist(a,c)); d2=min(d,l1+l2-.01); k=(l1*l1-l2*l2+d2*d2)/(2*d2); h=math.sqrt(max(0,l1*l1-k*k))
     ux,uy=(c[0]-a[0])/d,(c[1]-a[1])/d
     return (a[0]+ux*k-uy*h*side,a[1]+uy*k+ux*h*side)
-def man(sh,hip,hands,feet,es=1,ks=-1,head=None,r=10,mus=()):
-    for h in hands: assert math.dist(sh,h)<=UA+FA+1,('arm',math.dist(sh,h))
-    for f_ in feet: assert math.dist(hip,f_)<=TH+SH+1,('leg',math.dist(hip,f_))
-    assert abs(math.dist(sh,hip)-TORSO)<3,('torso',math.dist(sh,hip))
-    L=math.dist(sh,hip); hd=head or (sh[0]+(sh[0]-hip[0])/L*20-3,sh[1]+(sh[1]-hip[1])/L*20)
-    P=lambda q:'M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in q)
-    ess=es if isinstance(es,(list,tuple)) else [es]*9; kss=ks if isinstance(ks,(list,tuple)) else [ks]*9
-    A=[(sh,ik(sh,h,UA,FA,ess[n]),h) for n,h in enumerate(hands)]; G=[(hip,ik(hip,f_,TH,SH,kss[n]),f_) for n,f_ in enumerate(feet)]
-    t=P([sh,hip]); th=''.join(P(q[:2]) for q in A); tn=''.join(P(q[1:]) for q in A)+''.join(P(q[1:]) for q in G); lg=''.join(P(q[:2]) for q in G)
-    c=f'cx="{hd[0]:.1f}" cy="{hd[1]:.1f}"'
-    seg={'upper':lambda i:(A[i][0],A[i][1]),'fore':lambda i:(A[i][1],A[i][2]),'thigh':lambda i:(G[i][0],G[i][1]),'shin':lambda i:(G[i][1],G[i][2])}
+def curve(pts):
+    """closed Catmull-Rom through the points, in relative steps on a .1 grid (short, and no drift)"""
+    pts=[(round(x,1),round(y,1)) for x,y in pts]; n=len(pts); d=f'M{F(pts[0][0])} {F(pts[0][1])}c'; out=[]
+    for i in range(n):
+        p0,p1,p2,p3=(pts[(i+j)%n] for j in (-1,0,1,2))
+        out+=[(p2[0]-p0[0])/6,(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6-p1[0],p2[1]-(p3[1]-p1[1])/6-p1[1],p2[0]-p1[0],p2[1]-p1[1]]
+    nums=[re.sub(r'^(-?)0\.',r'\1.',F(v)).replace('-0','0') if F(v)!='-0' else '0' for v in out]
+    return d+''.join(v if i==0 or v[0]=='-' else ' '+v for i,v in enumerate(nums))+'Z'
+def along(a,b,prof):
+    """an outline round a bone: prof is (share of the bone, width in front, width behind)"""
+    L=math.dist(a,b); ux,uy=(b[0]-a[0])/L,(b[1]-a[1])/L; nx,ny=uy,-ux
+    at=lambda t,w:(a[0]+ux*L*t+nx*w,a[1]+uy*L*t+ny*w)
+    return curve([at(t,f) for t,f,_ in prof]+[at(t,-k) for t,_,k in reversed(prof)])
+THIGH=[(-.2,3.4,5),(-.04,7,9.4),(.16,8,9.6),(.42,7.8,7.8),(.75,6.1,5.4),(.97,5.2,4.6),(1.08,3,2.6)]
+SHIN=[(-.1,3.2,2.4),(.04,4.9,4.2),(.28,4.1,6.6),(.55,3.4,5.2),(.85,2.9,3),(1.05,2.6,2.6)]
+UPPER=[(-.16,2.6,3),(.02,5,5.2),(.4,4.7,4.2),(.8,3.7,3.6),(1.06,2.4,2.6)]
+FORE=[(-.1,2.2,2.2),(.08,3.7,3.7),(.32,4.1,4.3),(.7,2.9,3),(1.04,2.1,2.2)]
+def torso(sh,hip):
+    return along(sh,hip,[(-.2,3.2,4.6),(-.02,7.4,8),(.25,9.6,9),(.55,8,7.6),(.78,7.6,8.4),(.96,7.8,11.2),(1.1,6.4,10.4),(1.2,3,5)])
+def head_d(c,tilt):
+    prof=[(-.5,.62),(-.8,.1),(-.76,-.5),(-.32,-.94),(.24,-.96),(.62,-.6),(.7,-.2),(.91,.16),(.73,.28),(.72,.5),(.6,.76),(.34,.86),(.08,.86)]
+    r=H*.13/2; k,z=math.cos(tilt),math.sin(tilt)
+    return curve([(c[0]+r*(x*k-y*z),c[1]+r*(x*z+y*k)) for x,y in prof])
+def hand_d(w,g,grip):
+    """gripping: the palm comes up from the wrist and the fingers fold over the edge; open: a flat hand"""
+    if not grip: return along(w,g,[(-.1,2,2),(.3,2.9,2.9),(.7,2.6,2.4),(1,1.3,1.3)])
+    x,y=g; return curve([(w[0]-2.2,w[1]),(x-9,y-3.5),(x-6.5,y-6.4),(x-1,y-5.2),(x+1.2,y-2.6),(x-3,y-1.6),(x-4.4,y+1.5),(w[0]+2.4,w[1]+.6)])
+def foot_d(an,toe):
+    """a climbing shoe: ankle, heel, a thin sole, the toe"""
+    L=math.dist(an,toe); ux,uy=(toe[0]-an[0])/L,(toe[1]-an[1])/L; at=lambda t,w:(an[0]+ux*t-uy*w,an[1]+uy*t+ux*w)
+    return curve([at(-3.4,-2.6),at(3.4,-3.4),at(L*.55,-2.7),at(L-.5,-1.8),at(L+1,.6),at(L-2,2),at(L*.45,2.5),at(-1,6.4),at(-5.4,5),at(-5,1)])
+def man(sh,hip,hands,feet,grip=(True,True),tilt=-.25,mus=(),neck=(3,-19)):
+    """hands: where the fingers hold (first the near one). feet: (ankle, toe). mus: (segment, limb, tone)."""
+    assert abs(math.dist(sh,hip)-TORSO)<2,('torso',math.dist(sh,hip),TORSO)
+    A=[];G=[]
+    for n,h in enumerate(hands):
+        w=(h[0]-7.5,h[1]+8.5) if grip[n] else (h[0]+(sh[0]-h[0])*.12,h[1]+10)
+        assert math.dist(sh,w)<=UA+FA+.5,('arm',n,math.dist(sh,w),UA+FA)
+        A.append((sh,ik(sh,w,UA,FA,1 if w[0]>sh[0] else -1),w,h))
+    for n,(an,toe) in enumerate(feet):
+        assert math.dist(hip,an)<=TH+SH+.5,('leg',n,math.dist(hip,an),TH+SH)
+        G.append((hip,ik(hip,an,TH,SH,-1),an,toe))
+    hd=(sh[0]+neck[0],sh[1]+neck[1])
+    arm=lambda n:along(A[n][0],A[n][1],UPPER)+along(A[n][1],A[n][2],FORE)+hand_d(A[n][2],A[n][3],grip[n])
+    leg=lambda n:along(G[n][0],G[n][1],THIGH)+along(G[n][1],G[n][2],SHIN)+foot_d(G[n][2],G[n][3])
+    trunk=torso(sh,hip)+along((sh[0]-1,sh[1]-1),(hd[0]-2,hd[1]+5),[(-.1,6.4,7),(.3,4.8,5.4),(.7,4.7,5.6),(1,4.4,6)])+head_d(hd,tilt)
+    part=lambda d:f'<path style="stroke:var(--bg);stroke-width:3.2;paint-order:stroke" d="{d}"/>'   # a paper edge, then the ink
     M=''
-    for kind,i,tone in mus:
-        a,b=seg[kind](i); mx,my=(a[0]+b[0])/2,(a[1]+b[1])/2; L2=math.dist(a,b)/2; ang=math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
-        w=7.5 if kind in ('thigh','shin') else 6
-        M+=(f'<ellipse class="vig__muscle" style="fill:var(--ink-{tone});fill-opacity:.32;stroke:var(--ink-{tone});stroke-width:1.4" cx="{mx:.1f}" cy="{my:.1f}" rx="{L2*.92:.1f}" ry="{w}" transform="rotate({ang:.1f} {mx:.1f} {my:.1f})"/>')
-    return (f'<path class="plate__halo" d="{t}{th}{tn}{lg}"/><circle class="plate__halo" style="fill:var(--bg)" stroke="none" {c} r="{r+3}"/>{M}'
-            f'<g class="person"><path class="person--torso" d="{t}"/><path class="person--thick" d="{th}"/><path class="person--leg" d="{lg}"/><path class="person--thin" d="{tn}"/><circle class="person__head" {c} r="{r}"/></g>')
+    for kind,i,tone in mus:   # drawn on the limb, where the muscle is
+        a,b,prof={'thigh':(G[i][0],G[i][1],[(.1,5.6,-1),(.3,6.8,1),(.6,5.9,1),(.88,3.9,-1)]),
+                  'upper':(A[i][0],A[i][1],[(.14,3,-.4),(.4,4.4,1.4),(.66,3.8,1.2),(.94,1.6,0)]),
+                  'fore':(A[i][1],A[i][2],[(0,1.4,1.4),(.28,2.4,3.4),(.62,1.4,2.6),(1,.3,1)])}[kind]
+        M+=f'<path style="fill:var(--ink-{tone});stroke:var(--bg);stroke-width:1" d="{along(a,b,prof)}"/>'
+    far=''.join(part(f(n)) for f,q in ((leg,G),(arm,A)) for n in range(1,len(q)))
+    return f'<g class="climber" fill="currentColor">{far}{part(trunk+leg(0))}{part(arm(0))}{M}</g>'
 def hold(p,X,y):
     p.paper.append(poly_d([(X,y-4),(X-10,y-2),(X-10,y+3),(X,y+6)])); p.line.append(poly_d([(X,y-4),(X-10,y-2),(X-10,y+3),(X,y+6)]))
 def wall_strip(p,X,y0,y1,w=16):
     p.paper.append(rect_d(X,y0,X+w,y1)); p.hatch.append(hatch_rect(X,y0,X+w,y1,6)); p.line.append(line_d((X,y0),(X,y1))+line_d((X+w,y0),(X+w,y1)))
-def bent(X,**k): return dict(**k,sh=(X-36,66),hip=(X-65,114),hands=[(X-8,30),(X-8,33)],feet=[(X-8,178),(X-8,179)],ks=1)
-def straight(X,**k): return dict(**k,sh=(X-24,87),hip=(X-19,143),hands=[(X-8,30),(X-8,33)],feet=[(X-8,178),(X-8,181)],ks=1)
+def foot(X,y,back=17,lift=6): return ((X-6-back,y-4.8-lift),(X-6,y-4.8))   # the toe on the hold at y
+STRAIGHT,BENT=(22,204),(30,186)   # the hand hold and the foot hold of each pose
+def straight(X,**k):   # hips in, arms long, standing on the legs
+    t,f=STRAIGHT; return man((X-44,72),(X-24,115),[(X-6,t-2),(X-6,t-2)],[foot(X,f),foot(X,f,13,9)],neck=(-1,-19),tilt=-.35,**k)
+def bent(X,**k):       # hanging off bent arms, hips out
+    t,f=BENT; return man((X-45,64),(X-62,108.5),[(X-6,t-2),(X-6,t-2)],[foot(X,f),foot(X,f,14,8)],**k)
 def gauge(p,x,top_fill,tone,need=150,y0=40,y1=200,w=16):
     p.paper.append(rect_d(x,y0,x+w,y1)); p.line.append(rect_d(x,y0,x+w,y1))
     p.mid.append(f'<path d="{rect_d(x+3,top_fill,x+w-3,y1-3)}" stroke="none" style="fill:var(--ink-{tone})"/>')
@@ -208,43 +254,43 @@ def gauge(p,x,top_fill,tone,need=150,y0=40,y1=200,w=16):
 
 def gap(x0,x1,y):
     return (f'<path class="vig__way-halo" style="stroke-width:6" d="M{x0} {y}H{x1}"/><path class="vig__way vig__way--specimen" style="stroke-width:2.2" d="M{x0} {y}H{x1}M{x0} {y-7}V{y+7}M{x1} {y-7}V{y+7}"/>')
-def strain(X,y=31):
+def strain(X,y=20):
     out=''
-    for a in (150,185,220):
-        r=math.radians(a); out+=f'<path class="vig__weakline" d="{line_d((X-8+12*math.cos(r),y+12*math.sin(r)),(X-8+20*math.cos(r),y+20*math.sin(r)))}"/>'
+    for a in (165,200,235):
+        r=math.radians(a); out+=f'<path class="vig__weakline" d="{line_d((X-10+13*math.cos(r),y+13*math.sin(r)),(X-10+21*math.cos(r),y+21*math.sin(r)))}"/>'
     return out
 def anat(p,x,y,t,anchor='end'):
     p.text.append(f'<text class="vig__anat" x="{F(x)}" y="{F(y)}" text-anchor="{anchor}">{t}</text>')
+MIDWAY=(16,48,84,126,166,206)
 def beta_wall(X):   # on the wall, one hand off, two dashed guesses; the holding forearm works while you think
-    sh,hip=(X-38,95),(X-36,150)
-    fig=man(sh,hip,[(X-8,102),(X-64,88)],[(X-8,180),(X-8,184)],es=[1,-1],ks=1,mus=[('fore',0,'specimen')])
-    g=way([(X-74,94),(X-62,62),(X-14,60)],'specimen',2,head=8,dash='4 4',dot=False)+way([(X-80,92),(X-74,36),(X-14,22)],'specimen',2,head=8,dash='4 4',dot=False)
+    fig=man((X-46,76),(X-44,123.5),[(X-6,82),(X-84,72)],[foot(X,206),foot(X,206,13,9)],grip=(True,False),tilt=-.35,mus=[('fore',0,'specimen')])
+    g=way([(X-82,60),(X-66,32),(X-14,46)],'specimen',2,head=8,dash='4 4',dot=False)+way([(X-87,58),(X-74,12),(X-14,14)],'specimen',2,head=8,dash='4 4',dot=False)
     return fig+g
 def beta_ground(X,g):
-    sight=f'<path class="vig__way vig__way--target" style="stroke-width:1.6" stroke-dasharray="2 5" d="M{X-92} {g-158}L{X-30} {g-112}"/>'
-    return sight+man((X-102,g-142),(X-103,g-86),[(X-72,g-182),(X-78,g-122)],[(X-112,g-1),(X-94,g-1)],es=[1,-1],ks=-1)
+    sight=f'<path class="vig__way vig__way--target" style="stroke-width:1.6" stroke-dasharray="2 5" d="M{X-86} {g-157}L{X-30} {g-112}"/>'
+    return sight+man((X-103,g-135),(X-104,g-87.5),[(X-70,g-176),(X-66,g-130)],[((X-108,g-8),(X-90,g-3)),((X-96,g-8),(X-78,g-3))],grip=(False,False))
 # rung figures for climbing option A: 220 wide x 220 tall, wall edge at X=214 (holds stick out left of it)
 RW,RH,RX=220,220,214
 def rung(k,fix,mirror=False):   # mirror: the fix on the wall's far side (wide screens)
     p=Plate(RW,RH)
     if k==0:   # overgripping: same pose, force gauge differs
-        for y in (32,180): hold(p,RX,y)
-        p.top.append(man(**straight(RX,mus=[('fore',0,'target' if fix else 'specimen')])))
-        p.top.append(f'<path class="vig__lead" style="stroke-opacity:1" d="M176 45H198"/>'); anat(p,172,50,'FDP')
-        if fix: gauge(p,40,152,'target'); label(p,30,24 if mirror else 30,'just enough','сколько нужно','target',size=24,anchor='start')
-        else:   gauge(p,40,44,'specimen'); p.top.append(strain(RX)); label(p,30,30,'all you’ve got','изо всех сил','specimen',size=24,anchor='start')
+        for y in STRAIGHT: hold(p,RX,y)
+        p.top.append(straight(RX,mus=[('fore',0,'target' if fix else 'specimen')]))
+        p.top.append(f'<path class="vig__lead" style="stroke-opacity:1" d="M154 39H187"/>'); anat(p,150,44.5,'FDP')
+        if fix: gauge(p,40,152,'target'); label(p,30,17,'just enough','сколько нужно','target',size=24,anchor='start')
+        else:   gauge(p,40,44,'specimen'); p.top.append(strain(RX)); label(p,30,17,'all you’ve got','изо всех сил','specimen',size=24,anchor='start')
     if k==1:
-        for y in (32,180): hold(p,RX,y)
+        for y in (STRAIGHT if fix else BENT): hold(p,RX,y)
         if fix:
-            p.top.append(man(**straight(RX,mus=[('thigh',0,'target')])))
-            p.top.append(way([(132,214),(132,184)],'target',2.6,head=9,dot=False))
-            label(p,10,108,'quads push,|hips in','толкают бёдра,|таз у стены','target',size=24,lh=24,anchor='start')
+            p.top.append(straight(RX,mus=[('thigh',0,'target')]))
+            p.top.append(way([(160,208),(160,172)],'target',2.6,head=9,dot=False))
+            label(p,4,124,'quads push,|hips in','толкают бёдра,|таз у стены','target',size=24,lh=24,anchor='start')
         else:
-            p.top.append(man(**bent(RX,mus=[('upper',0,'specimen')])))
-            p.top.append(gap(RX-55,RX-4,112))
+            p.top.append(bent(RX,mus=[('upper',0,'specimen')]))
+            p.top.append(gap(RX-43,RX-4,97))
             label(p,6,164,'biceps pull,|hips out','тянет бицепс,|таз висит','specimen',size=24,lh=24,anchor='start')
     if k==2:
-        for y in (22,62,102,142,182): hold(p,RX,y)
+        for y in ((22,62,102,142,182) if fix else MIDWAY): hold(p,RX,y)
         if fix:
             g=212; p.line.append(line_d((0,g),(RW,g)))
             p.top.append(beta_ground(RX,g))
@@ -263,22 +309,22 @@ def pair(k):
         p.paper.append(rect_d(X,6,X+16,226)); p.hatch.append(hatch_rect(X,6,X+16,226,6)); p.line.append(line_d((X,6),(X,226))+line_d((X+16,6),(X+16,226)))
     if k==0:
         for X,t in ((178,'specimen'),(378,'target')):
-            for y in (32,180): hold(p,X,y)
-            p.top.append(man(**straight(X,mus=[('fore',0,t)])))
+            for y in STRAIGHT: hold(p,X,y)
+            p.top.append(straight(X,mus=[('fore',0,t)]))
         gauge(p,40,44,'specimen',150,40,200,14); gauge(p,240,152,'target',150,40,200,14); p.top.append(strain(178))
         label(p,100,246,'all you’ve got','изо всех сил','specimen',size=19)
         label(p,300,246,'just enough','сколько нужно','target',size=19)
     if k==1:
-        for X in (178,378):
-            for y in (32,180): hold(p,X,y)
-        p.top.append(man(**bent(178,mus=[('upper',0,'specimen')]))); p.top.append(man(**straight(378,mus=[('thigh',0,'target')])))
-        p.top.append(gap(123,174,112))
+        for X,q in ((178,BENT),(378,STRAIGHT)):
+            for y in q: hold(p,X,y)
+        p.top.append(bent(178,mus=[('upper',0,'specimen')])); p.top.append(straight(378,mus=[('thigh',0,'target')]))
+        p.top.append(gap(135,174,97))
         p.top.append(way([(314,214),(314,186)],'target',2.4,head=9,dot=False))
         label(p,100,246,'biceps pull','тянет бицепс','specimen',size=19)
         label(p,300,246,'quads push','толкают бёдра','target',size=19)
     if k==2:
-        for X in (178,378):
-            for y in (22,62,102,142,182): hold(p,X,y)
+        for X,q in ((178,MIDWAY),(378,(22,62,102,142,182))):
+            for y in q: hold(p,X,y)
         p.top.append(beta_wall(178))
         g=214; p.line.append(line_d((214,g),(378,g)))
         p.top.append(beta_ground(378,g))
