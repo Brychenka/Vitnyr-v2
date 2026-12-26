@@ -3310,6 +3310,7 @@ html.js .reveal.is-in {
   .chain__for, .chain__dots, .voices__foot, .contact__via {
     transition: opacity .9s var(--e) .08s, transform .9s var(--e) .08s;
   }
+  .chain__for { transition-delay: .24s; }   /* the hint is the fourth beat when the page jumps here */
   html.js .rows__hint.reveal:not(.is-in) ~ .chain > .chain__for:not(:focus-within),
   html.js .chain__stage.reveal:not(.is-in) ~ .chain__dots:not(:focus-within),
   html.js .voices__band.reveal:not(.is-in) ~ .voices__foot:not(:focus-within),
