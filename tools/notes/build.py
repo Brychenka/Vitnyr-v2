@@ -52,7 +52,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the board."], "h1_ru": ["Заметки", "за доской."],
      # DRAFT for Igor: the chess shelf's intro
      "stand_en": "What I see in games, my students’ and my own, taken apart one habit at a time: what loses them, why, and what to do instead.",
-     "stand_ru": "То, что я вижу в партиях, своих и учеников, разобрано по одной привычке: из-за чего они проигрываются, откуда это и что делать.",
+     "stand_ru": "Разбираю привычки, которые вижу в своих партиях и в партиях учеников: почему из-за них проигрывают, откуда они берутся и что с ними делать.",
      "all_en": "All chess notes", "all_ru": "Все заметки о шахматах",
      "title_en": "Chess notes: calculation and the habits that cost games — Igor Shatsev",
      "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Игорь Шацев",
@@ -71,7 +71,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],
      # DRAFT for Igor: the climbing shelf's intro
      "stand_en": "What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.",
-     "stand_ru": "То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.",
+     "stand_ru": "Разбираю привычки, которые вижу на тренировках: чем они мешают расти, откуда берутся и что с ними делать.",
      "all_en": "All climbing notes", "all_ru": "Все заметки о скалолазании",
      "title_en": "Climbing notes: technique, grip and fear — Igor Shatsev",
      "title_ru": "Заметки о скалолазании: техника, хват и страх — Игорь Шацев",
@@ -410,8 +410,8 @@ def build_index(notes, every):
          comment="/notes/: the library of mistakes, one real mistake per note. Not a blog.",
          title_en="Notes on English for Russian speakers — Igor Shatsev",
          title_ru="Заметки об английском для русскоязычных — Игорь Шацев",
-         desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why Russian pulls them in and how it should sound. By Igor Shatsev, English coach.",
-         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, преподаватель английского.",
+         desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why each one happens and what to say instead. By Igor Shatsev, English coach.",
+         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Откуда берётся каждая и как сказать правильно. Игорь Шацев, преподаватель английского.",
          og_title="Notes from the lessons — Igor Shatsev",
          og_desc="The English mistakes Russian speakers make, taken apart one at a time.",
          og_image="og-notes", og_alt="Notes from the lessons. Igor Shatsev, English coach in Yerevan.",

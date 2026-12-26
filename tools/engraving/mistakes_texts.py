@@ -9,7 +9,7 @@ CHESS=[
   name=('Celebrating the tactic too early','Рано радуетесь найденной тактике'),
   wrong=(D('You see the fork and play it straight away, [[but your opponent has a reply, and the game is lost]].'),D('Видите вилку и сразу её ставите — [[а у соперника находится ответ, и партия проиграна]].')),
   right=(I('You spot the fork, [[check the opponent’s best replies]] — and play it only if it works.'),I('Видите вилку, [[проверяете, чем ответит соперник]], — и ставите, только если она проходит.')),
-  why=('Finding the tactic feels like the hardest part, so the move gets played the moment it’s spotted. The position is often decided by checking whether the opponent has a counter-shot.','Кажется, что главное — найти удар, и его делают сразу, как только увидели. А решает чаще другое: есть ли ответный удар у соперника.')),
+  why=('Finding the tactic feels like the hardest part, so the move gets played the moment it’s spotted. But the game often turns on whether your opponent can hit back.','Кажется, что главное — найти удар, и его делают сразу, как только увидели. А решает чаще другое: есть ли ответный удар у соперника.')),
  dict(id='specimen-chess-memory',
   name=('Trusting the picture, not the position','Верите картинке, а не позиции'),
   wrong=(D('You play the memorised line [[on autopilot, not noticing that the position differs from the line you remember]].'),D('Узнаёте знакомую картинку, жертвуете на автомате — [[и не замечаете, что позиция чуть другая]].')),
@@ -42,7 +42,7 @@ CLIMB=[
 # Round 4: what happens in the body or the head, with sources (new wording for approval)
 HEAD=('In your head','Что происходит в голове'); BODY=('In the body','Что происходит в теле')
 RES={
-'specimen-chess-calculation':(HEAD,('Blunders often come from never looking at the opponent’s forcing moves. Coaches teach a quick check of their checks, captures and threats before every move.',
+'specimen-chess-calculation':(HEAD,('Blunders often come from never looking at the opponent’s forcing moves. Coaches teach a simple routine: before every move, look for your opponent’s checks, captures and threats.',
   'Зевки часто случаются, когда не смотрят на форсирующие ходы соперника. Тренеры учат перед каждым ходом коротко проверять его шахи, взятия и угрозы.'),
   [(('Wikipedia: Blunder (chess), on Dan Heisman’s rule','Википедия: Blunder (chess), о правиле Дэна Хейсмана'),'https://en.wikipedia.org/wiki/Blunder_(chess)')]),
 'specimen-chess-memory':(HEAD,('Psychologists call it the Einstellung effect. In an eye-tracking study, experts who recognised a familiar five-move mate kept looking at its squares and missed a three-move mate, while saying they were searching for something better.',
@@ -62,7 +62,7 @@ RES={
    (('Dech and Kittel, Journal of Functional Morphology and Kinesiology, 2026','Дех и Киттель, Journal of Functional Morphology and Kinesiology, 2026'),'https://doi.org/10.3390/jfmk11010103'),
    (('Gresham and Tappin, Posture in Climbing, UKClimbing','Грешэм и Таппин, Posture in Climbing, UKClimbing'),'https://www.ukclimbing.com/articles/page.php?id=12297')]),
 'specimen-climbing-beta':(BODY,('Every stop to think is more time hanging on your forearms. In a study of indoor sport climbers, looking the route over first meant fewer stops, and experts also made shorter ones. It didn’t change who finished the route: reading makes the climb flow, it doesn’t replace strength.',
-  'Каждая остановка, чтобы подумать, — это лишнее время на предплечьях. В исследовании на скалодроме те, кто сначала осматривал трассу, останавливались реже, а опытные ещё и короче. А вот кто долез до топа, от этого не зависело: чтение трассы делает лазание плавнее, но силу не заменяет.'),
+  'Пока вы висите и думаете, предплечья забиваются. В исследовании на скалодроме те, кто сначала осматривал трассу, останавливались реже, а у опытных и сами паузы были короче. А вот кто долез до топа, от этого не зависело: чтение трассы делает лазание плавнее, но силу не заменяет.'),
   [(('Sanchez et al., Scandinavian Journal of Medicine & Science in Sports, 2012','Санчес и др., Scandinavian Journal of Medicine & Science in Sports, 2012'),'https://coachsci.sdsu.edu/csa/vol185/sanchez1.htm')]),
 }
 
