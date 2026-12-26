@@ -650,6 +650,9 @@ const SKILLLINE = [
   ['One short text a day, to the end, without a dictionary.', 'Один короткий текст в день, до конца и без словаря.'],
   ['Phrases from people whose English you like. Use them the same week.', 'Фразы людей, чей английский вам нравится. Используйте их на той же неделе.']
 ];
+/* A habit the result names, or the type over it, can say the opposite of a good point: they come from different questions.
+   The habit or the type stays, and the good point is left out. */
+const AGAINST = { output: ['avoid', 'silent'], wtc: ['avoid', 'silent'], spacing: ['noreview', 'sprinter'], noticing: ['nocapture', 'words'], target: ['wanderer'] };
 const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
 /* The scale stops at C1, which here means "C1 or above" (2026-12-22): each track has two mistakes to find at C2 and no phrasing
    question, and nothing here is speaking or listening, so the test can't tell the two apart. */
@@ -932,7 +935,8 @@ function compute() {
   else if (!solid) { let best = -Infinity; for (const g of ['silent', 'collector', 'sprinter', 'wanderer', 'autopilot']) { const z = stands(g); if (grp[g] && z > best) { best = z; arch = g; } } }
   const cnt = {}; bad.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; });
   const badU = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || PRIORITY.indexOf(a) - PRIORITY.indexOf(b));
-  return { o, lv, show: shown(o), v, skills, stick, patt, cal, badU, good: [...good], arch, selfGap, rec, nUnknown: unknown.length };
+  const holds = badU.slice(0, 3), named = [arch, ...holds];   // what the reader sees
+  return { o, lv, show: shown(o), v, skills, stick, patt, cal, badU, holds, good: [...good].filter(g => !AGAINST[g]?.some(x => named.includes(x))), arch, selfGap, rec, nUnknown: unknown.length };
 }
 /* The fix as shown: "or" between two right answers follows the page language. */
 const fixOf = b => (lang() === 'ru' ? b.f.replace('(or ', '(или ') : b.f);
@@ -966,7 +970,7 @@ function resultHTML() {
   const at = th => Math.min(100, Math.max(0, (th - 0.5) / L.length * 100)), loP = Math.min(at(r.o.lo), 100 * TOP / L.length), hiP = Math.max(at(r.o.hi), 100 / L.length);   // off either end of the scale, the band fills the last level
   const selfLine = r.selfGap >= 1 && r.lv.i < TOP ? lx.selfHi : r.selfGap <= -1 ? lx.selfLo : '';
   const A = ARCH[r.arch][k];
-  const holds = r.badU.slice(0, 3).map(h => { const x = HABIT_INFO[h]; return `<li><h4>${esc(x.n[k])}</h4><p>${esc(x.w[k])}</p><p class="try"><b>${esc(lx.fixIt)}:</b> ${esc(x.f[k])}</p></li>`; }).join('');
+  const holds = r.holds.map(h => { const x = HABIT_INFO[h]; return `<li><h4>${esc(x.n[k])}</h4><p>${esc(x.w[k])}</p><p class="try"><b>${esc(lx.fixIt)}:</b> ${esc(x.f[k])}</p></li>`; }).join('');
   const works = r.good.map(g => `<li>${esc(GOOD_INFO[g][k])}</li>`).join('');
   // mistakes
   const ms = [];
