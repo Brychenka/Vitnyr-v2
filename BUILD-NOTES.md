@@ -10090,7 +10090,6 @@ gauge is his pick of four sketches.
 
 - **The fix comes before the explanation**, the other way round from the post:
   a reader arrives with "perspective job" and wants the phrase.
-- **English first, at Igor's word.** `SOON` in `tools/notes/perspective.py`
-  fills every Russian field with «По-русски — скоро», so an unfinished note
-  can't pass for a finished one. Grep for it before merging; the Russian share
-  card has to be exported again too.
+- **English first, then the Russian, written from the post** and not from the
+  English page. The lines differ where the languages do: in Russian what the
+  native speaker hears is said in Russian, as on the serial and cook notes.

@@ -19,9 +19,7 @@
 
 ## The brief
 
-**Job.** Turn the post into `/notes/perspective/`, English first. The Russian
-text waits; every Russian field says «По-русски — скоро», so nobody can take
-it for finished. Not for merging until the Russian is in.
+**Job.** Turn the post into `/notes/perspective/`, English first, then Russian.
 
 **Reader.** A Russian speaker who has just typed "perspective job" into a CV
 or a search box. They want the right phrase in ten seconds, and the reason
@@ -93,3 +91,25 @@ the headings, once, where they read naturally.
 | Three test sentences were copied from the page | teacher | new ones |
 | Title: prospects and prospective were missing | search | in the title |
 | Description: 198 characters, cut off in results | search | about 160 |
+
+## The Russian (2026-12-26)
+
+You are a Russian editor. Write from Igor's post, with the English page out of
+sight. His words stay wherever they stand up on a page; «ты» becomes «вы».
+Read every line aloud: would a person say this to a student? Out: calques,
+"не просто X, а Y", solemn abstractions, borrowed jokes, chains of dashes. For
+each line that matters, three options and a reason.
+
+| Line | Options | Picked, and why |
+| --- | --- | --- |
+| Title | Perspective — не про перспективы · Perspective ≠ перспектива · **У perspective нет перспектив** | the joke works better here than in English, and it's plain speech |
+| Opening | Я часто слышу такую фразу… · Слово-ловушка: … · **Часто слышу: «It's a perspective job»** | his first words; "ловушка" is what every such article says |
+| Answer | Когда говорите о будущем, используйте… · **«Перспективный» по-английски будет promising, а «перспективы» — prospects** | word for word, which is what a Russian reader came for |
+| Its turn | а значит другое · **но значит другое** | the first reads as "а значит," (therefore) |
+| 01 | Запомните одно слово · Выучите promising · **Если запоминать одно слово, берите promising** | his line |
+| Its lede | Подходит к людям, проектам и идеям · Работает с людьми… · **Так можно сказать о человеке, о проекте, об идее** | "подходит к людям" reads as walking up to people |
+| Prospective | Не путайте с… · Не спасёт и prospective · **тоже не подойдёт: … а на prospective job вас ещё не взяли** | one dry joke that is also the meaning |
+| 02 | Одно слово на двоих · Русский не различает · **В русском одно слово, в английском два** | says it |
+| Its lede | Перспектива — это глубина изображения и… · **У нас перспектива бывает и на рисунке, и в жизни** | shows the two meanings without a definition |
+| Keep it in perspective | сохраняйте трезвый взгляд · смотрите шире · **не делайте из мухи слона** | what a Russian would really say there |
+| Ending | Такие ошибки коварны · Мозг хватается за родное слово · **Такие слова звучат как родные, и проверить их в голову не приходит** | the second is already on the variant note |
