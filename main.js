@@ -845,7 +845,11 @@
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
-     it, Pause stops it, and it idles while off screen. */
+     it, Pause stops it, and it idles while off screen.
+     The reader can also take the row: a sideways trackpad swipe, a drag with
+     the mouse or a finger, or the two arrows. It then rests before drifting on,
+     the way it was last sent. Everything moves the same `x`, so the loop has no
+     end in either direction. */
   function initVoices() {
     var band = document.querySelector('.voices__band');
     var track = band && band.querySelector('.voices__track');
@@ -862,11 +866,29 @@
     band.classList.add('is-marquee');
     if (toggle) toggle.hidden = false;
     if (hint) hint.hidden = false;
+    var steps = document.querySelector('.voices__steps');
+    if (steps) steps.hidden = false;
 
+    var REST = 6000;        // ms of quiet after the reader has moved the row
     var BASE = 38;          // px per second at rest
     var loopW = 0, x = 0, dir = -1, speed = 1;
     var held = false, paused = false, visible = false;
     var lastY = scrollPos();
+    var restUntil = 0, glide = 0;     // glide: px per second left from a throw
+    var grab = null;                  // the pointer holding the row
+    var step = null, stepAt = 0, stepTo = 0;   // an arrow's tween: now, and where it lands
+
+    function wrap(v) { v = v % loopW; return v > 0 ? v - loopW : v; }
+    // The reader moves the row: whatever else was moving it stops.
+    function take() {
+      if (step) { step.kill(); step = null; }
+      glide = 0;
+      restUntil = performance.now() + REST;
+    }
+    function push(px) {
+      x += px;
+      if (px) dir = px < 0 ? -1 : 1;
+    }
 
     function measure() {
       loopW = clone.offsetLeft - list.offsetLeft;
@@ -881,11 +903,16 @@
       var dt = Math.min(dtMs || 16, 64) / 1000;
       var v = dy / (dt * 60);                         // px per 60fps frame
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
-      var want = (held || paused) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
+      var taken = !!(grab || step || glide) || performance.now() < restUntil;
+      var want = (held || paused || taken) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
       speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
-      x += dir * BASE * speed * dt;
-      x = x % loopW;
-      if (x > 0) x -= loopW;
+      if (!taken) x += dir * BASE * speed * dt;
+      if (glide) {
+        x += glide * dt;
+        glide *= Math.exp(-3.2 * dt);
+        if (Math.abs(glide) < 8) glide = 0;
+      }
+      x = wrap(x);
       // Only while the scroll is pushing it: the row leans into its own
       // direction of travel, then straightens as it settles to the drift.
       var skew = -dir * Math.min(Math.max(speed - 1, 0) * 0.8, 6);
@@ -901,6 +928,109 @@
     if (finePointer) {
       band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
       band.addEventListener('pointerleave', function () { held = false; });
+    }
+
+    /* Trackpad (and shift + wheel). A swipe keeps the axis it began on, so a
+       slightly slanted one never moves the page and the row together; only a
+       clear turn changes it. A sideways one is ours whole: preventDefault
+       keeps the browser from going Back, stopPropagation keeps Lenis out. */
+    var axis = '', wheelAt = 0;
+    band.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !loopW) return;                  // a pinch
+      var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+      var now = performance.now();
+      if (now - wheelAt > 150) axis = '';
+      wheelAt = now;
+      if (!axis) axis = ax > ay ? 'x' : 'y';
+      else if (axis === 'y' && ax > 4 && ax > ay * 2) axis = 'x';
+      else if (axis === 'x' && ay > 4 && ay > ax * 2) axis = 'y';
+      if (axis !== 'x') return;
+      e.preventDefault();
+      e.stopPropagation();
+      take();
+      push(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+    }, { passive: false });
+
+    /* Drag, mouse or finger. The row is taken only after 5px sideways: until
+       then a finger may be starting to scroll the page, which the browser
+       takes over itself (touch-action: pan-y) and reports as pointercancel. */
+    band.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button !== 0 || !loopW) return;
+      if (step || glide) take();                        // a touch catches it
+      grab = { id: e.pointerId, from: e.clientX, at: e.clientX, live: false, path: [] };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      if (!e.buttons) { release(e); return; }           // let go outside the window
+      if (!grab.live) {
+        if (Math.abs(e.clientX - grab.from) < 5) return;
+        grab.live = true;
+        band.setPointerCapture(e.pointerId);
+        band.classList.add('is-dragging');
+      }
+      take();
+      push(e.clientX - grab.at);
+      grab.at = e.clientX;
+      grab.path.push([performance.now(), e.clientX]);
+      if (grab.path.length > 12) grab.path.shift();
+    }, { passive: true });
+    function release(e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      var g = grab, now = performance.now();
+      grab = null;
+      if (!g.live) return;
+      band.classList.remove('is-dragging');
+      take();
+      if (e.type === 'pointercancel') return;
+      // The throw: the pace of the last 100ms, none if the hand had stopped.
+      var recent = g.path.filter(function (p) { return now - p[0] < 100; });
+      if (recent.length < 2) return;
+      var a = recent[0], b = recent[recent.length - 1];
+      if (b[0] > a[0]) glide = Math.max(-2600, Math.min(2600, (b[1] - a[1]) / (b[0] - a[0]) * 1000));
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+
+    /* The arrows: the next review lands with its words on the page's own left
+       edge. One that is nearly there already is passed over, so a press always
+       moves; quick presses count on from where the last one lands. */
+    function stepBy(way) {
+      if (!loopW) return;
+      // stepAt and stepTo run on past the loop's end, where x has wrapped
+      var at = step ? stepAt : x, from = step ? stepTo : x;
+      take();
+      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
+      var edge = band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(cards[0]).paddingLeft);
+      var least = cards[0].offsetWidth * 0.3;
+      var move = Infinity;
+      cards.forEach(function (c) {
+        // how far the row travels this way to bring the card to the edge
+        var d = (way * (from - edge + c.offsetLeft - cards[0].offsetLeft)) % loopW;
+        if (d < 0) d += loopW;
+        if (d < least) d += loopW;
+        move = Math.min(move, d);
+      });
+      stepTo = from - way * move;
+      dir = -way;
+      stepAt = at;
+      var p = { x: at };
+      step = gsap.to(p, {
+        x: stepTo, duration: D.hero, ease: EASE,
+        onUpdate: function () { x = stepAt = p.x; },
+        onComplete: function () { step = null; x = stepTo; restUntil = performance.now() + REST; }
+      });
+    }
+    if (steps) {
+      steps.addEventListener('click', function (e) {
+        var b = e.target.closest('.voices__step');
+        if (b) stepBy(Number(b.getAttribute('data-step')));
+      });
+      // Pointer or keyboard on the arrows: the reader is still reading.
+      steps.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      steps.addEventListener('pointerleave', function () { held = false; });
+      steps.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) held = true; });
+      steps.addEventListener('focusout', function () { held = false; });
     }
 
     if (toggle) {

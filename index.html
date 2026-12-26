@@ -532,7 +532,8 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
      (never names Igor). No chess or climbing recommendations exist yet.
      LinkedIn has no per-recommendation permalink, so there is one link, to
      the recommendations list. Motion (initVoices): a cloned, drifting track
-     that scrolling steers, hover holds and Pause stops (WCAG 2.2.2); no JS or
+     that a swipe, a drag, the arrows and the page's scroll all move, hover
+     holds and Pause stops (WCAG 2.2.2, 2.5.7); no JS or
      reduced motion gives a static grid of the same quotes.
      ================================================================ -->
 <section class="sec sec--voices" id="voices" aria-labelledby="voices-title">
@@ -664,11 +665,21 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
     </div>
   </div>
   <div class="voices__foot">
-    <p class="voices__hint" data-en="Hover to hold · scroll to steer" data-ru="Наведите, чтобы остановить · прокрутка задаёт направление" hidden>Hover to hold · scroll to steer</p>
+    <p class="voices__hint" data-en="Drag or swipe · hover to hold" data-ru="Тяните или листайте · наведите, чтобы остановить" hidden>Drag or swipe · hover to hold</p>
     <div class="voices__actions">
       <a class="voices__more" href="https://www.linkedin.com/in/vitnyrcoach/details/recommendations/" target="_blank" rel="noopener">
         <span data-en="Read them in full on LinkedIn" data-ru="Полные отзывы — в LinkedIn">Read them in full on LinkedIn</span>
       </a>
+      <div class="voices__steps" hidden>
+        <button type="button" class="voices__step" data-step="-1" aria-controls="voices-track">
+          <span class="vh" data-en="Previous review" data-ru="Предыдущий отзыв">Previous review</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.5M10.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="voices__step" data-step="1" aria-controls="voices-track">
+          <span class="vh" data-en="Next review" data-ru="Следующий отзыв">Next review</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
       <button type="button" class="voices__toggle" aria-pressed="false" aria-controls="voices-track" hidden>
         <span class="voices__toggle-pause" data-en="Pause" data-ru="Пауза">Pause</span>
         <span class="voices__toggle-play" data-en="Play" data-ru="Пуск" hidden>Play</span>
