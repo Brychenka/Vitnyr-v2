@@ -1537,6 +1537,8 @@
     // and each ticked row's clause (full sentences) in the current language.
     // .page-cta only where it already opens Telegram: the quiz's goes to the level test.
     var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta[href*="t.me/"]');
+    // "or by email" keeps its own address and subject, and gets the picks as the letter's text.
+    var mail = document.querySelector('.contact__mail a');
     var draft = document.querySelector('.contact__draft');
     function updateCta() {
       var l = lang();
@@ -1548,6 +1550,8 @@
         href = BASE + encodeURIComponent(message);
       }
       targets.forEach(function (a) { a.setAttribute('href', href); });
+      if (mail) mail.setAttribute('href', mail.getAttribute('data-href-' + l)
+        + (message === null ? '' : '&body=' + encodeURIComponent(message)));
       if (!draft) return;
       if (message === null) {
         draft.classList.remove('is-in');

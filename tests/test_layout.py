@@ -619,6 +619,32 @@ def test_ticked_rows_add_up_in_page_order(open_site):
     assert "Removed from your message" in page.locator(".rows__status .vh").text_content()
 
 
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+def test_the_email_link_carries_the_ticks_too(open_site, path):
+    """2026-12-26: "or by email" opened an empty letter whatever was ticked. Now
+    the letter holds the Telegram message, and goes back to its subject alone
+    when nothing is ticked."""
+    page, _ = open_site(path=path)
+    link = page.locator(".contact__mail a")
+    plain = link.get_attribute("href")
+    letter = lambda: page.evaluate("h => decodeURIComponent(h.split('&body=')[1] || '')", link.get_attribute("href"))
+    message = lambda: _decoded_text(page, page.locator(_CTA).get_attribute("href"))
+    rows = page.locator(".rows > li:not(.rows__kid)")
+    for i in (0, 1):
+        bring_who_row(page, i)
+        rows.nth(i).locator(".row__pick").click()
+        assert rows.nth(i).get_attribute("data-prefill-en") in letter()
+        assert letter() == message() and link.get_attribute("href").startswith(plain + "&body=")
+    page.locator(".masthead .langswitch").click()
+    assert rows.nth(1).get_attribute("data-prefill-ru") in letter() and letter() == message()
+    assert link.get_attribute("href").startswith(link.get_attribute("data-href-ru") + "&body=")
+    page.locator(".masthead .langswitch").click()
+    for i in (1, 0):
+        bring_who_row(page, i)
+        rows.nth(i).locator(".row__pick").click()
+    assert link.get_attribute("href") == plain
+
+
 # The plain rows' hint and boxes (2026-12-15) went with the last plain list:
 # all three discipline pages show §03 as a chain since 2026-12-22, and its
 # hint and button are tested in tests/test_chain.py.
