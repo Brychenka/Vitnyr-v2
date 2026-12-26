@@ -64,29 +64,29 @@ def body(note):
     words = section("words", "\n".join([
         head2("If you learn one word, make it promising.", "Если запоминать одно слово, берите promising.",
               "{{Promising}} works for people, projects and ideas. [[When you mean the career ahead, say {{good prospects}}]].",
-              "Так можно сказать о человеке, о проекте, об идее. [[А если речь о карьере, говорите {{good prospects}}]]."),
+              "Так можно сказать и о человеке, и о проекте, и об идее. [[А когда речь о карьере, нужны {{good prospects}}]]."),
         register("Six phrases with перспектива, and what English says", "Шесть фраз про перспективы и как сказать это по-английски",
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
         cite("also", "{{Prospective}} won’t help here either: it only means “possible”. {{A prospective client}} hasn’t signed yet, and {{a prospective job}} is one you might get.",
-             "{{Prospective}} тоже не подойдёт: это «потенциальный». {{Prospective client}} договор пока не подписал, а на {{prospective job}} вас ещё не взяли."),
+             "Осторожнее и с {{prospective}}: это «потенциальный». {{Prospective client}} ещё ничего не подписал, а на {{prospective job}} вас ещё не взяли."),
     ]))
     why = section("why", "\n".join([
         head2("One word in Russian, two in English.", "В русском одно слово, в английском два.",
               "Перспектива is the depth in a drawing and also the future ahead of you. English uses two words: [[{{perspective}} for the drawing and for how you see things, {{prospects}} for the future]]. Here’s where {{perspective}} is right:",
-              "У нас перспектива бывает и на рисунке, и в жизни. По-английски [[рисунок и взгляд на вещи — это {{perspective}}, а будущее — {{prospects}}]]. Вот где {{perspective}} к месту:"),
+              "У нас перспектива бывает и в рисунке, и в жизни. А в английском [[в рисунке — {{perspective}}, в жизни — {{prospects}}]]. И ещё {{perspective}} — это взгляд на вещи. Вот три случая, когда слово на своём месте:"),
         pull([
             ("точка зрения", "From my perspective, it’s a bad idea.", both("how you see it", "на мой взгляд")),
             ("трезвый взгляд", "It’s one failed interview. Keep it in perspective.", both("how big it really is", "не делайте из мухи слона")),
-            ("в\u00a0рисунке", "The perspective in this drawing is off.", both("перспектива in Russian too", "тут и по-русски перспектива")),
+            ("в\u00a0рисунке", "The perspective in this drawing is off.", both("перспектива in Russian too", "и по-русски перспектива")),
         ]),
         cite("also", "An easy way to remember: {{prospects}}, {{promising}} and {{prospective}} all start with {{pro-}}, Latin for “forward”. {{Perspective}} doesn’t.",
-             "Как запомнить: {{prospects}}, {{promising}} и {{prospective}} начинаются с {{pro-}}, на латыни это «вперёд». А {{perspective}} — нет."),
+             "Как запомнить: {{prospects}}, {{promising}} и {{prospective}} — про будущее, и все начинаются с {{pro-}}. На латыни это «вперёд»."),
     ]))
     test = section("practice", "\n".join([
         head2("Which would a native speaker say?", "Какие фразы сказал бы носитель?",
               "Pick every sentence that sounds right to you, then check. [[Perspective isn’t always wrong here]].",
-              "Отметьте все фразы, которые звучат правильно, и проверьте. [[Perspective здесь не всегда ошибка]]."),
+              "Отметьте все фразы, которые звучат правильно, и проверьте. [[Иногда {{perspective}} тут к месту]]."),
         "  <!-- DRAFT for Igor (SITE-PLAN.md NQ45): the test sentences. -->",
         ear_test(TEST, MSG_EN, MSG_RU, tg(note["tg_en"])),
     ]), cls=" sec--ear")
@@ -108,7 +108,7 @@ NOTE = dict(
     card_spec='a <span class="x">perspective</span> project<span class="to">→</span>a <span class="ok">promising</span> project',
     h1_en=["Perspective", "has no prospects."], h1_ru=["У perspective", "нет перспектив."],
     stand_en="“It’s a perspective job.” I hear this a lot: the word looks just like перспективный. [[But {{perspective}} is about how you see things. For the future, say {{promising}} or {{good prospects}}.]]",
-    stand_ru="Часто слышу: «It’s a perspective job». Слово похоже на «перспективный», но значит другое. [[{{Perspective}} — это точка зрения. «Перспективный» по-английски будет {{promising}}, а «перспективы» — {{prospects}}.]]",
+    stand_ru="Часто слышу: «It’s a perspective job». Логика понятна: слова почти одинаковые. Только {{perspective}} — это точка зрения. [[«Перспективный» по-английски будет {{promising}}, а «перспективы» — {{prospects}}.]]",
     figure=FIGURE,
     comment="/notes/perspective/: Igor's LinkedIn post on perspective, set as a note. The Russian is a draft for Igor to confirm.",
     title="“Perspective job”? Promising, prospects or prospective — Igor Shatsev",
@@ -120,7 +120,7 @@ NOTE = dict(
     og_alt="Perspective has no prospects. A note by Igor Shatsev on the word perspective.",
     ld_headline="Perspective has no prospects: how to say перспективный in English",
     contact_lede_en="Words like this sound so right that you never think to look them up. In the trial lesson I’ll tell you which ones you use. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
-    contact_lede_ru="Такие слова звучат как родные, и проверить их в голову не приходит. На пробном занятии скажу, какие проскакивают у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
+    contact_lede_ru="Такие слова звучат как родные, и проверять их в голову не приходит. На пробном занятии послушаю, какие проскакивают у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “perspective”. I’d like to book a free trial English lesson.",
     tg_ru="Здравствуйте! Я с вашей заметки про «perspective». Хочу записаться на бесплатное занятие по английскому.",
     body=body,

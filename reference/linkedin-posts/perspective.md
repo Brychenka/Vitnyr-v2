@@ -113,3 +113,24 @@ each line that matters, three options and a reason.
 | Its lede | Перспектива — это глубина изображения и… · **У нас перспектива бывает и на рисунке, и в жизни** | shows the two meanings without a definition |
 | Keep it in perspective | сохраняйте трезвый взгляд · смотрите шире · **не делайте из мухи слона** | what a Russian would really say there |
 | Ending | Такие ошибки коварны · Мозг хватается за родное слово · **Такие слова звучат как родные, и проверить их в голову не приходит** | the second is already on the variant note |
+
+## The Russian, second round: the writer (2026-12-26)
+
+You are a writer, and the wording is already correct. Now make it a pleasure to
+read. Read it aloud from top to bottom, not line by line. Each sentence should
+pull the next one; vary their length. Keep the facts and his phrases. Jokes only
+where the Russian offers one itself, one per block at most. If a line could stand
+in anybody's article, rewrite it. If it's good, leave it alone.
+
+| Was | Now | Why |
+| --- | --- | --- |
+| Слово похоже на «перспективный», но значит другое | Логика понятна: слова почти одинаковые. Только perspective — это точка зрения | three flat statements in a row; now the teacher is on the reader's side, then turns |
+| А если речь о карьере, говорите good prospects | А когда речь о карьере, нужны good prospects | true in both senses |
+| Prospective тоже не подойдёт … договор пока не подписал | Осторожнее и с prospective … ещё ничего не подписал, а … ещё не взяли | "не подойдёт" for what? And the two halves now rhyme in shape |
+| рисунок и взгляд на вещи — это perspective | в рисунке — perspective, в жизни — prospects | a drawing isn't perspective; the pair from the sentence before carries on |
+| начинаются с pro- … А perspective — нет | про будущее, и все начинаются с pro- | про / pro-: Russian gives the hint away for free |
+| Perspective здесь не всегда ошибка | Иногда perspective тут к месту | says it kindly |
+| скажу, какие проскакивают | послушаю, какие проскакивают | that is what happens in the lesson |
+
+Left alone: the title, «Если запоминать одно слово, берите promising», «не
+делайте из мухи слона», the table, the figure.
