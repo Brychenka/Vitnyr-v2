@@ -68,7 +68,7 @@ def body(note):
         register("Six phrases with перспектива, and what English says", SOON,
                  [("In Russian", "По-русски"), ("In English", "По-английски")],
                  [[ru, ("register__w", en)] for ru, en in PHRASES], cls=" register--pairs"),
-        cite("also", "Don’t swap it for {{prospective}}, which only means “possible”. {{A prospective client}} hasn’t signed yet, and {{a prospective job}} is one you might get."),
+        cite("also", "{{Prospective}} won’t help here either: it only means “possible”. {{A prospective client}} hasn’t signed yet, and {{a prospective job}} is one you might get."),
     ]))
     why = section("why", "\n".join([
         head2("One word in Russian, two in English.", SOON + ".",
