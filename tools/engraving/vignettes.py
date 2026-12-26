@@ -16,8 +16,9 @@ chess shelf's opening), and trap, trap-five, trap-three, tree and think-time
 (the figures of /notes/calculation/; trap-corner is its plate on the shelf), gap,
 two-starts and floor-pull (the figures of /notes/rest-alone/; gap-card is
 the first one on the share card), and two-tips and incut (the figures of
-/notes/talon-grip/; talon-card is its claw alone), and gauge (the overgrip
-note's teaser on the climbing shelf, tools/notes/covers/overgrip.svg)."""
+/notes/talon-grip/; talon-card is its claw alone), and gauge,
+hammock and claw (the climbing shelf's teasers: tools/notes/covers/overgrip.svg,
+rest-alone.svg and talon-grip.svg)."""
 import functools, math, random, re, sys, os
 from ink import jitter, smooth, inside, densify
 
@@ -2302,25 +2303,133 @@ TEASER_INK = {"rule": (.7, .36), "crease": (.9, .55), "hatch": (1, .72), "inner"
               "needle": (3, 1), "target": (2.1, 1), "specimen": (2.1, 1)}
 
 
+class Teaser(Plate):
+    """A Plate that paints in the order it is told and names its own inks."""
+    def __init__(self, seed, cy=84):
+        super().__init__(290, 181, seed)
+        self.out = []
+        self.ruled(8, 176, self.vignette(145, cy, 160, 96, .55), 7)
+        self.draw("rule", "".join(self.o["sky"] + self.o["alt"]))
+
+    def draw(self, ink, d, w=None):
+        width, o = TEASER_INK[ink]
+        tone = f' style="stroke:var(--ink-{ink})"' if ink in ("target", "specimen") else ""
+        self.out.append(f'<path{tone} stroke-width="{w or width}"' + (f' stroke-opacity="{o}"' if o < 1 else "") + f' d="{d}"/>')
+
+    def cover(self, q): self.out.append(f'<path style="fill:var(--bg)" stroke="none" d="{poly_d(q)}"/>')
+
+    def shape(self, q, *hatch, ink="outline", **kw):
+        self.cover(q)
+        if hatch: self.draw("hatch", self.hatch(q, *hatch, **kw))
+        self.draw(ink, poly_d(q))
+
+    def digit(self, parts):
+        """_digit in a teaser's weights: one outline round every part, the
+        palm side shaded. parts as there, hand to tip."""
+        shapes = [_phalanx(*q) for q in parts]
+        for c in shapes: self.draw("outline", poly_d(c), 3.8)      # half of it shows
+        for c in shapes: self.cover(c)
+        d = ""
+        for k, (a, b, r0, r1) in enumerate(parts):
+            L = math.dist(a, b); ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+            t = r0 * (.75 if k else .3)
+            while t < L - r1 * (.55 if k < len(parts) - 1 else -.3):
+                u = min(1, t / L); w = (r0 + (r1 - r0) * u) * (1 - .1 * math.sin(math.pi * u))
+                if t > L: w *= math.sqrt(max(0, 1 - ((t - L) / r1) ** 2))
+                h0, h1 = w * (.42 + self.rng.uniform(-.1, .1)), w - .8
+                q = lambda h, e=0: (a[0] + ux * (t + e) - uy * h, a[1] + uy * (t + e) + ux * h)
+                (x0, y0), (xm, ym), (x1, y1) = q(h0), q((h0 + h1) / 2, 1.3), q(h1)
+                d += f"M{f(x0)} {f(y0)}Q{f(xm)} {f(ym)} {f(x1)} {f(y1)}"
+                t += self.rng.uniform(3.2, 3.9)
+        self.draw("hatch", d)
+
+    def svg(self):
+        return ('<svg viewBox="0 0 290 181" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+                'aria-hidden="true" focusable="false">' + "".join(self.out) + "</svg>\n")
+
+
+@fine
+def hammock():
+    """Rest note's teaser: a finger lies in a hammock slung from its own
+    hangboard, and the sore ring at its base is still there."""
+    p = Teaser(8, 92)
+    # the board, lit from the left, its three pockets in shade
+    x0, x1, y0, y1 = 44, 238, 14, 44
+    p.draw("outline", "M145 0V8")
+    p.shape([(x1, y0), (x1 + 11, y0 - 6), (x1 + 11, y1 - 7), (x1, y1)], 90, 2.8)
+    p.shape([(x0, y0), (x0 + 11, y0 - 6), (x1 + 11, y0 - 6), (x1, y0)])
+    p.shape(rect(x0, y0, x1, y1))
+    for x in (60, 124, 188): p.shape(rect(x, 23, x + 34, 34), 0, 2.8, ink="inner", bow=.2, keep=lambda a, b: b < 30)
+    # the cloth's far edge and the cords
+    L, R = (50, 92), (240, 92)
+    for (x, y), top in ((L, 58), (R, 226)):
+        p.draw("inner", line_d((top, y1), (x, y)) + line_d((top + (9 if top < 145 else -9), y1), (x, y)))
+    front = _resample([L, (84, 113), (145, 127), (206, 113), R], 40)
+    under = _resample([L, (76, 132), (145, 163), (214, 132), R], 40)
+    back = _resample([L, (90, 104), (145, 112), (200, 104), R], 40)
+    p.cover(back + under[::-1]); p.draw("inner", smooth(back[::2]))
+    # the finger seen from its back: a whole nail, creases over both joints
+    p.digit([((88, 97), (134, 105), 17.5, 17.5), ((134, 105), (176, 98), 17, 15.5), ((176, 98), (211, 80), 15.5, 13)])
+    ang = -27
+    nail = [(x, y) for x, y in ellipse(209, 78, 10.5, 7.2, rot=ang, n=24)]
+    p.cover(nail); p.draw("inner", smooth(nail))
+    p.draw("inner", "M130 91Q136 98 134 109M136 91Q142 98 140 108M173 85Q179 91 178 101M179 83Q185 89 184 98")
+    for k in (0, 6, 12):
+        p.draw("specimen", f"M{f(103 + k)} {f(84.6 + k * .1)}Q{f(109 + k)} {f(100 + k * .1)} {f(101 + k)} {f(118 + k * .1)}")
+    # tucked in: the blanket over its base
+    fold = _resample([(92, 77), (100, 90), (97, 106), (88, 118)], 20)
+    tuck = _resample([L, (62, 82), (76, 76), (92, 77)], 20) + fold + [(70, 112), L]
+    p.cover(tuck)
+    p.draw("hatch", smooth([(60, 90), (74, 85), (90, 88)]) + smooth([(58, 97), (74, 95), (92, 98)]) + smooth([(68, 105), (78, 104), (90, 107)]))
+    p.draw("outline", smooth(_resample([L, (62, 82), (76, 76), (92, 77)], 20)[::2]) + smooth(fold[::2]))
+    p.draw("inner", smooth([(86, 77), (93.5, 90), (91, 104), (82, 115)]))
+    # the cloth in front, its folds running to both ends
+    cloth = front + under[::-1]
+    p.cover(cloth)
+    folds = ""
+    for t in (.2, .4, .6, .8):
+        q = [(a[0], a[1] + (b[1] - a[1]) * t) for a, b in zip(front, under)]
+        folds += smooth(q[3 + int(8 * t):-3 - int(5 * (1 - t)):3])
+    p.draw("hatch", folds)
+    p.draw("hatch", p.hatch([q for q in cloth if q[0] > 150], 68, 3.8, keep=lambda x, y: x > 168))
+    p.draw("outline", smooth(front[::2]) + smooth(under[::2]))
+    return p.svg()
+
+
+@fine
+def claw():
+    """Talon note's teaser: a curled finger whose tip is a claw, dug into a
+    wooden edge. The claw is lines, as everything green is."""
+    p = Teaser(4, 80)
+    # the edge: its top, its front with the grain, its end in shade
+    x0, x1, y0, y1 = 34, 244, 138, 168
+    p.shape([(x0, y0), (x0 + 18, y0 - 16), (x1 + 18, y0 - 16), (x1, y0)])
+    p.shape([(x1, y0), (x1 + 18, y0 - 16), (x1 + 18, y1 - 16), (x1, y1)], 90, 2.8)
+    p.shape(rect(x0, y0, x1, y1), 0, 5.2, minlen=20, bow=.8)
+    # two more fingers behind, let go, so it reads as a hand
+    for dx, dy, tip in ((34, -7, (212, 76)), (18, -4, (204, 84))):
+        p.digit([((80, 46), (146 + dx, 32 + dy), 20, 17), ((146 + dx, 32 + dy), (182 + dx, 50 + dy), 15.5, 14.5), ((182 + dx, 50 + dy), (tip[0] + 6, tip[1]), 14, 12)])
+    # the claw, under the fingertip it grows from
+    outer = _resample([(196, 86), (197, 106), (187, 122), (160, 133)], 24)
+    inner = _resample([(160, 133), (169, 120), (171, 108), (166, 92)], 24)
+    p.cover(outer + inner)
+    p.draw("target", "".join(line_d(outer[k], inner[24 - k]) for k in range(8, 22, 2)), 1.5)
+    p.draw("target", poly_d(outer + inner), 2.4)
+    p.draw("inner", "M157 134L148 130L141 133M160 135L156 141L159 149")
+    # the thumb, then the finger that does the work, in from the left
+    p.digit([((30, 86), (84, 90), 15, 13.5), ((84, 90), (118, 100), 13, 11)])
+    p.digit([((-30, 82), (76, 56), 31, 27), ((76, 56), (142, 36), 21, 19), ((142, 36), (179, 60), 18, 16.5), ((179, 60), (181, 88), 16, 14.5)])
+    p.draw("inner", "M137 18Q143 22 143 28M143 17Q149 21 149 27M189 49Q184 53 179 52M192 55Q187 59 181 58")
+    return p.svg()
+
+
 @fine
 def gauge():
     """Overgrip note's teaser: a hand hangs on a strength gauge and the needle
     is far past the green, in the amber. The palm is to us, as in
     elbow_sides; the zones are strokes, not blocks of colour."""
-    p = Plate(290, 181, 5)
-    out = []
-    def draw(ink, d):
-        w, o = TEASER_INK[ink]
-        tone = f' style="stroke:var(--ink-{ink})"' if ink in ("target", "specimen") else ""
-        out.append(f'<path{tone} stroke-width="{w}"' + (f' stroke-opacity="{o}"' if o < 1 else "") + f' d="{d}"/>')
-    def paper(q): out.append(f'<path style="fill:var(--bg)" stroke="none" d="{poly_d(q)}"/>')
-    def shape(q, *hatch, ink="outline", **kw):
-        paper(q)
-        if hatch: draw("hatch", p.hatch(q, *hatch, **kw))
-        draw(ink, poly_d(q))
-
-    p.ruled(8, 176, p.vignette(145, 84, 160, 96, .55), 7)
-    draw("rule", "".join(p.o["sky"] + p.o["alt"]))
+    p = Teaser(5)
+    out, draw, paper, shape = p.out, p.draw, p.cover, p.shape
 
     # the case, its right side in shade, and the two rods the bar hangs from
     x0, x1, y0, y1 = 86, 204, 9, 82
@@ -2369,8 +2478,7 @@ def gauge():
     mid = lambda y: 181 - (y - by - 30) * .46 + 1.5       # the thumb's own middle line
     draw("hatch", p.hatch([(max(x, mid(y)), y) for x, y in thumb], 8, 3.4, minlen=2, bow=.4))
     draw("outline", poly_d(thumb))
-    return ('<svg viewBox="0 0 290 181" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
-            'aria-hidden="true" focusable="false">' + "".join(out) + "</svg>\n")
+    return p.svg()
 
 
 MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loop": loop,
@@ -2382,7 +2490,7 @@ MAKERS = {"still-life": still_life, "runestone": runestone, "chain": chain, "loo
           "tree": tree, "think-time": think_time, "scorebook": scorebook,
           "gap": gap, "gap-card": gap_card, "two-starts": two_starts, "floor-pull": floor_pull, "elbow-sides": elbow_sides,
           "two-tips": two_tips, "incut": incut, "talon-card": talon_card,
-          "gauge": gauge}
+          "gauge": gauge, "hammock": hammock, "claw": claw}
 
 if __name__ == "__main__":
     sys.stdout.write(MAKERS[sys.argv[1]]())
