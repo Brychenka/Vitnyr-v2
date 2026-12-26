@@ -274,3 +274,28 @@ def test_row_selection_and_language_compose(open_site):
     assert "screening" not in text     # not a re-encoded English one
     # the selection itself survived the switch
     assert row.locator(".row__pick").get_attribute("aria-pressed") == "true"
+
+
+@pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/", "notes/", "english/test/"])
+def test_descriptions_and_labels_follow_the_language_and_come_back(open_site, path):
+    """alt and aria-label have twins too (data-alt-ru, data-label-ru)."""
+    read = """() => [...document.querySelectorAll('[data-alt-ru], [data-label-ru]')]
+        .map(e => e.getAttribute(e.hasAttribute('data-alt-ru') ? 'alt' : 'aria-label'))"""
+    page, _ = open_site(path=path)
+    english = page.evaluate(read)
+    assert len(english) >= 2 and not any(re.search("[а-яё]", w, re.I) for w in english)
+    page.locator(".masthead .langswitch").click()
+    page.wait_for_function("document.documentElement.lang === 'ru'")
+    assert all(re.search("[а-яё]", w, re.I) for w in page.evaluate(read))
+    page.locator(".masthead .langswitch").click()
+    page.wait_for_function("document.documentElement.lang === 'en'")
+    assert page.evaluate(read) == english
+
+
+def test_the_lightbox_buttons_have_names_in_both_languages(open_site):
+    for lang, names in (("en", ["Close", "Previous photograph", "Next photograph"]),
+                        ("ru", ["Закрыть", "Предыдущая фотография", "Следующая фотография"])):
+        page, _ = open_site(lang=lang, hash="#collage")
+        page.locator(".collage__trigger").first.click()
+        for name in names:
+            page.get_by_role("button", name=name, exact=True).wait_for(timeout=3000)

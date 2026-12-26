@@ -24,9 +24,8 @@
      calls are scroll physics.
        micro: a thing appearing or disappearing outright
        state: a hover, a magnet, a theme settling (--t in the sheet)
-       hero:  the opening phrase, used once: the headline lines rise and the
-              masthead mark draws on the same frame, both in by ~1.1s
-     The reveal's own 0.9s lives in the stylesheet, where the transition is. */
+       hero:  the slow one, a turn of the chain
+     The reveal's and the headline's own 0.9s live in the stylesheet. */
   var D = { micro: 0.3, state: 0.6, hero: 0.9 };
   var STAGGER = 0.08;
 
@@ -35,6 +34,17 @@
      from-state. Nothing time-based starts until a frame has rendered; rAF
      itself is the test, because it is what the tweens need. */
   function whenRendering(fn) { requestAnimationFrame(function () { fn(); }); }
+
+  // A name for an icon-only button: hidden words, not aria-label, so theme.js
+  // changes them with the language like any other [data-en].
+  function hiddenWords(en, ru) {
+    var s = document.createElement('span');
+    s.className = 'vh';
+    s.setAttribute('data-en', en);
+    s.setAttribute('data-ru', ru);
+    s.textContent = root.getAttribute('data-lang') === 'ru' ? ru : en;
+    return s;
+  }
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -153,7 +163,6 @@
     if (!a) return;
     if (a.hasAttribute('data-collage-open')) return;   // the collage router owns this one
     if (a.hasAttribute('data-collage-link')) return;   // and these
-    if (a.hasAttribute('data-permalink')) return;      // initSpecimenPermalinks owns these
     if (a.hasAttribute('data-collage-jump')) return;   // and the view's own contents line
     if (scroller) return;   // the photo view is open: initCollageView takes the masthead's two
     var id = a.getAttribute('href');
@@ -211,7 +220,6 @@
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
-    gsap.set('.line__inner', { y: '0%' });
     root.classList.add('hero-done');
     // Reduced motion drops the animation, not the content: the mark's hover
     // and focus still work (initOrigin gates its own idle hint).
@@ -238,81 +246,24 @@
     };
   }
 
-  /* ---------- hero: line masks, once, on load ---------- */
-  var heroTween = null, heroLang = null, heroStarted = false, heroGuard = 0;
-
-  // Reads what is actually on screen rather than what GSAP believes it set,
-  // which is the only reading that can catch a tween that never rendered.
-  function translateY(el) {
-    var m = getComputedStyle(el).transform;
-    if (!m || m === 'none') return 0;
-    var p = m.match(/matrix(3d)?\(([^)]+)\)/);
-    if (!p) return 0;
-    var v = p[2].split(',').map(parseFloat);
-    return v.length === 6 ? v[5] : v[13];
-  }
-
-  /* Re-armed on every play, not just the first. The hero is the h1, it is the
-     only thing above the fold, and a language switch starts a fresh tween that
-     the one-shot page failsafe below has already come and gone for. */
-  function armHeroGuard() {
-    clearTimeout(heroGuard);
-    heroGuard = setTimeout(function () {
-      var stuck = false;
-      document.querySelectorAll('.line__inner').forEach(function (el) {
-        if (el.offsetParent !== null && Math.abs(translateY(el)) > 0.5) stuck = true;
-      });
-      if (stuck) showHeroNow();
-    }, 2500);
-  }
-
-  function playHero() {
-    var lang = root.getAttribute('data-lang') || 'en';
-    if (heroStarted && heroLang === lang) return;   // nothing actually changed
-    heroLang = lang;
-    heroStarted = true;
-
-    var visible = [], parked = [];
-    document.querySelectorAll('.line__inner').forEach(function (el) {
-      (el.offsetParent !== null ? visible : parked).push(el);
-    });
-    if (!visible.length) return;
-
-    // Kill the outgoing run first, or its set() would snap live lines back.
-    if (heroTween) heroTween.kill();
+  /* ---------- hero: when the headline has landed ----------
+     The lines rise by themselves, in CSS, from the first paint (.line__inner
+     in style.css). This only says when they are in: .hero-done, and the event
+     the home mark waits for (initOrigin). Asked again after a language switch
+     in place, which starts the other language's lines. */
+  var heroRun = 0;
+  function watchHero() {
+    var run = ++heroRun, rising = [];
     root.classList.remove('hero-done');
-    /* Only ever the lines that are actually showing. y is a percentage of the
-       element's own height, and the twins in the other language are display:none
-       — measuring a zero-height box leaves NaN in GSAP's transform cache, and
-       every later tween on that element then renders nothing at all. The parked
-       twins are handed back to the stylesheet, which already masks them, so they
-       are measured fresh the next time they are the ones on screen. */
-    if (parked.length) gsap.set(parked, { clearProps: 'transform' });
-    gsap.set(visible, { y: '110%' });
-    startLockmark();   // the mark is part of the same phrase, not a beat after it
-    heroTween = gsap.to(visible, {
-      y: '0%', duration: D.hero, ease: EASE, stagger: STAGGER,
-      onComplete: function () {
-        root.classList.add('hero-done');
-        // The mark sequences its own draw-in after this, listening for the event
-        // rather than reaching into this tween.
-        document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
-      }
-    });
-    armHeroGuard();
-  }
-
-  function showHeroNow() {
-    clearTimeout(heroGuard);
-    if (heroTween) heroTween.kill();
-    var live = [];
     document.querySelectorAll('.line__inner').forEach(function (el) {
-      if (el.offsetParent !== null) live.push(el);
+      if (el.getAnimations) el.getAnimations().forEach(function (a) { rising.push(a.finished); });
     });
-    if (live.length) gsap.set(live, { y: '0%' });
-    root.classList.add('hero-done');
-    heroStarted = true;
-    document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
+    function landed() {
+      if (run !== heroRun) return;   // a newer switch took over
+      root.classList.add('hero-done');
+      document.dispatchEvent(new CustomEvent('vitnyr:heroin'));
+    }
+    Promise.all(rising).then(landed, landed);
   }
 
   /* ---------- the reveal rhythm ----------
@@ -483,20 +434,20 @@
     meta.appendChild(count);
     meta.appendChild(caption);
 
-    // Icon-only controls: plain English aria-label, like the masthead icons.
-    function iconButton(cls, label, path) {
+    // Icon-only controls, named in both languages.
+    function iconButton(cls, en, ru, path) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = cls;
-      b.setAttribute('aria-label', label);
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+      b.appendChild(hiddenWords(en, ru));
       return b;
     }
-    var closeBtn = iconButton('lightbox__close', 'Close',
+    var closeBtn = iconButton('lightbox__close', 'Close', 'Закрыть',
       '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>');
-    var prevBtn = iconButton('lightbox__prev', 'Previous photograph',
+    var prevBtn = iconButton('lightbox__prev', 'Previous photograph', 'Предыдущая фотография',
       '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
-    var nextBtn = iconButton('lightbox__next', 'Next photograph',
+    var nextBtn = iconButton('lightbox__next', 'Next photograph', 'Следующая фотография',
       '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
 
     box.appendChild(closeBtn);
@@ -766,8 +717,7 @@
     var DRAW_HOLD = 1.0;
     // The mark waits for the hero to land (the vitnyr:heroin event), with a
     // fixed fallback in case that one-time event fired before the mark was
-    // seen. Never reach into playHero() itself: see the NaN-transform note
-    // in BUILD-NOTES.
+    // seen.
     var HERO_WAIT_MS = 1800;
     function drawThenHint() {
       if (engaged || mark.classList.contains('is-in')) return;
@@ -895,12 +845,14 @@
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
-     it, Pause stops it, and it idles while off screen. On a touch screen,
-     where there is no hover, a tap on the row does what Pause does. A stop
-     by Pause or tap eases the row the short way until one card's left edge
-     sits on the band's left edge, so it rests on whole quotes, never on one
-     cut at the screen edge; hover doesn't, so nothing moves under the
-     pointer. */
+     it, Pause stops it, and it idles while off screen. Pause eases the row
+     the short way to the nearest review whose words sit on the page's left
+     edge, the same place an arrow lands one, so a paused row shows whole
+     quotes, not one cut at the screen's edge.
+     The reader can also take the row: a sideways trackpad swipe, a drag with
+     the mouse or a finger, or the two arrows. It then rests before drifting on,
+     the way it was last sent. Everything moves the same `x`, so the loop has no
+     end in either direction. */
   function initVoices() {
     var band = document.querySelector('.voices__band');
     var track = band && band.querySelector('.voices__track');
@@ -917,45 +869,33 @@
     band.classList.add('is-marquee');
     if (toggle) toggle.hidden = false;
     if (hint) hint.hidden = false;
+    var steps = document.querySelector('.voices__steps');
+    if (steps) steps.hidden = false;
 
+    var REST = 6000;        // ms of quiet after the reader has moved the row
     var BASE = 38;          // px per second at rest
     var loopW = 0, x = 0, dir = -1, speed = 1;
     var held = false, paused = false, visible = false;
-    var rest = null;        // where a Pause or tap stop settles, or null
     var lastY = scrollPos();
+    var restUntil = 0, glide = 0;     // glide: px per second left from a throw
+    var grab = null;                  // the pointer holding the row
+    var step = null, stepAt = 0, stepTo = 0;   // an arrow's tween: now, and where it lands
+
+    function wrap(v) { v = v % loopW; return v > 0 ? v - loopW : v; }
+    // The reader moves the row: whatever else was moving it stops.
+    function take() {
+      if (step) { step.kill(); step = null; }
+      glide = 0;
+      restUntil = performance.now() + REST;
+    }
+    function push(px) {
+      x += px;
+      if (px) dir = px < 0 ? -1 : 1;
+    }
 
     function measure() {
       loopW = clone.offsetLeft - list.offsetLeft;
       if (loopW > 0) x = x % loopW;
-      if (paused) rest = restAt();
-    }
-
-    // The resting place nearest to where the row is now: the x that puts one
-    // card's left edge on the screen's left edge. The band is 100vw wide, so
-    // with a desktop scrollbar it starts a few px left of the screen; `edge`
-    // makes up for that. Clone cards count too, so a stop near the wrap point
-    // never needs a jump; only places inside one loop (-loopW, 0] are kept,
-    // the same range x lives in.
-    function restAt() {
-      if (!loopW) return null;
-      var best = null;
-      var edge = Math.max(0, -band.getBoundingClientRect().left);
-      track.querySelectorAll('.voice').forEach(function (card) {
-        if (!card.offsetWidth) return;           // the other language's twin
-        var t = edge - (card.offsetLeft - list.offsetLeft);
-        if (t > 0 || t <= -loopW) return;
-        if (best === null || Math.abs(t - x) < Math.abs(best - x)) best = t;
-      });
-      return best;
-    }
-
-    function setPaused(p) {
-      paused = p;
-      rest = paused ? restAt() : null;
-      if (!toggle) return;
-      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      toggle.querySelector('.voices__toggle-pause').hidden = paused;
-      toggle.querySelector('.voices__toggle-play').hidden = !paused;
     }
 
     gsap.ticker.add(function (time, dtMs) {
@@ -966,12 +906,16 @@
       var dt = Math.min(dtMs || 16, 64) / 1000;
       var v = dy / (dt * 60);                         // px per 60fps frame
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
-      var want = (held || paused) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
+      var taken = !!(grab || step || glide) || performance.now() < restUntil;
+      var want = (held || paused || taken) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
       speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
-      if (rest !== null) x += (rest - x) * Math.min(1, dt * 6);
-      else x += dir * BASE * speed * dt;
-      x = x % loopW;
-      if (x > 0) x -= loopW;
+      if (!taken) x += dir * BASE * speed * dt;
+      if (glide) {
+        x += glide * dt;
+        glide *= Math.exp(-3.2 * dt);
+        if (Math.abs(glide) < 8) glide = 0;
+      }
+      x = wrap(x);
       // Only while the scroll is pushing it: the row leans into its own
       // direction of travel, then straightens as it settles to the drift.
       var skew = -dir * Math.min(Math.max(speed - 1, 0) * 0.8, 6);
@@ -989,14 +933,145 @@
       band.addEventListener('pointerleave', function () { held = false; });
     }
 
-    if (toggle) {
-      toggle.addEventListener('click', function () { setPaused(!paused); });
+    /* Trackpad (and shift + wheel). A swipe keeps the axis it began on, so a
+       slightly slanted one never moves the page and the row together; only a
+       clear turn changes it. A sideways one is ours whole: preventDefault
+       keeps the browser from going Back, stopPropagation keeps Lenis out. */
+    var axis = '', wheelAt = 0;
+    band.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !loopW) return;                  // a pinch
+      var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+      var now = performance.now();
+      if (now - wheelAt > 150) axis = '';
+      wheelAt = now;
+      if (!axis) axis = ax > ay ? 'x' : 'y';
+      else if (axis === 'y' && ax > 4 && ax > ay * 2) axis = 'x';
+      else if (axis === 'x' && ay > 4 && ay > ax * 2) axis = 'y';
+      if (axis !== 'x') return;
+      e.preventDefault();
+      e.stopPropagation();
+      take();
+      push(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+    }, { passive: false });
+
+    /* Drag, mouse or finger. The row is taken only after 5px sideways: until
+       then a finger may be starting to scroll the page, which the browser
+       takes over itself (touch-action: pan-y) and reports as pointercancel. */
+    band.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button !== 0 || !loopW) return;
+      if (step || glide) take();                        // a touch catches it
+      grab = { id: e.pointerId, from: e.clientX, at: e.clientX, live: false, path: [] };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      if (!e.buttons) { release(e); return; }           // let go outside the window
+      if (!grab.live) {
+        if (Math.abs(e.clientX - grab.from) < 5) return;
+        grab.live = true;
+        band.setPointerCapture(e.pointerId);
+        band.classList.add('is-dragging');
+      }
+      take();
+      push(e.clientX - grab.at);
+      grab.at = e.clientX;
+      grab.path.push([performance.now(), e.clientX]);
+      if (grab.path.length > 12) grab.path.shift();
+    }, { passive: true });
+    function release(e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      var g = grab, now = performance.now();
+      grab = null;
+      if (!g.live) return;
+      band.classList.remove('is-dragging');
+      take();
+      if (e.type === 'pointercancel') return;
+      // The throw: the pace of the last 100ms, none if the hand had stopped.
+      var recent = g.path.filter(function (p) { return now - p[0] < 100; });
+      if (recent.length < 2) return;
+      var a = recent[0], b = recent[recent.length - 1];
+      if (b[0] > a[0]) glide = Math.max(-2600, Math.min(2600, (b[1] - a[1]) / (b[0] - a[0]) * 1000));
     }
-    // No hover on a touch screen, so a tap holds the row (and a second tap
-    // lets it go), kept in step with the Pause button. A drag is a scroll,
-    // not a tap, so it still steers.
-    if (!finePointer) {
-      band.addEventListener('click', function () { setPaused(!paused); });
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+
+    /* The arrows: the next review lands with its words on the page's own left
+       edge. One that is nearly there already is passed over, so a press always
+       moves; quick presses count on from where the last one lands. */
+    function cardsAndEdge() {
+      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
+      var edge = band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(cards[0]).paddingLeft);
+      return { cards: cards, edge: edge };
+    }
+    function stepBy(way) {
+      if (!loopW) return;
+      // stepAt and stepTo run on past the loop's end, where x has wrapped
+      var at = step ? stepAt : x, from = step ? stepTo : x;
+      take();
+      var ce = cardsAndEdge(), cards = ce.cards, edge = ce.edge;
+      var least = cards[0].offsetWidth * 0.3;
+      var move = Infinity;
+      cards.forEach(function (c) {
+        // how far the row travels this way to bring the card to the edge
+        var d = (way * (from - edge + c.offsetLeft - cards[0].offsetLeft)) % loopW;
+        if (d < 0) d += loopW;
+        if (d < least) d += loopW;
+        move = Math.min(move, d);
+      });
+      stepTo = from - way * move;
+      dir = -way;
+      glideTo(at);
+    }
+    // Pause: the same landing as an arrow's, but the nearest review either
+    // way, however close, so the row moves as little as it can.
+    function settle() {
+      if (!loopW) return;
+      var at = step ? stepAt : x, from = step ? stepTo : x;
+      if (step) { step.kill(); step = null; }
+      glide = 0;
+      var ce = cardsAndEdge(), cards = ce.cards, edge = ce.edge;
+      var best = Infinity;
+      cards.forEach(function (c) {
+        var d = (from - edge + c.offsetLeft - cards[0].offsetLeft) % loopW;
+        if (d < 0) d += loopW;
+        if (d > loopW / 2) d -= loopW;
+        if (Math.abs(d) < Math.abs(best)) best = d;
+      });
+      if (!isFinite(best) || Math.abs(best) < 0.5) return;
+      stepTo = from - best;
+      glideTo(at);
+    }
+    function glideTo(at) {
+      stepAt = at;
+      var p = { x: at };
+      step = gsap.to(p, {
+        x: stepTo, duration: D.hero, ease: EASE,
+        onUpdate: function () { x = stepAt = p.x; },
+        onComplete: function () { step = null; x = stepTo; restUntil = performance.now() + REST; }
+      });
+    }
+    if (steps) {
+      steps.addEventListener('click', function (e) {
+        var b = e.target.closest('.voices__step');
+        if (b) stepBy(Number(b.getAttribute('data-step')));
+      });
+      // Pointer or keyboard on the arrows: the reader is still reading.
+      steps.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      steps.addEventListener('pointerleave', function () { held = false; });
+      steps.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) held = true; });
+      steps.addEventListener('focusout', function () { held = false; });
+    }
+
+    if (toggle) {
+      var pauseLbl = toggle.querySelector('.voices__toggle-pause');
+      var playLbl = toggle.querySelector('.voices__toggle-play');
+      toggle.addEventListener('click', function () {
+        paused = !paused;
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        pauseLbl.hidden = paused;
+        playLbl.hidden = !paused;
+        if (paused) settle();
+      });
     }
 
     measure();
@@ -1059,49 +1134,16 @@
     });
   }
 
-  /* ---------- masthead mark: draw-in ----------
-     The V/Y assembles from its three strokes once per visit, then holds; no
-     hover replay. On a page with a hero it starts on the hero's first frame
-     (playHero calls startLockmark), so the mark and the headline land
-     together as one phrase; a page without one draws it after a short beat. Later pages of the
-     visit open with it drawn (theme.js reads the flag set here and stamps
-     .mark-drawn before first paint). Past the reduced-motion return (the
-     stylesheet pins it open there). .is-drawing is all the CSS needs and is
-     never removed. */
-  var LOCKMARK_INTRO = 150;
-  function startLockmark() {
-    var lockup = document.querySelector('.lockup');
-    if (!lockup || root.classList.contains('mark-drawn') || lockup.classList.contains('is-drawing')) return;
-    lockup.classList.add('is-drawing');
-    try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
-  }
-  function initLockmark() {
-    if (document.querySelector('.line__inner')) return;   // playHero starts it
-    // A short beat, not frame 0, so it reads as deliberate. failsafe() is the
-    // backstop if this never fires.
-    setTimeout(startLockmark, LOCKMARK_INTRO);
-  }
-
   /* ---------- a note's figures, full screen ----------
-     The long-form notes' plates and engravings open full screen on a click
+     The long-form notes' engravings open full screen on a click
      (or the corner button, for the keyboard): a native modal <dialog>, so
      Escape, the focus trap and the top layer come from the browser. The
-     engravings are cloned as vectors and the plates as their full-width
-     bitmaps, so the notes on them are sharp at screen size; both languages
-     come along and the page's [data-l] rule shows one. Focus returns to the
+     engravings are cloned as vectors, so the notes on them are sharp at
+     screen size; both languages come along and the page's [data-l] rule shows one. Focus returns to the
      figure's button on close. Not motion: works under reduced motion. */
   function initFigureZoom() {
-    var figs = document.querySelectorAll('.essay .essay__plate, .essay .essay__vig');
+    var figs = document.querySelectorAll('.essay .essay__vig');
     if (!figs.length || typeof HTMLDialogElement !== 'function') return;
-    function isRu() { return root.getAttribute('data-lang') === 'ru'; }
-    function label(en, ru) {
-      var s = document.createElement('span');
-      s.className = 'vh';
-      s.setAttribute('data-en', en);
-      s.setAttribute('data-ru', ru);
-      s.textContent = isRu() ? ru : en;
-      return s;
-    }
     var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
@@ -1112,7 +1154,7 @@
     close.type = 'button';
     close.className = 'figzoom__close';
     close.innerHTML = ICON_CLOSE;
-    close.appendChild(label('Close', 'Закрыть'));
+    close.appendChild(hiddenWords('Close', 'Закрыть'));
     var media = document.createElement('div');
     var cap = document.createElement('p');
     cap.className = 'figzoom__cap';
@@ -1126,20 +1168,8 @@
     function open(fig, btn) {
       opener = btn;
       media.innerHTML = '';
-      var svg = fig.querySelector('svg.vig__svg');
-      media.className = 'figzoom__media' + (svg ? ' vig' : '');
-      if (svg) {
-        media.appendChild(svg.cloneNode(true));
-      } else {
-        fig.querySelectorAll('picture').forEach(function (pic) {
-          var c = pic.cloneNode(true);
-          var lang = pic.querySelector('img[data-l]');
-          if (lang) c.setAttribute('data-l', lang.getAttribute('data-l'));   // so the other language's takes no room
-          c.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; im.removeAttribute('sizes'); });
-          c.querySelectorAll('source').forEach(function (so) { so.setAttribute('sizes', '100vw'); });
-          media.appendChild(c);
-        });
-      }
+      media.className = 'figzoom__media vig';
+      media.appendChild(fig.querySelector('svg.vig__svg').cloneNode(true));
       var fc = fig.querySelector('figcaption');
       cap.innerHTML = fc ? fc.innerHTML : '';
       root.classList.add('figzoom-open');
@@ -1162,7 +1192,7 @@
       btn.type = 'button';
       btn.className = 'figzoom__open';
       btn.innerHTML = ICON_OPEN;
-      btn.appendChild(label('Open the figure full screen', 'Открыть рисунок на весь экран'));
+      btn.appendChild(hiddenWords('Open the figure full screen', 'Открыть рисунок на весь экран'));
       fig.appendChild(btn);
       fig.classList.add('is-zoomable');
       btn.addEventListener('click', function (e) { e.stopPropagation(); open(fig, btn); });
@@ -1174,39 +1204,9 @@
   }
 
   /* ---------- specimen permalinks ----------
-     Each specimen has a stable id and its label links to it, so a reader can
-     share the one mistake that is theirs. A click also copies the URL and
-     says so briefly. With this file absent the label is still a plain anchor.
-     The English ledger has no labels, only the ids: a link to one opens its row.
-     Navigation, not motion: reduced motion only makes the scroll instant. */
+     Each specimen has a stable id, so a reader can be sent to the one mistake
+     that is theirs; a link to one opens its row. */
   function initSpecimenPermalinks() {
-    var links = document.querySelectorAll('.spec__permalink[data-permalink]');
-    links.forEach(function (a) {
-      var status = a.parentNode.querySelector('.spec__permalink-status');
-      var clearStatus = null;
-      a.addEventListener('click', function (e) {
-        var id = (a.getAttribute('href') || '').slice(1);
-        var target = id && document.getElementById(id);
-        if (!target) return;   // nothing to route to — let the browser decide
-        e.preventDefault();
-        /* pushState keeps Back working and doesn't fire hashchange, so the collage
-           router stays out of it. */
-        if (window.history.pushState) window.history.pushState(null, '', '#' + id);
-        else location.hash = id;
-        if (lenis) lenis.scrollTo(target, { offset: -headerHeight(), duration: 1.2 });
-        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });   // land inside the specimen, not just near it
-        if (status && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(location.href).then(function () {
-            status.hidden = false;               // role="status" announces the visible language
-            clearTimeout(clearStatus);
-            clearStatus = setTimeout(function () { status.hidden = true; }, 1800);
-          }).catch(function () {});               // clipboard blocked — the URL bar still carries it
-        }
-      });
-    });
-
     /* A cold load of a specimen permalink lands on the specimen and moves focus
        into it; scroll alone is not navigation. Measured from offsetTop, since
        the .reveal's box still carries part of its rise. The jump runs twice
@@ -2093,15 +2093,18 @@
      touches a reveal. Under reduced motion the second hand is hidden and the
      dial moves once a minute. */
   function initFootClock(foot) {
-    var hands = foot.querySelectorAll('.vig__hand[data-side="you"]');
-    if (!hands.length || !window.Intl) return;
+    if (!window.Intl) return;
     var fmt;
     try {
       fmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Yerevan', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'
       });
     } catch (err) { return; }
-    var tick = function () {
+    // Looked up each time: on the live site the drawing arrives after the page
+    // (tools/build/engravings.js), and says so with vitnyr:engraved.
+    var set = function () {
+      var hands = foot.querySelectorAll('.vig__hand[data-side="you"]');
+      if (!hands.length) return;
       var t = {};
       fmt.formatToParts(new Date()).forEach(function (p) { t[p.type] = +p.value; });
       var deg = {
@@ -2112,10 +2115,14 @@
       Array.prototype.forEach.call(hands, function (g) {
         g.setAttribute('transform', 'rotate(' + deg[g.getAttribute('data-hand')].toFixed(1) + ' ' + g.getAttribute('data-c') + ')');
       });
+    };
+    var tick = function () {
+      set();
       var step = reduce ? 60000 : 1000;
       setTimeout(tick, step - (Date.now() % step) + 20);
     };
     tick();
+    document.addEventListener('vitnyr:engraved', set);
   }
 
   /* ---------- "Test yourself" (English page) ----------
@@ -2294,14 +2301,6 @@
       if (r.top < line && r.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 0.05) stuck.push(el);
     });
     stuck.forEach(function (el) { el.classList.add('is-in'); });
-    // The hero has no .reveal class, so the sweep can't reach it; armHeroGuard()
-    // covers it.
-    if (!heroStarted) showHeroNow();
-    // The masthead mark isn't a .reveal either. If initLockmark() never armed
-    // the draw, its clip rects are still collapsed under html.js: show it
-    // outright. A mark that drew normally is left alone.
-    var lm = document.querySelector('.lockup');
-    if (lm && !lm.classList.contains('is-drawing')) lm.classList.add('is-drawing');
   }
   // Re-armed rather than one-shot: a language switch brings a different set of
   // elements on screen, all of them after this sweep would have come and gone.
@@ -2310,25 +2309,18 @@
   /* ---------- go ---------- */
   buildReveals();
   initOrigin();
-  initLockmark();
   initCursor();
   initMagnetic();
   initVoices();
 
-  whenRendering(function () {
-    /* Hold the hero until the display face is real, so the lines don't rise in
-       a fallback and reflow, but never longer than 1.5s. */
-    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    var timeout = new Promise(function (r) { setTimeout(r, 1500); });
-    Promise.race([ready, timeout]).then(playHero);
-    armFailsafe();
-  });
+  // The mark draws itself in CSS on the visit's first page; from here on
+  // theme.js reads this and it is simply there.
+  try { sessionStorage.setItem('vitnyr-mark-drawn', '1'); } catch (e) {}
 
-  // Switching language swaps in a different set of hero lines — replay them.
-  // Ignored before the hero has run once: theme.js fires this at
-  // DOMContentLoaded to stamp the initial language, which is not a change.
+  watchHero();
+  whenRendering(armFailsafe);
   document.addEventListener('vitnyr:langchange', function () {
-    if (!heroStarted) return;
-    whenRendering(function () { playHero(); armFailsafe(); });
+    watchHero();
+    whenRendering(armFailsafe);
   });
 })();

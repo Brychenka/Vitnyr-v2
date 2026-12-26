@@ -8806,7 +8806,8 @@ under Russian too, and the home snippet read "Where do you want to start?С
   finished "Test yourself" do not: it is a new page.
 - **CSS that matches a link by its address must use `^=`**: the masthead's
   icon labels matched `[href="/chess/"]` and would have died on Russian pages.
-- **The rewritten page keeps the static file's ETag**, so a change to the
+- **The rewritten page keeps the static file's ETag** (wrong: it lost it, see
+  2026-12-25), so a change to the
   middleware alone needs a `?v=` bump to reach returning readers.
 - `tests/test_one_language.py` runs the real function under wrangler; skipped
   without it (`WRANGLER=/path/to/wrangler`).
@@ -9463,13 +9464,14 @@ From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
 both edges, and (the review said) is read twice by screen readers. It stays a
 marquee (see "Motion batch", 2026-12-05: no swipe row).
 
-- **Pause rests on whole quotes.** Pausing eases the row the short way until a
-  card's left edge sits on the screen's left edge (`restAt()` in `initVoices`),
-  so a stopped row shows whole quotes: one on a phone, about three at 1280px.
-  Hover still holds the row where it is, so nothing slides under the pointer.
-- **A tap holds it on a touch screen.** No hover there, so a tap on the row
-  does what Pause does, and the button's label follows. A drag still scrolls
-  and steers.
+- **Pause rests on whole quotes.** Pausing eases the row the short way to the
+  nearest review whose words sit on the page's left edge (`settle()` in
+  `initVoices`, sharing the landing with the arrows from
+  `feature/reviews-grab`), so a stopped row shows whole quotes. Hover still
+  holds the row where it is, so nothing slides under the pointer.
+- **Dropped on 2026-12-26:** a tap on the row as Pause on touch screens. Once
+  the row could be dragged and stepped with arrows (`feature/reviews-grab`),
+  a tap that also pauses would fight the drag.
 - **Read twice:** not changed. The clone was already `aria-hidden` and
   `inert` in the code. The browser snapshot the review was read from lists
   `aria-hidden` content too (it also shows the footer's "our mo e."), which
@@ -9921,3 +9923,165 @@ paragraph, which is two paragraphs now.
 - **Small**: the hero's message button takes the whole column; links inside a
   paragraph answer a 44px finger; the boards' coordinates are 12px, were 10;
   the overgrip figures that scroll say so.
+
+## Faster pages (2026-12-25, `feature/faster-pages`)
+
+Five fixes from a technical audit of the live site. Nothing looks different;
+the site arrives sooner. Measured with the CPU slowed 4x on a 1.6 Mbit/s,
+150 ms line: see the table at the end.
+
+- **The headline rises from the first paint.** It waited for the fonts, GSAP
+  and `main.js`, so on a slow phone the page stood without its headline for
+  over a second. Same rise, curve and stagger, now a CSS animation
+  (`line-rise`); the masthead mark draws with it the same way. `main.js` only
+  reports the landing (`watchHero`: `.hero-done`, `vitnyr:heroin`, which the
+  home mark waits for). The guard against a stuck tween went with the tween.
+  The level test no longer rewrites its opening screen on load, which would
+  start the title twice.
+- **Large engravings left the HTML** (`tools/build/`). They were 80% of the
+  home page. Each becomes a file named by its content; `engravings.js` puts
+  it back into the same `<svg>` about a screen before the reader gets there,
+  and fetches the rest once the page has loaded. Drawings in a hero stay in
+  the page. The footer clock looks its hands up on each tick, because its
+  drawing can now come after `main.js`. Without scripts a reader gets all the
+  text but not these drawings (they are `aria-hidden`; their descriptions
+  stay).
+- **Both languages are written at build time**, `dist/<page>` and
+  `dist/_ru/<page>`; no address changed. The edge function used to rewrite
+  every page on its way out, and nothing told a returning browser that it had
+  the page already, so every visit downloaded it all again. Now it only picks the
+  file, and a returning browser gets "304, not modified". `/_ru/...` redirects
+  to the public address. All 88 page-and-language pairs were compared, tag by
+  tag, with what the old function sent: identical apart from the changes here.
+- **CSS and JS are named by their content** and kept for a year. Two rules in
+  `_headers` matched the vendor scripts, and Cloudflare joins the values
+  instead of choosing one. The `?v=` keys no longer matter to the live site;
+  neither does the trap of asking for a new key before its deploy is live.
+  Plain `/style.css`, `/theme.js` and `/main.js` still answer, for browsers
+  holding an older page.
+- **Pages are recognised by the build's time, not their ETag.** The first
+  preview sent no ETag on its pages although the local runner did: Cloudflare
+  removes it from HTML after the function, strong or weak. So the build writes
+  `Last-Modified` into `_headers` and the function answers 304 to it. Check
+  this on a preview, not locally.
+- **The edge function is tested on every pull request**
+  (`.github/workflows/tests.yml`, six parts side by side). Its tests used to
+  be skipped wherever wrangler was missing, which was everywhere; on GitHub a
+  missing wrangler now fails.
+
+Old build against new, both under Cloudflare's local runner, median of three,
+milliseconds (repeatable with any throttled browser; no Safari or real phone
+was measured):
+
+| Page | first paint | headline starts | headline is in | scripts ready |
+|---|---|---|---|---|
+| Home | 1165 → 953 | 2373 → 1008 | 2937 → 1558 | 2280 → 1756 |
+| Home, Russian | 1175 → 968 | 2756 → 1023 | 3309 → 1588 | 2660 → 1740 |
+| English | 1102 → 959 | 2377 → 1014 | 2927 → 1564 | 1932 → 1794 |
+| A long note | 1250 → 1039 | 2348 → 1091 | 2827 → 1575 | 2247 → 1869 |
+
+Ten pages in both languages, themes and widths (375, 1280) were compared
+pixel by pixel with the old build: 78 of 80 identical, two differ by one pixel.
+
+## The audit's later list (2026-12-25, `feature/audit-later-list`)
+
+The five smaller items left over from the audit behind "Faster pages".
+Nothing looks different.
+
+- **Security headers.** `_headers` has HTTPS-only for a year (no preload, no
+  subdomains: both are hard to take back), no framing, and no camera,
+  microphone, location, payment or USB. The build adds a
+  Content-Security-Policy, because it names each script written into a page
+  by its hash (`POLICY`, `inline_scripts` in `tools/build/site.py`). Inline
+  styles stay allowed: the drawings and GSAP both use `style=""`. Cloudflare
+  adds two things on the real domain only, never on a preview: its email
+  script (same address, so allowed) and Web Analytics (named in the policy).
+- **Russian pages speak Russian to a screen reader.** Photo descriptions, the
+  menu's name, the mark's link and the photo view's buttons were English
+  there. `data-alt-ru` and `data-label-ru` are the twins.
+- **Each page carries its canonical as sent.** Only Russian pages did;
+  English ones got theirs from `theme.js`, which a crawler has to run. The
+  404 has none (the Russian one had).
+- **The next page is fetched before the click**, when the pointer rests on
+  its link or a finger lands on it (speculation rules, `PREFETCH`). Chrome and
+  Edge do it; a browser that doesn't know the rule ignores it.
+- **Gone:** the first overgrip plates (eight bitmaps, 1.1 MB, replaced by
+  drawings long ago) with the code that placed them, the one-note shelf card,
+  the mistakes' label links (no page has had one since 2026-12-21) and the
+  styles of all three. The old share cards of re-carded notes (`og-note-feel`
+  and four others) stay: links already shared may still show them.
+
+A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
+its weight, and `.essay > .puzzle { max-width: none }`, which had never
+applied, began to. The chess note grew 21px. Only the pixel comparison with
+the old build saw it.
+
+## The test's start, Russian line breaks, a lighter photo (2026-12-25, `feature/test-start-breaks-photo`)
+
+Four changes Igor picked from the design review, each built in the simplest
+of the ways compared.
+
+- **The level test asks one thing about you.** It opened with eight IT jobs
+  and "Not in IT", which led to a second list. The job was never used: only
+  IT or not picks the questions. Now one list of nine, IT first, students
+  second. `S.role` is gone and `S.field` says it all; a sitting saved
+  before carries on. "School or university" alone could be a teacher's
+  answer, so it says "School or university student" / «Учусь в школе или
+  вузе».
+- **"Start the test" is on the first screen everywhere.** In a 1280x600
+  window its foot was at 719px (Russian 824), now 480 (585). The button
+  comes before "At the end you'll know" in the HTML itself, so the phone's
+  `order` rules went; from 900px that list stands in the empty right half.
+- **Russian lines break well.** A one-letter word doesn't end a line, a dash
+  doesn't start one: the build puts a non-breaking space there
+  (`no_stranded_words` in `tools/build/site.py`), about 44 bytes a page and
+  no script. On 44 pages at 320, 390 and 1440px, 759 bad breaks became 9,
+  letters that the notes quote as letters among them. Write ordinary spaces;
+  the static files and the artifact don't show it. The test writes its own
+  screens, so `glue` in `test.js` repeats the rule.
+- **The English photo is printed lighter, and wide on a tablet.** The figure
+  takes `--collage-filter-lit`; the same photo elsewhere is unchanged. A tone
+  curve saved into the file kept more of the tiles but left the face as grey
+  as the wall behind it. Between 681 and 899px the photo is 3:2 like the
+  other two pages', so the first screen shows Igor and not the plant.
+
+Two traps. A regular expression with a lookbehind makes Safari before 16.4
+refuse the whole script, so `glue` has none (a test checks). And a grid row
+left at `auto` grows to a tall photo: the box was 3:2 but showed the photo's
+top, until the row was `minmax(0, 1fr)`.
+
+## Fewer words on the discipline pages (2026-12-26, `feature/small-tweaks`)
+
+Igor's small cuts, no layout change.
+
+- **No captions under the photos** on `/english/`, `/chess/` and
+  `/climbing/`: neither the hero photo nor the engraving that closes the
+  method. The photo view on the home page keeps its own.
+- **The contact line doesn't name the discipline:** "Message me for a free
+  trial lesson." (climbing: "session") / «Напишите мне — первое занятие
+  бесплатно.», on the notes too. The Telegram prefill still names it.
+
+## The reviews can be taken by hand (2026-12-26, `feature/reviews-grab`)
+
+The row on home and `/english/` only answered the page's own scroll, so a
+review that had gone by couldn't be brought back. It is the same drifting
+marquee (Igor kept it over a still swipe row on 2026-12-05), and now a
+sideways trackpad swipe, a drag with the mouse or a finger, and two arrows
+beside Pause move it too. It then rests 6 seconds (`REST`) and drifts on the
+way it was last sent; under the pointer it holds as before.
+
+- **One `x`.** Drift, swipe, throw and arrow all move the same number in
+  `initVoices()`, so the loop has no end either way. A native scroller was
+  not used: jumping `scrollLeft` at the seam kills the swipe's own glide.
+- **A swipe keeps the axis it began on**, so a slanted one doesn't move the
+  page and the row together. Sideways, `preventDefault` stops the browser
+  going Back and `stopPropagation` keeps Lenis out.
+- **On touch** the row has `touch-action: pan-y pinch-zoom`: up and down is
+  still the browser's.
+- **The arrows** are the way to do it without dragging (WCAG 2.5.7). They
+  bring the next review's words to the page's left edge.
+- The words in the row can't be selected any more, since a drag moves it.
+
+A trap: `x` wraps at the loop's end but a running arrow tween doesn't, so a
+quick second press started from the wrong side and ran a whole loop. `stepAt`
+and `stepTo` keep the unwrapped numbers.

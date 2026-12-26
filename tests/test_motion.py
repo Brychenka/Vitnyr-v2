@@ -1,6 +1,8 @@
 """The motion system, with animation allowed: the hero plays and lands, and the
 reveal rhythm fires once per element as it enters view."""
 
+import re
+
 import pytest
 
 pytestmark = pytest.mark.slow
@@ -42,6 +44,27 @@ def test_hero_replays_and_settles_after_language_switch(open_site):
     assert offsets and all(abs(y) < 0.5 for y in offsets), offsets
     # the Russian lines are the visible ones now
     assert page.locator('.hero__title span[data-l="ru"]').is_visible()
+
+
+@pytest.mark.parametrize("path", ["index.html", "english/", "notes/feel/"])
+def test_the_headline_and_mark_do_not_wait_for_the_scripts(site_url, browser, path):
+    """On a slow phone the headline stayed blank for over a second after the
+    rest of the page had painted: it waited for the fonts, GSAP and main.js
+    (2026-12-25). It and the masthead mark now rise in CSS, so they land with
+    those still on their way."""
+    ctx = browser.new_context(viewport={"width": 375, "height": 780}, locale="en-US")
+    page = ctx.new_page()
+    page.route(re.compile(r"/(gsap|CustomEase|lenis|main)[^/]*\.js|\.woff2"), lambda r: None)   # never answered
+    page.goto(f"{site_url}/{path}", wait_until="commit")
+    page.locator(".line__inner:visible").first.wait_for()
+    page.wait_for_function("""() => {
+        const lines = [...document.querySelectorAll('.line__inner')].filter(e => e.offsetParent);
+        const y = e => new DOMMatrix(getComputedStyle(e).transform).m42;
+        return lines.length && lines.every(e => Math.abs(y(e)) < .5)
+            && parseFloat(getComputedStyle(document.querySelector('#lockClipStem rect')).height) > 43;
+    }""", timeout=4000)
+    assert page.evaluate("typeof gsap") == "undefined"
+    ctx.close()
 
 
 @pytest.mark.parametrize("height", [800, 900, 1080])

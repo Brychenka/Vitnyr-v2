@@ -8,17 +8,13 @@
 /* Vitnyr English test: content. Item text is English; help text is EN + RU.
    b = difficulty on a 1..6 scale (A1=1, A2=2, B1=3, B2=4, C1=5, C2=6). */
 
-const ROLES = [
-  ['dev', 'Developer', 'Разработчик'], ['qa', 'QA', 'QA'], ['pm', 'PM or analyst', 'PM или аналитик'],
-  ['design', 'Designer', 'Дизайнер'], ['data', 'Data / ML', 'Data / ML'], ['ops', 'DevOps / SRE', 'DevOps / SRE'],
-  ['other', 'Other role in IT', 'Другая роль в IT'], ['new', 'Moving into IT', 'Только иду в IT'], ['nonit', 'Not in IT', 'Не в IT']
-];
-/* Shown when someone picks "Not in IT". */
+/* What the reader does. "it" gets the IT track, everyone else the general one. */
 const FIELDS = [
+  ['it', 'IT', 'IT'], ['student', 'School or university student', 'Учусь в школе или вузе'],
   ['business', 'Business or management', 'Бизнес или менеджмент'], ['sales', 'Sales or marketing', 'Продажи или маркетинг'],
   ['finance', 'Finance or law', 'Финансы или право'], ['health', 'Medicine or science', 'Медицина или наука'],
   ['edu', 'Education', 'Образование'], ['creative', 'Creative work', 'Творческая работа'],
-  ['student', 'Student', 'Учусь'], ['otherfield', 'Something else', 'Другое']
+  ['otherfield', 'Something else', 'Другое']
 ];
 
 /* Two tracks. "it": people in or moving into IT. "gen": everyone else; no tech content.
@@ -529,7 +525,7 @@ const T = {
          gen: ['Warm-up', 'Word sprint', 'Real or fake?', 'Spot the mistake', 'Corrupted message', 'Say it naturally', 'Glorp', 'Word sprint, check', 'Habits'] },
     of: 'of',
     ownL: 'Your goal, in a few words', ownPh: 'e.g. read research papers, talk to my partner\'s family', ownPlan: 'Lessons around your own goal: "{g}".',
-    role: 'What do you do?', field: 'Which field are you in?', fieldP: 'A few questions may come from your field. The rest are everyday English.', goal: 'What do you need English for?', goalP: 'Pick up to three.',
+    field: 'What do you do?', goal: 'What do you need English for?', goalP: 'Pick up to three.',
     self: 'When you need to use English, you…',
     studyH: 'Learn these six words. I\'ll check them later, without warning.',
     studyP: 'Tick any you already knew and I won\'t count them. A minute is enough.',
@@ -577,7 +573,7 @@ const T = {
          gen: ['Разминка', 'Словесный спринт', 'Есть такое слово?', 'Найдите ошибку', 'Битое сообщение', 'Естественные фразы', 'Глорп', 'Словесный спринт: проверка', 'Привычки'] },
     of: 'из',
     ownL: 'Ваша цель в двух словах', ownPh: 'например, читать научные статьи, общаться с семьёй партнёра', ownPlan: 'Занятия под вашу цель: «{g}».',
-    role: 'Чем вы занимаетесь?', field: 'В какой вы сфере?', fieldP: 'Пара вопросов может быть из вашей сферы. Остальное — обычный английский.', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
+    field: 'Чем вы занимаетесь?', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
     self: 'Когда нужно говорить по-английски, вы…',
     studyH: 'Запомните шесть слов. Проверю позже, без предупреждения.',
     studyP: 'Те, что уже знаете, отметьте — их я считать не буду. Хватит минуты.',
@@ -661,7 +657,7 @@ const L = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const TOP = L.length - 1;
 /* ---------- state ---------- */
 const KEY = 'vitnyr-test-v2';
-const fresh = () => ({ v: 2, sc: 'intro', role: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
+const fresh = () => ({ v: 2, sc: 'intro', field: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
   predB: null, bugs: [], bugCur: '', bugTap: null, predC: null, log: '', logAns: {}, logDone: false, sen: [], senCur: '', glorp: {}, recAns: {}, recDone: false, studyT: 0, studyMs: 0, hab: {}, hi: 0, t0: Date.now() });
 let S;
 function hash(s) { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
@@ -671,20 +667,23 @@ const t = () => T[lang()];
 /* Track: people in or moving into IT get the IT set; everyone else gets the general set with no tech content. */
 /* An IT person who picks everyday life and no work goal gets the general set for most things, with 20% IT questions mixed in. */
 const WORKGOALS = ['interview', 'meetings', 'writing'];
-const MIX = () => S.role && S.role !== 'nonit' && S.goals.includes('life') && !S.goals.some(g => WORKGOALS.includes(g));
-const TRK = () => (S.role === 'nonit' || MIX() ? 'gen' : 'it');
-/* The goals on offer follow the role, not the track: picking "everyday life" changes the track, and must not change the list under it. */
+const MIX = () => S.field === 'it' && S.goals.includes('life') && !S.goals.some(g => WORKGOALS.includes(g));
+const TRK = () => (S.field !== 'it' || MIX() ? 'gen' : 'it');
+/* The goals on offer follow the field, not the track: picking "everyday life" changes the track, and must not change the list under it. */
 const MAXGOALS = 3;
-const goalsOn = () => GOALS.filter(g => g[3] === 'both' || g[3] === (S.role === 'nonit' ? 'gen' : 'it'));
+const goalsOn = () => GOALS.filter(g => g[3] === 'both' || g[3] === (S.field === 'it' ? 'it' : 'gen'));
 const keepGoals = () => { S.goals = S.goals.filter(x => goalsOn().some(g => g[0] === x)); };
-const inTrack = (x, trk = TRK()) => (!x.tr || x.tr === 'both' || x.tr === trk) && (!x.fld || (S.role === 'nonit' && x.fld === S.field));
+const inTrack = (x, trk = TRK()) => (!x.tr || x.tr === 'both' || x.tr === trk) && (!x.fld || x.fld === S.field);
 const WSET = () => TRK() + (S.self && S.self <= 2 ? 'Low' : S.self >= 5 ? 'High' : '');
 const SP = () => SPRINTS[WSET()], RC = () => RECALLS[WSET()], GL = () => GLORPS[TRK()];
 const tt = key => { const v = t()[key]; return v && typeof v === 'object' && !Array.isArray(v) && v.it ? v[TRK()] : v; };
 const li = () => (lang() === 'ru' ? 1 : 0);
 const raw = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* For anything shown: curly quotes and apostrophes, as on the rest of the site. What the reader types keeps its own (raw). */
-const esc = s => raw(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’'));
+const esc = s => raw(glue(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’')));
+/* The build's rule for Russian line breaks (no_stranded_words in tools/build/site.py), for words written here: в, и, с stay
+   with the next word and a dash with the one before. No lookbehind: before 16.4 Safari would refuse the whole file. */
+const glue = s => s.replace(/(^|[^\wа-яё-])((?:[а-яё]\s+)+)(?=\S)/gi, (m, before, words) => before + words.replace(/\s+/g, '\u00a0')).replace(/(\S)\s+(?=[—–](?:\s|$))/g, '$1\u00a0');
 const blank = s => esc(s).replace('___', '<span class="gap">&nbsp;</span>');
 /* ---------- measurement ---------- */
 const GRID = []; for (let x = 0; x <= 7.0001; x += 0.05) GRID.push(x);
@@ -817,9 +816,8 @@ function choices(name, opts, seed, sel) {
 const SCREENS = {
   intro() { return INTRO; },
   role() {
-    return head() + `<h2>${esc(t().role)}</h2><div class="chips">${ROLES.map(r => `<button class="chip${S.role === r[0] ? ' on' : ''}" aria-pressed="${S.role === r[0]}" data-role="${r[0]}">${esc(r[1 + li()])}</button>`).join('')}</div>
-    ${S.role === 'nonit' ? `<h3 class="mt">${esc(t().field)}</h3><div class="chips">${FIELDS.map(f => `<button class="chip${S.field === f[0] ? ' on' : ''}" aria-pressed="${S.field === f[0]}" data-field="${f[0]}">${esc(f[1 + li()])}</button>`).join('')}</div><p class="muted small">${esc(t().fieldP)}</p>` : ''}
-    ${S.role ? `<h2 class="mt" id="goalH">${esc(t().goal)}</h2><p class="muted small" id="goalP">${esc(t().goalP)}</p><div class="chips" role="group" aria-labelledby="goalH" aria-describedby="goalP">${goalsOn().map(g => { const on = S.goals.includes(g[0]); return `<button class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-goal="${g[0]}" ${!on && S.goals.length >= MAXGOALS ? 'disabled' : ''}>${esc(g[1 + li()])}</button>`; }).join('')}</div>
+    return head() + `<h2 id="fieldH">${esc(t().field)}</h2><div class="chips" role="group" aria-labelledby="fieldH">${FIELDS.map(f => `<button class="chip${S.field === f[0] ? ' on' : ''}" aria-pressed="${S.field === f[0]}" data-field="${f[0]}">${esc(f[1 + li()])}</button>`).join('')}</div>
+    ${S.field ? `<h2 class="mt" id="goalH">${esc(t().goal)}</h2><p class="muted small" id="goalP">${esc(t().goalP)}</p><div class="chips" role="group" aria-labelledby="goalH" aria-describedby="goalP">${goalsOn().map(g => { const on = S.goals.includes(g[0]); return `<button class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-goal="${g[0]}" ${!on && S.goals.length >= MAXGOALS ? 'disabled' : ''}>${esc(g[1 + li()])}</button>`; }).join('')}</div>
     ${S.goals.includes('own') ? `<label class="own">${esc(t().ownL)}<input id="goalOwn" maxlength="120" value="${raw(S.goalOwn || '')}" placeholder="${esc(t().ownPh)}"></label>` : ''}` : ''}
     <button class="page-cta go" id="nx" ${roleDone() ? '' : 'disabled'}>${esc(t().next)}</button>`;
   },
@@ -898,7 +896,7 @@ function gapHTML(txt, id, ans, done, start) {
     return `<span class="cw${mark}">${pre}<input id="${id}${i}" data-${id}="${i}" data-pre="${pre}" data-n="${n}" maxlength="${pre.length + n}" placeholder="${done ? '' : '·'.repeat(n)}" enterkeyhint="next" style="width:${n + 1}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${pre}…" value="${raw(a.v || '')}" ${done ? 'disabled' : ''}>${done && !a.ok ? `<sup class="mark--target">${esc(pre + rest.split('/')[0])}</sup>` : ''}</span>`;
   });
 }
-function roleDone() { return S.role && S.goals.length && (S.role !== 'nonit' || S.field) && (!S.goals.includes('own') || (S.goalOwn || '').trim()); }
+function roleDone() { return S.field && S.goals.length && (!S.goals.includes('own') || (S.goalOwn || '').trim()); }
 function predict(q, max, key) {
   return `<h2>${esc(q)}</h2><div class="chips chips--num">${Array.from({ length: max + 1 }, (_, i) => `<button class="chip" data-pred="${key}" data-v="${i}">${i}</button>`).join('')}</div>`;
 }
@@ -1050,8 +1048,7 @@ function bind() {
     if (b.id === 'restart') { if (confirm(t().sure)) { S = fresh(); save(); go('intro'); } return; }
     if (b.id === 'undo') return undo();
     if (b.id === 'share') return shareResult();
-    if (d.role) { S.role = d.role; keepGoals(); save(); return render(); }
-    if (d.field) { S.field = d.field; save(); return render(); }
+    if (d.field) { S.field = d.field; keepGoals(); save(); return render(); }
     if (d.goal) {
       const on = !S.goals.includes(d.goal); if (on && S.goals.length >= MAXGOALS) return;
       S.goals = on ? [...S.goals, d.goal] : S.goals.filter(g => g !== d.goal); save(); render(); if (on && d.goal === 'own') $('goalOwn')?.focus(); return; }
@@ -1119,7 +1116,9 @@ function render(moved) {
   const hint = document.querySelector('.tools__hint'); if (hint) hint.setAttribute('href', S.sc === 'result' ? '#contact' : HINT);
   const was = document.activeElement, had = $('app').contains(was);
   const same = !had ? '' : was.id ? '#' + was.id : Object.keys(was.dataset).map(k => `[data-${k}="${was.dataset[k]}"]`).join('');
-  $('app').innerHTML = SCREENS[S.sc]() + (S.sc !== 'intro' && S.sc !== 'result' ? `<p class="quick restart">${canUndo() ? `<button class="tlink" id="undo">← ${esc(t().prev)}</button>` : ''}<button class="tlink" id="restart">${esc(t().back)}</button></p>` : '');
+  // The opening screen is already on the page, its title rising: leave it be.
+  if (drawn || S.sc !== 'intro') $('app').innerHTML = SCREENS[S.sc]() + (S.sc !== 'intro' && S.sc !== 'result' ? `<p class="quick restart">${canUndo() ? `<button class="tlink" id="undo">← ${esc(t().prev)}</button>` : ''}<button class="tlink" id="restart">${esc(t().back)}</button></p>` : '');
+  drawn = true;
   // Keep keyboard and screen-reader users in place: the new question, the Next button, or the control they just used.
   const spot = moved ? 'h1,h2' : !had ? '' : S.sc === 'rf' ? '.word' : S.sc === 'sen' ? '.ctx' : S.sc === 'hab' ? 'h2' : S.sc === 'bug' ? (S.bugTap !== null ? '#nx' : 'h2') : (S.sc === 'log' && S.logDone) || (S.sc === 'recall' && S.recDone) ? '#nx' : same;
   if (spot) { const h = $('app').querySelector(spot) || $('app').querySelector('h1,h2'); if (h) { if (!h.matches('button,input,textarea,a')) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
@@ -1128,14 +1127,15 @@ function render(moved) {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 2 && Date.now() - d.t0 < 7 * 864e5) return d; } catch (e) {} return null; }
 /* The opening screen is written in the page, in both languages, so it reads without scripts; here it is only put back. */
-let INTRO = $('app').innerHTML;
+let INTRO = $('app').innerHTML, drawn = false;
 const HINT = document.querySelector('.tools__hint')?.getAttribute('href') || '/english/#contact';
 S = load() || fresh();
+if ('role' in S) { if (S.role !== 'nonit') S.field = S.role && 'it'; delete S.role; }   // saved when an IT job was asked for first
 if (!S.goals) { S.goals = S.goal ? [S.goal] : []; delete S.goal; if (S.sc === 'role') keepGoals(); }   // saved when the test took one goal
 ROOT.classList.add('has-test');
 bind(); render();
-/* main.js raises the title once, on load. Put back later, it is simply there. */
-INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="transform:none"');
+/* The title rises once, on load (style.css). Put back later, it is simply there. */
+INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="animation:none"');
 /* The static files swap language in place; the live site opens the other address, and the saved answers carry over. */
 let drawnIn = lang();   // theme.js also fires this once on load, which changes nothing
 document.addEventListener('vitnyr:langchange', () => { if (lang() !== drawnIn) { drawnIn = lang(); render(); } });

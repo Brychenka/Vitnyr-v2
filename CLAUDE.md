@@ -9,9 +9,13 @@ coaches chess and climbing as real disciplines in their own right (English
 leads; see "Decisions" below). Four pages, home, `/english/`, `/chess/` and
 `/climbing/`, plus a notes library at `/notes/`. Static HTML/CSS/JS, no
 framework, no package.json. Live at `vitnyrcoach.com` on Cloudflare Pages:
-`build.sh` copies the publishable files into `dist/` and minifies the CSS
-and JS there; `functions/_middleware.js` sends each page in one
-language, Russian at `?lang=ru` and English elsewhere.
+`build.sh` copies the publishable files into `dist/`, minifies the CSS
+and JS there and runs `tools/build/site.py`, which writes each page once per
+language; `functions/_middleware.js` picks the one to send, Russian at
+`?lang=ru` and English elsewhere. The build also writes the
+Content-Security-Policy: anything new from another address (a script, an
+embed, a font) is blocked on the live site until `POLICY` in `site.py` names
+it, and only there, not on the tests' static server.
 
 Repo: https://github.com/Brychenka/Vitnyr-v2 (branch `main`). This
 `site-v2/` folder is the repo root. It has disappeared from local disk twice
@@ -76,7 +80,10 @@ Tests: `tests/` holds Playwright tests (pytest), run with
 server; `open_site(path="chess/")` opens a discipline page).
 `test_collage_view_switcher` is occasionally flaky and passes on a rerun.
 Run the suite before and after a change and read every failure rather than
-bulk-updating. Tests are no substitute for looking.
+bulk-updating. Tests are no substitute for looking. `SHARD=2/6` runs one
+part of six, so parts can run side by side; GitHub does that on every pull
+request (`.github/workflows/tests.yml`). The edge-function tests need
+Cloudflare's runner: `npm install --prefix tests --no-save wrangler@4.177.0`.
 
 ## Architecture
 
@@ -85,9 +92,9 @@ Shared files, each with one job, plus one HTML file per page:
 - **`index.html`, `english/index.html`, `chess/index.html`,
   `climbing/index.html`**: each page's content, both languages inline (see
   i18n). Each carries its own head, JSON-LD and share card and loads the
-  shared files by absolute path, with a `?v=` cache key per file (bump it
-  on every change; `/assets/*` is cached for a year, so vendor and font
-  files carry their version in the name). **The four-page rule:** the
+  shared files by absolute path. The build names those by their content, so
+  the `?v=` keys in the source no longer need bumping (`/assets/*` is cached
+  for a year: vendor and font files carry their version in the name). **The four-page rule:** the
   masthead and footer are copies, so a change to one goes to all four;
   `tests/test_seams.py` fails if they drift. The contact section shares its
   structure but not its words or its engraving: home and English show the
@@ -113,11 +120,10 @@ Shared files, each with one job, plus one HTML file per page:
 - **`theme.js`**: loaded synchronously in `<head>`, render-blocking on
   purpose. Stamps `data-theme` (from the OS setting, or the reader's stored
   choice) and `data-lang` on `<html>` before first paint, writes the
-  per-language canonical and Russian head tags, gates the wordmark on Lora
+  Russian head tags (and the canonical, where the build hasn't), gates the wordmark on Lora
   having loaded, and fires `vitnyr:langchange` on a language switch.
 - **`main.js`**: everything else, in one IIFE. Lenis smooth scroll on
-  GSAP's ticker, the IntersectionObserver reveal, the hero's line-mask
-  entrance, the pointer dot (one dot that is the cursor on a fine pointer
+  GSAP's ticker, the IntersectionObserver reveal, the pointer dot (one dot that is the cursor on a fine pointer
   and eases its fill to an accent over a control; colour only, never size),
   and a magnetic pull on non-text controls only (`.tool,
   .origin__mark, .tools__hint`), never on text links. Plus the routed
@@ -126,7 +132,16 @@ Shared files, each with one job, plus one HTML file per page:
   prefills and the phone contact bar.
 - **`style.css`**: one `:root` token block (colours, fonts, easing,
   spacing) feeding every rule; no other file defines a colour or a
-  duration.
+  duration. The headline's rise and the masthead mark's drawing are CSS
+  animations here, so they start with the first paint; don't move them
+  behind a script.
+- **`tools/build/`**: what turns the source into the live site, in `dist/`
+  only: `site.py` writes `dist/<page>` in English and `dist/_ru/<page>` in
+  Russian, names CSS and JS by content (a new shared file goes in its
+  `SHARED` list), and moves each large decorative engraving below the hero
+  into a file that `engravings.js` puts back as the reader nears it. So on
+  the live site a drawing can arrive after `main.js` has run: code that
+  reaches inside one waits for the `vitnyr:engraved` event.
 - **`assets/collage/`**: the photo view's photographs, two widths each,
   grayscaled at display time by `--collage-filter`. On cream they are also
   multiplied into the page (`--photo-blend`), so a photo's white is `--bg`;
@@ -142,17 +157,16 @@ Shared files, each with one job, plus one HTML file per page:
   version (`-v1`): a redrawn plate gets a new one.
 - **`404.html`**: served at whatever address was wrong, so every path in it
   is root-absolute. It copies the masthead's mark and switches and the photo
-  view's doors, and loads `style.css` and `theme.js` (bump its `?v=` with
-  the others), not `main.js`.
+  view's doors, and loads `style.css` and `theme.js`, not `main.js`.
 - **`assets/share/`**: the share cards, exported from `share-card.html`
-  (`?page=`, `?lang=ru`) at 1200x630; the edge function serves the `-ru`
-  twin for `?lang=ru`. **`tools/engraving/`** generates the engraved
+  (`?page=`, `?lang=ru`) at 1200x630; a built Russian page names the `-ru`
+  twin. **`tools/engraving/`** generates the engraved
   plates and vignettes; regenerate rather than hand-edit their paths.
 
 ### i18n: dual-language DOM, not a template system
 
 Every translatable string exists twice in the static files. The live site
-sends only one of the two: the edge function strips the other and marks the
+sends only one of the two: the build strips the other and marks the
 page `<html data-only="en|ru">`, and the switch then opens the other address
 instead of swapping in place (2026-12-19, `BUILD-NOTES.md`). Both paths have
 to work, because the tests' server and the artifact serve the static files.
@@ -164,13 +178,20 @@ Match internal links in CSS or JS by `href^=`, since Russian pages add
   `data-en`/`data-ru` on an element that has child markup (it would be
   flattened); put them on a span inside.
 - Longer blocks: twin elements marked `data-l="en"` / `data-l="ru"`, the
-  inactive one hidden by CSS. The hero title uses this, which is why
-  `main.js` re-measures and replays the hero on a language switch (masked
-  lines in the hidden language have zero height).
+  inactive one hidden by CSS. The hero title uses this, so a switch in place
+  starts the other language's rise by itself.
 - Links whose target differs by language carry `data-href-en` /
   `data-href-ru` (the Telegram prefills).
+- `alt` and `aria-label` are English in the file, with the Russian beside
+  them in `data-alt-ru` / `data-label-ru`. A photo or label without its twin
+  fails `tests/test_build.py`. A button made in `main.js` gets its name from
+  `hiddenWords(en, ru)`.
 
 Match whichever pattern the surrounding block uses; don't invent a third.
+
+In Russian write ordinary spaces: the build glues one-letter words and dashes to
+their neighbours (`no_stranded_words` in `tools/build/site.py`), so the static
+files don't show it.
 
 ### The reveal/motion system
 
@@ -243,10 +264,11 @@ held at `opacity: 0` until `theme.js` confirms Lora has loaded
 
 Search for `PLACEHOLDER`: the chess and climbing pages have no testimonials
 yet, and some note fields wait on Igor. `SITE-PLAN.md` lists what is open
-and the questions for Igor. There is deliberately **no static canonical**:
-`theme.js` writes a self-referencing one per language (`/` or `/?lang=ru`)
-off the x-default alternate; a static `/` canonical contradicted the
-`?lang=ru` alternate.
+and the questions for Igor. There is deliberately **no
+canonical in the source files**: the build writes each language's own (`/`
+or `/?lang=ru`) off the x-default alternate, and `theme.js` does the same
+where a page isn't built; one `/` for both contradicted the `?lang=ru`
+alternate.
 
 ## Content and positioning decisions (already made, don't re-litigate)
 

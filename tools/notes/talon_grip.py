@@ -145,7 +145,6 @@ NOTE = dict(
     title_en="A new grip from one of the best.", title_ru="Новый хват от одного из лучших.",
     short_en="The talon grip", short_ru="Talon grip, или хват когтем",
     sub_en="The talon grip, and whether you should bother", sub_ru="Talon grip, или хват когтем, и надо ли оно тебе",
-    thumb=vignettes.two_tips,
     h1_en=["A new grip", "from one of the best."], h1_ru=["Новый хват", "от одного из лучших."],
     stand_en="The talon grip: how to hold on like an angry eagle, and whether you should bother.",
     stand_ru="Talon grip, или хват когтем: как вцепиться в планку по-орлиному и надо ли оно тебе.",
