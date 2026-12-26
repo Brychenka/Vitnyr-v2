@@ -353,6 +353,29 @@ def test_progress_rule_switches_ink_at_origin(open_site, scheme):
 # over the contact CTA. Colour lives in the stylesheet off --ink-*; main.js
 # only toggles .is-specimen / .is-target on .cursor. ---
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_the_hero_button_is_the_contact_bubbles_green(open_site, theme):
+    """Igor, 2026-12-27: on charcoal the button all but vanished (1.4:1). It
+    takes the contact headline's ground, and the dot its ink: green on green
+    would vanish."""
+    page, _ = open_site(path="chess/", theme=theme)
+    ground = "s => getComputedStyle(document.querySelector(s), '::before').backgroundColor"
+    assert page.evaluate(ground, ".page-cta--msg") == page.evaluate(ground, ".contact__cta")
+    page.locator(".page-cta--msg").hover()
+    page.wait_for_timeout(900)
+    dot = page.locator(".cursor__dot").evaluate("el => getComputedStyle(el).backgroundColor")
+    assert dot == _resolve_var(page, "--message-dot")
+
+
+@pytest.mark.parametrize("path", ["chess/", "notes/calculation/"])
+def test_black_pieces_have_a_heavier_outline_on_charcoal(open_site, path):
+    """Igor, 2026-12-27: there a black piece is nothing but its outline."""
+    look = """[...new Set([...document.querySelectorAll('.piece--b.piece--flat :is(.piece__line, .piece__cut)')]
+        .map(e => getComputedStyle(e).strokeWidth))]"""
+    assert open_site(path=path, theme="dark")[0].evaluate(look) == ["2.1px"]
+    assert open_site(path=path, theme="light")[0].evaluate(look) == ["1.1px"]
+
+
 def test_cursor_takes_target_ink_over_the_contact_cta(open_site):
     # theme="dark": --cursor-active-ink is target green on charcoal but specimen
     # amber on cream (C15), so this assertion is charcoal's.

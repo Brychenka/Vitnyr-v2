@@ -246,13 +246,12 @@
 
   /* The hero's message button: --green thinned into --bg (17%, and 27% under
      the pointer), solid for the same reason. A ground for --fg text, not an
-     accent: --fg reads 10.7:1 and 9.2:1 on them (11.7 and 9.9 on charcoal). */
+     accent: --fg reads 10.7:1 and 9.2:1 on them (8.2 and 6.9 on charcoal). */
   --sage:    #D1D4C8;
   --sage-on: #BFC7B8;
 
   /* The contact headline's speech bubble (.contact__cta): the hero button's
-     sage here, a greener mix of its own on charcoal. --message-dot is the
-     pointer dot over it. */
+     sage. --message-dot is the pointer dot over either of them. */
   --message:     var(--sage);
   --message-on:  var(--sage-on);
   --message-dot: var(--cursor-active-ink);
@@ -321,6 +320,13 @@
      page's, taken in a café at night. A figure takes it as its own
      --collage-filter. Past about 1.4 the lit wall in it turns blank. */
   --collage-filter-lit: grayscale(1) contrast(1.04) brightness(1.25);
+  /* For the bench photo that opens the photo view, taken at dusk: the darkest
+     of them, its face lost in shadow. Its figure takes this as its own
+     --collage-filter, on both grounds. */
+  --collage-filter-dusk: grayscale(1) contrast(1.04) brightness(1.45);
+  /* For the climbing page's photo, whose white wall outshines the headline on
+     charcoal. Nothing to do on cream, where the page tones it down. */
+  --collage-filter-dim: var(--collage-filter);
   --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
   --photo-blend: multiply;
   --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
@@ -341,12 +347,11 @@
   /* the same halfway blend as the cream pair's dim tokens, against this ground */
   --amber-dim: #624A1F;
   --green-dim: #304936;
-  --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
-  --sage-on: #2D3E2C;
-  --message:     #344C34;   /* 55% and 67%: at the button's 30% a shape this big all but vanished (1.4:1, now 2:1) */
-  --message-on:  #3B583C;
+  --sage:    #344C34;   /* 55% and 67% here: at 30% the button all but vanished (1.4:1, now 2:1) */
+  --sage-on: #3B583C;
   --message-dot: var(--fg);   /* green doesn't show on it */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
+  --collage-filter-dim: grayscale(1) contrast(1.08) brightness(.9);
   --lightbox-filter: var(--collage-filter);
   --photo-blend: normal;
   --photo-lift: 1;
@@ -3273,8 +3278,8 @@ html.has-cursor.cursor-out .cursor { opacity: 0; }
 html.has-cursor.cursor-active .cursor__dot { background: var(--cursor-active-ink); }
 html.has-cursor.cursor-active .cursor.is-specimen .cursor__dot { background: var(--ink-specimen); }
 html.has-cursor.cursor-active .cursor.is-target .cursor__dot { background: var(--cursor-active-ink); }
-/* On the contact bubble: the usual accent on cream, the words' cream on
-   charcoal. main.js sets .on-message. */
+/* On a message bubble (the hero's button, the contact headline): the usual
+   accent on cream, the words' cream on charcoal. main.js sets .on-message. */
 html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-dot); }
 /* Over the footer the ground is the other pair, so the dot flips with it;
    over the footer's controls it takes amber, the accent that carries on both
@@ -4426,7 +4431,8 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig .piece__cut { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linecap: round; stroke-linejoin: round; }
 .vig .piece--b .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
 :root[data-theme="dark"] .vig .piece--w .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
-:root[data-theme="dark"] .vig .piece--b .piece__cut { stroke: currentColor; stroke-opacity: .82; }
+/* On charcoal a black piece is only its outline, so it is drawn heavier. */
+:root[data-theme="dark"] .vig .piece--b.piece--flat :is(.piece__line, .piece__cut) { stroke: currentColor; stroke-width: 2.1; stroke-opacity: 1; }
 .vig__way-halo { fill: none; stroke: var(--bg); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way--specimen { stroke: var(--ink-specimen); }
