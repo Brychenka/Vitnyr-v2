@@ -845,7 +845,10 @@
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
-     it, Pause stops it, and it idles while off screen.
+     it, Pause stops it, and it idles while off screen. Pause eases the row
+     the short way to the nearest review whose words sit on the page's left
+     edge, the same place an arrow lands one, so a paused row shows whole
+     quotes, not one cut at the screen's edge.
      The reader can also take the row: a sideways trackpad swipe, a drag with
      the mouse or a finger, or the two arrows. It then rests before drifting on,
      the way it was last sent. Everything moves the same `x`, so the loop has no
@@ -994,14 +997,18 @@
     /* The arrows: the next review lands with its words on the page's own left
        edge. One that is nearly there already is passed over, so a press always
        moves; quick presses count on from where the last one lands. */
+    function cardsAndEdge() {
+      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
+      var edge = band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(cards[0]).paddingLeft);
+      return { cards: cards, edge: edge };
+    }
     function stepBy(way) {
       if (!loopW) return;
       // stepAt and stepTo run on past the loop's end, where x has wrapped
       var at = step ? stepAt : x, from = step ? stepTo : x;
       take();
-      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
-      var edge = band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
-        - parseFloat(getComputedStyle(cards[0]).paddingLeft);
+      var ce = cardsAndEdge(), cards = ce.cards, edge = ce.edge;
       var least = cards[0].offsetWidth * 0.3;
       var move = Infinity;
       cards.forEach(function (c) {
@@ -1013,6 +1020,28 @@
       });
       stepTo = from - way * move;
       dir = -way;
+      glideTo(at);
+    }
+    // Pause: the same landing as an arrow's, but the nearest review either
+    // way, however close, so the row moves as little as it can.
+    function settle() {
+      if (!loopW) return;
+      var at = step ? stepAt : x, from = step ? stepTo : x;
+      if (step) { step.kill(); step = null; }
+      glide = 0;
+      var ce = cardsAndEdge(), cards = ce.cards, edge = ce.edge;
+      var best = Infinity;
+      cards.forEach(function (c) {
+        var d = (from - edge + c.offsetLeft - cards[0].offsetLeft) % loopW;
+        if (d < 0) d += loopW;
+        if (d > loopW / 2) d -= loopW;
+        if (Math.abs(d) < Math.abs(best)) best = d;
+      });
+      if (!isFinite(best) || Math.abs(best) < 0.5) return;
+      stepTo = from - best;
+      glideTo(at);
+    }
+    function glideTo(at) {
       stepAt = at;
       var p = { x: at };
       step = gsap.to(p, {
@@ -1041,6 +1070,7 @@
         toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
         pauseLbl.hidden = paused;
         playLbl.hidden = !paused;
+        if (paused) settle();
       });
     }
 

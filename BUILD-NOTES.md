@@ -9458,6 +9458,27 @@ missed it because it never looked at the caption.
   the test measured during the fade. It now measures again, for up to three
   seconds, until the bar has gone; the page is unchanged.
 
+## The testimonials rest on whole quotes (2026-12-22, `feature/voices-hold-whole`)
+
+From the 2026-12-22 site review: the marquee moves on its own, cuts quotes at
+both edges, and (the review said) is read twice by screen readers. It stays a
+marquee (see "Motion batch", 2026-12-05: no swipe row).
+
+- **Pause rests on whole quotes.** Pausing eases the row the short way to the
+  nearest review whose words sit on the page's left edge (`settle()` in
+  `initVoices`, sharing the landing with the arrows from
+  `feature/reviews-grab`), so a stopped row shows whole quotes. Hover still
+  holds the row where it is, so nothing slides under the pointer.
+- **Dropped on 2026-12-26:** a tap on the row as Pause on touch screens. Once
+  the row could be dragged and stepped with arrows (`feature/reviews-grab`),
+  a tap that also pauses would fight the drag.
+- **Read twice:** not changed. The clone was already `aria-hidden` and
+  `inert` in the code. The browser snapshot the review was read from lists
+  `aria-hidden` content too (it also shows the footer's "our mo e."), which
+  is likely where that finding came from.
+- `main.js?v=` bumped on the five hand-written pages; notes regenerated for
+  the same bump. Tests not run (no Playwright in this environment).
+
 ## Each page's own channels (2026-12-23, `feature/footer-and-channels`)
 
 - **Each page lists only its own channels.** Lichess on chess, Instagram on
