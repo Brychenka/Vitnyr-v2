@@ -1591,7 +1591,7 @@ html:not(.js) .dec__answers { display: none; }
   .rungs__moretext { padding-left: 8px; }
   .line-spec.rung__line { padding-left: 10px; }
   /* FDP and its pointer: 8px at this size, and the open row names the muscle */
-  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M176 45H198"] { display: none; }
+  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M154 39H187"] { display: none; }
 }
 html:not(.js) .flip { display: none; }
 html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
