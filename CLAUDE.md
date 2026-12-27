@@ -245,8 +245,8 @@ reads on them; don't spread them to other blocks.
 
 `--message` is the ground of one other thing: the contact headline on the four
 pages, the same speech bubble grown up, its tail towards the portrait (on home,
-the figure at the table). It is `--sage` on cream and a greener mix on charcoal,
-where sage at that size vanished. Igor saw it in solid green too and took this
+the figure at the table). It is `--sage` in both themes: on charcoal the button
+took the headline's greener mix (Igor, 2026-12-27; it had all but vanished). Igor saw it in solid green too and took this
 one, and had it instead of a whole green contact section (2026-12-24). The
 notes' ending keeps its plain headline.
 

@@ -479,6 +479,8 @@
         : ((srcImg && srcImg.srcset) || '');
       img.sizes = '100vw';
       img.alt = (srcImg && srcImg.alt) || '';
+      // a tile with a print of its own keeps it here ('' clears the last one's)
+      img.style.setProperty('--lightbox-filter', fig.style.getPropertyValue('--collage-filter'));
       var en = cap ? (cap.getAttribute('data-en') || '') : '';
       var ru = cap ? (cap.getAttribute('data-ru') || '') : '';
       caption.setAttribute('data-en', en);
@@ -821,8 +823,9 @@
       if (!hot) return;
       el.classList.toggle('is-specimen', !!hot.closest('#specimen'));
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
-      // the four pages' contact headline is a bubble; a note's is text
-      el.classList.toggle('on-message', !!hot.closest('.sec--contact:not(.sec--contact-note) .contact__cta'));
+      // the hero's button and the four pages' contact headline are bubbles;
+      // a note's headline is text
+      el.classList.toggle('on-message', !!hot.closest('.page-cta--msg, .sec--contact:not(.sec--contact-note) .contact__cta'));
     });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(HOT)) {

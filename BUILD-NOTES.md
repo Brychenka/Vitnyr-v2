@@ -10123,3 +10123,24 @@ both overgripping drawings, and "where now?" had the same knee.
   shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
   separate at 150px on a phone), the far limbs fainter, the shoulder an open
   line, and the muscle the only solid shape.
+
+## Four small fixes, mostly on charcoal (2026-12-27, `feature/dark-mode-fixes`)
+
+From a designer's look at the two themes side by side; Igor picked all four
+from before-and-after pictures.
+
+- **The hero's button takes the contact headline's green on charcoal.** At 30%
+  green it stood 1.4:1 from the page, now 2:1. `--sage` is that mix now and
+  `--message` just points at it. The pointer dot turns cream over the button,
+  as it did over the headline.
+- **Black chess pieces have a heavier outline on charcoal** (2.1, was 1.1),
+  on the chess page and in the notes: there the outline is all they are.
+- **The climbing photo is printed about 12% dimmer on charcoal**
+  (`--collage-filter-dim`): its white wall was brighter than the headline.
+- **The bench photo that opens the photo view is printed about 40% lighter** in
+  both themes (`--collage-filter-dusk`); it was the darkest of the fifteen.
+  Enlarged, a photo with a print of its own keeps it.
+
+Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
+text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
+headlines (no visible gain). Dimming the English photo hides Igor's face.
