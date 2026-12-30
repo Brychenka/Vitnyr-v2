@@ -246,13 +246,12 @@
 
   /* The hero's message button: --green thinned into --bg (17%, and 27% under
      the pointer), solid for the same reason. A ground for --fg text, not an
-     accent: --fg reads 10.7:1 and 9.2:1 on them (11.7 and 9.9 on charcoal). */
+     accent: --fg reads 10.7:1 and 9.2:1 on them (8.2 and 6.9 on charcoal). */
   --sage:    #D1D4C8;
   --sage-on: #BFC7B8;
 
   /* The contact headline's speech bubble (.contact__cta): the hero button's
-     sage here, a greener mix of its own on charcoal. --message-dot is the
-     pointer dot over it. */
+     sage. --message-dot is the pointer dot over either of them. */
   --message:     var(--sage);
   --message-on:  var(--sage-on);
   --message-dot: var(--cursor-active-ink);
@@ -321,6 +320,13 @@
      page's, taken in a café at night. A figure takes it as its own
      --collage-filter. Past about 1.4 the lit wall in it turns blank. */
   --collage-filter-lit: grayscale(1) contrast(1.04) brightness(1.25);
+  /* For the bench photo that opens the photo view, taken at dusk: the darkest
+     of them, its face lost in shadow. Its figure takes this as its own
+     --collage-filter, on both grounds. */
+  --collage-filter-dusk: grayscale(1) contrast(1.04) brightness(1.45);
+  /* For the climbing page's photo, whose white wall outshines the headline on
+     charcoal. Nothing to do on cream, where the page tones it down. */
+  --collage-filter-dim: var(--collage-filter);
   --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
   --photo-blend: multiply;
   --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
@@ -341,12 +347,11 @@
   /* the same halfway blend as the cream pair's dim tokens, against this ground */
   --amber-dim: #624A1F;
   --green-dim: #304936;
-  --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
-  --sage-on: #2D3E2C;
-  --message:     #344C34;   /* 55% and 67%: at the button's 30% a shape this big all but vanished (1.4:1, now 2:1) */
-  --message-on:  #3B583C;
+  --sage:    #344C34;   /* 55% and 67% here: at 30% the button all but vanished (1.4:1, now 2:1) */
+  --sage-on: #3B583C;
   --message-dot: var(--fg);   /* green doesn't show on it */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
+  --collage-filter-dim: grayscale(1) contrast(1.08) brightness(.9);
   --lightbox-filter: var(--collage-filter);
   --photo-blend: normal;
   --photo-lift: 1;
@@ -1586,7 +1591,7 @@ html:not(.js) .dec__answers { display: none; }
   .rungs__moretext { padding-left: 8px; }
   .line-spec.rung__line { padding-left: 10px; }
   /* FDP and its pointer: 8px at this size, and the open row names the muscle */
-  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M176 45H198"] { display: none; }
+  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M154 39H187"] { display: none; }
 }
 html:not(.js) .flip { display: none; }
 html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
@@ -2582,6 +2587,45 @@ html[data-lang="ru"] #origin .proof__text {
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
+/* The original of a translated review, behind the switch above it (main.js,
+   initOriginals). Both texts share one grid cell, so the card keeps its
+   height whichever is showing. Without a script there is only the mark, and the
+   original stays out. */
+html[data-lang="ru"] .voice__q [data-original="en"] { display: none; }
+html[data-lang="ru"] .has-original .voice__q { display: grid; }
+html[data-lang="ru"] .has-original .voice__q p { grid-area: 1 / 1; transition: opacity var(--t) var(--e); }
+html[data-lang="ru"] .has-original .voice__q [data-original="en"] { display: block !important; }
+html[data-lang="ru"] .has-original:not(.is-original) .voice__q [data-original="en"],
+html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility: hidden; opacity: 0; transition: none; }
+/* The mark becomes a two-word switch, drawn like For me / For my child: the
+   text that is showing is underlined, and the words stay put, so the finger
+   that pressed it can press again. One button, so a press anywhere on it turns
+   the review. Where the two don't fit beside the quote mark (a phone, and
+   the narrower cards up to 1100px) they stand one above the other. */
+.voice__flip {
+  appearance: none; background: none; border: 0; margin: -14px -10px 0 0; padding: 14px 10px 8px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px;
+  font: inherit; letter-spacing: inherit; color: var(--fg2); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.voice__flip span {
+  padding-bottom: 3px; border-bottom: 1px solid transparent;
+  transition: color var(--t) var(--e), border-color var(--t) var(--e);
+}
+.voice__flip:hover span,
+.has-original:not(.is-original) .voice__flip span:first-child,
+.is-original .voice__flip span:last-child { color: var(--fg); }
+.has-original:not(.is-original) .voice__flip span:first-child,
+.is-original .voice__flip span:last-child { border-bottom-color: var(--fg); }
+@media (pointer: coarse) { .voice__flip { min-height: 44px; } }
+@media (max-width: 1100px) {
+  .voices__band:not(.voices__band--long) .voice__flip { flex-direction: column; align-items: flex-end; }
+  html[data-lang="ru"] .voices__band:not(.voices__band--long):has(.voice__flip) .voice__glyph { margin-bottom: 24px; }
+}
+@media (max-width: 602px) {
+  .voices__band--long .voice__flip { flex-direction: column; align-items: flex-end; }
+  html[data-lang="ru"] .voices__band--long:has(.voice__flip) .voice__glyph { margin-bottom: 24px; }
+}
 /* Marked like homework: where the student started in amber, where they got to
    in green. Only in a quote that says both itself, in the reviewer's own
    words, so the words carry the meaning and the ink only points at it. 2px,
@@ -2628,6 +2672,20 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 602px) {
   .voices__band.is-marquee .voice { width: 82vw; }
+}
+/* Russian page: under the title, that every review here is a translation. */
+#voices .sec__head:has(.voices__from) { row-gap: 18px; }
+.voices__from { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--fg2); }
+/* Whole reviews, two or three times the length of the excerpts on the other
+   pages (climbing): smaller type on a wider card, so one fits on a screen. */
+.voices__band--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }
+/* Standing still it has no controls and no link under it, so it ends the
+   section and leaves the rule below to the next one. */
+.voices__band--long:not(.is-marquee) { border-bottom: 0; padding-bottom: 0; }
+.voices__band--long:not(.is-marquee) + .voices__foot { display: none; }
+@media (max-width: 602px) { .voices__band--long .voice__q p { font-size: var(--fs-body); line-height: 1.42; } }
+@media (min-width: 603px) {
+  .voices__band--long.is-marquee .voice { width: clamp(340px, 36vw, 560px); }
 }
 /* Holding the row under the pointer brings the one being read forward and
    lets the rest recede — colour only, no scale, nothing that moves text. */
@@ -3273,8 +3331,8 @@ html.has-cursor.cursor-out .cursor { opacity: 0; }
 html.has-cursor.cursor-active .cursor__dot { background: var(--cursor-active-ink); }
 html.has-cursor.cursor-active .cursor.is-specimen .cursor__dot { background: var(--ink-specimen); }
 html.has-cursor.cursor-active .cursor.is-target .cursor__dot { background: var(--cursor-active-ink); }
-/* On the contact bubble: the usual accent on cream, the words' cream on
-   charcoal. main.js sets .on-message. */
+/* On a message bubble (the hero's button, the contact headline): the usual
+   accent on cream, the words' cream on charcoal. main.js sets .on-message. */
 html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-dot); }
 /* Over the footer the ground is the other pair, so the dot flips with it;
    over the footer's controls it takes amber, the accent that carries on both
@@ -3299,6 +3357,25 @@ html.js .reveal.is-in {
   opacity: 1; transform: none;
   transition: opacity .9s var(--e), transform .9s var(--e);
   transition-delay: var(--d, 0s);
+}
+/* What belongs to a revealed line waits for it and rises behind it, so no
+   control stands alone on an empty screen: the For me / For my child switch
+   (the hint above it), the numbers (the link they turn), the review controls
+   (the reviews), "Opens Telegram" and the drafted message (the contact
+   headline). .32s is the stagger's last beat, so none gets ahead of its line
+   when a whole section arrives at once. Keyboard focus shows one at once.
+   Here and not as .reveal in the markup: the notes copy the contact section. */
+@media (prefers-reduced-motion: no-preference) {
+  .chain__for, .chain__dots, .voices__foot, .contact__via {
+    transition: opacity .9s var(--e) .32s, transform .9s var(--e) .32s;
+  }
+  html.js .rows__hint.reveal:not(.is-in) ~ .chain > .chain__for:not(:focus-within),
+  html.js .chain__stage.reveal:not(.is-in) ~ .chain__dots:not(:focus-within),
+  html.js .voices__band.reveal:not(.is-in) ~ .voices__foot:not(:focus-within),
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__via:not(:focus-within) {
+    opacity: 0; transform: translateY(24px);
+  }
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__draft { opacity: 0; }
 }
 
 /* Collage tiles wipe in with clip-path instead of rising: the same .9s, --e
@@ -4407,7 +4484,8 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig .piece__cut { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linecap: round; stroke-linejoin: round; }
 .vig .piece--b .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
 :root[data-theme="dark"] .vig .piece--w .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
-:root[data-theme="dark"] .vig .piece--b .piece__cut { stroke: currentColor; stroke-opacity: .82; }
+/* On charcoal a black piece is only its outline, so it is drawn heavier. */
+:root[data-theme="dark"] .vig .piece--b.piece--flat :is(.piece__line, .piece__cut) { stroke: currentColor; stroke-width: 2.1; stroke-opacity: 1; }
 .vig__way-halo { fill: none; stroke: var(--bg); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way--specimen { stroke: var(--ink-specimen); }

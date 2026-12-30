@@ -245,8 +245,8 @@ reads on them; don't spread them to other blocks.
 
 `--message` is the ground of one other thing: the contact headline on the four
 pages, the same speech bubble grown up, its tail towards the portrait (on home,
-the figure at the table). It is `--sage` on cream and a greener mix on charcoal,
-where sage at that size vanished. Igor saw it in solid green too and took this
+the figure at the table). It is `--sage` in both themes: on charcoal the button
+took the headline's greener mix (Igor, 2026-12-27; it had all but vanished). Igor saw it in solid green too and took this
 one, and had it instead of a whole green contact section (2026-12-24). The
 notes' ending keeps its plain headline.
 
@@ -262,7 +262,7 @@ held at `opacity: 0` until `theme.js` confirms Lora has loaded
 
 ## Outstanding and placeholder content
 
-Search for `PLACEHOLDER`: the chess and climbing pages have no testimonials
+Search for `PLACEHOLDER`: the chess page has no testimonials
 yet, and some note fields wait on Igor. `SITE-PLAN.md` lists what is open
 and the questions for Igor. There is deliberately **no
 canonical in the source files**: the build writes each language's own (`/`
@@ -303,10 +303,13 @@ These came from Igor directly, so nothing in the code says them:
   the contact text and the search description say the rest.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
-  only page with testimonials (all real, from Igor's LinkedIn
-  recommendations; the two in Russian show only on the Russian page, and
+  page with nine testimonials (all real, from Igor's LinkedIn
+  recommendations; climbing has seven, sent to Igor directly and shown
+  whole, 2026-12-30; the two in Russian show only on the Russian page, and
   the seven in English are translated there, each marked «Перевод с
   английского»: never a translation without the mark, Igor, 2026-12-22).
+  The mark is a switch to the original (Igor, 2026-12-30): mark the
+  English paragraph `data-original="en"` and the build keeps it.
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a
   habit." / "Каждое плато — / это привычка."), §01 the mark with three

@@ -127,7 +127,10 @@ def one_language(root, lang):
     html.attrs["data-only"] = lang          # theme.js: the other language is another address
     for n in nodes:
         if n.attrs.get("data-l") == other:
-            n.parent.kids.remove(n)
+            if "data-original" in n.attrs:
+                del n.attrs["data-l"]       # a translated review keeps its original, hidden until asked for
+            else:
+                n.parent.kids.remove(n)
         # what a screen reader says; the twin has done its work here
         for attr, twin in (("alt", "data-alt-ru"), ("aria-label", "data-label-ru")):
             ru = n.attrs.pop(twin, None)

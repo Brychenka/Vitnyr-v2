@@ -2,6 +2,8 @@
 drawn ring of links, one at the front at a time. The rows, their ticks and the
 Telegram message are initWhoRows()'s, tested in test_layout.py through the chain."""
 
+from urllib.parse import unquote
+
 import pytest
 
 from conftest import NARROW, WIDE
@@ -146,6 +148,24 @@ def test_child_switch_turns_every_link_to_the_child(open_site, path):
     page.locator(".chain__for button", has_text="For me").click()
     assert _message(page).endswith(" — " + adult)
     assert front.locator("h3:visible").inner_text() != front.locator(".row__kid h3").inner_text()
+
+
+def test_a_parent_gets_their_own_smaller_first_step(open_site):
+    """2026-12-26: "For my child" still asked a parent for a voice message about
+    their work. Now it offers to look at the child's test or homework."""
+    page, _ = _open(open_site, "english/", viewport=WIDE, reduced_motion=True)
+    step = page.locator(".contact__alt p:visible")
+    text = lambda: unquote(step.locator("a").get_attribute("href"))
+    assert step.count() == 1 and "about your work" in step.inner_text()
+    page.locator(".chain__for button", has_text="For my child").click()
+    assert step.count() == 1 and "homework" in step.inner_text() and "voice" not in step.inner_text()
+    assert "photo of my child's English work" in text()
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.wait_for_timeout(200)
+    assert step.count() == 1 and "домашней работы" in step.inner_text()
+    assert "фото работы ребёнка" in text()
+    page.locator(".chain__for button").first.click()
+    assert step.count() == 1 and "голосовое" in step.inner_text() and "голосовое" in text()
 
 
 @pytest.mark.parametrize("path", ["chess/", "english/"])

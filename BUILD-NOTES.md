@@ -9472,10 +9472,10 @@ marquee (see "Motion batch", 2026-12-05: no swipe row).
 - **Dropped on 2026-12-26:** a tap on the row as Pause on touch screens. Once
   the row could be dragged and stepped with arrows (`feature/reviews-grab`),
   a tap that also pauses would fight the drag.
-- **Read twice:** not changed. The clone was already `aria-hidden` and
-  `inert` in the code. The browser snapshot the review was read from lists
-  `aria-hidden` content too (it also shows the footer's "our mo e."), which
-  is likely where that finding came from.
+- **Read twice:** not changed. The clone was already `aria-hidden` and kept
+  out of the keyboard order in the code. The browser snapshot the review was
+  read from lists `aria-hidden` content too (it also shows the footer's
+  "our mo e."), which is likely where that finding came from.
 - `main.js?v=` bumped on the five hand-written pages; notes regenerated for
   the same bump. Tests not run (no Playwright in this environment).
 
@@ -10085,3 +10085,124 @@ way it was last sent; under the pointer it holds as before.
 A trap: `x` wraps at the loop's end but a running arrow tween doesn't, so a
 quick second press started from the wrong side and ran a whole loop. `stepAt`
 and `stepTo` keep the unwrapped numbers.
+
+## The climbing teasers, engraved (2026-12-26, `feature/overgrip-gauge`)
+
+Igor saw that the three teasers on `/notes/climbing/` don't speak the
+notebook's language: even outlines, no hatching, solid blocks of colour. They
+were drawn by hand outside the generator. Same three ideas, redrawn in it; the
+gauge is his pick of four sketches.
+
+- **`vignettes.py gauge`, `hammock` and `claw`** write `overgrip.svg`,
+  `rest-alone.svg` and `talon-grip.svg` in `tools/notes/covers/`. Shaded on
+  one side, ruled behind, the colours as strokes.
+- **A finger alone reads as a sausage or a trunk.** In the hammock it has a
+  whole nail, creases and a blanket over its base; the claw has a thumb and
+  two more fingers.
+- **A teaser carries its own line weights** (`TEASER_INK`, `Teaser`), since it
+  stands outside `.vig`. At 290 units wide its lines match the notebook's on
+  screen. Don't hatch closer than 2.8: at 116px on a phone it turns grey.
+
+## The perspective note, in English (2026-12-26, `feature/note-perspective`)
+
+`/notes/perspective/`, from Igor's post; the post and the brief are in
+`reference/linkedin-posts/perspective.md`. The parts are the other word notes'
+(ladder, table, pull rows, test), nothing new in the CSS.
+
+- **The fix comes before the explanation**, the other way round from the post:
+  a reader arrives with "perspective job" and wants the phrase.
+- **English first, then the Russian, written from the post** and not from the
+  English page. The lines differ where the languages do: in Russian what the
+  native speaker hears is said in Russian, as on the serial and cook notes.
+- **The newest note isn't always the index's first row.** It opens its own
+  chapter; Grammar stays on top. The chapters test had it the other way, which
+  only held while the newest notes were Grammar.
+
+## The climbers on §01's wall get a body (2026-12-27, `feature/climber-anatomy`)
+
+Igor, from his phone: the "quads push, hips in" figure "doesn't look like real
+anatomy". It didn't: the knee bent backwards, away from the wall, with the shin
+level behind it, and nobody had hands, feet or a neck. The same pose stood in
+both overgripping drawings, and "where now?" had the same knee.
+
+- **All six drawings are one person now**, `man()` in `mistakes_r5.py`: an
+  outline round each bone, with segment lengths at a real body's share of its
+  height. `ik()` places the elbow and the knee, and a pose out of reach stops
+  the generator.
+- **The muscle is drawn on the limb, where it is** (quads on the front of the
+  thigh, biceps, the finger flexors on the wall side of the forearm), not as an
+  oval round a stick.
+- **The holds moved with the poses.** Long arms and long legs need a taller
+  span than bent ones, so each pose names its own two holds.
+- **One path per part.** Its paper edge is the same path's stroke under the
+  fill (`paint-order`), and the curves are relative: written twice in absolute
+  numbers they added 100 KB to the page, this way about 40 KB (7 KB compressed).
+- The finger notes and the plates keep their own stroke figures (`.person`).
+- **Inked as an engraving, not a silhouette** (`feature/climber-engraved`). Solid
+  bodies were the loudest thing in the section, louder than the muscle they
+  were there to show. Now a contour with paper inside, a few strokes on the
+  shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
+  separate at 150px on a phone), the far limbs fainter, the shoulder an open
+  line, and the muscle the only solid shape.
+
+## Four small fixes, mostly on charcoal (2026-12-27, `feature/dark-mode-fixes`)
+
+From a designer's look at the two themes side by side; Igor picked all four
+from before-and-after pictures.
+
+- **The hero's button takes the contact headline's green on charcoal.** At 30%
+  green it stood 1.4:1 from the page, now 2:1. `--sage` is that mix now and
+  `--message` just points at it. The pointer dot turns cream over the button,
+  as it did over the headline.
+- **Black chess pieces have a heavier outline on charcoal** (2.1, was 1.1),
+  on the chess page and in the notes: there the outline is all they are.
+- **The climbing photo is printed about 12% dimmer on charcoal**
+  (`--collage-filter-dim`): its white wall was brighter than the headline.
+- **The bench photo that opens the photo view is printed about 40% lighter** in
+  both themes (`--collage-filter-dusk`); it was the darkest of the fifteen.
+  Enlarged, a photo with a print of its own keeps it.
+
+Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
+text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
+headlines (no visible gain). Dimming the English photo hides Igor's face.
+
+## Climbers' reviews (2026-12-30, `feature/climbing-review`)
+
+Seven, from Igor's climbing students, between "Who this is for" and the
+contact section, unnumbered, where the page's placeholder was. The same
+drifting row as home and English, without the LinkedIn link.
+
+- **Their texts whole**, only spelling tidied. The Russian is a translation,
+  put the way climbers talk rather than word for word, and gives no gender. A
+  line under the title says so, and so does each card. Grades are marked amber and green in the
+  three quotes that have a before and an after.
+- **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
+  or three times as long as the LinkedIn excerpts: at the usual size the row was
+  1042px tall in Russian at 1280px, more than a laptop's screen.
+- The test that keeps other disciplines off a page skips "Перевод с
+  английского": it names a language, not a discipline.
+- The home strip stays "English students": all of its reviews are.
+
+## A translated review shows its original (2026-12-30, `feature/review-originals`)
+
+Igor's idea: a way to see the original of every translated review on the Russian
+home, English and climbing pages. The mark «Перевод с английского» is now a
+switch, "Перевод с английского / Оригинал". The reviews written in Russian have
+none, and the English pages need none.
+
+- **First built as an eye button under the text**, "Показать оригинал", then
+  redrawn the same day: the mark above and the button below were one idea in two
+  corners, the button's words changed on every press, and an eye says "show or
+  hide", not "another language". It now looks like the For me / For my child
+  switch, its words never change, and it sits above the text, so the reading
+  starts under the finger that pressed it.
+- **The build used to strip the English.** The original is marked
+  `data-original="en"`, and `site.py` keeps such a paragraph on the Russian
+  page, hidden. It is the one place where a page carries two languages.
+- **The row's second copy was inert**, so half the time the switch on screen
+  would have been dead. The copy's buttons work now, stay out of the tab order,
+  and a press turns the review in both copies.
+- **The row waits** while an original is open. Both texts share one grid cell,
+  so nothing on the page moves.
+- With the keyboard, each switch brings its review on screen: the browser's own
+  scroll to it would have shifted the row off its loop.

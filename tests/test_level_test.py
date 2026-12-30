@@ -152,6 +152,46 @@ def test_a_sitting_saved_with_one_goal_still_opens(open_site):
     assert page.locator(".plan li").all_inner_texts() == plan
 
 
+# Which answer to each of the ten habit questions, and what the result then shows. A saved sitting holds the answers,
+# not the result, so one finished before this rule gets it too.
+HABIT_ANSWERS = [1, 1, 2, 0, 0, 1, 2, 2, 2, 1]   # no habit named; retrieval, errorlog, chunks and noticing to praise
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_a_result_never_praises_the_opposite_of_what_it_says(open_site, lang):
+    page, _ = open_site(path=PATH, lang=lang, reduced_motion=True)
+    sit(page)
+    cases = [   # question: answer, the habit named, the type, the good points shown
+        ({1: 0, 2: 0, 7: 0, 9: 0}, [], ("The Engineer", "Инженер"),
+         ["retrieval", "spacing", "output", "errorlog", "chunks", "noticing", "target", "wtc"]),
+        ({2: 0, 3: 1, 9: 0}, ["avoid"], ("The Engineer", "Инженер"), ["retrieval", "chunks", "noticing"]),
+        ({1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["retrieval", "errorlog", "chunks", "noticing"]),
+        ({4: 1}, ["words"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
+        ({4: 2}, ["nocapture"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
+        # not reviewing words has a line of its own, unless "no regular practice" already covers it
+        ({0: 3}, ["norevisit"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        ({0: 3, 1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        # whoever practises a little most days is told neither "no regular practice" nor "you study in bursts"
+        ({0: 3, 1: 0}, ["norevisit"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({0: 0, 1: 0}, ["reread"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({1: 0, 5: 3}, [], ("The Engineer", "Инженер"), ["retrieval", "spacing", "errorlog", "chunks"]),
+        # here only the type says the opposite
+        ({3: 2, 7: 0}, ["forget"], ("The Wanderer", "Странник"), ["retrieval", "chunks", "noticing"]),
+        ({5: 2, 8: 1}, ["pretend"], ("The Silent Expert", "Молчаливый эксперт"), ["retrieval", "errorlog", "chunks"]),
+    ]
+    k = ["en", "ru"].index(lang)
+    plain = lambda texts: [x.replace("\u00a0", " ").replace("’", "'") for x in texts]
+    for answers, habits, kind, good in cases:
+        # every new word known and the self-rating near the score, so only the habits pick the type
+        page.evaluate("""hab => { const s = %s; s.hab = hab; s.self = 5; s.known = Object.fromEntries([...Array(12).keys()].map(i => [i, true]));
+            localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [answers.get(i, a) for i, a in enumerate(HABIT_ANSWERS)])
+        page.reload()
+        want = page.evaluate("([h, g, k]) => [h.map(x => HABIT_INFO[x].n[k]), g.map(x => GOOD_INFO[x][k])]", [habits, good, k])
+        assert plain(page.locator(".holds h4").all_text_contents()) == want[0], answers
+        assert page.locator(".aname").text_content() == kind[k], answers
+        assert plain(page.locator("h3.mt + ul.plain li").all_text_contents()) == want[1], answers
+
+
 def test_a_double_click_answers_one_word(open_site):
     page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
     sit(page, until="rf")

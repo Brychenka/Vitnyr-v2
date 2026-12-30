@@ -216,6 +216,7 @@
   initEarTest();          // an affordance, not motion
   initDecisions();        // chess §01: answer buttons, a control
   initWallSwitch();       // climbing §01: the mistake / the fix, a control
+  initOriginals();        // a translated review's switch, a control
 
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
@@ -479,6 +480,8 @@
         : ((srcImg && srcImg.srcset) || '');
       img.sizes = '100vw';
       img.alt = (srcImg && srcImg.alt) || '';
+      // a tile with a print of its own keeps it here ('' clears the last one's)
+      img.style.setProperty('--lightbox-filter', fig.style.getPropertyValue('--collage-filter'));
       var en = cap ? (cap.getAttribute('data-en') || '') : '';
       var ru = cap ? (cap.getAttribute('data-ru') || '') : '';
       caption.setAttribute('data-en', en);
@@ -821,8 +824,9 @@
       if (!hot) return;
       el.classList.toggle('is-specimen', !!hot.closest('#specimen'));
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
-      // the four pages' contact headline is a bubble; a note's is text
-      el.classList.toggle('on-message', !!hot.closest('.sec--contact:not(.sec--contact-note) .contact__cta'));
+      // the hero's button and the four pages' contact headline are bubbles;
+      // a note's headline is text
+      el.classList.toggle('on-message', !!hot.closest('.page-cta--msg, .sec--contact:not(.sec--contact-note) .contact__cta'));
     });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(HOT)) {
@@ -838,10 +842,56 @@
      halfway out and back to zero at the rim. Past the reduced-motion return.
      The home mark is also a .reveal, so on first hover it drops `transform`
      from its transition list and quickTo owns the channel from then on. */
+  /* ---------- in their words: the original behind a translation ----------
+     A review translated for this page (data-original names the language it was
+     written in) gets a switch in place of its mark. The row's second copy
+     carries it too, since half the time it is the one on
+     screen, so a press turns the review in both. Wired before the
+     reduced-motion return: it is a control, not motion. */
+  function initOriginals() {
+    var band = document.querySelector('.voices__band');
+    if (!band || root.getAttribute('data-only') === 'en') return;
+    var cards = [];
+    band.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
+      var card = p.closest('.voice'), mark = card.querySelector('.voice__tr');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'voice__flip';
+      [mark.textContent, 'Оригинал'].forEach(function (words) {
+        b.appendChild(document.createElement('span')).textContent = words;
+      });
+      mark.textContent = '';
+      mark.appendChild(b);
+      card.classList.add('has-original');
+      turn(card, false);
+      cards.push(card);
+    });
+    if (!cards.length) return;
+    // The two words never change, only which one is underlined; a screen
+    // reader hears what is showing and what a press does.
+    function turn(card, on) {
+      card.classList.toggle('is-original', on);
+      card.querySelector('.voice__flip').setAttribute('aria-label', on
+        ? 'Оригинал. Показать перевод с английского'
+        : 'Перевод с английского. Показать оригинал');
+    }
+    band.addEventListener('click', function (e) {
+      var b = e.target.closest('.voice__flip');
+      if (!b) return;
+      var card = b.closest('.voice');
+      var on = !card.classList.contains('is-original');
+      var i = Array.prototype.indexOf.call(card.parentNode.children, card);
+      band.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+    });
+    document.addEventListener('vitnyr:langchange', function () {
+      band.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
+    });
+  }
+
   /* ---------- in their words: the testimonials marquee ----------
      Past the reduced-motion return, so reduced motion keeps the static grid.
-     The list is cloned once (aria-hidden and inert, so screen readers and the
-     tab order meet each quote once) and the track drifts one list-width, then
+     The list is cloned once (aria-hidden, its buttons out of the tab order, so
+     screen readers and the keyboard meet each quote once) and the track drifts one list-width, then
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
@@ -864,7 +914,9 @@
     var clone = list.cloneNode(true);
     clone.classList.add('is-clone');
     clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
+    clone.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+    // a press in the copy works but leaves the focus where it was
+    clone.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
     track.appendChild(clone);
     band.classList.add('is-marquee');
     if (toggle) toggle.hidden = false;
@@ -876,6 +928,7 @@
     var BASE = 38;          // px per second at rest
     var loopW = 0, x = 0, dir = -1, speed = 1;
     var held = false, paused = false, visible = false;
+    var reading = false;              // an original is open: the row waits for its reader
     var lastY = scrollPos();
     var restUntil = 0, glide = 0;     // glide: px per second left from a throw
     var grab = null;                  // the pointer holding the row
@@ -907,7 +960,7 @@
       var v = dy / (dt * 60);                         // px per 60fps frame
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
       var taken = !!(grab || step || glide) || performance.now() < restUntil;
-      var want = (held || paused || taken) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
+      var want = (held || paused || reading || taken) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
       speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
       if (!taken) x += dir * BASE * speed * dt;
       if (glide) {
@@ -994,21 +1047,49 @@
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
 
+    band.addEventListener('click', function (e) {
+      if (!e.target.closest('.voice__flip')) return;
+      take();
+      reading = !!list.querySelector('.is-original');
+    });
+    document.addEventListener('vitnyr:langchange', function () { reading = false; });
+    /* The keyboard on a review's button: the row brings that review on screen
+       and stays. The browser would scroll the band to it instead, which leaves
+       the row off its loop, so that scroll is undone. */
+    band.addEventListener('scroll', function () { band.scrollLeft = 0; });
+    band.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      var card = e.target.closest('.voice'), first = firstCard();
+      take();
+      held = true;
+      band.scrollLeft = 0;
+      x = Math.min(0, edgeFor(first) - card.offsetLeft + first.offsetLeft);
+    });
+    band.addEventListener('focusout', function () { held = false; });
+
+    function firstCard() {
+      return Array.prototype.find.call(list.children, function (c) { return c.offsetWidth; });
+    }
+    // where a card starts when its words stand on the page's left edge
+    function edgeFor(card) {
+      return band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(card).paddingLeft);
+    }
+
     /* The arrows: the next review lands with its words on the page's own left
        edge. One that is nearly there already is passed over, so a press always
        moves; quick presses count on from where the last one lands. */
     function cardsAndEdge() {
       var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
-      var edge = band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
-        - parseFloat(getComputedStyle(cards[0]).paddingLeft);
-      return { cards: cards, edge: edge };
+      return { cards: cards, edge: edgeFor(cards[0]) };
     }
     function stepBy(way) {
       if (!loopW) return;
       // stepAt and stepTo run on past the loop's end, where x has wrapped
       var at = step ? stepAt : x, from = step ? stepTo : x;
       take();
-      var ce = cardsAndEdge(), cards = ce.cards, edge = ce.edge;
+      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
+      var edge = edgeFor(cards[0]);
       var least = cards[0].offsetWidth * 0.3;
       var move = Infinity;
       cards.forEach(function (c) {
@@ -1750,6 +1831,8 @@
           var on = !!i;
           if (on === wrap.classList.contains('is-kid')) return;
           wrap.classList.toggle('is-kid', on);
+          // the contact section's smaller first step has a parent's twin (English)
+          Array.prototype.forEach.call(document.querySelectorAll('.contact__alt [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
           Array.prototype.forEach.call(group.querySelectorAll('button'), function (x, j) { x.setAttribute('aria-pressed', (j === 1) === on ? 'true' : 'false'); });
           rows.forEach(function (li) {
             var twin = li.querySelector('.row__kid'), name = li.querySelector('.row__pick .vh');
@@ -2197,7 +2280,7 @@
         natural: 'мимо: так говорят',
         habits: function (l) { return 'Где вы споткнулись: ' + l + '.'; },
         strict: 'Ни одна ошибка не прошла мимо; вы оказались строже самого английского.',
-        clean: 'Всё верно. Следующий навык — сказать так же под давлением, с этого и начинается занятие.'
+        clean: 'Всё верно. Следующий шаг — не ошибаться и в живом разговоре, с этого и начинается занятие.'
       }
     };
     function lang() { return document.documentElement.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }
