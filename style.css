@@ -2748,9 +2748,9 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
    rule, so the channels read as a quieter tier under the CTA; hover
    still draws the underline under the platform name. Quiet by size too
    (2026-12-06): the names at the pull-line size, and from 1100px they
-   share one ruled row, three or four of them (each page lists its own), the
+   share one ruled row, three of them (the middle one is the page's own), the
    layout the notes' ending had first; narrower, "LinkedIn /in/vitnyrcoach"
-   breaks inside a quarter, so they stack. */
+   breaks inside a column, so they stack. */
 .channels { margin-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--rule); }
 .channels li { border-bottom: 1px solid var(--rule); }
 .channels a {
@@ -2766,7 +2766,7 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
   /* one row: the rules are the list's own, top and bottom, so the items
      neither bleed nor rule themselves */
   .channels > li { border-bottom: 0; margin-inline: 0; padding-inline: 0; }
-  /* a quarter is too narrow for name and handle side by side: the handle
+  /* a column is too narrow for name and handle side by side: the handle
      goes under the name in every one, not only where it happens to wrap */
   .channels .ch__text { flex-direction: column; gap: 4px; }
 }

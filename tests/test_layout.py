@@ -786,14 +786,14 @@ CHANNEL_PAGES = ["index.html", "english/", "chess/", "climbing/", "notes/agree/"
 @pytest.mark.parametrize("path", CHANNEL_PAGES)
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_channels_share_one_row_from_1100px(open_site, path, lang):
-    """The contact channels: one ruled row of three or four from 1100px on every page
+    """The contact channels: one ruled row of three from 1100px on every page
     (the notes' ending had it first), the names at the pull-line size."""
     for width in (1100, 1280):
         page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang)
         items = page.locator("#contact .channels > li")
         count = items.count()
         tops = {round(items.nth(k).bounding_box()["y"]) for k in range(count)}
-        assert count in (3, 4) and len(tops) == 1, (width, count, tops)
+        assert count == 3 and len(tops) == 1, (width, count, tops)
         for k in range(count):
             box = items.nth(k).locator("a").bounding_box()
             assert box["x"] + box["width"] <= width, "a channel runs off the screen"
@@ -808,7 +808,8 @@ def test_channels_share_one_row_from_1100px(open_site, path, lang):
 def test_channels_stack_below_1100px(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 900}, path="chess/")
     items = page.locator("#contact .channels > li")
-    ys = [items.nth(k).bounding_box()["y"] for k in range(4)]
+    assert items.count() == 3
+    ys = [items.nth(k).bounding_box()["y"] for k in range(3)]
     assert ys == sorted(set(ys))
 
 

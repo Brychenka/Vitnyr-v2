@@ -10185,3 +10185,12 @@ none, and the English pages need none.
   so nothing on the page moves.
 - With the keyboard, each switch brings its review on screen: the browser's own
   scroll to it would have shifted the row off its loop.
+
+## LinkedIn off chess and climbing (2026-12-30, `feature/linkedin-off-chess-climbing`)
+
+Igor's call: the profile is about English, so it is no use to someone who came
+for chess or climbing. Their contact rows are now Telegram, the page's own
+(Lichess, Instagram) and email; the notes on those two shelves follow. Home and
+English keep LinkedIn. Every row is three across from 1100px, where these two
+had four. The search data (`sameAs`) still names the profile: it says who Igor
+is and nobody reads it on the page.
