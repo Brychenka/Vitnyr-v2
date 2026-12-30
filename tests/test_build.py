@@ -39,6 +39,17 @@ def test_every_page_is_built_in_both_languages(dist):
             assert "<!--" not in html, page
 
 
+@pytest.mark.parametrize("page", ["index.html", "english/index.html", "climbing/index.html"])
+def test_a_translated_review_keeps_its_original(dist, page):
+    """The one place where the Russian page carries English: what the reviewer
+    wrote, for the switch above it. The English page has nothing to keep."""
+    ru = (dist / "_ru" / page).read_text(encoding="utf-8")
+    kept = re.findall(r'<p data-original="en" lang="en">(.*?)</p>', ru, re.S)
+    assert len(kept) == ru.count('class="voice__tr"') == 7
+    assert not [k for k in kept if re.search("[а-яё]", k)]
+    assert 'class="voice__tr"' not in (dist / page).read_text(encoding="utf-8")
+
+
 @pytest.mark.parametrize("page", MAIN)
 def test_the_main_pages_stay_light(dist, page):
     """The engravings had taken the home page to 90 KB of compressed HTML,
