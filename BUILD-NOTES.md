@@ -10145,15 +10145,18 @@ Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
 text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
 headlines (no visible gain). Dimming the English photo hides Igor's face.
 
-## The first climbing review (2026-12-30, `feature/climbing-review`)
+## Climbers' reviews (2026-12-30, `feature/climbing-review`)
 
-Nastya, who climbed with Igor in Tbilisi. It stands between "Who this is for"
-and the contact section, unnumbered, where the page's placeholder was.
+Seven, from Igor's climbing students, between "Who this is for" and the
+contact section, unnumbered, where the page's placeholder was. The same
+drifting row as home and English, without the LinkedIn link.
 
-- **Her text whole**, with "exp" and "sth" spelled out and one stray capital
-  fixed. The Russian is a translation, marked as one, and gives no gender.
-  The grades are marked like the two English reviews: 6a amber, 6c green.
-- **One review stands still** (`.voices__band--one`). A drifting row of one
-  card would only repeat itself, so there is no `.voices__track` and
-  `initVoices` returns early. With three or more, use the home page's strip.
+- **Their texts whole**, only spelling tidied. The Russian is a translation,
+  marked as one, and gives no gender. Grades are marked amber and green in the
+  three quotes that have a before and an after.
+- **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
+  or three times as long as the LinkedIn excerpts: at the usual size the row was
+  1042px tall in Russian at 1280px, more than a laptop's screen.
+- The test that keeps other disciplines off a page skips "Перевод с
+  английского": it names a language, not a discipline.
 - The home strip stays "English students": all of its reviews are.

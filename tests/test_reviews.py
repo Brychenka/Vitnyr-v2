@@ -1,4 +1,4 @@
-"""The reviews row (home and English) can be taken by hand: a sideways trackpad
+"""The reviews row (home, English and climbing) can be taken by hand: a sideways trackpad
 swipe, a drag, the two arrows. It rests after that, then drifts on."""
 
 import pytest
@@ -36,7 +36,7 @@ def _hold(page):
     return box
 
 
-@pytest.mark.parametrize("path", ["", "english/"])
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
 def test_a_sideways_swipe_moves_the_row_and_not_the_page(open_site, path):
     page = _open(open_site, path)
     _hold(page)
@@ -75,7 +75,7 @@ def test_the_row_can_be_dragged_and_has_no_end(open_site):
     assert -loop <= _x(page) <= 0
 
 
-@pytest.mark.parametrize("path", ["", "english/"])
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
 @pytest.mark.parametrize("width", [375, 1280])
 def test_the_arrows_bring_a_review_to_the_page_edge(open_site, path, width):
     page = _open(open_site, path, viewport={"width": width, "height": 800})
@@ -113,7 +113,7 @@ def test_reduced_motion_keeps_the_grid_and_no_arrows(open_site):
     assert not page.locator(".voices__steps").is_visible()
 
 
-@pytest.mark.parametrize("path", ["", "english/"])
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_arrows_fit_a_phone_and_a_finger(open_site, path, lang):
     page = _open(open_site, path, viewport={"width": 320, "height": 700}, has_touch=True, lang=lang)

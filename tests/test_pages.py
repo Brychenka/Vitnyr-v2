@@ -189,7 +189,7 @@ def test_page_is_clean_at_phone_width_in_russian_dark(open_site, console_guard, 
 @pytest.mark.parametrize("slug", PAGES)
 def test_page_has_no_testimonials_it_cannot_back(open_site, slug):
     """Real material only: the nine LinkedIn testimonials are all from English
-    students, so only /english/ carries them; climbing has its own first review
+    students, so only /english/ carries them; climbing has its own seven
     (2026-12-30). Chess keeps a PLACEHOLDER comment until a real quote exists,
     never an invented one."""
     page, _ = open_site(path=f"{slug}/")
@@ -283,19 +283,33 @@ def test_translated_reviews_say_so(open_site, path):
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
-def test_the_climbing_review_stands_still(open_site, lang):
-    """2026-12-30: one review, so no drifting row, no copy of it and no
-    controls. The Russian is marked as a translation; the grades are marked."""
+def test_the_climbers_reviews(open_site, lang):
+    """2026-12-30: seven, each signed in the page's language, the Russian ones
+    marked as translations, grades marked where a quote has a before and an
+    after. No link to LinkedIn: they aren't there."""
     page, _ = open_site(path="climbing/", lang=lang)
-    page.wait_for_function("document.documentElement.classList.contains('lora-ready')")
-    band = page.locator("#voices .voices__band")
-    assert band.locator(".voice").count() == 1
-    assert page.locator(".is-marquee, .is-clone, .voices__toggle").count() == 0
-    text = band.inner_text()
-    assert ("Настя" if lang == "ru" else "Nastya") in text
-    assert ("Перевод с английского" in text) == (lang == "ru")
-    marks = band.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
-    assert marks == ["6a", "6c"]
+    cards = page.locator(".voices__list:not(.is-clone) .voice")
+    names = cards.locator(".voice__name").all_inner_texts()
+    assert names == {"en": ["Nastya", "Artem D.", "Zhenya D.", "Igor F.", "Vlad T.", "Irina P.", "Nastya I."],
+                     "ru": ["Настя", "Артём Д.", "Женя Д.", "Игорь Ф.", "Влад Т.", "Ирина П.", "Настя И."]}[lang]
+    for quote in cards.locator(".voice__q").all_inner_texts():
+        assert bool(re.search("[а-я]{3}", quote)) == (lang == "ru"), quote
+    assert cards.locator(".voice__tr:visible").count() == (7 if lang == "ru" else 0)
+    marks = cards.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
+    assert [m[:3].strip() for m in marks] == ["6a", "6c", "6a", "6b+", "6a+", "7a"]
+    assert page.locator("#voices a").count() == 0
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(375, 780), (1280, 800)], ids=["375", "1280"])
+def test_a_whole_climbing_review_fits_the_screen(open_site, lang, size):
+    """They are whole, not excerpts: at the other pages' type size the row was
+    1042px tall in Russian on a laptop, so no review could be read at once."""
+    page, _ = open_site(path="climbing/", lang=lang, viewport={"width": size[0], "height": size[1]},
+                        has_touch=size[0] < 600)
+    page.wait_for_selector(".voices__list.is-clone", state="attached")
+    page.evaluate("document.fonts.ready")
+    assert page.locator(".voices__band").evaluate("e => e.offsetHeight") < size[1] - 90
 
 
 @pytest.mark.parametrize("path", ["", "english/"])
