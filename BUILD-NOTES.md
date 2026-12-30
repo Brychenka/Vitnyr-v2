@@ -10205,3 +10205,12 @@ more in each language.
   … and I'll name one." One, not the whole set, because the contact section
   promises one. The same link and the same message as there.
 - The portrait on a discipline page is described by that discipline only.
+
+## LinkedIn off chess and climbing (2026-12-30, `feature/linkedin-off-chess-climbing`)
+
+Igor's call: the profile is about English, so it is no use to someone who came
+for chess or climbing. Their contact rows are now Telegram, the page's own
+(Lichess, Instagram) and email; the notes on those two shelves follow. Home and
+English keep LinkedIn. Every row is three across from 1100px, where these two
+had four. The search data (`sameAs`) still names the profile: it says who Igor
+is and nobody reads it on the page.

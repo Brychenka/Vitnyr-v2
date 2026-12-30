@@ -112,8 +112,9 @@ def test_home_page_has_no_specimens_left(open_site):
     assert page.locator("#specimen, .spec").count() == 0
 
 
+LINKEDIN = [("LinkedIn", "https://www.linkedin.com/in/vitnyrcoach/")]
 OWN_CHANNEL = {
-    "index.html": [], "english/": [], "notes/agree/": [],
+    "index.html": LINKEDIN, "english/": LINKEDIN, "notes/agree/": LINKEDIN,
     "chess/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
     "notes/calculation/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
     "climbing/": [("Instagram", "https://www.instagram.com/brychenka/")],
@@ -125,8 +126,9 @@ OWN_CHANNEL = {
 def test_contact_handles_are_real(open_site, path):
     """The real handles landed 2026-09 (commit dd1ff9c): no more `.ch__todo`
     chips, and every href is a real link rather than "#". Since 2026-12-22
-    each page lists only its own channels: Lichess on chess, Instagram on
-    climbing, neither on home or English; a note follows its shelf."""
+    each page lists only its own channel: Lichess on chess, Instagram on
+    climbing, LinkedIn on home and English (off the other two since
+    2026-12-30: the profile is about English); a note follows its shelf."""
     page, _ = open_site(path=path)
     assert page.locator(".channels .ch__todo").count() == 0
     hrefs = page.locator(".channels a").evaluate_all(
@@ -134,7 +136,6 @@ def test_contact_handles_are_real(open_site, path):
     )
     assert hrefs == [
         "https://t.me/vitnyr",
-        "https://www.linkedin.com/in/vitnyrcoach/",
         *[href for _, href in OWN_CHANNEL[path]],
         "mailto:igor@vitnyrcoach.com",
     ]
@@ -160,10 +161,10 @@ def test_email_is_offered_beside_telegram(open_site, path, lang, word, subject):
 
 
 @pytest.mark.parametrize("path", OWN_CHANNEL)
-def test_contact_channel_order_is_telegram_linkedin_own_email(open_site, path):
+def test_contact_channel_order_is_telegram_own_email(open_site, path):
     page, _ = open_site(path=path)
     order = page.locator(".channels .ch__k").all_inner_texts()
-    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", *[n for n, _ in OWN_CHANNEL[path]], "Email"]
+    assert [o.strip() for o in order] == ["Telegram", *[n for n, _ in OWN_CHANNEL[path]], "Email"]
 
 
 @pytest.mark.parametrize("lang,line", [("en", "I usually reply within a day"), ("ru", "Обычно отвечаю в течение дня")])
