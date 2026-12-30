@@ -271,7 +271,7 @@ def test_translated_reviews_say_so(open_site, path):
         .filter(e => getComputedStyle(e).display !== 'none')
         .map(e => ({
             quote: e.querySelector('.voice__q').innerText,
-            mark: [...e.querySelectorAll('.voice__tr')].map(m => m.innerText).join('') }))""")
+            mark: [...e.querySelectorAll('.voice__tr span:first-child')].map(m => m.innerText).join('') }))""")
     assert len(cards) == 9
     for c in cards:
         assert re.search("[а-я]{3}", c["quote"]) and not re.search("[a-z]{3}", c["quote"]), c
@@ -327,7 +327,7 @@ def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, 
     for which in (":not(.is-clone)", ".is-clone"):
         got = page.locator(f".voices__list{which} .voice").evaluate_all("""els => els
             .map(e => [...e.querySelectorAll('.voice__q .voice__was, .voice__q .voice__now')]
-                .filter(m => m.closest('p').offsetParent)
+                .filter(m => m.closest('p').offsetParent && getComputedStyle(m).visibility !== 'hidden')
                 .map(m => [m.textContent, getComputedStyle(m).textDecorationColor]))
             .filter(m => m.length)""")
         words = {"en": [["basic A1–A2 level", "confident B2+ level"],
