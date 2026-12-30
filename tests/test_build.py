@@ -45,7 +45,8 @@ def test_a_translated_review_keeps_its_original(dist, page):
     wrote, for the switch above it. The English page has nothing to keep."""
     ru = (dist / "_ru" / page).read_text(encoding="utf-8")
     kept = re.findall(r'<p data-original="en" lang="en">(.*?)</p>', ru, re.S)
-    assert len(kept) == ru.count('class="voice__tr"') == 7
+    # the row's seven, and on the English page the one under its opening
+    assert len(kept) == ru.count('class="voice__tr"') == (8 if page == "english/index.html" else 7)
     assert not [k for k in kept if re.search("[а-яё]", k)]
     assert 'class="voice__tr"' not in (dist / page).read_text(encoding="utf-8")
 
