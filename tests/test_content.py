@@ -65,7 +65,7 @@ def test_climbing_grades_are_kept_distinct(open_site):
     assert facts == "7c redpoint and Kilter"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
-    assert keys == ["7c", "from $20"]
+    assert keys == ["7c", "50+", "from $20"]
 
 
 def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
