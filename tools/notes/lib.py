@@ -43,7 +43,7 @@ def one_link_bar(tail):
     tail = must_sub(r"<!-- The level test's two standing offers.*?</aside>\n", "", tail, re.S)
     tail = must_sub(r'<div class="dock dock--two">\n<a class="dock__test".*?</a>\n(<a class=")dock__msg(".*?</a>)\n</div>', r"\1dock\2", tail, re.S)
     return must_sub(r'(\n  )(<span class="dock__v">)',
-                    r'\1<span class="dock__k" data-en="Free trial lesson" data-ru="Бесплатное занятие">Free trial lesson</span>\1\2', tail)
+                    r'\1<span class="dock__k" data-en="Free trial lesson" data-ru="Пробное бесплатно">Free trial lesson</span>\1\2', tail)
 
 
 # ---------------------------------------------------------------- the frame

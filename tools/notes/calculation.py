@@ -209,6 +209,6 @@ NOTE = dict(
     contact_lede_en="Want to see where your own calculation stops? Tell me your rating and what you play. [[The 30-minute trial lesson is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Хотите увидеть, где обрывается ваш расчёт? Напишите свой рейтинг и во что играете. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
     tg_en="Hi! I came from your note about calculation. I’d like to book a free trial chess lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про расчёт вариантов. Хочу записаться на бесплатное занятие по шахматам.",
+    tg_ru="Здравствуйте! Я с вашей заметки про расчёт вариантов. Хочу записаться на бесплатное пробное занятие по шахматам.",
 )
 NOTE["minutes"] = max(1, round(words() / 220))

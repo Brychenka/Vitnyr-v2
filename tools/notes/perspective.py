@@ -122,6 +122,6 @@ NOTE = dict(
     contact_lede_en="Words like this sound so right that you never think to look them up. In the trial lesson I’ll tell you which ones you use. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие слова звучат как родные, и проверять их в голову не приходит. На пробном занятии послушаю, какие проскакивают у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “perspective”. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «perspective». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «perspective». Хочу записаться на бесплатное пробное занятие по английскому.",
     body=body,
 )

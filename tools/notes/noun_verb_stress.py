@@ -97,6 +97,6 @@ NOTE = dict(
     contact_lede_en="Stress is the hardest thing to hear in your own speech. In the trial lesson I’ll tell you where yours falls. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Ударение в своей речи услышать труднее всего. На пробном занятии скажу, куда падает ваше. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about word stress. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про ударение. Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про ударение. Хочу записаться на бесплатное пробное занятие по английскому.",
     body=body,
 )

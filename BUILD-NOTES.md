@@ -10161,3 +10161,18 @@ drifting row as home and English, without the LinkedIn link.
 - The test that keeps other disciplines off a page skips "Перевод с
   английского": it names a language, not a discipline.
 - The home strip stays "English students": all of its reviews are.
+
+## The trial says what's free (2026-12-30, `feature/trial-wording`)
+
+Five wording changes, picked by Igor from a before-and-after list.
+
+- **Russian says «пробное занятие бесплатно»**, not «первое занятие»: the free
+  part is 30 minutes, and a chess lesson is 60. Buttons, contact headlines, the
+  phone bar («Пробное бесплатно»), the 404 page and every Telegram message,
+  the notes' included. On home the contact headline is a line longer on phones.
+- **English says "no obligation"** where Russian already said «без обязательств».
+- **Home's top line is "Igor Shatsev / Yerevan & online"**: nothing in the hero
+  said lessons are online. "1-on-1 & groups" went, so it stays on one phone line.
+- **Chess and climbing offer the small first step after the examples**, not only
+  in the contact section: the same link and the same message.
+- The portrait on a discipline page is described by that discipline only.

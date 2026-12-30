@@ -129,6 +129,6 @@ NOTE = dict(
     contact_lede_en="You can’t hear your own final consonants, because to you they sound right. I can. In the trial lesson we’ll find the endings that go voiceless. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Свои конечные согласные вы не слышите: вам кажется, что всё правильно. А мне слышно. На пробном занятии найдём слова, где вы их оглушаете. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “dev” and “deaf”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «dev» и «deaf». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «dev» и «deaf». Хочу записаться на бесплатное пробное занятие по английскому.",
     body=body,
 )
