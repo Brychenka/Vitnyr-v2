@@ -10214,3 +10214,16 @@ for chess or climbing. Their contact rows are now Telegram, the page's own
 English keep LinkedIn. Every row is three across from 1100px, where these two
 had four. The search data (`sameAs`) still names the profile: it says who Igor
 is and nobody reads it on the page.
+
+## Climbing's facts row gets a result (2026-12-30, `feature/climbing-fifty`)
+
+"50+ climbers back from injury or up a grade" stands between 7c and the price.
+Climbing was the one discipline whose first screen said nothing about its
+clients. The number is Igor's, and counts the ones who recovered or improved.
+
+- **The label is a clause, so it has its own layout** (`.creds__long`). On a
+  phone it takes the full row under the two short figures: in half a phone the
+  Russian ran to five lines. Wider, it is held to 340px (230px from 900 to
+  1100px), so the Russian folds and the price stays in the same row.
+- The labels' 1.4 leading and their start alignment now hold at every width, not
+  only on a phone, or a wrapped label pushes its neighbours off their numbers.
