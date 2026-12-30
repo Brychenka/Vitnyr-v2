@@ -2634,6 +2634,20 @@ html[data-lang="ru"] #origin .proof__text {
 @media (max-width: 602px) {
   .voices__band.is-marquee .voice { width: 82vw; }
 }
+/* Russian page: under the title, that every review here is a translation. */
+#voices .sec__head:has(.voices__from) { row-gap: 18px; }
+.voices__from { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--fg2); }
+/* Whole reviews, two or three times the length of the excerpts on the other
+   pages (climbing): smaller type on a wider card, so one fits on a screen. */
+.voices__band--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }
+/* Standing still it has no controls and no link under it, so it ends the
+   section and leaves the rule below to the next one. */
+.voices__band--long:not(.is-marquee) { border-bottom: 0; padding-bottom: 0; }
+.voices__band--long:not(.is-marquee) + .voices__foot { display: none; }
+@media (max-width: 602px) { .voices__band--long .voice__q p { font-size: var(--fs-body); line-height: 1.42; } }
+@media (min-width: 603px) {
+  .voices__band--long.is-marquee .voice { width: clamp(340px, 36vw, 560px); }
+}
 /* Holding the row under the pointer brings the one being read forward and
    lets the rest recede — colour only, no scale, nothing that moves text. */
 @media (hover: hover) and (pointer: fine) {

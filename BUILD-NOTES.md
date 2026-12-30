@@ -10144,3 +10144,20 @@ from before-and-after pictures.
 Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
 text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
 headlines (no visible gain). Dimming the English photo hides Igor's face.
+
+## Climbers' reviews (2026-12-30, `feature/climbing-review`)
+
+Seven, from Igor's climbing students, between "Who this is for" and the
+contact section, unnumbered, where the page's placeholder was. The same
+drifting row as home and English, without the LinkedIn link.
+
+- **Their texts whole**, only spelling tidied. The Russian is a translation,
+  put the way climbers talk rather than word for word, and gives no gender. A
+  line under the title says so, and so does each card. Grades are marked amber and green in the
+  three quotes that have a before and an after.
+- **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
+  or three times as long as the LinkedIn excerpts: at the usual size the row was
+  1042px tall in Russian at 1280px, more than a laptop's screen.
+- The test that keeps other disciplines off a page skips "Перевод с
+  английского": it names a language, not a discipline.
+- The home strip stays "English students": all of its reviews are.

@@ -311,7 +311,7 @@ until you do.
 | Q4 | Your story: three true sentences, or skip. | D3 |
 | Q7 | FAQ answers per discipline. | E6 |
 | Q8 | Two or three chess positions (PGN or Lichess link). | F3 |
-| Q9 | Real chess and climbing reviews, whenever they come. | H2 |
+| Q9 | Real chess reviews, whenever they come (climbing has seven, 2026-12-30). | H2 |
 | NQ1 | The original carousel files (PDF or PNG), including the two slides hidden behind "+2"? Until then the "по-русски" column is left out. | H4 |
 | NQ3 | Approve or replace the practice sentences written for the notes (au i–vi, feel ii–vi, could-you ii–vi; rewritten 2026-11-27 to lean less on IT, marked draft in `tools/notes/*.py`). | H4 |
 | NQ11 | The plain hint for /ɔː/ on the au note, added 2026-12-24 with both anchors: "the same as in law and saw … a long Russian о, held steady to the end" / «как в law и saw. Похоже на долгое «о», только без «у» на конце». English words alone aren't safe, since many learners say law as «лоу». Keep both, or pick one? | H4 |
