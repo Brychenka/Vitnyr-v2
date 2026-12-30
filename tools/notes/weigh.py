@@ -55,7 +55,7 @@ FIGURE = f"""    <figure class="note-fig tiles reveal" aria-labelledby="fig-weig
     </figure>"""
 
 MSG_EN = "Hi! I took the test in your note about “weigh”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «weigh»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «weigh»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -127,6 +127,6 @@ NOTE = dict(
     contact_lede_en="One letter too many is easy to miss in your own speech. I’ll hear it straight away, and that’s what the trial lesson is for. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Одну лишнюю букву в своей речи легко пропустить. Я услышу её сразу — для этого и нужно пробное занятие. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “weigh”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «weigh». Хочу записаться на бесплатное пробное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «weigh». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

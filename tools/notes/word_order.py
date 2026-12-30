@@ -60,7 +60,7 @@ FIGURE = ladder([
    "Рис. 1. По-русски роль видна по окончанию, и объект может стоять первым. По-английски первым идёт тот, кто действует: {{the team}} solves {{the task}}.", "fig-word-order")
 
 MSG_EN = "Hi! I took the test in your note about word order: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про порядок слов: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про порядок слов: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -137,6 +137,6 @@ NOTE = dict(
     contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about word order. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про порядок слов. Хочу записаться на бесплатное пробное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про порядок слов. Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

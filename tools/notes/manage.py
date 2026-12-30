@@ -67,7 +67,7 @@ FIGURE = f"""    <figure class="note-fig entry reveal" aria-labelledby="fig-mana
     </figure>"""
 
 MSG_EN = "Hi! I took the test in your note about “manage”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «manage»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «manage»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -139,6 +139,6 @@ NOTE = dict(
     contact_lede_en="A could where managed to belongs is easy to miss in your own speech. In the trial lesson I’ll catch slips like this as you talk. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Could на месте managed to в своей речи легко не заметить. На пробном занятии я поймаю такие оговорки прямо в разговоре. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “manage”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «manage». Хочу записаться на бесплатное пробное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «manage». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

@@ -61,7 +61,7 @@ SHELVES = [
      "og_desc": "The habits that keep a rating where it is, taken apart one at a time.",
      "og_alt": "Notes from the board. Igor Shatsev, chess coach in Yerevan.",
      "tg_en": "Hi! I came from your chess notes. I’d like to book a free trial chess lesson.",
-     "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на бесплатное пробное занятие по шахматам.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на пробное занятие по шахматам.",
      "plate": ("vig--scorebook", vignettes.scorebook),
      "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
@@ -80,7 +80,7 @@ SHELVES = [
      "og_desc": "The habits that hold climbers at one grade, taken apart one at a time.",
      "og_alt": "Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
      "tg_en": "Hi! I came from your climbing notes. I’d like to book a free trial climbing session.",
-     "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное пробное занятие по скалолазанию.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на пробное занятие по скалолазанию.",
      "plate": ("vig--route", vignettes.route_notebook),
      "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
                 ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
@@ -238,7 +238,7 @@ def build_longform(note, nxt):
 
 
 INDEX_TG_EN = "Hi! I came from your notes. I'd like to book a free trial English lesson."
-INDEX_TG_RU = "Здравствуйте! Я с ваших заметок. Хочу записаться на бесплатное пробное занятие по английскому."
+INDEX_TG_RU = "Здравствуйте! Я с ваших заметок. Хочу записаться на пробное занятие по английскому."
 
 
 LEDGER_TO = '<span class="ledger__to" aria-hidden="true">→</span>'
