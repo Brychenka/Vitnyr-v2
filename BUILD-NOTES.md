@@ -10185,3 +10185,23 @@ none, and the English pages need none.
   so nothing on the page moves.
 - With the keyboard, each switch brings its review on screen: the browser's own
   scroll to it would have shifted the row off its loop.
+
+## The trial says what's free (2026-12-30, `feature/trial-wording`)
+
+Five wording changes Igor picked from a before-and-after list, then edited once
+more in each language.
+
+- **Russian says «пробное занятие бесплатно»**, not «первое занятие»: the free
+  part is 30 minutes, and a chess lesson is 60. Buttons, contact headlines, the
+  phone bar and the 404 page. «Мне» went from «Напишите мне —»: with it, home's
+  headline ran to three lines on a phone.
+- **The Russian Telegram messages ask for a «пробное занятие»**, without
+  «бесплатное»: nobody writes both, and the page has already said it's free.
+- **English says "free, no strings attached"**, where Russian already said «без
+  обязательств».
+- **Home's top line is "Igor Shatsev / Yerevan & online"**: nothing in the hero
+  said lessons are online. "1-on-1 & groups" went, so it stays on one phone line.
+- **Chess and climbing offer the small first step after the examples**: "Send me
+  … and I'll name one." One, not the whole set, because the contact section
+  promises one. The same link and the same message as there.
+- The portrait on a discipline page is described by that discipline only.

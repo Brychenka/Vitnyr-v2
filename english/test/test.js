@@ -987,7 +987,7 @@ function resultHTML() {
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const goals = S.goals.map(x => x === 'own' ? (S.goalOwn || '').trim().replace(/[.\s]+$/, '') : low(GOALS.find(g => g[0] === x)[1 + k])).filter(Boolean).join('; ');
   const tgText = lang() === 'ru'
-    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на пробное занятие.`
     : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
   const cta = esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>');

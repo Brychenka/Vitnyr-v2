@@ -541,7 +541,7 @@ def test_contact_cta_prefill_text_is_localized(open_site):
     assert ru_href.startswith("https://t.me/vitnyr?text=")
     # decodes to Cyrillic, not a re-encoded copy of the English string
     decoded = page.evaluate("href => decodeURIComponent(href.split('?text=')[1])", ru_href)
-    assert "бесплатное занятие" in decoded  # Igor's final RU wording (5f2cbaf)
+    assert "на пробное занятие" in decoded  # Igor, 2026-12-30
 
 
 def test_see_the_work_reads_at_full_foreground_and_underlined_at_rest(open_site):
