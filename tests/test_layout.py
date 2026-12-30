@@ -356,7 +356,9 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     """2026-12-22: the bigger portrait spans the title and the pitch and ends
-    about level with it; "Where to start" is under the pitch."""
+    about level with it; "Where to start" is under the pitch. 2026-12-30: the
+    pitch is a line shorter, so the portrait may end up to 20px (under a line)
+    below it instead of 8."""
     page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
@@ -364,7 +366,7 @@ def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     c = page.locator(".hero--home .scrollcue").bounding_box()
     assert s["x"] + s["width"] < f["x"]
     assert abs(s["y"] - (t["y"] + t["height"]) - 28) < 2, "the pitch follows straight after the title"
-    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 8 or vp[0] < 1100
+    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 20 or vp[0] < 1100
     assert c["x"] == pytest.approx(s["x"], abs=1) and c["y"] > s["y"] + s["height"]
     assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
 

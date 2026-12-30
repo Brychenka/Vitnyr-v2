@@ -155,7 +155,7 @@ def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
         assert not original or card.locator(".voice__q p:visible").get_attribute("lang") == "en"
         words = flips.first.locator("span")
         assert [w.replace("\u00a0", " ") for w in words.all_inner_texts()] == ["Перевод с английского", "Оригинал"]
-        page.wait_for_function("document.querySelector('.has-original .voice__tr').getAnimations({subtree: true}).length === 0")
+        page.wait_for_function("document.querySelector('.voices__list .has-original .voice__tr').getAnimations({subtree: true}).length === 0")
         lines = words.evaluate_all("els => els.map(e => getComputedStyle(e).borderBottomColor !== 'rgba(0, 0, 0, 0)')")
         assert lines == [not original, original]
         assert flips.first.get_attribute("aria-label").startswith("Оригинал." if original else "Перевод с английского.")
@@ -199,7 +199,7 @@ def test_the_switch_works_in_the_copy_and_holds_the_row(open_site, touch):
 def test_a_drag_that_starts_on_the_switch_only_drags(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     _hold(page)
-    box = next(b for b in (f.bounding_box() for f in page.locator(".voice__flip").all())
+    box = next(b for b in (f.bounding_box() for f in page.locator(".voices__band .voice__flip").all())
                if 0 < b["x"] and b["x"] + b["width"] < 1000)
     loop, x = _loop(page), _x(page)
     page.mouse.move(box["x"] + 40, box["y"] + box["height"] / 2)

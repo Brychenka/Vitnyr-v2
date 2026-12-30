@@ -1124,7 +1124,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 }
 /* >=900px: two columns, the title and the stand beside the portrait, the
    scroll cue under the stand (.hero__foot steps aside with display:
-   contents). .line's mask clips anything wider than its column, so the
+   contents), beside the portrait's foot. .line's mask clips anything wider than its column, so the
    title's size follows the text column: (content width - portrait - gap) /
    8.6, capped at 124px. The portrait (25vw) is sized so its 4:5 height ends
    about level with the stand; both stop growing at --maxw, as the hero does. */
@@ -1137,7 +1137,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
     grid-template-areas:
       "head  face"
       "stand face"
-      "cue   .";
+      "cue   face";   /* so a pitch shorter than the portrait isn't pushed off the title */
     align-content: center;
     column-gap: var(--face-gap);
     row-gap: 28px;
@@ -2529,6 +2529,23 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
+/* ---------- one review under the opening (English page) ----------
+   The words on the left, the Google figure in the photo's column above it, so
+   both keep an edge the opening has already drawn. Quieter than a section: no
+   title, less air. */
+.sec.said { padding-block: clamp(36px, 5vw, 64px); display: grid; gap: 28px; }
+.said__quote { position: relative; margin: 0; display: grid; }
+.said__quote .voice__tr { position: static; margin-bottom: 14px; }
+.said__quote .voice__flip { margin: -14px 0 0; padding-inline: 0; justify-content: flex-start; }
+.said__quote .voice__who { padding-top: 18px; }
+.said__sum .creds__link { justify-content: start; justify-items: start; }
+@media (min-width: 900px) {
+  .sec.said {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 320px);
+    column-gap: clamp(40px, 5vw, 64px); align-items: end;
+  }
+}
+
 /* ---------- in their words (testimonials marquee) ----------
    The base rules are the static state (no JS, no GSAP, reduced motion): a
    plain grid, every quote readable. .is-marquee (JS only) turns the list
@@ -2679,6 +2696,8 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
 /* Whole reviews, two or three times the length of the excerpts on the other
    pages (climbing): smaller type on a wider card, so one fits on a screen. */
 .voices__band--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }
+/* The one under the climbing page's opening is whole too, so it takes their size. */
+.said--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }
 /* Standing still it has no controls and no link under it, so it ends the
    section and leaves the rule below to the next one. */
 .voices__band--long:not(.is-marquee) { border-bottom: 0; padding-bottom: 0; }

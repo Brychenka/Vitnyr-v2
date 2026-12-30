@@ -62,7 +62,7 @@ def test_climbing_grades_are_kept_distinct(open_site):
     # 2026-10-31) to the home page's climbing door and /climbing/'s hero.
     page, _ = open_site()
     facts = page.locator(".door--climbing .door__facts").inner_text()
-    assert facts == "7c redpoint and Kilter"
+    assert facts.replace("\u00a0", " ") == "7c redpoint and Kilter · 50+ climbers back from injury or up a grade"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
     assert keys == ["7c", "50+", "from $20"]

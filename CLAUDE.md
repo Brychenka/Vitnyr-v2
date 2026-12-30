@@ -312,6 +312,8 @@ These came from Igor directly, so nothing in the code says them:
   английского»: never a translation without the mark, Igor, 2026-12-22).
   The mark is a switch to the original (Igor, 2026-12-30): mark the
   English paragraph `data-original="en"` and the build keeps it.
+  One climber's review also stands under the climbing page's opening (`#said`),
+  whole and word for word as in the row: change both together.
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a
   habit." / "Каждое плато — / это привычка."), §01 the mark with three

@@ -10227,3 +10227,26 @@ clients. The number is Igor's, and counts the ones who recovered or improved.
   1100px), so the Russian folds and the price stays in the same row.
 - The labels' 1.4 leading and their start alignment now hold at every width, not
   only on a phone, or a wrapped label pushes its neighbours off their numbers.
+
+## Results before breadth (2026-12-30, `feature/results-first`)
+
+Three small pieces from a buyer's-eye review of home. Three disciplines can read
+as "good at none", so each now shows a result before it asks for trust.
+
+- **Home's opening text starts with the ten years and the 100+ clients**, not
+  with "One approach to three disciplines". On a phone the first screen ends
+  three lines into it, and those lines named the breadth and hid the experience.
+  The problems it listed are on the doors, a screen lower. The Russian is a
+  draft for Igor. Being a line shorter, the text no longer filled the portrait's
+  height from 1440px, and the grid put the slack under the title: the portrait
+  now spans the "Where to start" row too, and ends up to 18px below the text.
+- **The climbing door says "50+ climbers back from injury or up a grade"**, the
+  figure and words of the climbing page. It was the one door without a client's
+  result. On a phone it takes two lines in English, three in Russian.
+- **A climber's review straight after the climbing page's opening** (`#said`);
+  the row starts about six phone screens down. Vlad's: from 6a+ to 7a, on a page
+  for climbers under 7a. Whole, like the other climbers' reviews, at the row's
+  size for whole reviews (`.said--long`).
+- **The block is the one the English page gets in `feature/proof-near-top`**
+  (PR 76, open that day): its CSS and `initOriginals()` are the same lines here,
+  so the two branches meet without a clash there.
