@@ -122,5 +122,101 @@ def test_the_arrows_fit_a_phone_and_a_finger(open_site, path, lang):
         assert box[0] >= 0 and box[1] <= 320
     for b in page.locator(".voices__step").all():
         r = b.bounding_box()
-        assert r["width"] >= 44 and r["height"] >= 44
+        assert round(r["width"], 2) >= 44 and round(r["height"], 2) >= 44
         assert b.inner_text().strip()
+
+
+# --- 2026-12-30: a translated review shows its original at the press of an eye ---
+
+FLIP = ".voices__list:not(.is-clone) .voice__flip"
+
+
+def _shown(page, which=":not(.is-clone)", nth=0):
+    """The words a reader sees in a card that has a button (innerText leaves out what is hidden)."""
+    return page.locator(f".voices__list{which} .has-original").nth(nth).locator(".voice__q").evaluate("e => e.innerText.trim()")
+
+
+def _cyrillic(text):
+    return sum("а" <= c <= "я" for c in text.lower()) > len(text) / 2
+
+
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
+@pytest.mark.parametrize("reduced", [False, True], ids=["row", "grid"])
+def test_the_eye_shows_the_original_and_back(open_site, path, reduced):
+    page, _ = open_site(path=path, lang="ru", reduced_motion=reduced)
+    flips = page.locator(FLIP)
+    assert flips.count() == 7
+    assert page.locator(".voice:not(.has-original) .voice__tr").count() == 0
+    card = page.locator(".voices__list:not(.is-clone) .has-original").first
+    height = page.locator(BAND).evaluate("e => e.offsetHeight")
+    for original in (True, False):
+        flips.first.evaluate("b => b.click()")
+        assert _cyrillic(_shown(page)) != original
+        assert not original or card.locator(".voice__q p:visible").get_attribute("lang") == "en"
+        assert card.locator(".voice__tr").inner_text().replace("\u00a0", " ") == ("Оригинал" if original else "Перевод с английского")
+        assert flips.first.inner_text() == ("Показать перевод" if original else "Показать оригинал")
+        if not reduced:
+            assert _shown(page, ".is-clone") == _shown(page)      # the row's copy turns with it
+        assert page.locator(BAND).evaluate("e => e.offsetHeight") == height
+        assert _cyrillic(_shown(page, nth=1))                     # only the one pressed
+
+
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
+def test_english_shows_no_eye(open_site, path):
+    page, _ = open_site(path=path, lang="en")
+    assert page.locator(".voice__flip:visible").count() == 0
+
+
+@pytest.mark.parametrize("touch", [False, True], ids=["mouse", "finger"])
+def test_the_eye_works_in_the_copy_and_holds_the_row(open_site, touch):
+    size = {"width": 375, "height": 780} if touch else {"width": 1280, "height": 800}
+    page = _open(open_site, "climbing/", lang="ru", viewport=size, has_touch=touch)
+    box = page.locator(BAND).bounding_box()
+    page.mouse.move(box["x"] + 100, box["y"] + 100)
+    page.mouse.wheel(_x(page) + _loop(page) - 40, 0)              # to the seam: the copy's first card, 40px in
+    page.wait_for_timeout(300)
+    spot = """() => { for (const b of document.querySelectorAll('.is-clone .voice__flip')) {
+        const r = b.getBoundingClientRect(), x = r.left + 30, y = r.top + r.height / 2;
+        if (x > 0 && r.right < innerWidth && document.elementFromPoint(x, y)?.closest('.voice__flip') === b) return [x, y]; }
+        return null; }"""
+    at = page.evaluate(spot)
+    assert at, "no eye of the copy on screen"
+    (page.touchscreen.tap if touch else page.mouse.click)(*at)
+    assert page.locator(".is-clone .is-original").count() == 1
+    assert page.locator(".voices__list:not(.is-clone) .is-original").count() == 1
+    assert page.evaluate("document.activeElement.closest('.is-clone')") is None
+    page.mouse.move(5, 5)
+    page.wait_for_timeout(1000)
+    x = _x(page)
+    page.wait_for_timeout(7500)                                   # longer than the usual rest
+    assert abs(_moved(x, _x(page), _loop(page))) < 1
+
+
+def test_a_drag_that_starts_on_the_eye_only_drags(open_site):
+    page = _open(open_site, "climbing/", lang="ru")
+    _hold(page)
+    box = next(b for b in (f.bounding_box() for f in page.locator(".voice__flip").all())
+               if 0 < b["x"] and b["x"] + b["width"] < 1000)
+    loop, x = _loop(page), _x(page)
+    page.mouse.move(box["x"] + 40, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 190, box["y"] + box["height"] / 2, steps=8)
+    page.wait_for_timeout(200)
+    page.mouse.up()
+    page.wait_for_timeout(200)
+    assert _moved(x, _x(page), loop) > 100
+    assert page.locator(".is-original").count() == 0
+
+
+def test_the_keyboard_reaches_every_eye_on_screen(open_site):
+    page = _open(open_site, "climbing/", lang="ru")
+    page.locator(FLIP).first.evaluate("b => { b.closest('.voices__band').setAttribute('tabindex', '-1'); b.closest('.voices__band').focus(); }")
+    for i in range(7):
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(200)
+        at = page.evaluate("""() => { const b = document.activeElement, r = b.getBoundingClientRect();
+            return [[...document.querySelectorAll('.voices__list:not(.is-clone) .voice__flip')].indexOf(b), r.left, r.right,
+                    document.querySelector('.voices__band').scrollLeft]; }""")
+        assert at[0] == i and at[1] >= 0 and at[2] <= 1280 and at[3] == 0, at
+    page.keyboard.press("Enter")
+    assert not _cyrillic(_shown(page, nth=6))

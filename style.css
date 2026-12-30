@@ -2587,6 +2587,27 @@ html[data-lang="ru"] #origin .proof__text {
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
+/* The original of a translated review, behind the eye button (main.js,
+   initOriginals). Both texts share one grid cell, so the card keeps its
+   height whichever is showing. Without a script there is no button and the
+   original stays out. */
+html[data-lang="ru"] .voice__q [data-original="en"] { display: none; }
+html[data-lang="ru"] .has-original .voice__q { display: grid; }
+html[data-lang="ru"] .has-original .voice__q p { grid-area: 1 / 1; transition: opacity var(--t) var(--e); }
+html[data-lang="ru"] .has-original .voice__q [data-original="en"] { display: block !important; }
+html[data-lang="ru"] .has-original:not(.is-original) .voice__q [data-original="en"],
+html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility: hidden; opacity: 0; transition: none; }
+.voice__flip {
+  appearance: none; background: none; border: 0; margin: auto 0 0; padding: 22px 0 4px;
+  display: inline-flex; align-items: center; gap: 9px; align-self: flex-start;
+  font-family: var(--mono); font-size: var(--fs-label); line-height: 1.5; letter-spacing: .04em;
+  color: var(--fg2); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color var(--t) var(--e);
+}
+.voice__flip:hover, .voice__flip:focus-visible, .is-original .voice__flip { color: var(--fg); }
+.voice__flip svg { width: 20px; height: 20px; flex: none; }
+.voice__flip + .voice__who { margin-top: 0; padding-top: 12px; }
+@media (pointer: coarse) { .voice__flip { padding-block: 18px 8px; min-height: 44px; } }
 /* Marked like homework: where the student started in amber, where they got to
    in green. Only in a quote that says both itself, in the reviewer's own
    words, so the words carry the meaning and the ink only points at it. 2px,

@@ -327,7 +327,7 @@ def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, 
     for which in (":not(.is-clone)", ".is-clone"):
         got = page.locator(f".voices__list{which} .voice").evaluate_all("""els => els
             .map(e => [...e.querySelectorAll('.voice__q .voice__was, .voice__q .voice__now')]
-                .filter(m => m.closest('p').offsetParent)
+                .filter(m => m.closest('p').offsetParent && getComputedStyle(m).visibility !== 'hidden')
                 .map(m => [m.textContent, getComputedStyle(m).textDecorationColor]))
             .filter(m => m.length)""")
         words = {"en": [["basic A1–A2 level", "confident B2+ level"],
