@@ -262,7 +262,7 @@ held at `opacity: 0` until `theme.js` confirms Lora has loaded
 
 ## Outstanding and placeholder content
 
-Search for `PLACEHOLDER`: the chess and climbing pages have no testimonials
+Search for `PLACEHOLDER`: the chess page has no testimonials
 yet, and some note fields wait on Igor. `SITE-PLAN.md` lists what is open
 and the questions for Igor. There is deliberately **no
 canonical in the source files**: the build writes each language's own (`/`
@@ -303,8 +303,9 @@ These came from Igor directly, so nothing in the code says them:
   the contact text and the search description say the rest.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
-  only page with testimonials (all real, from Igor's LinkedIn
-  recommendations; the two in Russian show only on the Russian page, and
+  page with nine testimonials (all real, from Igor's LinkedIn
+  recommendations; climbing has one, Nastya's, sent to Igor directly,
+  2026-12-30; the two in Russian show only on the Russian page, and
   the seven in English are translated there, each marked «Перевод с
   английского»: never a translation without the mark, Igor, 2026-12-22).
 - **A home page that sends people to a page per discipline** (2026-10-31).

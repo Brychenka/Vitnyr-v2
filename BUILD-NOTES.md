@@ -10144,3 +10144,16 @@ from before-and-after pictures.
 Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
 text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
 headlines (no visible gain). Dimming the English photo hides Igor's face.
+
+## The first climbing review (2026-12-30, `feature/climbing-review`)
+
+Nastya, who climbed with Igor in Tbilisi. It stands between "Who this is for"
+and the contact section, unnumbered, where the page's placeholder was.
+
+- **Her text whole**, with "exp" and "sth" spelled out and one stray capital
+  fixed. The Russian is a translation, marked as one, and gives no gender.
+  The grades are marked like the two English reviews: 6a amber, 6c green.
+- **One review stands still** (`.voices__band--one`). A drifting row of one
+  card would only repeat itself, so there is no `.voices__track` and
+  `initVoices` returns early. With three or more, use the home page's strip.
+- The home strip stays "English students": all of its reviews are.

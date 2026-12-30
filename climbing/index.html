@@ -473,10 +473,45 @@
   <!-- /notes:strip -->
 </section>
 
-<!-- PLACEHOLDER: climbing testimonials. None exist yet, and the page never
-     invents one (CLAUDE.md, "Real material only"). When Igor has 2–3 real
-     quotes from climbers he has coached, add a .sec--voices section here in
-     the home page's markup. Until then the page goes straight to contact. -->
+<!-- ================================================================
+     IN THEIR WORDS: the first climbing review. Unnumbered, as on the home
+     page. REAL: Nastya climbed with Igor in Tbilisi and wrote it in English;
+     Igor passed it on (2026-12-30). Whole and in her words, with "exp" and
+     "sth" spelled out. The Russian is a translation and says so, and avoids
+     forms that give the student's gender. One review stands still: there is no
+     .voices__track, so initVoices() in main.js leaves it alone. With three or
+     more, use the home page's strip instead.
+     ================================================================ -->
+<section class="sec sec--voices" id="voices" aria-labelledby="voices-title">
+  <p class="label label--glyph reveal">
+    <svg class="label__mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 17.5V12c0-3.6 1.6-5.8 4.6-6.8M13 17.5V12c0-3.6 1.6-5.8 4.6-6.8"/>
+      <path d="M4 12.5h4.5v5H4zM13 12.5h4.5v5H13z"/>
+    </svg>
+    <span data-en="A climber’s review" data-ru="Отзыв о тренировках">A climber’s review</span>
+  </p>
+  <div class="sec__head">
+    <h2 class="reveal" id="voices-title">
+      <span data-l="en">What changed in half a year.</span>
+      <span data-l="ru">Что изменилось за полгода.</span>
+    </h2>
+  </div>
+
+  <div class="voices__band voices__band--one reveal">
+    <div class="voice">
+      <span class="voice__glyph" aria-hidden="true">“</span>
+      <p class="voice__tr" data-l="ru">Перевод с английского</p>
+      <blockquote class="voice__q">
+        <p data-l="en">Climbed with Igor for about half a year when he still was in Tbilisi. I had some experience but was quite rusty. We cruised through <span class="voice__was">6a</span> to <span class="voice__now">6c</span> in about 4 months of training. He knows anatomy pretty well so every time I hit a bottleneck he’d just find something off the wall that I could drill and when we came back to the move a week or two later, I’d be able to do it.</p>
+        <p data-l="ru">Мы с Игорем тренировались около полугода, когда он ещё был в Тбилиси. Кое-какой опыт у меня был, но изрядно подзабытый. От <span class="voice__was">6a</span> до <span class="voice__now">6c</span> мы дошли легко, примерно за четыре месяца тренировок. Он хорошо знает анатомию, поэтому каждый раз, когда дело стопорилось, просто находил, что мне отработать вне стены, а когда через неделю-другую мы возвращались к тому же движению, оно у меня получалось.</p>
+      </blockquote>
+      <p class="voice__who">
+        <span class="voice__name" data-en="Nastya" data-ru="Настя">Nastya</span>
+      </p>
+    </div>
+  </div>
+</section>
 
 <section class="sec sec--contact" id="contact">
   <p class="label reveal"><span class="num">04</span><span data-en="How to start" data-ru="Как начать">How to start</span></p>

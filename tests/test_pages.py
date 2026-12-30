@@ -127,13 +127,14 @@ def test_page_body_never_names_the_other_disciplines(open_site, slug):
     """The rule: every sentence on a discipline page makes sense to someone who
     only wants that discipline; the masthead's icons are the way to the other
     two. The contact channels' own descriptions (what each profile is about)
-    are the one exception. Checked on rendered text, both languages."""
+    are one exception; the other is "Перевод с английского" over a translated
+    review, which names a language, not a discipline. Checked on rendered text, both languages."""
     for lang in ("en", "ru"):
         page, _ = open_site(path=f"{slug}/", lang=lang)
         text = page.evaluate(
             """() => {
                 const main = document.querySelector('main').cloneNode(true);
-                main.querySelectorAll('.channels, .vh, [hidden]').forEach(e => e.remove());
+                main.querySelectorAll('.channels, .vh, .voice__tr, [hidden]').forEach(e => e.remove());
                 document.body.appendChild(main);
                 main.style.position = 'absolute';
                 const t = main.innerText;
@@ -187,12 +188,13 @@ def test_page_is_clean_at_phone_width_in_russian_dark(open_site, console_guard, 
 
 @pytest.mark.parametrize("slug", PAGES)
 def test_page_has_no_testimonials_it_cannot_back(open_site, slug):
-    """Real material only: the nine testimonials are all from English
-    students, so only /english/ carries them. Chess and climbing keep a
-    PLACEHOLDER comment until real quotes exist, never an invented one."""
+    """Real material only: the nine LinkedIn testimonials are all from English
+    students, so only /english/ carries them; climbing has its own first review
+    (2026-12-30). Chess keeps a PLACEHOLDER comment until a real quote exists,
+    never an invented one."""
     page, _ = open_site(path=f"{slug}/")
     voices = page.locator(".sec--voices").count()
-    if slug == "english":
+    if slug in ("english", "climbing"):
         assert voices == 1
     else:
         assert voices == 0
@@ -278,6 +280,22 @@ def test_translated_reviews_say_so(open_site, path):
     page, _ = open_site(path=path, lang="en")
     text = page.locator(".voices__band").inner_text()
     assert not re.search("[а-яА-Я]", text)
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_climbing_review_stands_still(open_site, lang):
+    """2026-12-30: one review, so no drifting row, no copy of it and no
+    controls. The Russian is marked as a translation; the grades are marked."""
+    page, _ = open_site(path="climbing/", lang=lang)
+    page.wait_for_function("document.documentElement.classList.contains('lora-ready')")
+    band = page.locator("#voices .voices__band")
+    assert band.locator(".voice").count() == 1
+    assert page.locator(".is-marquee, .is-clone, .voices__toggle").count() == 0
+    text = band.inner_text()
+    assert ("Настя" if lang == "ru" else "Nastya") in text
+    assert ("Перевод с английского" in text) == (lang == "ru")
+    marks = band.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
+    assert marks == ["6a", "6c"]
 
 
 @pytest.mark.parametrize("path", ["", "english/"])
