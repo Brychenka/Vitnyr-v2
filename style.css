@@ -3653,22 +3653,31 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Credential strip: one hairline row, the numbers in the serif at body size,
    their gloss in the label voice. */
 .creds { display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3.4vw, 44px); border-top: 1px solid var(--rule); padding-top: 16px; }
-.creds li { display: grid; gap: 2px; }
+/* start: a taller neighbour must not push a label down off its number */
+.creds li { display: grid; gap: 2px; align-content: start; }
+/* A label that is a clause, not two words (climbing's 50+): held to a width
+   that keeps the English on one line and folds the longer Russian in two, so
+   the price stays in the same row. */
+.creds__long .creds__v { max-width: 340px; text-wrap: balance; }
+/* the text column is at its narrowest just after the photo moves beside it */
+@media (min-width: 900px) and (max-width: 1099.98px) { .creds__long .creds__v { max-width: 230px; } }
 /* On a phone the free wrap broke the figures into rows whose second column
    started at a different x each time (chess: 137px, then 169px). Two equal
    columns keep every figure on one of two left edges. */
 @media (max-width: 719.98px) {
   .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* a taller neighbour must not push this label down off its number */
-  .creds li, .creds__link { align-content: start; }
-  /* half a phone's width wraps the longer labels; body leading is too open
-     for two lines of spaced caps */
-  .creds__v { line-height: 1.4; }
+  .creds__link { align-content: start; }
   /* an odd one out has the row to itself, so its label needn't wrap */
   .creds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* the long label takes the full row itself, under the two short ones: in
+     half a phone the Russian ran to five lines */
+  .creds .creds__long { grid-column: 1 / -1; order: 1; }
+  .creds .creds__long ~ li:last-child { grid-column: auto; }
 }
 .creds__k { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); color: var(--fg); letter-spacing: -.01em; }
-.creds__v { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+/* 1.4: the longer labels wrap, and body leading is too open for two lines of
+   spaced caps */
+.creds__v { font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 /* A checkable figure: the number carries the same hairline underline as
    .lede__link, firming to the text colour on hover/focus. */
 .creds__link { display: grid; gap: 2px; color: inherit; text-decoration: none; }

@@ -10215,6 +10215,19 @@ English keep LinkedIn. Every row is three across from 1100px, where these two
 had four. The search data (`sameAs`) still names the profile: it says who Igor
 is and nobody reads it on the page.
 
+## Climbing's facts row gets a result (2026-12-30, `feature/climbing-fifty`)
+
+"50+ climbers back from injury or up a grade" stands between 7c and the price.
+Climbing was the one discipline whose first screen said nothing about its
+clients. The number is Igor's, and counts the ones who recovered or improved.
+
+- **The label is a clause, so it has its own layout** (`.creds__long`). On a
+  phone it takes the full row under the two short figures: in half a phone the
+  Russian ran to five lines. Wider, it is held to 340px (230px from 900 to
+  1100px), so the Russian folds and the price stays in the same row.
+- The labels' 1.4 leading and their start alignment now hold at every width, not
+  only on a phone, or a wrapped label pushes its neighbours off their numbers.
+
 ## Proof where people still look (2026-12-30, `feature/proof-near-top`)
 
 Four small pieces from the marketing review, at Igor's word.
@@ -10236,4 +10249,5 @@ Four small pieces from the marketing review, at Igor's word.
   promises, under the trial lesson, with the level in the message. Not at A1: a
   minute of speaking is too much to ask there.
 - **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
-  headline. It fits the two lines a phone already had, so nothing moved down.
+  headline. From 375px it fits the two lines that were there,
+  so nothing moved down (Russian at 320px takes a third).
