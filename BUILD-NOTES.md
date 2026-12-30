@@ -10214,3 +10214,26 @@ for chess or climbing. Their contact rows are now Telegram, the page's own
 English keep LinkedIn. Every row is three across from 1100px, where these two
 had four. The search data (`sameAs`) still names the profile: it says who Igor
 is and nobody reads it on the page.
+
+## Proof where people still look (2026-12-30, `feature/proof-near-top`)
+
+Four small pieces from the marketing review, at Igor's word.
+
+- **One review straight after the English page's opening** (`#said`). The row of
+  reviews starts more than seven phone screens down. Shokhrukh's, because the
+  headline says "You know English far better than you speak it" and he says the
+  same, then the opposite. Cut at the "…", in the row's own style; in Russian it
+  has the translation switch, so `initOriginals()` no longer needs the row.
+- **The Google rating, as a link:** beside that review, and under the reviews on
+  home. The `cid` address opens the listing itself; Google's share link opens a
+  search full of other Igors. Not on chess or climbing: nobody has checked that
+  any of those reviews are about them. **It ages:** change both places together
+  (`tests/test_said.py` compares them).
+- **The first try put both links beside the arrows on a phone,** and each fell
+  into four lines. There the controls now keep the row under the reviews and the
+  links stand below, a line each. Up to 1000px the drag hint gives way.
+- **The level test's result offers the voice message** the English page already
+  promises, under the trial lesson, with the level in the message. Not at A1: a
+  minute of speaking is too much to ask there.
+- **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
+  headline. It fits the two lines a phone already had, so nothing moved down.

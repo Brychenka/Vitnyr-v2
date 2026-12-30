@@ -343,6 +343,11 @@ These came from Igor directly, so nothing in the code says them:
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).
   Every contact section says what happens next (message,
   30-minute trial, a plan).
+- **The Google rating ("5.0", 15 reviews; read off the listing 2026-12-30)**
+  stands under the English page's opening (`#said`) and under the reviews on
+  home, linked to the listing. It ages: change both together
+  (`tests/test_said.py`). Not on chess or climbing unless some of those reviews
+  turn out to be about them.
 - **The theme follows the OS** until the reader picks one with the theme
   control.
 - **Motion and the pointer:** Igor likes the magnetic pull on controls and

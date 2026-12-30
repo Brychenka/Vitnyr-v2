@@ -155,7 +155,7 @@ def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
         assert not original or card.locator(".voice__q p:visible").get_attribute("lang") == "en"
         words = flips.first.locator("span")
         assert [w.replace("\u00a0", " ") for w in words.all_inner_texts()] == ["Перевод с английского", "Оригинал"]
-        page.wait_for_function("document.querySelector('.has-original .voice__tr').getAnimations({subtree: true}).length === 0")
+        page.wait_for_function("document.querySelector('.voices__list .has-original .voice__tr').getAnimations({subtree: true}).length === 0")
         lines = words.evaluate_all("els => els.map(e => getComputedStyle(e).borderBottomColor !== 'rgba(0, 0, 0, 0)')")
         assert lines == [not original, original]
         assert flips.first.get_attribute("aria-label").startswith("Оригинал." if original else "Перевод с английского.")

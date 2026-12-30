@@ -66,8 +66,11 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     sit(page)
     assert page.locator(".big span").inner_text() in LEVELS
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
-    # under the level, for phones and tablets, and at the end: the same message
-    assert links.count() == 2
+    # under the level, for phones and tablets, and at the end: the same message;
+    # then the smaller step, a voice message
+    assert links.count() == 3
+    voice = unquote(links.nth(2).get_attribute("href"))
+    assert "It puts me at " in voice and "60-second voice message" in voice and "trial" not in voice
     assert links.nth(0).get_attribute("href") == links.nth(1).get_attribute("href")
     assert not links.nth(0).is_visible() and links.nth(1).is_visible()
     assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
@@ -141,6 +144,23 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     assert "My goals: everyday life and travel; read papers for $& money; pass interviews. I’d like" in message()
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
+
+
+def test_a_first_level_result_asks_for_no_voice_message(open_site):
+    """A minute of spoken English is too much to ask at A1; the lesson stays."""
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page)
+    assert page.locator(".res__alt").count() == 1
+    # knows none of the words, says so, and gets the rest wrong
+    page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('vitnyr-test-v2'));
+        s.self = 0; Object.keys(s.rf).forEach(i => { s.rf[i] = false; });
+        s.bugs.forEach(b => { b.ok = false; }); s.sen.forEach(x => { x.ok = false; });
+        Object.values(s.logAns).forEach(a => { a.ok = false; });
+        localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""")
+    page.reload()
+    assert page.locator(".big span").inner_text() in ("A1", "A1–A2")
+    assert page.locator(".res__alt").count() == 0
+    assert page.locator("#contact .tcta").count() == 1
 
 
 def test_a_sitting_saved_with_one_goal_still_opens(open_site):

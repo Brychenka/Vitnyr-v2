@@ -2529,6 +2529,23 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
+/* ---------- one review under the opening (English page) ----------
+   The words on the left, the Google figure in the photo's column above it, so
+   both keep an edge the opening has already drawn. Quieter than a section: no
+   title, less air. */
+.sec.said { padding-block: clamp(36px, 5vw, 64px); display: grid; gap: 28px; }
+.said__quote { position: relative; margin: 0; display: grid; }
+.said__quote .voice__tr { position: static; margin-bottom: 14px; }
+.said__quote .voice__flip { margin: -14px 0 0; padding-inline: 0; justify-content: flex-start; }
+.said__quote .voice__who { padding-top: 18px; }
+.said__sum .creds__link { justify-content: start; justify-items: start; }
+@media (min-width: 900px) {
+  .sec.said {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 320px);
+    column-gap: clamp(40px, 5vw, 64px); align-items: end;
+  }
+}
+
 /* ---------- in their words (testimonials marquee) ----------
    The base rules are the static state (no JS, no GSAP, reduced motion): a
    plain grid, every quote readable. .is-marquee (JS only) turns the list
@@ -2731,6 +2748,20 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
 .voices__more::after { transform: scaleX(.33); }
 @media (pointer: coarse) { .voices__more, .voices__toggle { padding-block: 13px; } }
 @media (max-width: 602px), (hover: none) { .voices__hint { display: none !important; } }
+/* Two links (home). On a phone they don't fit beside the arrows: the controls
+   stay under the row they move, the links stand under them, a line each. */
+.voices__links { display: flex; gap: clamp(20px, 3vw, 40px); }
+.voices__links .voices__more { white-space: nowrap; }
+/* no room for the hint as well; in Russian it pushed Pause off a tablet */
+@media (max-width: 1000px) {
+  .voices__links { flex-direction: column; align-items: flex-start; gap: 0; }
+  .voices__foot:has(.voices__links) .voices__hint { display: none; }
+}
+@media (max-width: 602px) {
+  .voices__actions:has(> .voices__links) { flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; }
+  .voices__links ~ .voices__steps { margin-left: -11px; }
+  .voices__links { order: 1; flex: 1 0 100%; }
+}
 
 /* ---------- contact ---------- */
 .sec--contact { padding-bottom: clamp(60px, 8vh, 110px); }
