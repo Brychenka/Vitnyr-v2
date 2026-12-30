@@ -2634,6 +2634,9 @@ html[data-lang="ru"] #origin .proof__text {
 @media (max-width: 602px) {
   .voices__band.is-marquee .voice { width: 82vw; }
 }
+/* Russian page: under the title, that every review here is a translation. */
+#voices .sec__head:has(.voices__from) { row-gap: 18px; }
+.voices__from { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--fg2); }
 /* Whole reviews, two or three times the length of the excerpts on the other
    pages (climbing): smaller type on a wider card, so one fits on a screen. */
 .voices__band--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }

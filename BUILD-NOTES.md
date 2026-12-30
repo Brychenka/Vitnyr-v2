@@ -10152,7 +10152,8 @@ contact section, unnumbered, where the page's placeholder was. The same
 drifting row as home and English, without the LinkedIn link.
 
 - **Their texts whole**, only spelling tidied. The Russian is a translation,
-  marked as one, and gives no gender. Grades are marked amber and green in the
+  put the way climbers talk rather than word for word, and gives no gender. A
+  line under the title says so, and so does each card. Grades are marked amber and green in the
   three quotes that have a before and an after.
 - **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
   or three times as long as the LinkedIn excerpts: at the usual size the row was

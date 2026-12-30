@@ -127,14 +127,14 @@ def test_page_body_never_names_the_other_disciplines(open_site, slug):
     """The rule: every sentence on a discipline page makes sense to someone who
     only wants that discipline; the masthead's icons are the way to the other
     two. The contact channels' own descriptions (what each profile is about)
-    are one exception; the other is "Перевод с английского" over a translated
-    review, which names a language, not a discipline. Checked on rendered text, both languages."""
+    are one exception; the other is what says a review is translated from
+    English, which names a language, not a discipline. Checked on rendered text, both languages."""
     for lang in ("en", "ru"):
         page, _ = open_site(path=f"{slug}/", lang=lang)
         text = page.evaluate(
             """() => {
                 const main = document.querySelector('main').cloneNode(true);
-                main.querySelectorAll('.channels, .vh, .voice__tr, [hidden]').forEach(e => e.remove());
+                main.querySelectorAll('.channels, .vh, .voice__tr, .voices__from, [hidden]').forEach(e => e.remove());
                 document.body.appendChild(main);
                 main.style.position = 'absolute';
                 const t = main.innerText;
@@ -295,6 +295,7 @@ def test_the_climbers_reviews(open_site, lang):
     for quote in cards.locator(".voice__q").all_inner_texts():
         assert bool(re.search("[а-я]{3}", quote)) == (lang == "ru"), quote
     assert cards.locator(".voice__tr:visible").count() == (7 if lang == "ru" else 0)
+    assert page.locator(".voices__from:visible").count() == (lang == "ru")
     marks = cards.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
     assert [m[:3].strip() for m in marks] == ["6a", "6c", "6a", "6b+", "6a+", "7a"]
     assert page.locator("#voices a").count() == 0
