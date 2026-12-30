@@ -42,7 +42,7 @@ def test_every_page_is_built_in_both_languages(dist):
 @pytest.mark.parametrize("page", ["index.html", "english/index.html", "climbing/index.html"])
 def test_a_translated_review_keeps_its_original(dist, page):
     """The one place where the Russian page carries English: what the reviewer
-    wrote, for the eye button. The English page has nothing to keep."""
+    wrote, for the switch above it. The English page has nothing to keep."""
     ru = (dist / "_ru" / page).read_text(encoding="utf-8")
     kept = re.findall(r'<p data-original="en" lang="en">(.*?)</p>', ru, re.S)
     assert len(kept) == ru.count('class="voice__tr"') == 7

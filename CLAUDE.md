@@ -308,7 +308,7 @@ These came from Igor directly, so nothing in the code says them:
   whole, 2026-12-30; the two in Russian show only on the Russian page, and
   the seven in English are translated there, each marked «Перевод с
   английского»: never a translation without the mark, Igor, 2026-12-22).
-  An eye button under each shows the original (Igor, 2026-12-30): mark the
+  The mark is a switch to the original (Igor, 2026-12-30): mark the
   English paragraph `data-original="en"` and the build keeps it.
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a

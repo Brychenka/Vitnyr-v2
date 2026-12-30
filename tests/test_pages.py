@@ -271,7 +271,7 @@ def test_translated_reviews_say_so(open_site, path):
         .filter(e => getComputedStyle(e).display !== 'none')
         .map(e => ({
             quote: e.querySelector('.voice__q').innerText,
-            mark: [...e.querySelectorAll('.voice__tr')].map(m => m.innerText).join('') }))""")
+            mark: [...e.querySelectorAll('.voice__tr span:first-child')].map(m => m.innerText).join('') }))""")
     assert len(cards) == 9
     for c in cards:
         assert re.search("[а-я]{3}", c["quote"]) and not re.search("[a-z]{3}", c["quote"]), c

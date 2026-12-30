@@ -10164,17 +10164,24 @@ drifting row as home and English, without the LinkedIn link.
 
 ## A translated review shows its original (2026-12-30, `feature/review-originals`)
 
-Igor's idea: an eye, "Показать оригинал", under every translated review on the
-Russian home, English and climbing pages. It swaps the two texts and back. The
-reviews written in Russian have no eye, and the English pages need none.
+Igor's idea: a way to see the original of every translated review on the Russian
+home, English and climbing pages. The mark «Перевод с английского» is now a
+switch, "Перевод с английского / Оригинал". The reviews written in Russian have
+none, and the English pages need none.
 
+- **First built as an eye button under the text**, "Показать оригинал", then
+  redrawn the same day: the mark above and the button below were one idea in two
+  corners, the button's words changed on every press, and an eye says "show or
+  hide", not "another language". It now looks like the For me / For my child
+  switch, its words never change, and it sits above the text, so the reading
+  starts under the finger that pressed it.
 - **The build used to strip the English.** The original is marked
   `data-original="en"`, and `site.py` keeps such a paragraph on the Russian
   page, hidden. It is the one place where a page carries two languages.
-- **The row's second copy was inert**, so half the time the eye on screen would
-  have been dead. The copy's buttons work now, stay out of the tab order, and a
-  press turns the review in both copies.
+- **The row's second copy was inert**, so half the time the switch on screen
+  would have been dead. The copy's buttons work now, stay out of the tab order,
+  and a press turns the review in both copies.
 - **The row waits** while an original is open. Both texts share one grid cell,
   so nothing on the page moves.
-- With the keyboard, each eye brings its review on screen: the browser's own
+- With the keyboard, each switch brings its review on screen: the browser's own
   scroll to it would have shifted the row off its loop.

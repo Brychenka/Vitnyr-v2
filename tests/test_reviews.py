@@ -126,7 +126,7 @@ def test_the_arrows_fit_a_phone_and_a_finger(open_site, path, lang):
         assert b.inner_text().strip()
 
 
-# --- 2026-12-30: a translated review shows its original at the press of an eye ---
+# --- 2026-12-30: a translated review shows its original at the press of a switch ---
 
 FLIP = ".voices__list:not(.is-clone) .voice__flip"
 
@@ -142,7 +142,7 @@ def _cyrillic(text):
 
 @pytest.mark.parametrize("path", ["", "english/", "climbing/"])
 @pytest.mark.parametrize("reduced", [False, True], ids=["row", "grid"])
-def test_the_eye_shows_the_original_and_back(open_site, path, reduced):
+def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
     page, _ = open_site(path=path, lang="ru", reduced_motion=reduced)
     flips = page.locator(FLIP)
     assert flips.count() == 7
@@ -153,8 +153,12 @@ def test_the_eye_shows_the_original_and_back(open_site, path, reduced):
         flips.first.evaluate("b => b.click()")
         assert _cyrillic(_shown(page)) != original
         assert not original or card.locator(".voice__q p:visible").get_attribute("lang") == "en"
-        assert card.locator(".voice__tr").inner_text().replace("\u00a0", " ") == ("Оригинал" if original else "Перевод с английского")
-        assert flips.first.inner_text() == ("Показать перевод" if original else "Показать оригинал")
+        words = flips.first.locator("span")
+        assert [w.replace("\u00a0", " ") for w in words.all_inner_texts()] == ["Перевод с английского", "Оригинал"]
+        page.wait_for_function("document.querySelector('.has-original .voice__tr').getAnimations({subtree: true}).length === 0")
+        lines = words.evaluate_all("els => els.map(e => getComputedStyle(e).borderBottomColor !== 'rgba(0, 0, 0, 0)')")
+        assert lines == [not original, original]
+        assert flips.first.get_attribute("aria-label").startswith("Оригинал." if original else "Перевод с английского.")
         if not reduced:
             assert _shown(page, ".is-clone") == _shown(page)      # the row's copy turns with it
         assert page.locator(BAND).evaluate("e => e.offsetHeight") == height
@@ -162,13 +166,13 @@ def test_the_eye_shows_the_original_and_back(open_site, path, reduced):
 
 
 @pytest.mark.parametrize("path", ["", "english/", "climbing/"])
-def test_english_shows_no_eye(open_site, path):
+def test_english_shows_no_switch(open_site, path):
     page, _ = open_site(path=path, lang="en")
     assert page.locator(".voice__flip:visible").count() == 0
 
 
 @pytest.mark.parametrize("touch", [False, True], ids=["mouse", "finger"])
-def test_the_eye_works_in_the_copy_and_holds_the_row(open_site, touch):
+def test_the_switch_works_in_the_copy_and_holds_the_row(open_site, touch):
     size = {"width": 375, "height": 780} if touch else {"width": 1280, "height": 800}
     page = _open(open_site, "climbing/", lang="ru", viewport=size, has_touch=touch)
     box = page.locator(BAND).bounding_box()
@@ -180,7 +184,7 @@ def test_the_eye_works_in_the_copy_and_holds_the_row(open_site, touch):
         if (x > 0 && r.right < innerWidth && document.elementFromPoint(x, y)?.closest('.voice__flip') === b) return [x, y]; }
         return null; }"""
     at = page.evaluate(spot)
-    assert at, "no eye of the copy on screen"
+    assert at, "no switch of the copy on screen"
     (page.touchscreen.tap if touch else page.mouse.click)(*at)
     assert page.locator(".is-clone .is-original").count() == 1
     assert page.locator(".voices__list:not(.is-clone) .is-original").count() == 1
@@ -192,7 +196,7 @@ def test_the_eye_works_in_the_copy_and_holds_the_row(open_site, touch):
     assert abs(_moved(x, _x(page), _loop(page))) < 1
 
 
-def test_a_drag_that_starts_on_the_eye_only_drags(open_site):
+def test_a_drag_that_starts_on_the_switch_only_drags(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     _hold(page)
     box = next(b for b in (f.bounding_box() for f in page.locator(".voice__flip").all())
@@ -208,7 +212,7 @@ def test_a_drag_that_starts_on_the_eye_only_drags(open_site):
     assert page.locator(".is-original").count() == 0
 
 
-def test_the_keyboard_reaches_every_eye_on_screen(open_site):
+def test_the_keyboard_reaches_every_switch_on_screen(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     page.locator(FLIP).first.evaluate("b => { b.closest('.voices__band').setAttribute('tabindex', '-1'); b.closest('.voices__band').focus(); }")
     for i in range(7):
@@ -220,3 +224,17 @@ def test_the_keyboard_reaches_every_eye_on_screen(open_site):
         assert at[0] == i and at[1] >= 0 and at[2] <= 1280 and at[3] == 0, at
     page.keyboard.press("Enter")
     assert not _cyrillic(_shown(page, nth=6))
+
+
+@pytest.mark.parametrize("path", ["", "english/", "climbing/"])
+@pytest.mark.parametrize("width", [320, 375, 700, 1000, 1280])
+def test_the_switch_clears_the_quote_mark_and_the_words(open_site, path, width):
+    page, _ = open_site(path=path, lang="ru", viewport={"width": width, "height": 800})
+    page.evaluate("document.fonts.ready")
+    gaps = page.locator(".voices__list:not(.is-clone) .has-original").evaluate_all("""els => els.map(c => {
+        const mark = document.createRange(); mark.selectNodeContents(c.querySelector('.voice__glyph'));
+        const s = [...c.querySelectorAll('.voice__flip span')].map(e => e.getBoundingClientRect());
+        return [Math.min(...s.map(r => r.left)) - mark.getBoundingClientRect().right,
+                c.querySelector('.voice__q').getBoundingClientRect().top - Math.max(...s.map(r => r.bottom))]; })""")
+    assert len(gaps) == 7
+    assert all(side >= 8 and below >= 8 for side, below in gaps), gaps

@@ -216,7 +216,7 @@
   initEarTest();          // an affordance, not motion
   initDecisions();        // chess §01: answer buttons, a control
   initWallSwitch();       // climbing §01: the mistake / the fix, a control
-  initOriginals();        // a translated review's eye button, a control
+  initOriginals();        // a translated review's switch, a control
 
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
@@ -844,33 +844,36 @@
      from its transition list and quickTo owns the channel from then on. */
   /* ---------- in their words: the original behind a translation ----------
      A review translated for this page (data-original names the language it was
-     written in) gets a button with an eye that swaps the two texts. The row's
-     second copy carries the button too, since half the time it is the one on
+     written in) gets a switch in place of its mark. The row's second copy
+     carries it too, since half the time it is the one on
      screen, so a press turns the review in both. Wired before the
      reduced-motion return: it is a control, not motion. */
   function initOriginals() {
     var band = document.querySelector('.voices__band');
     if (!band || root.getAttribute('data-only') === 'en') return;
-    var SHOW = 'Показать оригинал';
     var cards = [];
     band.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
-      var card = p.closest('.voice');
+      var card = p.closest('.voice'), mark = card.querySelector('.voice__tr');
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'voice__flip';
-      b.setAttribute('data-l', 'ru');      // the English page shows the original itself
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-        + '<path d="M2.5 12C5 7.6 8.2 5.5 12 5.5s7 2.1 9.5 6.5c-2.5 4.4-5.7 6.5-9.5 6.5S5 16.4 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>' + SHOW + '</span>';
-      card.insertBefore(b, card.querySelector('.voice__who'));
+      [mark.textContent, 'Оригинал'].forEach(function (words) {
+        b.appendChild(document.createElement('span')).textContent = words;
+      });
+      mark.textContent = '';
+      mark.appendChild(b);
       card.classList.add('has-original');
+      turn(card, false);
       cards.push(card);
     });
     if (!cards.length) return;
-    var note = cards[0].querySelector('.voice__tr').textContent;
+    // The two words never change, only which one is underlined; a screen
+    // reader hears what is showing and what a press does.
     function turn(card, on) {
       card.classList.toggle('is-original', on);
-      card.querySelector('.voice__flip span').textContent = on ? 'Показать перевод' : SHOW;
-      card.querySelector('.voice__tr').textContent = on ? 'Оригинал' : note;
+      card.querySelector('.voice__flip').setAttribute('aria-label', on
+        ? 'Оригинал. Показать перевод с английского'
+        : 'Перевод с английского. Показать оригинал');
     }
     band.addEventListener('click', function (e) {
       var b = e.target.closest('.voice__flip');
