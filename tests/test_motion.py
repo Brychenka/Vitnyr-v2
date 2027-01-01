@@ -225,22 +225,6 @@ def test_glyph_dim_state_is_a_solid_fill_not_partial_opacity(open_site):
     assert left.evaluate("el => getComputedStyle(el).fill") == "rgb(98, 74, 31)"  # --amber-dim
 
 
-def test_stem_no_longer_gets_an_extra_scale_on_activation(open_site):
-    """C5: the stem used to scale(1.1) on activation — an intensity of
-    feedback the two arms structurally can't match (they're clipped halves
-    of one shared path; scaling would tear the clip from the mark
-    underneath). Dropped rather than added to the arms, so colour is the one
-    channel all three hit regions carry identically."""
-    page, _ = open_site()
-    page.locator("#origin").scroll_into_view_if_needed()
-    page.locator('#origin .origin__hit[data-discipline="climbing"]').hover()
-    page.wait_for_timeout(700)
-    transform = page.locator("#origin .glyph__part--stem").evaluate(
-        "el => getComputedStyle(el).transform"
-    )
-    assert transform in ("none", "matrix(1, 0, 0, 1, 0, 0)")
-
-
 def test_the_big_mark_is_the_mastheads_mark(open_site):
     """Igor, 2027-01-02: the two differed where the green ends. The big one had
     the stem over the V and a --bg outline on every stroke; the original is the

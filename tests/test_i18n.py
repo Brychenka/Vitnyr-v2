@@ -133,18 +133,19 @@ def test_language_swap_fades_app_but_not_the_masthead(open_site):
     page, _ = open_site()
     assert page.evaluate("typeof window.__vitnyrLangFade") == "function"
 
-    page.locator(".masthead .langswitch").click()
     # fromTo() sets #app to opacity 0 on the same tick as the click, then
-    # tweens it back — so a read taken right after the click catches the dip.
-    assert page.locator("#app").evaluate(
-        "el => parseFloat(getComputedStyle(el).opacity)"
-    ) < 0.9
+    # tweens it back. All three are read on that tick: a read sent after the
+    # click came too late on a busy machine (0.9028, 2027-01-02).
+    app, masthead, lang = page.evaluate("""() => {
+        document.querySelector('.masthead .langswitch').click();
+        const opacity = s => parseFloat(getComputedStyle(document.querySelector(s)).opacity);
+        return [opacity('#app'), opacity('.masthead'), document.documentElement.dataset.lang];
+    }""")
+    assert app < 0.1
     # the control the reader just pressed must stay solid to answer them
-    assert page.locator(".masthead").evaluate(
-        "el => parseFloat(getComputedStyle(el).opacity)"
-    ) == 1
+    assert masthead == 1
     # the swap itself still happened synchronously
-    assert page.locator("html").get_attribute("data-lang") == "ru"
+    assert lang == "ru"
 
     page.wait_for_timeout(900)
     assert page.locator("#app").evaluate(

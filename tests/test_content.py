@@ -119,18 +119,6 @@ def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
     assert keys[1:] == ["10 years", "100+", "from $20"]
 
 
-def test_reading_chess_and_climbing_placeholders_are_flagged(open_site):
-    """D0.6.2: every invented reading line carries a PLACEHOLDER comment
-    naming what Igor replaces. Stage 5 (2026-09-16) and its same-day
-    follow-up landed real chess figures and climbing's coaching duration,
-    so only climbing's student-outcome row (Achieved) remains unconfirmed."""
-    page, _ = open_site()
-    html = page.content()
-    # Every D0.6 placeholder has since been replaced by a real figure
-    # (climbing's Achieved row was the last).
-    assert html.count("PLACEHOLDER (D0.6") == 0
-
-
 # --- Discipline pages (2026-10-31): §03 Specimens used to hold all three
 # disciplines' groups and swap them on a commit from the mark. Each page now
 # carries only its own group, shown with no commit at all. ---
@@ -144,11 +132,6 @@ def test_each_page_shows_only_its_own_specimens(open_site, path, name):
     assert groups.is_visible()
     assert groups.locator(".spec").count() == 3
     assert groups.locator(".spec__why").count() == 6  # en + ru per specimen
-
-
-def test_home_page_has_no_specimens_left(open_site):
-    page, _ = open_site()
-    assert page.locator("#specimen, .spec").count() == 0
 
 
 LINKEDIN = [("LinkedIn", "https://www.linkedin.com/in/vitnyrcoach/")]

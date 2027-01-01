@@ -22,7 +22,10 @@ LOCK = 430   # an answer ignores taps for 400ms, so a double click can't answer 
 
 
 def tap(page, selector):
-    page.wait_for_timeout(LOCK)
+    """A tap by a reader who took their time. The page's clock moves on instead
+    of the test waiting: the waits were nearly all of a sitting's 35 seconds.
+    The double-click test below waits for real."""
+    page.evaluate("ms => { const now = Date.now; Date.now = () => now() + ms; }", LOCK)
     page.locator(selector).first.click()
 
 
@@ -223,6 +226,9 @@ def test_a_double_click_answers_one_word(open_site):
     page.wait_for_timeout(LOCK)
     page.locator("[data-rf='1']").dblclick()
     assert len(page.evaluate(STATE)["rf"]) == 1
+    page.wait_for_timeout(LOCK)                       # and the next word can be answered by itself
+    page.locator("[data-rf='1']").click()
+    assert len(page.evaluate(STATE)["rf"]) == 2
 
 
 def test_answers_survive_a_reload_and_a_language_switch(open_site):
