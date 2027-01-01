@@ -969,17 +969,21 @@ def test_homes_photos_and_notes_share_a_section_with_one_rule_above(open_site, w
 
 
 @pytest.mark.parametrize("width", [375, 1280])
-def test_name_story_sits_right_under_the_doors(open_site, width):
+def test_the_name_story_closes_home_above_your_move(open_site, width):
+    """Igor, 2027-01-02: it stood under the doors, repeating the mark and
+    holding the reviews back. Its last words are the V and the Y, which
+    "Your move" is drawn with."""
     page, _ = open_site(viewport={"width": width, "height": 900}, reduced_motion=True)
-    assert page.evaluate("document.querySelector('#origin .doors').nextElementSibling.classList.contains('origin__coda')")
-    doors = page.locator("#origin .doors").bounding_box()
-    coda = page.locator("#origin .origin__coda").bounding_box()
-    reviews = page.locator("#voices").bounding_box()
-    assert doors["y"] + doors["height"] <= coda["y"] < reviews["y"]
-    # the stone stays smaller than the mark it echoes
-    stone = page.locator("#origin .vig--runestone").bounding_box()
-    mark = page.locator("#origin .origin__mark").bounding_box()
-    assert stone["height"] < mark["height"] or width < 900
+    assert page.evaluate("document.querySelector('.channels').nextElementSibling.classList.contains('namestory')")
+    assert page.evaluate("document.querySelector('#contact').lastElementChild.classList.contains('namestory')")
+    assert page.evaluate("document.querySelector('#main').lastElementChild.id") == "contact"
+    assert page.locator("#origin .vig--runestone").count() == 0
+    stone = page.locator(".namestory .vig--runestone").bounding_box()
+    text = page.locator(".namestory__text:visible").bounding_box()
+    if width < 900:
+        assert stone["y"] + stone["height"] <= text["y"]
+    else:
+        assert stone["x"] + stone["width"] <= text["x"]
 
 
 @pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
