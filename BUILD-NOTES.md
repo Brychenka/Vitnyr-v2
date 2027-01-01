@@ -10471,6 +10471,23 @@ picked the new line after four rounds of mock-ups.
   still stands in Russian in the climbing headline and its §01 (climbers say
   it), twice on the English page and in the level test's result.
 
+## Faster tests (2027-01-02, `feature/faster-tests`)
+
+Igor asked whether all the tests are needed. Nearly all: the cost was time, and
+40% of it was one file. `tests/` only, nothing on the site changed.
+
+- **The level test ignores a tap for 400ms** after each answer, and its tests
+  waited that out before every tap, 76 times in a sitting: about 35 seconds.
+  `tap()` now moves the page's `Date.now()` on by the same amount, so the page
+  still applies its own rule: about 3 seconds. The double-click test waits for
+  real, and now also checks that the rule ends.
+- **The language fade** is read on the same tick as the click. Read a moment
+  later, on a busy machine, it was at 0.9028 where the test wanted under 0.9.
+- **Five tests deleted** that only checked something removed long ago was
+  still gone: the arrow on the contact links, the portrait in home's contact,
+  the mark's scaling stem, home's specimens, the D0.6 placeholders.
+- **`tests/README.md`** still said the site ignores the OS theme.
+
 ## Lighter headlines (2027-01-02, `feature/lighter-headlines`)
 
 Lora was tried on the site's own pages at 400, 450, 500 and 600, beside
@@ -10552,19 +10569,20 @@ discipline pages have a phrase in full ink inside the grey; home had none.
   same on a row of its own; both sentences in Lora (a second, smaller title); a
   softer title (it looked faded, and the grey no clearer).
 
-## Faster tests (2027-01-02, `feature/faster-tests`)
+## The name closes the page (2027-01-02, `feature/name-at-the-end`)
 
-Igor asked whether all the tests are needed. Nearly all: the cost was time, and
-40% of it was one file. `tests/` only, nothing on the site changed.
+Igor asked for a better place for the rune stone and the note on the name. They
+stood under the three doors since 2026-12-06, where the stone repeated the big
+mark above it and kept the reviews about 300px further down.
 
-- **The level test ignores a tap for 400ms** after each answer, and its tests
-  waited that out before every tap, 76 times in a sitting: about 35 seconds.
-  `tap()` now moves the page's `Date.now()` on by the same amount, so the page
-  still applies its own rule: about 3 seconds. The double-click test waits for
-  real, and now also checks that the rule ends.
-- **The language fade** is read on the same tick as the click. Read a moment
-  later, on a busy machine, it was at 0.9028 where the test wanted under 0.9.
-- **Five tests deleted** that only checked something removed long ago was
-  still gone: the arrow on the contact links, the portrait in home's contact,
-  the mark's scaling stem, home's specimens, the D0.6 placeholders.
-- **`tests/README.md`** still said the site ignores the OS theme.
+- **Now they are home's last words:** after the contact links, right above
+  "Your move". The note ends on the V and the Y, and the footer's line is drawn
+  with both. Nothing a reader needs waits behind it.
+- **Tried first: between the notes strip and §02.** It reads as a loose end
+  under the notes, much as it did before 2026-12-06, and its last sentence is
+  about the mark, not the method.
+- **The price:** fewer people scroll that far, and three drawings (the table,
+  the stone, the chess clock) now follow one another.
+- `.origin__coda` and `.origin__note` are now `.namestory` and
+  `.namestory__text`, since the block has left `#origin`. The plate's paths and
+  the words are unchanged.

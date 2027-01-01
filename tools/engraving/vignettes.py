@@ -4,7 +4,7 @@ figure on a --bg halo) at spot size, with no labels. See .vig in style.css.
 
     python3 vignettes.py still-life > still-life.svg
 
-still-life (hero), runestone (§01), chain (§02), loop (§02's five on home), mirror (§04),
+still-life (hero), runestone (the end of home), chain (§02), loop (§02's five on home), mirror (§04),
 empty-chair (§05), chess-clock (footer; its hands are turned by main.js),
 chess-table and training-board (the chess and climbing pages' §04, in the
 empty chair's place), notebook (the notes index's opening, written in by
