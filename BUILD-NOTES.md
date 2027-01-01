@@ -10525,3 +10525,13 @@ review under the opening since 2027-01-01), chess has none.
   (`#work`, unnumbered): both lead away from the page. Not above the doors:
   choosing is home's job, and the reviews there are all from English students.
 - **English** stays as it is. **Chess** waits for a real review.
+
+## Home's climbing door has a result (2027-01-02, `feature/climbing-door-results`)
+
+English and chess each gave Igor's own level and his students'; climbing gave
+only his 7c. It now adds the climbing page's figure, word for word: "50+ climbers
+back from injury or up a grade". It is the longest of the three lines: two rows
+on a phone in English, three in Russian. The idea is from `feature/results-first`
+(closed unmerged: the rest of it is live or out of date). On a laptop the Russian
+door stood 15px right of the mark's stem, as "Скалолазание" is wider than the
+door's 32ch; it is centred now.

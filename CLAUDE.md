@@ -290,8 +290,9 @@ These came from Igor directly, so nothing in the code says them:
   figure (Igor, 2026-12-22; before that two separate grades). Coaching outcomes, as
   the pages word them: **C2 · IELTS 9** (Igor's own English), **30+
   students to 1800+** (chess), **5,000+ analysed games** (the chess pattern bank), **50+
-  climbers back from injury or up a grade** (climbing; Igor, 2026-12-30: it counts
-  those who recovered or improved, not everyone he has coached). Nothing
+  climbers back from injury or up a grade** (climbing, and its door on home; Igor,
+  2026-12-30: it counts those who recovered or improved, not everyone he has
+  coached, so never shorten it to "50+ climbers"). Nothing
   beyond these is asserted about outcomes.
 - **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
   (Igor, 2026-12-21; it was Latin in both before). Every Russian twin
