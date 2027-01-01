@@ -77,7 +77,8 @@ def test_each_address_carries_one_language(edge, path):
     assert 'data-l="en"' not in ru and 'data-l="ru"' in ru
     for m in re.finditer(r'<(\w+)\b[^>]*\bdata-en="[^"]*" data-ru="([^"]*)"[^>]*>([^<]*)</\1>', ru):
         assert m[3].replace("&amp;", "&") == m[2].replace("&amp;", "&")
-    links = re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', ru)
+    # pages only: a link to a file (the clip on /english/) has no language
+    links = [h for h in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', ru) if not h.startswith("/assets/")]
     assert links and all("?lang=ru" in h for h in links), links
     assert not [h for h in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', en) if "lang=" in h]
 
