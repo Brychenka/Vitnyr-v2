@@ -10300,6 +10300,11 @@ message itself.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
 
+## The wall's heading (2027-01-02, `feature/more-mistakes-heading`)
+
+"More mistakes" / «Ещё ошибки», without "notes from the lessons" (Igor). The
+text is in `STRIP_PAGES` in `tools/notes/build.py`.
+
 ## The line above the three examples (2027-01-02, `feature/three-examples-line`)
 
 On the English page it is now only "Here are three examples." / «Вот три
