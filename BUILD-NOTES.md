@@ -10381,6 +10381,27 @@ Small pieces from the marketing review, at Igor's word; the second round
   headline. From 375px it fits the two lines that were there,
   so nothing moved down (Russian at 320px takes a third).
 
+## One mark, not two (2027-01-02, `feature/one-mark`)
+
+Igor noticed that home's big mark wasn't the masthead's: the green ended in a
+different place. Same paths, two differences. The big one painted the stem
+last, so its round top sat on the V inside a pale ring, and the `--bg` keyline
+from 2026-09-06 (C5's "extra fix") ate into every stroke. Now the stem is painted
+first and the V over it, at full width, as in the brand file, the masthead,
+the footer, the favicon and the share cards. No path was touched, and the
+draw-in keeps its order (the arms, then the stem).
+
+Igor wanted the pale ring kept here, where the strokes are three ways to go.
+So it is a shape of its own, `.glyph__gap`: the V's outline in `--bg`, between
+the stem and the V. It cuts the stem only, by the same 1.25 units as before,
+and no stroke gets thinner. The logo everywhere else has no gap.
+
+With the V on top, a hair of the page showed down its middle on some screens,
+where the two halves are clipped to meet at 50. The masthead had it too, very
+faintly, on most screens measured. In `style.css` the left half now runs 3
+units under the right one, on both marks (half a unit is less than a pixel in
+the masthead).
+
 ## You start catching it yourself (2027-01-02, `feature/catch-it-yourself`)
 
 From the second marketing review, at Igor's word.
