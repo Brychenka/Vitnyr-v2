@@ -305,6 +305,11 @@ These came from Igor directly, so nothing in the code says them:
   2026-12-24): school English, but not ЕГЭ or ОГЭ, which the page doesn't
   mention at his word. The hero and the reviews speak to adults; §03's For me / For my child switch, its intro,
   the contact text and the search description say the rest.
+- **Igor holds the right answer back so the student finds it** (Igor,
+  2027-01-02), so no page may say he corrects on the spot. The aim is the four
+  steps under the method cards (`.steps`, his carousel of 2026-09-07): he
+  catches the mistake, you catch it after, you catch it before, it's gone. They
+  are his model, not a research finding: never call them science.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   page with nine testimonials (all real, from Igor's LinkedIn

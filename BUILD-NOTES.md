@@ -10339,3 +10339,20 @@ Small pieces from the marketing review, at Igor's word; the second round
 - **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
   headline. From 375px it fits the two lines that were there,
   so nothing moved down (Russian at 320px takes a third).
+
+## You start catching it yourself (2027-01-02, `feature/catch-it-yourself`)
+
+From the second marketing review, at Igor's word.
+
+- **The first method card said the opposite of how he teaches.** "A mistake is
+  easiest to fix the second you make it" reads as correcting on the spot; his own
+  carousel says a good coach doesn't, because people nod and say it wrong again a
+  week later. Now: "I catch the mistake. You fix it." The same line stands on
+  home and opens the card on all three discipline pages. In Russian the card's
+  name lost "Мгновенная" for the same reason.
+- **Four steps under the cards** (`.steps`), his slide «Четыре ступени» in each
+  page's words. They answer "how will I know it works" without a number nobody
+  has. The line over a step is amber while the mistake still gets out (1, 2) and
+  green once it doesn't (3, 4).
+- **It adds height:** about half a phone screen on a page that is already long.
+- Not on home: there the method is five names with a line each.
