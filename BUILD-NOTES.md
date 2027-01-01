@@ -10433,16 +10433,24 @@ picked the new line after four rounds of mock-ups.
   make sense alone: on a phone the portrait stands between it and the headline.
   "At first I catch them, then you do" is the four steps in one line.
 - **The three links show as links.** Their underline appeared only on hover, so
-  on a phone never. Green for all three: in the mark's colours (two ambers and a
-  green), under a headline about mistakes, English and chess read as wrong.
+  on a phone never. It was a green line at rest first; Igor didn't like it, and
+  he was right: a green line on this site marks the right answer, while most
+  text links have a grey hairline. Now each name is in full ink with **its own
+  stroke of the mark** beside it, the one it has in the navigation below, and
+  pointing at one dims the other two, as the mark does. He chose it on his
+  phone, "for now", over small arrows (`feature/try-links-arrows`), the clearest
+  sign of a link and the one to try next if people don't tap. Tried and dropped:
+  a grey line, arrows in a row (they read as steps in order), icons, boxes,
+  tiles, slashes, coloured first letters, the names in amber and green. The
+  amber stands beside a word, never under or through it: that is a mistake. The
+  commas are still there for a screen reader (`.vh`).
 - **On a phone they stand on one row**, with a 44px finger area; on two rows
-  they were 26px apart. In Russian that takes the line from 26px to 19px at
+  they were 26px apart. In Russian that takes the line from 26px to 18px at
   390px wide, and the portrait moves up about 20px (30px in English).
 - **The headline's size follows its own longest line** (the divisors in
   `.hero--home .hero__title`). A new headline needs them measured again.
 - **After a look at the finished page** (same day, Igor said yes to all five):
-  the links' underline is 2px at most and unbroken (it was 3.2px in English and
-  left a crumb of green after the "g" of "climbing"); the Russian links stand
+  the links' underline is thinner (gone since, see above); the Russian links stand
   clear of the "р" above them; from 1210px the portrait takes the height of the
   title and the pitch, so its foot is level with the last line (it ended
   anywhere from 14px above to 27px below); above a phone's width the second

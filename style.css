@@ -1095,13 +1095,13 @@ html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top
   html[data-lang="ru"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 7.15)); }
   html[data-lang="en"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 6.75)); }
 }
-/* The three links stand on one row on a phone (18.08em and 10.44em of their
-   own size). On two rows "скалолазание" sat 26px under "Английский", too
+/* The three links stand on one row on a phone (19.5em and 11.9em of their
+   own size with the strokes). On two rows "скалолазание" sat 26px under "Английский", too
    close for a finger once they showed as links (2027-01-02). */
 @media (max-width: 680px) {
   .hero--home .hero__title em, html[data-lang="ru"] .hero--home .hero__title em { margin-top: .3em; }
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 18.4)); }
-  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 10.7)); }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 19.85)); }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 12.15)); }
   /* a 44px finger area: the mask grows upwards only, so the rise stays hidden */
   .hero--home .line:last-child { padding-top: 18px; margin-top: -18px; }
   .hero__door { position: relative; }
@@ -1197,10 +1197,12 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
      column, or the stand-in font breaks it and the text jumps as Inter lands */
   html[data-lang="ru"] .hero--home .stand { max-width: none; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
-     past the 8.6 the column allows, so it wrapped inside its mask. .46em
-     brings it to 8.32 and keeps the title itself the same size in both
-     languages. */
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: .46em; }
+     past the 8.6 the column allows, so it wrapped inside its mask. With the
+     strokes the row is 19.5 of its own ems in Russian and 11.9 in English:
+     these two bring both to about 8.4, and the title itself stays the same
+     size in both languages. */
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: .43em; }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: .7em; }
 }
 /* From here the pitch is two single lines in both languages, and the portrait
    ends level with the second: it takes the height of the title and the pitch
@@ -3571,24 +3573,33 @@ html.js .collage .reveal.is-in .collage__slot {
    (climbing), as rules only, never as text.
    ========================================================================== */
 
-/* Hero: the italic line is three links, and says so at rest with a link's
-   green underline (2027-01-02; it showed only on hover, which a phone never
-   has). All three green, not the mark's two ambers and a green: amber means a
-   mistake, and the headline above is about mistakes. Hover and focus lift the
-   word to full --fg. */
-.hero__door {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: var(--ink-target);
-  /* 2px at most, like the site's other accent lines, and unbroken: cut round
-     the g, it left a crumb of green after "climbing" */
-  text-decoration-thickness: clamp(1px, .045em, 2px);
-  text-decoration-skip-ink: none;
-  text-underline-offset: .14em;
-  transition: color var(--t) var(--e);
+/* Hero: the italic line is three links, and says so at rest (2027-01-02; it
+   showed only on hover, which a phone never has). Each name has its own stroke
+   of the mark, the one it has in the navigation below, and is in full ink.
+   The amber here is the brand's own, beside a word, never under or through
+   it: that is a mistake. Pointing at one dims the other two, as the mark does.
+   The strokes are the mark's two arms and stem, as plain lines; both sides are
+   sized, so no browser has to work the width out. */
+.hero--home .hero__title em { word-spacing: .13em; }
+.hero__door { color: var(--fg); white-space: nowrap; transition: color var(--t) var(--e); }
+.hero__stroke {
+  --stroke: var(--amber); --stroke-dim: var(--amber-dim);
+  display: inline-block; width: .54em; height: .54em; margin-right: .17em; overflow: visible;
+  fill: none; stroke: var(--stroke); stroke-width: 10; stroke-linecap: round;
+  transition: stroke var(--t) var(--e);
 }
-.hero__door:hover,
-.hero__door:focus-visible { color: var(--fg); }
+.hero__door[data-discipline="climbing"] .hero__stroke {
+  --stroke: var(--green); --stroke-dim: var(--green-dim);
+  width: .156em; margin-right: .24em;   /* further off, or it reads as an "l" */
+}
+/* the mask would cut the top off the focus ring */
+.line:has(.hero__door:focus-visible) { overflow: visible; }
+.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) { color: var(--fg2); }
+.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) .hero__stroke { stroke: var(--stroke-dim); }
+@media (hover: hover) {
+  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) { color: var(--fg2); }
+  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) .hero__stroke { stroke: var(--stroke-dim); }
+}
 
 /* §02 the mark, centred, with its three doors. Phones: the mark first, then
    the doors as a big-type index. >=900px: each door in its stroke's corner —

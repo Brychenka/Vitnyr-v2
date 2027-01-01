@@ -328,9 +328,9 @@ def test_home_title_breaks_where_it_is_written_to(open_site, width, lang):
     assert len(lines) == 2 and all(0 < h < 1.5 for h in lines), lines
 
 
-@pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 540, 680])
+@pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 540, 680, 820, 900, 1024, 1280, 1920])
 @pytest.mark.parametrize("lang", ["en", "ru"])
-def test_the_three_links_of_the_home_title_stand_on_one_row_on_a_phone(open_site, width, lang):
+def test_the_three_links_of_the_home_title_stand_on_one_row(open_site, width, lang):
     """On two rows they were 26px apart, too close for a finger once they
     showed as links (2027-01-02). No line of the title may leave its mask."""
     page, _ = open_site(lang=lang, viewport={"width": width, "height": 800}, has_touch=True, reduced_motion=True)
@@ -346,7 +346,7 @@ def test_the_three_links_of_the_home_title_stand_on_one_row_on_a_phone(open_site
                 .map(e => Math.round(ink(e) - e.parentElement.clientWidth))}; }""")
     assert r["tops"] == 1
     assert max(r["spill"]) <= 0, r["spill"]
-    assert min(r["reach"]) >= 43, r["reach"]
+    assert width > 680 or min(r["reach"]) >= 43, r["reach"]
 
 
 @pytest.mark.parametrize("width", [820, 1024, 1440])

@@ -229,8 +229,9 @@ Two fixed pairs, swapped wholesale by `data-theme`:
 **In the content, amber means a mistake and nothing else** (Igor,
 2026-12-24): a link's underline is green, and a line that only separates is
 `--rule` or isn't there. Amber stays in the brand's own ink: the mark, the
-English and chess doors around it that echo its strokes (the three links in
-home's title are green like any link), the scroll line that turns
+English and chess doors around it that echo its strokes, the two amber strokes
+beside "English" and "chess" in home's title (Igor, 2027-01-02, "for now"),
+the scroll line that turns
 from amber to green, and the pointer dot.
 
 `--cursor-active-ink` (the pointer dot over a control) is amber on cream
