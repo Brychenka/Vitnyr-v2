@@ -3719,6 +3719,7 @@ html.js .collage .reveal.is-in .collage__slot {
   .door--chess { grid-area: ch; justify-self: start; }
   .door--climbing {
     grid-area: cl; justify-self: center; justify-items: center; text-align: center;
+    justify-content: center;   /* "Скалолазание" is wider than the 32ch: it spills evenly, not to the right */
     padding-top: clamp(12px, 1.6vw, 24px);
   }
   .door--climbing .door__name { justify-self: center; }
