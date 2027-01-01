@@ -1073,6 +1073,11 @@ html[data-lang="ru"] .stand { max-width: 68ch; }
    320px the sentence is wider than the column. */
 .stand__facts { display: block; margin-top: .55em; }
 @media (min-width: 681px) { .stand__tail { display: inline-block; } }
+/* home: the two sentences in full ink, the facts under them in grey, so there
+   is a step between the 90px title and the small print (2027-01-02). Both
+   sentences, not the promise alone: its "them" is the mistakes of the first. */
+.hero--home .stand { color: var(--fg); }
+.hero--home .stand__facts { color: var(--fg2); }
 
 .scrollcue {
   display: inline-flex; align-items: center; gap: 12px;
@@ -1245,6 +1250,10 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   }
   .hero--home > .hero__portrait { position: relative; align-self: stretch; }
   .hero--home .hero__portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
+  /* the sentences end about level with "climbing" above them. 1.55vw keeps
+     the Russian ones on one row down to 1210px; --measure would break them. */
+  .hero--home .stand { font-size: clamp(var(--fs-body), 1.55vw, 20px); max-width: none; }
+  .hero--home .stand__facts { font-size: var(--fs-body); }
 }
 
 /* ---------- mechanisms ---------- */
