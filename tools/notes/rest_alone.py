@@ -201,6 +201,6 @@ NOTE = dict(
     contact_lede_en="Coming back after a break, or stuck at one grade? Tell me what you climb now and what’s in the way. [[The 30-minute trial session is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Возвращаетесь после перерыва или застряли на одной категории? Напишите, что сейчас лазаете и что мешает. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
     tg_en="Hi! I came from your note about rest and injuries. I’d like to book a free trial climbing session.",
-    tg_ru="Здравствуйте! Я с вашей заметки про отдых и травмы. Хочу записаться на бесплатное занятие по скалолазанию.",
+    tg_ru="Здравствуйте! Я с вашей заметки про отдых и травмы. Хочу записаться на пробное занятие по скалолазанию.",
 )
 NOTE["minutes"] = max(1, round(words() / 220))

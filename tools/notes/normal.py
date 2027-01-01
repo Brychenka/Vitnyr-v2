@@ -57,7 +57,7 @@ FIGURE = ladder([
    "Рис. 1. Вы имели в виду «неплохо», а собеседник услышал диагноз.", "fig-normal")
 
 MSG_EN = "Hi! I took the test in your note about “normal”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «normal»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «normal»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -126,6 +126,6 @@ NOTE = dict(
     contact_lede_en="A native speaker will catch this mistake but can’t explain where it comes from: for that, you need to know Russian. They’ll say it “sounds a bit off”. Honest, and useless. In the trial lesson I’ll show you where your mistakes come from. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Носитель эту ошибку заметит, но объяснить, откуда она взялась, не сможет: для этого нужно знать русский. Он скажет «sounds a bit off». Честно и бесполезно. На пробном занятии я покажу, откуда берутся ваши ошибки. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “normal”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «normal». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «normal». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

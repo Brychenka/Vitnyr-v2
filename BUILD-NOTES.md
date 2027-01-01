@@ -10096,3 +10096,175 @@ gauge is his pick of four sketches.
 - **The newest note isn't always the index's first row.** It opens its own
   chapter; Grammar stays on top. The chapters test had it the other way, which
   only held while the newest notes were Grammar.
+
+## The climbers on §01's wall get a body (2026-12-27, `feature/climber-anatomy`)
+
+Igor, from his phone: the "quads push, hips in" figure "doesn't look like real
+anatomy". It didn't: the knee bent backwards, away from the wall, with the shin
+level behind it, and nobody had hands, feet or a neck. The same pose stood in
+both overgripping drawings, and "where now?" had the same knee.
+
+- **All six drawings are one person now**, `man()` in `mistakes_r5.py`: an
+  outline round each bone, with segment lengths at a real body's share of its
+  height. `ik()` places the elbow and the knee, and a pose out of reach stops
+  the generator.
+- **The muscle is drawn on the limb, where it is** (quads on the front of the
+  thigh, biceps, the finger flexors on the wall side of the forearm), not as an
+  oval round a stick.
+- **The holds moved with the poses.** Long arms and long legs need a taller
+  span than bent ones, so each pose names its own two holds.
+- **One path per part.** Its paper edge is the same path's stroke under the
+  fill (`paint-order`), and the curves are relative: written twice in absolute
+  numbers they added 100 KB to the page, this way about 40 KB (7 KB compressed).
+- The finger notes and the plates keep their own stroke figures (`.person`).
+- **Inked as an engraving, not a silhouette** (`feature/climber-engraved`). Solid
+  bodies were the loudest thing in the section, louder than the muscle they
+  were there to show. Now a contour with paper inside, a few strokes on the
+  shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
+  separate at 150px on a phone), the far limbs fainter, the shoulder an open
+  line, and the muscle the only solid shape.
+
+## Four small fixes, mostly on charcoal (2026-12-27, `feature/dark-mode-fixes`)
+
+From a designer's look at the two themes side by side; Igor picked all four
+from before-and-after pictures.
+
+- **The hero's button takes the contact headline's green on charcoal.** At 30%
+  green it stood 1.4:1 from the page, now 2:1. `--sage` is that mix now and
+  `--message` just points at it. The pointer dot turns cream over the button,
+  as it did over the headline.
+- **Black chess pieces have a heavier outline on charcoal** (2.1, was 1.1),
+  on the chess page and in the notes: there the outline is all they are.
+- **The climbing photo is printed about 12% dimmer on charcoal**
+  (`--collage-filter-dim`): its white wall was brighter than the headline.
+- **The bench photo that opens the photo view is printed about 40% lighter** in
+  both themes (`--collage-filter-dusk`); it was the darkest of the fifteen.
+  Enlarged, a photo with a print of its own keeps it.
+
+Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
+text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
+headlines (no visible gain). Dimming the English photo hides Igor's face.
+
+## Climbers' reviews (2026-12-30, `feature/climbing-review`)
+
+Seven, from Igor's climbing students, between "Who this is for" and the
+contact section, unnumbered, where the page's placeholder was. The same
+drifting row as home and English, without the LinkedIn link.
+
+- **Their texts whole**, only spelling tidied. The Russian is a translation,
+  put the way climbers talk rather than word for word, and gives no gender. A
+  line under the title says so, and so does each card. Grades are marked amber and green in the
+  three quotes that have a before and an after.
+- **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
+  or three times as long as the LinkedIn excerpts: at the usual size the row was
+  1042px tall in Russian at 1280px, more than a laptop's screen.
+- The test that keeps other disciplines off a page skips "Перевод с
+  английского": it names a language, not a discipline.
+- The home strip stays "English students": all of its reviews are.
+
+## A translated review shows its original (2026-12-30, `feature/review-originals`)
+
+Igor's idea: a way to see the original of every translated review on the Russian
+home, English and climbing pages. The mark «Перевод с английского» is now a
+switch, "Перевод с английского / Оригинал". The reviews written in Russian have
+none, and the English pages need none.
+
+- **First built as an eye button under the text**, "Показать оригинал", then
+  redrawn the same day: the mark above and the button below were one idea in two
+  corners, the button's words changed on every press, and an eye says "show or
+  hide", not "another language". It now looks like the For me / For my child
+  switch, its words never change, and it sits above the text, so the reading
+  starts under the finger that pressed it.
+- **The build used to strip the English.** The original is marked
+  `data-original="en"`, and `site.py` keeps such a paragraph on the Russian
+  page, hidden. It is the one place where a page carries two languages.
+- **The row's second copy was inert**, so half the time the switch on screen
+  would have been dead. The copy's buttons work now, stay out of the tab order,
+  and a press turns the review in both copies.
+- **The row waits** while an original is open. Both texts share one grid cell,
+  so nothing on the page moves.
+- With the keyboard, each switch brings its review on screen: the browser's own
+  scroll to it would have shifted the row off its loop.
+
+## The trial says what's free (2026-12-30, `feature/trial-wording`)
+
+Five wording changes Igor picked from a before-and-after list, then edited once
+more in each language.
+
+- **Russian says «пробное занятие бесплатно»**, not «первое занятие»: the free
+  part is 30 minutes, and a chess lesson is 60. Buttons, contact headlines, the
+  phone bar and the 404 page. «Мне» went from «Напишите мне —»: with it, home's
+  headline ran to three lines on a phone.
+- **The Russian Telegram messages ask for a «пробное занятие»**, without
+  «бесплатное»: nobody writes both, and the page has already said it's free.
+- **English says "free, no strings attached"**, where Russian already said «без
+  обязательств».
+- **Home's top line is "Igor Shatsev / Yerevan & online"**: nothing in the hero
+  said lessons are online. "1-on-1 & groups" went, so it stays on one phone line.
+- **Chess and climbing offer the small first step after the examples**: "Send me
+  … and I'll name one." One, not the whole set, because the contact section
+  promises one. The same link and the same message as there.
+- The portrait on a discipline page is described by that discipline only.
+
+## LinkedIn off chess and climbing (2026-12-30, `feature/linkedin-off-chess-climbing`)
+
+Igor's call: the profile is about English, so it is no use to someone who came
+for chess or climbing. Their contact rows are now Telegram, the page's own
+(Lichess, Instagram) and email; the notes on those two shelves follow. Home and
+English keep LinkedIn. Every row is three across from 1100px, where these two
+had four. The search data (`sameAs`) still names the profile: it says who Igor
+is and nobody reads it on the page.
+
+## Climbing's facts row gets a result (2026-12-30, `feature/climbing-fifty`)
+
+"50+ climbers back from injury or up a grade" stands between 7c and the price.
+Climbing was the one discipline whose first screen said nothing about its
+clients. The number is Igor's, and counts the ones who recovered or improved.
+
+- **The label is a clause, so it has its own layout** (`.creds__long`). On a
+  phone it takes the full row under the two short figures: in half a phone the
+  Russian ran to five lines. Wider, it is held to 340px (230px from 900 to
+  1100px), so the Russian folds and the price stays in the same row.
+- The labels' 1.4 leading and their start alignment now hold at every width, not
+  only on a phone, or a wrapped label pushes its neighbours off their numbers.
+
+## From reading to writing (2027-01-01, `feature/easier-to-message`)
+
+Igor asked for more messages without losing the look, and for this to stand on
+`main` alone, apart from the other open branches. What a reader needs before
+writing was already on the pages; the weak places were the steps around the
+message itself.
+
+- **The contact text on the discipline pages is three labelled parts**
+  (`.terms`): the trial, what comes after it, what to write. It was one grey
+  paragraph, 8 to 12 lines on a phone, with the trial and the price in the
+  middle. The words are the paragraph's own, and the parts replace it. The two
+  blocks cut in November ("How sessions run" and First / Then / After) repeated
+  it, so don't add a fourth. Home's short text is as it was. The chess and
+  climbing note shelves used to borrow the whole paragraph; they have a short
+  text of their own now (`lede_en` in `tools/notes/build.py`), as the English
+  shelf did, because a note's ending is short.
+- It is a `dl` with no `<div>` inside, because `tools/notes/lib.py` cuts the
+  text at the first `</div>`.
+- **The phone bar counts what is ticked** under "Which of these is you?": "In your
+  message: 2". A tick already joined the message, but once the list had scrolled
+  away nothing said so. CSS draws it from an attribute (`data-picked`), since
+  `applyLang()` would flatten a child; the bar keeps its height.
+- **A line for whoever comes back from Telegram** (`.sent`, `initSent()`). The
+  link leaves the page, and the page never learns what came of it. In OONI's open
+  data about four in five tests of `t.me` from Russia found it blocked or broken,
+  every month from September to December 2026 (in Armenia, Georgia and
+  Kazakhstan, 0 to 1%). So on the way back the page says when Igor replies and
+  offers the app itself (`tg://`, with the same message) and the page's own
+  email link. It is empty until a tap, has a close button, and sends nothing
+  anywhere.
+- The tap is kept in the tab (`sessionStorage`), and the line listens for
+  `pageshow` as well as `visibilitychange`: a browser inside an app can open the
+  link in the same tab, and Back then loads the page afresh.
+- **The figure for his students leads to their reviews**: "100+" on English and
+  "50+" on climbing, with "In their words", the section's own title. The first
+  review is about 8 phone screens down on English and 6 on climbing. No count
+  beside it: "6 reviews" under "100+" makes the 100 look smaller. Chess has no
+  reviews yet, so no link.
+- **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
+  вас нет Telegram»: the link fails for people who do have it.

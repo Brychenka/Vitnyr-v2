@@ -56,7 +56,7 @@ FIGURE = ladder([
    "Рис. 1. Без числа — percentage, с числом — percent.", "fig-percent")
 
 MSG_EN = "Hi! I took the test in your note about “percent” and “percentage”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «percent» и «percentage»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «percent» и «percentage»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -138,6 +138,6 @@ NOTE = dict(
     contact_lede_en="This note started with a client’s question. Bring yours: in the trial lesson we’ll go through the words you’re never quite sure about. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Эта заметка выросла из вопроса клиента. Приносите свои: на пробном занятии разберём слова, в которых вы не до конца уверены. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “percent” and “percentage”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «percent» и «percentage». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «percent» и «percentage». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

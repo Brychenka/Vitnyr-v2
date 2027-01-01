@@ -62,7 +62,7 @@ FIGURE = ladder([
    "Рис. 1. Русский «шеф» — и начальник, и повар. Английское {{chef}} — только повар.", "fig-chief-chef")
 
 MSG_EN = "Hi! I took the test in your note about “chief” and “chef”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «chief» и «chef»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «chief» и «chef»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -131,6 +131,6 @@ NOTE = dict(
     contact_lede_en="In Russian, шеф does every job; in English it’s chief, chef or boss, and the wrong one slips out mid-sentence. In the trial lesson I’ll catch it as you talk. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="В русском «шеф» работает за всех, а в английском это chief, chef или boss, и не то слово легко проскакивает посреди фразы. На пробном занятии я буду замечать такое прямо по ходу разговора. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “chief” and “chef”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «chief» и «chef». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «chief» и «chef». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

@@ -133,6 +133,6 @@ NOTE = dict(
     contact_lede_en="Cues like this one are what make fast speech easier to follow, and textbooks rarely teach them. In the trial lesson I’ll show you a few more. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие подсказки помогают понимать быструю речь, а в учебниках о них почти не пишут. На пробном занятии покажу ещё несколько. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “used to”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «used to». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «used to». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

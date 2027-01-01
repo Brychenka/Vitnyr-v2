@@ -28,7 +28,7 @@ change them, unless the step says so in words.
 | **Motion** | One easing curve (`--e` in CSS, `'brand'` in GSAP). One reveal (`.reveal`: 24px rise and fade, 0.9s, 0.08s stagger). Layout never uses `transform`. With JavaScript off or reduced motion on, every word must still be readable. |
 | **Languages** | Every visible string exists in English and Russian: short strings as `data-en` / `data-ru` attributes, long blocks as twin elements with `data-l="en"` / `data-l="ru"`. Don't invent a third way. Russian copy is written for Russian readers, not machine-translated; mark any Russian draft as a draft for Igor. |
 | **Content** | Real material only: no invented clients, results, reviews or numbers. If something real is missing, the step waits. |
-| **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, LinkedIn, the page's own (Lichess on chess, Instagram on climbing), email. One price, "from $20", only in each discipline page's facts row and contact text; none on home. The name is "Igor Shatsev" in English and "Игорь Шацев" in Russian (2026-12-21). |
+| **Settled decisions** | All three disciplines stay in the home headline. English leads. Contact order is Telegram, the page's own (LinkedIn on home and English, Lichess on chess, Instagram on climbing), email. One price, "from $20", only in each discipline page's facts row and contact text; none on home. The name is "Igor Shatsev" in English and "Игорь Шацев" in Russian (2026-12-21). |
 | **Signature pieces** | The "Your move." footer and its turning glyphs, the Y-mark discipline chooser, the hero portrait, the Yerevan clock, the specimen plates, the magnetic pull (only on `.tool, .origin__mark` and the masthead "message me"). |
 
 ### 0.2 The four-page rule
@@ -309,9 +309,11 @@ until you do.
 | N8 | Photo of the IELTS certificate (details blurred)? Kilter send video or logbook? | E5 |
 | N10 | Does the English club run on a fixed day? | H3 |
 | Q4 | Your story: three true sentences, or skip. | D3 |
-| Q7 | FAQ answers per discipline. | E6 |
+| Q7 | FAQ answers per discipline. The ones a reader can't find on the site (2027-01-01): how to pay, from Russia too; what language the lessons run in; do you take beginners; is there homework; what if I have to cancel; how soon does a difference show. | E6 |
 | Q8 | Two or three chess positions (PGN or Lichess link). | F3 |
-| Q9 | Real chess and climbing reviews, whenever they come. | H2 |
+| Q9 | Real chess reviews, whenever they come (climbing has seven, 2026-12-30). | H2 |
+| Q10 | A voice message of yours, 30 to 60 seconds, in English: nothing on the site lets a reader hear you. It would stand beside "Send me a 60-second voice message". | contact text |
+| NQ46 | New words on `feature/easier-to-message`, all drafts: the three labels in the contact text (Trial lesson / «Пробное занятие», After that / «Дальше», What to write / «Что написать»); the line for whoever comes back from Telegram ("Sent? I usually reply within a day. Didn’t open? Try the app or email me." / «Написали? Обычно отвечаю в течение дня. Не открылось? Вот приложение и почта.»); "In their words" / «Их словами» under 100+ and 50+; the phone bar’s "In your message: 2" / «В сообщении: 2». | contact, hero |
 | NQ1 | The original carousel files (PDF or PNG), including the two slides hidden behind "+2"? Until then the "по-русски" column is left out. | H4 |
 | NQ3 | Approve or replace the practice sentences written for the notes (au i–vi, feel ii–vi, could-you ii–vi; rewritten 2026-11-27 to lean less on IT, marked draft in `tools/notes/*.py`). | H4 |
 | NQ11 | The plain hint for /ɔː/ on the au note, added 2026-12-24 with both anchors: "the same as in law and saw … a long Russian о, held steady to the end" / «как в law и saw. Похоже на долгое «о», только без «у» на конце». English words alone aren't safe, since many learners say law as «лоу». Keep both, or pick one? | H4 |

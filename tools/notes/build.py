@@ -52,7 +52,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the board."], "h1_ru": ["Заметки", "за доской."],
      # DRAFT for Igor: the chess shelf's intro
      "stand_en": "What I see in games, my students’ and my own, taken apart one habit at a time: what loses them, why, and what to do instead.",
-     "stand_ru": "То, что я вижу в партиях, своих и учеников, разобрано по одной привычке: из-за чего они проигрываются, откуда это и что делать.",
+     "stand_ru": "Разбираю привычки, которые вижу в своих партиях и в партиях учеников: почему из-за них проигрывают, откуда они берутся и что с ними делать.",
      "all_en": "All chess notes", "all_ru": "Все заметки о шахматах",
      "title_en": "Chess notes: calculation and the habits that cost games — Igor Shatsev",
      "title_ru": "Заметки о шахматах: расчёт и привычки, из-за которых проигрывают — Игорь Шацев",
@@ -61,7 +61,9 @@ SHELVES = [
      "og_desc": "The habits that keep a rating where it is, taken apart one at a time.",
      "og_alt": "Notes from the board. Igor Shatsev, chess coach in Yerevan.",
      "tg_en": "Hi! I came from your chess notes. I’d like to book a free trial chess lesson.",
-     "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на бесплатное занятие по шахматам.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на пробное занятие по шахматам.",
+     "lede_en": "Send me your Lichess or Chess.com username and tell me where your games go wrong. [[The 30-minute trial lesson is free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+     "lede_ru": "Пришлите ник на Lichess или Chess.com и напишите, где ваши партии идут не так. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
      "plate": ("vig--scorebook", vignettes.scorebook),
      "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
@@ -71,7 +73,7 @@ SHELVES = [
      "h1_en": ["Notes", "from the wall."], "h1_ru": ["Заметки", "с тренировок."],
      # DRAFT for Igor: the climbing shelf's intro
      "stand_en": "What I see on the wall, taken apart one habit at a time: what holds you back, why, and what to do instead.",
-     "stand_ru": "То, что я вижу на стене, разобрано по одной привычке: что держит на месте, откуда это и что делать.",
+     "stand_ru": "Разбираю привычки, которые вижу на тренировках: чем они мешают расти, откуда берутся и что с ними делать.",
      "all_en": "All climbing notes", "all_ru": "Все заметки о скалолазании",
      "title_en": "Climbing notes: technique, grip and fear — Igor Shatsev",
      "title_ru": "Заметки о скалолазании: техника, хват и страх — Игорь Шацев",
@@ -80,7 +82,9 @@ SHELVES = [
      "og_desc": "The habits that hold climbers at one grade, taken apart one at a time.",
      "og_alt": "Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
      "tg_en": "Hi! I came from your climbing notes. I’d like to book a free trial climbing session.",
-     "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на бесплатное занятие по скалолазанию.",
+     "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на пробное занятие по скалолазанию.",
+     "lede_en": "Tell me what you climb now and where you get stuck: the grade, the style, the move. [[The 30-minute trial session is free, no strings attached]]. If we’re a good fit, we agree on a plan, in the gym in Yerevan or over video.",
+     "lede_ru": "Напишите, что вы сейчас лазаете и где застреваете: категория, стиль, движение. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, в зале в Ереване или по видео.",
      "plate": ("vig--route", vignettes.route_notebook),
      "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
                 ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
@@ -238,7 +242,7 @@ def build_longform(note, nxt):
 
 
 INDEX_TG_EN = "Hi! I came from your notes. I'd like to book a free trial English lesson."
-INDEX_TG_RU = "Здравствуйте! Я с ваших заметок. Хочу записаться на бесплатное занятие по английскому."
+INDEX_TG_RU = "Здравствуйте! Я с ваших заметок. Хочу записаться на пробное занятие по английскому."
 
 
 LEDGER_TO = '<span class="ledger__to" aria-hidden="true">→</span>'
@@ -410,8 +414,8 @@ def build_index(notes, every):
          comment="/notes/: the library of mistakes, one real mistake per note. Not a blog.",
          title_en="Notes on English for Russian speakers — Igor Shatsev",
          title_ru="Заметки об английском для русскоязычных — Игорь Шацев",
-         desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why Russian pulls them in and how it should sound. By Igor Shatsev, English coach.",
-         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Почему так тянет русский и как должно звучать. Игорь Шацев, преподаватель английского.",
+         desc_en="The English mistakes Russian speakers make, taken apart one at a time: pronunciation, stress, grammar. Why each one happens and what to say instead. By Igor Shatsev, English coach.",
+         desc_ru="Ошибки русскоязычных в английском, разобранные по одной: произношение, ударение, грамматика. Откуда берётся каждая и как сказать правильно. Игорь Шацев, преподаватель английского.",
          og_title="Notes from the lessons — Igor Shatsev",
          og_desc="The English mistakes Russian speakers make, taken apart one at a time.",
          og_image="og-notes", og_alt="Notes from the lessons. Igor Shatsev, English coach in Yerevan.",
@@ -703,7 +707,7 @@ def build_shelf(every, sid):
          og_title=f"{sh['name']} — Igor Shatsev", og_desc=sh["og_desc"],
          og_image=f"og-{sid}", og_alt=sh["og_alt"],
          og_type="website", jsonld=jsonld, body=body,
-         contact_lede_en=None, contact_lede_ru=None,
+         contact_lede_en=sh["lede_en"], contact_lede_ru=sh["lede_ru"],
          tg_en=sh["tg_en"], tg_ru=sh["tg_ru"], frame=sid)
     return [(path, max(n["iso"] for n in notes))] + [(f"/notes/{n['slug']}/", n["iso"]) for n in notes]
 

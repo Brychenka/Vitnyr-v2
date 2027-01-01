@@ -377,8 +377,8 @@ def test_a_notes_page_ends_on_a_short_contact(open_site, path):
     assert c.evaluate("e => e.offsetHeight") < 800
     assert c.locator(".contact__portrait img").count() == 2          # one per language, as on the four pages
     names = [n.strip() for n in c.locator(".channels .ch__k").all_inner_texts()]
-    own = [n for n in names if n in ("Lichess", "Instagram")]
-    assert len(own) <= 1 and names == ["Telegram", "LinkedIn", *own, "Email"], names
+    assert len(names) == 3 and names[0] == "Telegram" and names[2] == "Email", names
+    assert names[1] in ("LinkedIn", "Lichess", "Instagram"), names
     assert "t.me/vitnyr" in c.locator(".contact__cta").get_attribute("href")
 
 
