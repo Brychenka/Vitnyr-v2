@@ -22,7 +22,7 @@ pytestmark = pytest.mark.skipif(not WRANGLER and not os.environ.get("CI"),
                                 reason="wrangler not installed (tests/README.md)")
 
 PAGES = ["/", "/english/", "/chess/", "/climbing/", "/notes/", "/notes/feel/", "/notes/overgrip/", "/notes/climbing/",
-         "/english/test/"]
+         "/english/test/", "/english/interviews/"]
 
 
 @pytest.fixture(scope="module")

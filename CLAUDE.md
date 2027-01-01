@@ -117,6 +117,12 @@ Shared files, each with one job, plus one HTML file per page:
   `main.js` may hold on to an element in there. Its masthead and footer are a
   fifth copy of the shared ones. Linked from `/english/` and from the end of
   every English note, nowhere else.
+- **`english/interviews/`**: job interviews in English, in IT or not
+  (2027-01-01). One file on the shared ones, its masthead and footer a sixth
+  copy, with the English icon as the current one. Linked from §03 on
+  `/english/` (the intro and the interview row), from the three notes it quotes
+  (`interview=True` in `tools/notes/`) and from the level test's plan; not in
+  the masthead.
 - **`theme.js`**: loaded synchronously in `<head>`, render-blocking on
   purpose. Stamps `data-theme` (from the OS setting, or the reader's stored
   choice) and `data-lang` on `<html>` before first paint, writes the

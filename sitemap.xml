@@ -55,6 +55,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/climbing/"/>
   </url>
   <url>
+    <loc>https://vitnyrcoach.com/english/interviews/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/interviews/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/interviews/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/english/interviews/"/>
+  </url>
+  <url>
+    <loc>https://vitnyrcoach.com/english/interviews/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/interviews/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/interviews/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vitnyrcoach.com/english/interviews/"/>
+  </url>
+  <url>
     <loc>https://vitnyrcoach.com/english/test/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://vitnyrcoach.com/english/test/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vitnyrcoach.com/english/test/?lang=ru"/>

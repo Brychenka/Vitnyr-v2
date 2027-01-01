@@ -26,7 +26,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIRS = ["assets/collage", "assets/portrait"]
-PAGES = ["index.html", "english/index.html", "chess/index.html", "climbing/index.html"]
+PAGES = ["index.html", "english/index.html", "english/interviews/index.html", "chess/index.html", "climbing/index.html"]
 QUALITY = "75"
 KEEP_AT_MOST = 0.85
 
