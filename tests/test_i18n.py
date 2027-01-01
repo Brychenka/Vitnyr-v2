@@ -24,9 +24,9 @@ def test_switch_to_russian_updates_dom_and_button(open_site):
     assert html.get_attribute("lang") == "ru"
     assert page.locator(".masthead .langswitch").inner_text().strip() == "EN"
     # a data-en/data-ru node now shows its Russian text
-    eyebrow_city = page.locator('.eyebrow span[data-ru="Ереван и онлайн"]')
+    eyebrow_city = page.locator('.eyebrow span[data-ru="Уроки в Ереване и онлайн"]')
     # text_content(), not inner_text(): the eyebrow is text-transform:uppercase
-    assert eyebrow_city.text_content().strip() == "Ереван и онлайн"
+    assert eyebrow_city.text_content().strip() == "Уроки в Ереване и онлайн"
 
 
 def test_data_l_blocks_swap_visibility(open_site):

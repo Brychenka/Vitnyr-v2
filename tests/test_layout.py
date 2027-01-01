@@ -223,9 +223,14 @@ def test_desktop_hero_still_centres(open_site):
 # before the width where 8.6vw overtakes 52px on its own (~605px). ---
 
 def test_hero_title_floor_is_raised_on_phone(open_site):
-    page, _ = open_site(viewport={"width": 375, "height": 780})
+    """52px wherever "fix themselves." fits at that size; on a narrower phone
+    the title follows its column instead (2027-01-02)."""
+    page, _ = open_site(viewport={"width": 430, "height": 780})
     size = page.locator(".hero__title").evaluate("el => getComputedStyle(el).fontSize")
     assert size == "52px"
+    page.set_viewport_size({"width": 375, "height": 780})
+    size = page.locator(".hero__title").evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert 48 < size < 52
 
 
 def test_hero_title_clamp_curve_is_unchanged_above_its_floor(open_site):
@@ -312,14 +317,15 @@ def test_a_tablets_first_screen_shows_igor_not_a_plant(open_site, vp):
 
 
 @pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
-def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_home_title_breaks_where_it_is_written_to(open_site, width, lang):
     """At the 52px phone floor it took four lines, «это» alone on the third."""
-    page, _ = open_site(lang="ru", viewport={"width": width, "height": 812}, has_touch=True)
-    lines = page.evaluate("""() => { const t = document.querySelector('.hero__title');
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 812}, has_touch=True)
+    lines = page.evaluate("""lang => { const t = document.querySelector('.hero__title');
         const fs = parseFloat(getComputedStyle(t).fontSize);
-        return [...t.querySelectorAll('[data-l="ru"] .line__inner')].slice(0, 2)
-            .map(l => l.getBoundingClientRect().height / fs); }""")
-    assert all(h < 1.5 for h in lines), lines
+        return [...t.querySelectorAll(`[data-l="${lang}"] .line__inner`)].slice(0, 2)
+            .map(l => l.getBoundingClientRect().height / fs); }""", lang)
+    assert len(lines) == 2 and all(0 < h < 1.5 for h in lines), lines
 
 
 @pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 540, 680])
