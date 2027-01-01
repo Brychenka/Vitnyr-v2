@@ -3700,6 +3700,9 @@ html.js .collage .reveal.is-in .collage__slot {
   transition: text-decoration-color var(--t) var(--e);
 }
 .creds__link:hover .creds__k, .creds__link:focus-visible .creds__k { text-decoration-color: currentColor; }
+/* Where the figure leads, when its label doesn't say: the reviews further down. */
+.creds__more { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+.creds__more svg { width: 7px; height: 14px; }
 
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px clamp(28px, 4vw, 48px); }
 /* Inline text, not a flex row: when "Message me for a free trial lesson"

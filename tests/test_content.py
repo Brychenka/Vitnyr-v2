@@ -55,6 +55,21 @@ def test_chess_rating_links_to_lichess(open_site):
     assert "https://lichess.org/@/yngvibrychenka" in page.content()   # the Person's sameAs
 
 
+@pytest.mark.parametrize("path,figure", [("english/", "100+"), ("climbing/", "50+")])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_student_figure_leads_to_the_reviews(open_site, path, figure, lang):
+    """2027-01-01: the first review stands about 8 phone screens down on English
+    and 6 on climbing, and nothing at the top said they were there. The link says
+    the section's own words, so a new title there has to reach it."""
+    page, _ = open_site(path=path, lang=lang, reduced_motion=True, viewport={"width": 390, "height": 844}, has_touch=True)
+    link = page.locator(".creds a[href='#voices']")
+    assert link.locator(".creds__k").inner_text() == figure
+    assert link.locator(".creds__more").inner_text().strip().lower() in page.locator("#voices-title").inner_text().lower()
+    link.click()
+    page.wait_for_function("Math.abs(document.querySelector('#voices').getBoundingClientRect().top) < innerHeight / 2")
+    assert page.evaluate("document.activeElement.id") == "voices"
+
+
 def test_climbing_grades_are_kept_distinct(open_site):
     # rendered text, not source: J2 (Jury Pass II) established that a
     # climbing grade's 7c/7C case must survive an uppercase ancestor rule.
