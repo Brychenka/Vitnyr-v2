@@ -117,6 +117,20 @@
   src: url(assets/fonts/lora-latin-v37.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Lora's italic at 400, for the headline's last line only (.hero__title em).
+   The upright files above hold every weight; the italic ones hold 500 alone. */
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-cyrillic-v37.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-latin-v37.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* cyrillic */
 @font-face {
   font-family: 'Marck Script';
@@ -1015,8 +1029,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 /* a 52px floor on phones; the curve and the 124px cap are unchanged */
 .hero__title {
   font-size: clamp(52px, 8.6vw, 124px);
-  font-weight: 500;                  /* 600 fills Lora's serifs in at display size */
-  line-height: 1;
+  font-weight: 500;                  /* drawn at 400, see "The largest type" below */
+  line-height: 1.05;                 /* at 1, "p" stood about 1px over "b" on /climbing/ */
   letter-spacing: -.025em;           /* -.035 collided serifs on adjacent stems */
   margin: 0;
 }
@@ -1088,6 +1102,20 @@ html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em;
 html[data-lang="ru"] .hero--home .hero__title em { margin-top: .5em; }
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
+/* The discipline pages' last lines are short too ("просто в разных дебютах."
+   is the longest, 12.5em), so they also take the English size: at half, the
+   grey line that turns the sentence was hard to notice (2027-01-02). On a
+   phone it follows the column. */
+html[data-lang="ru"] .hero--discipline .hero__title em { font-size: .78em; margin-top: .04em; }
+@media (max-width: 680px) {
+  html[data-lang="ru"] .hero--discipline .hero__title em { font-size: min(.66em, calc((100vw - 2 * var(--gut)) / 12.9)); }
+}
+/* The largest type is drawn at 400 (2027-01-02): the page titles, the contact
+   headline and the footer's line. Everything smaller keeps 500. Set on the
+   font's axis, not with font-weight: the faces are declared 500 and 600, and a
+   400 face would also thin every small serif line that names no weight. */
+.hero__title, .sec--contact:not(.sec--contact-note) .contact__big, .foot__line { font-variation-settings: "wght" 400; }
+.hero__title em { font-family: 'Lora Light', var(--serif); }
 /* Home on a phone: the title follows the column, so it breaks where it is
    written to ("не исправятся." is 7.03em, "fix themselves." 6.61em; a longer
    headline needs a new divisor). It meets the 52px at ~400px wide. */
@@ -3069,7 +3097,7 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 @media (min-width: 900px) {
   .sec--contact:not(.sec--contact-note) .contact__big {
     --tail: 30px; --tail-y: 92px;
-    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.02;
+    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.07;
   }
   html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big { font-size: clamp(34px, 6.4vw, 88px); }
   .sec--contact:not(.sec--contact-note) .contact__cta { padding: 34px 38px 42px; }
@@ -3707,6 +3735,13 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Hero: the home hero's line-mask title and its timing, smaller, because a
    discipline page's H1 is a sentence, not three words. */
 .hero--page .hero__title { font-size: clamp(40px, 6vw, 88px); }
+/* Under 390px the title shrinks with the column, so a small phone breaks it
+   where a 390px one does. At a fixed 40px, "Вы" stood alone over "проигрываете"
+   at 360px and "Прилагательное" was cut off at 344px (2027-01-02). The widest
+   written line that fits at 390px, "Change the subject,", is 8.7em. */
+@media (max-width: 680px) {
+  .hero--page .hero__title { font-size: min(clamp(40px, 6vw, 88px), calc((100vw - 2 * var(--gut)) / 8.75)); }
+}
 /* Not a full-screen statement like the home hero: the offer and the CTA
    have to be on the first screen at 1280x800, so the hero sizes to its
    content and starts right under the masthead. */
@@ -3745,6 +3780,11 @@ html.js .collage .reveal.is-in .collage__slot {
   html[data-lang="ru"] .hero--discipline .hero__title {
     font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
   }
+}
+/* A 768px-high screen: the Russian English page's message button ended 11px
+   below it once the title's lines stood further apart (2027-01-02). */
+@media (min-width: 900px) and (max-height: 799.98px) {
+  .hero--discipline { row-gap: clamp(24px, 4vh, 60px); }
 }
 .page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
