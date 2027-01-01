@@ -8,17 +8,13 @@
 /* Vitnyr English test: content. Item text is English; help text is EN + RU.
    b = difficulty on a 1..6 scale (A1=1, A2=2, B1=3, B2=4, C1=5, C2=6). */
 
-const ROLES = [
-  ['dev', 'Developer', 'Разработчик'], ['qa', 'QA', 'QA'], ['pm', 'PM or analyst', 'PM или аналитик'],
-  ['design', 'Designer', 'Дизайнер'], ['data', 'Data / ML', 'Data / ML'], ['ops', 'DevOps / SRE', 'DevOps / SRE'],
-  ['other', 'Other role in IT', 'Другая роль в IT'], ['new', 'Moving into IT', 'Только иду в IT'], ['nonit', 'Not in IT', 'Не в IT']
-];
-/* Shown when someone picks "Not in IT". */
+/* What the reader does. "it" gets the IT track, everyone else the general one. */
 const FIELDS = [
+  ['it', 'IT', 'IT'], ['student', 'School or university student', 'Учусь в школе или вузе'],
   ['business', 'Business or management', 'Бизнес или менеджмент'], ['sales', 'Sales or marketing', 'Продажи или маркетинг'],
   ['finance', 'Finance or law', 'Финансы или право'], ['health', 'Medicine or science', 'Медицина или наука'],
   ['edu', 'Education', 'Образование'], ['creative', 'Creative work', 'Творческая работа'],
-  ['student', 'Student', 'Учусь'], ['otherfield', 'Something else', 'Другое']
+  ['otherfield', 'Something else', 'Другое']
 ];
 
 /* Two tracks. "it": people in or moving into IT. "gen": everyone else; no tech content.
@@ -326,7 +322,7 @@ const HABITS = [
     [['I reread my notes or the list', 'Перечитываю записи или список'], 'h', 'reread'],
     [['I cover the translation and try to recall', 'Закрываю перевод и вспоминаю'], 'g', 'retrieval'],
     [['Flashcards in an app', 'Карточки в приложении'], 'g', 'retrieval'],
-    [['I don\'t really review', 'Особо не повторяю'], 'h', 'noreview']] },
+    [['I don\'t really review', 'Особо не повторяю'], 'h', 'norevisit']] },
   { q: ['When do you practise English?', 'Когда вы занимаетесь английским?'], o: [
     [['A little, most days', 'Понемногу почти каждый день'], 'g', 'spacing'],
     [['One or two long sessions a week', 'Один-два раза в неделю, зато долго'], '', ''],
@@ -378,6 +374,7 @@ const HABITS = [
 const HABIT_INFO = {
   reread: { n: ['Rereading instead of remembering', 'Перечитываете, а не вспоминаете'], w: ['Rereading feels like work, but you remember far more when you try to recall (Roediger & Karpicke, 2006).', 'Кажется, что перечитывать полезно, но лучше запоминается то, что вы пытались вспомнить сами (Roediger & Karpicke, 2006).'], f: ['Cover the translation, say the phrase, then check.', 'Закройте перевод, скажите фразу, потом проверьте.'] },
   noreview: { n: ['No regular practice', 'Занимаетесь нерегулярно'], w: ['If you don\'t go back to new words, most are gone in a few days. One lesson a week won\'t save them.', 'Если к новым словам не возвращаться, большинство забудется за несколько дней. Одним уроком в неделю их не спасти.'], f: ['Ten minutes four days a week is better than one long evening.', 'Десять минут четыре раза в неделю лучше, чем один длинный вечер.'] },
+  norevisit: { n: ['You don\'t go back to new words', 'Не возвращаетесь к новым словам'], w: ['Without review, most new words are gone in a few days.', 'Без повторения большинство новых слов забудется за несколько дней.'], f: ['Go back to a new word the next day, then once more a few days later.', 'Вернитесь к новому слову на следующий день, а потом ещё раз через несколько дней.'] },
   cram: { n: ['Cramming at the last minute', 'Зубрите в последний момент'], w: ['The same amount of practice stays with you longer if you spread it over several days (Cepeda et al., 2006).', 'Выученное держится дольше, если растянуть занятия на несколько дней (Cepeda et al., 2006).'], f: ['Take the time you already spend and split it into short daily sessions.', 'Возьмите то же время и разбейте его на короткие занятия каждый день.'] },
   avoid: { n: ['Going quiet when you\'re not sure', 'Молчите, когда не уверены'], w: ['You learn to speak by speaking and correcting yourself (Swain, 1985). Staying quiet feels safer, but then you don\'t practise.', 'Говорить учатся, когда говорят и поправляют себя (Swain, 1985). Молчать спокойнее, только практики тогда нет.'], f: ['Say it wrong, then correct yourself. That sounds natural.', 'Скажите как получится, потом поправьтесь. Это звучит естественно.'] },
   translate: { n: ['Building sentences in Russian first', 'Сначала строите фразу по-русски'], w: ['You do the work twice, and Russian grammar ends up in your English.', 'Работы вдвое больше, а русская грамматика переезжает в английский.'], f: ['Start from short English phrases you already know.', 'Начинайте с коротких английских фраз, которые уже знаете.'] },
@@ -428,7 +425,7 @@ const CANDOS = {
     B2: { can: [['Take part in technical discussions and defend your view', 'Участвовать в технических обсуждениях и отстаивать свою позицию'], ['Pass most interview questions, though you simplify', 'Пройти большую часть собеседования, хоть и простыми словами'], ['Write clear PR descriptions and emails', 'Писать понятные описания PR и письма']],
           next: ['Speaking without simplifying or stopping to translate', 'Говорить, не упрощая и не переводя в уме'] },
     C1: { can: [['Lead meetings and handle disagreement diplomatically', 'Вести встречи и дипломатично спорить'], ['Explain complex trade-offs to non-technical people', 'Объяснять сложные технические решения людям не из IT'], ['Write persuasive proposals and reviews', 'Писать убедительные предложения и ревью']],
-          next: ['Negotiating, joking and sounding like yourself, even under pressure', 'Вести переговоры, шутить и оставаться собой, даже под давлением'] }
+          next: ['Negotiating, joking and sounding like yourself, even under pressure', 'Вести переговоры, шутить и оставаться собой, даже когда нервничаете'] }
   },
   gen: {
     A1: { can: [['Introduce yourself and ask simple questions like "Where do you live?"', 'Представиться и задать простые вопросы вроде «Where do you live?»'], ['Understand familiar words and very simple sentences on signs and menus', 'Понимать знакомые слова и очень простые фразы на вывесках и в меню'], ['Fill in a simple form with your name, address and job', 'Заполнить простую анкету: имя, адрес, работа']],
@@ -466,7 +463,7 @@ BUGS.push(
   /* Field questions for people outside IT: a few per field, mixed into the general set. */
   { id: 'fb1', tr: 'gen', fld: 'business', b: 2.0, t: 'Our team meeting [[start]] at ten every Monday.', f: 'starts', x: ['It takes -s in the present simple: the meeting starts.', 'В present simple с it нужно -s: the meeting starts.'], k: 'present' },
   { id: 'fb2', tr: 'gen', fld: 'business', b: 2.8, t: 'I\'m responsible [[of]] three teams.', f: 'for', x: ['Responsible for something.', 'Responsible for, а не of.'], k: 'prep' },
-  { id: 'fb3', tr: 'gen', fld: 'business', b: 3.7, t: 'The report [[must finish]] by Friday.', f: 'must be finished', x: ['The report doesn\'t finish itself: passive, must be finished.', 'Отчёт не заканчивает сам себя: пассив, must be finished.'], k: 'passive' },
+  { id: 'fb3', tr: 'gen', fld: 'business', b: 3.7, t: 'The report [[must finish]] by Friday.', f: 'must be finished', x: ['The report doesn\'t finish itself: passive, must be finished.', 'Отчёт сам себя не закончит: пассив, must be finished.'], k: 'passive' },
   { id: 'fb4', tr: 'gen', fld: 'business', b: 4.9, t: 'Not only [[we missed]] the target, but we also went over budget.', f: 'did we miss', x: ['Not only at the start flips the order: not only did we miss.', 'Not only в начале меняет порядок: not only did we miss.'], k: 'inversion' },
   { id: 'fs1', tr: 'gen', fld: 'sales', b: 1.9, t: 'This model is [[the most cheap]] in our range.', f: 'the cheapest', x: ['Short adjectives take -est: the cheapest.', 'Короткие прилагательные: the cheapest.'], k: 'compare' },
   { id: 'fs2', tr: 'gen', fld: 'sales', b: 2.9, t: 'The client [[said me]] the price was too high.', f: 'told me', x: ['Tell someone, say something: the client told me.', 'Tell someone, say something: the client told me.'], k: 'patterns' },
@@ -482,7 +479,7 @@ BUGS.push(
   { id: 'fh4', tr: 'gen', fld: 'health', b: 4.9, t: 'Rarely [[we see]] such a fast recovery.', f: 'do we see', x: ['Rarely at the start flips the order: rarely do we see.', 'Rarely в начале меняет порядок: rarely do we see.'], k: 'inversion' },
   { id: 'fe1', tr: 'gen', fld: 'edu', b: 1.8, t: 'The students [[was]] late again today.', f: 'were', x: ['Students is plural: were.', 'Students — множественное число: were.'], k: 'past' },
   { id: 'fe2', tr: 'gen', fld: 'edu', b: 2.6, t: 'Please [[make]] your homework for Monday.', f: 'do', x: ['You do homework.', 'Homework — do, а не make.'], k: 'vocab' },
-  { id: 'fe3', tr: 'gen', fld: 'edu', b: 3.9, t: 'These essays need [[to mark]] by Friday.', f: 'to be marked (or marking)', x: ['The essays don\'t mark themselves: need to be marked.', 'Эссе не проверяют себя сами: need to be marked.'], k: 'passive' },
+  { id: 'fe3', tr: 'gen', fld: 'edu', b: 3.9, t: 'These essays need [[to mark]] by Friday.', f: 'to be marked (or marking)', x: ['The essays don\'t mark themselves: need to be marked.', 'Эссе сами себя не проверят: need to be marked.'], k: 'passive' },
   { id: 'fe4', tr: 'gen', fld: 'edu', b: 4.8, t: 'Were the class smaller, I [[can]] give more feedback.', f: 'could', x: ['Unreal present: were … , I could.', 'Нереальное настоящее: were … , I could.'], k: 'conditionals' },
   { id: 'fc1', tr: 'gen', fld: 'creative', b: 2.0, t: 'She took [[much]] photos at the wedding.', f: 'a lot of (or many)', x: ['Photos can be counted: many or a lot of.', 'Фото можно посчитать: many или a lot of.'], k: 'nouns' },
   { id: 'fc2', tr: 'gen', fld: 'creative', b: 2.9, t: 'I [[am drawing]] since I was a child.', f: 'have been drawing', x: ['From a past point until now: have been drawing.', 'С момента в прошлом до сейчас: have been drawing.'], k: 'perfect' },
@@ -529,7 +526,7 @@ const T = {
          gen: ['Warm-up', 'Word sprint', 'Real or fake?', 'Spot the mistake', 'Corrupted message', 'Say it naturally', 'Glorp', 'Word sprint, check', 'Habits'] },
     of: 'of',
     ownL: 'Your goal, in a few words', ownPh: 'e.g. read research papers, talk to my partner\'s family', ownPlan: 'Lessons around your own goal: "{g}".',
-    role: 'What do you do?', field: 'Which field are you in?', fieldP: 'A few questions may come from your field. The rest are everyday English.', goal: 'What do you need English for?', goalP: 'Pick up to three.',
+    field: 'What do you do?', goal: 'What do you need English for?', goalP: 'Pick up to three.',
     self: 'When you need to use English, you…',
     studyH: 'Learn these six words. I\'ll check them later, without warning.',
     studyP: 'Tick any you already knew and I won\'t count them. A minute is enough.',
@@ -557,6 +554,7 @@ const T = {
     rBugs: 'Your mistakes, fixed', right: 'Right',
     rPlan: 'Where I\'d start', cta: 'Book a free 30-minute trial lesson',
     ctaP: 'I\'ll listen to how you speak, which this test can\'t do, and we\'ll make a plan from there.',
+    alt: ['Not ready for a lesson?', 'Send me a 60-second voice message in English', ', about your work or your day. I\'ll reply with the one habit I hear.'],
     tg: 'Message me on Telegram',                     again: 'Take the test again',
     how: 'How this test works',
     lv: { it: { A1: 'A1 is the very start. Begin with simple sentences about your work.', A2: 'At A2 you can manage short, familiar exchanges. Meetings and interviews in English are still hard.', B1: 'At B1 you follow work topics you know and get your point across, but it takes effort. Fast meetings and interviews come next.', B2: 'At B2 you can work in English on most topics. Next you get faster and more exact, and sound natural.', C1: 'From C1 up, English at work is comfortable. What\'s left is the fine stuff: tone, and talking under pressure.' },
@@ -577,7 +575,7 @@ const T = {
          gen: ['Разминка', 'Словесный спринт', 'Есть такое слово?', 'Найдите ошибку', 'Битое сообщение', 'Естественные фразы', 'Глорп', 'Словесный спринт: проверка', 'Привычки'] },
     of: 'из',
     ownL: 'Ваша цель в двух словах', ownPh: 'например, читать научные статьи, общаться с семьёй партнёра', ownPlan: 'Занятия под вашу цель: «{g}».',
-    role: 'Чем вы занимаетесь?', field: 'В какой вы сфере?', fieldP: 'Пара вопросов может быть из вашей сферы. Остальное — обычный английский.', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
+    field: 'Чем вы занимаетесь?', goal: 'Зачем вам английский?', goalP: 'Можно выбрать до трёх.',
     self: 'Когда нужно говорить по-английски, вы…',
     studyH: 'Запомните шесть слов. Проверю позже, без предупреждения.',
     studyP: 'Те, что уже знаете, отметьте — их я считать не буду. Хватит минуты.',
@@ -587,7 +585,7 @@ const T = {
     predCH: 'Теперь одно сообщение, где пропали буквы. Сколько слов восстановите?',
     bugH: 'Нажмите на ошибку.', found: 'Нашли.', missed: { it: 'Ошибка была здесь.', gen: 'Ошибка была здесь.' }, fix: 'Как правильно',
     logH: 'Часть букв потерялась по дороге. Допишите слова.', logP: 'Одна точка — одна пропущенная буква.',
-    senH: { it: 'Как ответил бы сеньор?', gen: 'Как сказал бы человек со свободным английским?' },
+    senH: { it: 'Как ответил бы сеньор?', gen: 'Как сказал бы тот, кто свободно говорит по-английски?' },
     glH: 'Новая команда ведёт заметки на глорпе. Разберётесь, как он устроен?', glP: { it: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобится только found, прошедшее время от find.', gen: 'Глорп — выдуманный язык, тут главное — уловить закономерность. Из английского понадобятся только found, sent и wrote, прошедшее время от find, send и write.' },
     recH: 'Помните шесть слов из начала?', recP: 'Допишите каждое. Первую букву дарю.',
     habH: 'Последняя часть: как вы учитесь. Отвечайте как есть, а не как надо.',
@@ -605,10 +603,11 @@ const T = {
     rBugs: 'Разбор ваших ошибок', right: 'Верно',
     rPlan: 'С чего бы я начал', cta: 'Бесплатное пробное занятие, 30 минут',
     ctaP: 'Послушаю, как вы говорите (тест этого не умеет), и составим план.',
+    alt: ['Не готовы к занятию?', 'Пришлите голосовое на минуту', ' — по-английски, о работе или о своём дне. Я скажу, какую привычку в нём слышу.'],
     tg: 'Написать мне в Telegram',                     again: 'Пройти тест ещё раз',
     how: 'Как устроен тест',
-    lv: { it: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей работе.', A2: 'На A2 по силам короткий разговор на знакомую тему. Созвоны и собеседования пока даются тяжело.', B1: 'На B1 вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На B2 по-английски можно обсудить почти любую рабочую тему. Дальше — говорить быстрее, точнее и естественнее.', C1: 'Начиная с C1 английским на работе пользуются свободно. Остаются тонкости: тон и разговоры под давлением.' },
-         gen: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей жизни.', A2: 'На A2 по силам простые знакомые ситуации. Долгий разговор пока даётся тяжело.', B1: 'На B1 вы почти всегда справляетесь в быту, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'На B2 можно говорить почти на любую тему. Дальше — говорить точнее и естественнее.', C1: 'Начиная с C1 английским пользуются свободно. Остаются тонкости: тон, идиомы и спокойствие под давлением.' } },
+    lv: { it: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей работе.', A2: 'На A2 по силам короткий разговор на знакомую тему. Созвоны и собеседования пока даются тяжело.', B1: 'На B1 вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На B2 по-английски можно обсудить почти любую рабочую тему. Дальше — говорить быстрее, точнее и естественнее.', C1: 'Начиная с C1 английским на работе пользуются свободно. Остаются тонкости: тон и уверенность в сложных разговорах.' },
+         gen: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей жизни.', A2: 'На A2 по силам простые знакомые ситуации. Долгий разговор пока даётся тяжело.', B1: 'На B1 вы почти всегда справляетесь в быту, но пока это даётся с усилием. Дальше — говорить быстрее и свободнее.', B2: 'На B2 можно говорить почти на любую тему. Дальше — говорить точнее и естественнее.', C1: 'Начиная с C1 английским пользуются свободно. Остаются тонкости: тон, идиомы и спокойствие в сложных разговорах.' } },
     sub: { near: 'или около того', pair: 'любой из двух', top: 'или выше', about: 'примерно' },
     stick: ['Большинство запомнилось', 'Часть запомнилась', 'Большинство забылось', 'Вы знали почти все слова — измерить не получилось'],
     patt: ['Вы разгадали всё', 'Вы разгадали почти всё', 'Тут было непросто. С примерами было бы легче.'],
@@ -623,13 +622,13 @@ const T = {
 const ARCH = {
   starter: [['The Beginner', 'You\'re still building the base, so it\'s too early to talk about a plateau. For now, just do a little every day.'], ['Новичок', 'Вы ещё собираете базу, про плато говорить рано. Пока просто занимайтесь понемногу каждый день.']],
   engineer: [['The Engineer', 'Your system works. To keep moving you need harder targets and some pressure, like speaking against the clock and getting feedback.'], ['Инженер', 'Ваша система работает. Чтобы расти дальше, нужны задачи посложнее и немного давления: например, говорить на время и потом разбирать, что получилось.']],
-  silent: [['The Silent Expert', 'You know more than you say. Under pressure it just doesn\'t come out.'], ['Молчаливый эксперт', 'Вы знаете больше, чем говорите. Под давлением всё куда-то пропадает.']],
+  silent: [['The Silent Expert', 'You know more than you say. Under pressure it just doesn\'t come out.'], ['Молчаливый эксперт', 'Вы знаете больше, чем говорите. Стоит разволноваться — и всё куда-то пропадает.']],
   collector: [['The Collector', 'A lot of English goes in and not much comes out. So you understand more than you can say.'], ['Коллекционер', 'Английского заходит много, а выходит мало. Поэтому понимаете вы больше, чем можете сказать.']],
   sprinter: [['The Sprinter', 'You study in bursts and forget in between. Shorter and more often would fix most of that.'], ['Спринтер', 'Вы занимаетесь рывками, а в перерывах всё забывается. Занимайтесь чаще и понемногу, и большая часть проблемы уйдёт.']],
   autopilot: [['The Autopilot', 'A translator, AI or a colleague writes for you, so they get the practice. Write it yourself first, then let them check it.'], ['Автопилот', 'За вас пишет переводчик, ИИ или коллега, и практика достаётся им. Сначала напишите сами, а они пусть проверяют.']],
   wanderer: [['The Wanderer', 'You practise, but you haven\'t picked what to work on. So it\'s hard to see if anything is changing.'], ['Странник', 'Вы занимаетесь, но не выбрали, над чем именно. Поэтому и не видно, меняется ли что-то.']]
 };
-const GROUP = { pretend: 'silent', passive: 'collector', nocapture: 'collector', words: 'collector', avoid: 'silent', translate: 'silent', reread: 'sprinter', noreview: 'sprinter', cram: 'sprinter', offload: 'autopilot', vague: 'wanderer', forget: 'wanderer' };
+const GROUP = { pretend: 'silent', passive: 'collector', nocapture: 'collector', words: 'collector', avoid: 'silent', translate: 'silent', reread: 'sprinter', noreview: 'sprinter', norevisit: 'sprinter', cram: 'sprinter', offload: 'autopilot', vague: 'wanderer', forget: 'wanderer' };
 const GOALLINE = {
   interview: ['Mock interviews in English. We go through every answer.', 'Пробные собеседования на английском. Разбираем каждый ответ.'],
   meetings: ['Phrases for getting a word in, asking what someone meant and disagreeing on calls, until you don\'t have to think about them.', 'Фразы, чтобы вклиниться в разговор, переспросить и возразить на созвоне, — пока не начнут слетать с языка сами.'],
@@ -654,14 +653,17 @@ const SKILLLINE = [
   ['One short text a day, to the end, without a dictionary.', 'Один короткий текст в день, до конца и без словаря.'],
   ['Phrases from people whose English you like. Use them the same week.', 'Фразы людей, чей английский вам нравится. Используйте их на той же неделе.']
 ];
-const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
+/* A habit the result names, or the type over it, can say the opposite of a good point: they come from different questions.
+   The habit or the type stays, and the good point is left out. */
+const AGAINST = { output: ['avoid', 'silent'], wtc: ['avoid', 'silent'], noticing: ['nocapture', 'words'], target: ['wanderer'] };
+const PRIORITY = ['avoid', 'pretend', 'offload', 'passive', 'noreview', 'norevisit', 'forget', 'reread', 'cram', 'translate', 'words', 'nocapture', 'vague'];
 /* The scale stops at C1, which here means "C1 or above" (2026-12-22): each track has two mistakes to find at C2 and no phrasing
    question, and nothing here is speaking or listening, so the test can't tell the two apart. */
 const L = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const TOP = L.length - 1;
 /* ---------- state ---------- */
 const KEY = 'vitnyr-test-v2';
-const fresh = () => ({ v: 2, sc: 'intro', role: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
+const fresh = () => ({ v: 2, sc: 'intro', field: '', goals: [], self: 0, known: {}, rf: {}, rfOrder: [],
   predB: null, bugs: [], bugCur: '', bugTap: null, predC: null, log: '', logAns: {}, logDone: false, sen: [], senCur: '', glorp: {}, recAns: {}, recDone: false, studyT: 0, studyMs: 0, hab: {}, hi: 0, t0: Date.now() });
 let S;
 function hash(s) { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
@@ -671,20 +673,23 @@ const t = () => T[lang()];
 /* Track: people in or moving into IT get the IT set; everyone else gets the general set with no tech content. */
 /* An IT person who picks everyday life and no work goal gets the general set for most things, with 20% IT questions mixed in. */
 const WORKGOALS = ['interview', 'meetings', 'writing'];
-const MIX = () => S.role && S.role !== 'nonit' && S.goals.includes('life') && !S.goals.some(g => WORKGOALS.includes(g));
-const TRK = () => (S.role === 'nonit' || MIX() ? 'gen' : 'it');
-/* The goals on offer follow the role, not the track: picking "everyday life" changes the track, and must not change the list under it. */
+const MIX = () => S.field === 'it' && S.goals.includes('life') && !S.goals.some(g => WORKGOALS.includes(g));
+const TRK = () => (S.field !== 'it' || MIX() ? 'gen' : 'it');
+/* The goals on offer follow the field, not the track: picking "everyday life" changes the track, and must not change the list under it. */
 const MAXGOALS = 3;
-const goalsOn = () => GOALS.filter(g => g[3] === 'both' || g[3] === (S.role === 'nonit' ? 'gen' : 'it'));
+const goalsOn = () => GOALS.filter(g => g[3] === 'both' || g[3] === (S.field === 'it' ? 'it' : 'gen'));
 const keepGoals = () => { S.goals = S.goals.filter(x => goalsOn().some(g => g[0] === x)); };
-const inTrack = (x, trk = TRK()) => (!x.tr || x.tr === 'both' || x.tr === trk) && (!x.fld || (S.role === 'nonit' && x.fld === S.field));
+const inTrack = (x, trk = TRK()) => (!x.tr || x.tr === 'both' || x.tr === trk) && (!x.fld || x.fld === S.field);
 const WSET = () => TRK() + (S.self && S.self <= 2 ? 'Low' : S.self >= 5 ? 'High' : '');
 const SP = () => SPRINTS[WSET()], RC = () => RECALLS[WSET()], GL = () => GLORPS[TRK()];
 const tt = key => { const v = t()[key]; return v && typeof v === 'object' && !Array.isArray(v) && v.it ? v[TRK()] : v; };
 const li = () => (lang() === 'ru' ? 1 : 0);
 const raw = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* For anything shown: curly quotes and apostrophes, as on the rest of the site. What the reader types keeps its own (raw). */
-const esc = s => raw(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’'));
+const esc = s => raw(glue(String(s).replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’')));
+/* The build's rule for Russian line breaks (no_stranded_words in tools/build/site.py), for words written here: в, и, с stay
+   with the next word and a dash with the one before. No lookbehind: before 16.4 Safari would refuse the whole file. */
+const glue = s => s.replace(/(^|[^\wа-яё-])((?:[а-яё]\s+)+)(?=\S)/gi, (m, before, words) => before + words.replace(/\s+/g, '\u00a0')).replace(/(\S)\s+(?=[—–](?:\s|$))/g, '$1\u00a0');
 const blank = s => esc(s).replace('___', '<span class="gap">&nbsp;</span>');
 /* ---------- measurement ---------- */
 const GRID = []; for (let x = 0; x <= 7.0001; x += 0.05) GRID.push(x);
@@ -817,9 +822,8 @@ function choices(name, opts, seed, sel) {
 const SCREENS = {
   intro() { return INTRO; },
   role() {
-    return head() + `<h2>${esc(t().role)}</h2><div class="chips">${ROLES.map(r => `<button class="chip${S.role === r[0] ? ' on' : ''}" aria-pressed="${S.role === r[0]}" data-role="${r[0]}">${esc(r[1 + li()])}</button>`).join('')}</div>
-    ${S.role === 'nonit' ? `<h3 class="mt">${esc(t().field)}</h3><div class="chips">${FIELDS.map(f => `<button class="chip${S.field === f[0] ? ' on' : ''}" aria-pressed="${S.field === f[0]}" data-field="${f[0]}">${esc(f[1 + li()])}</button>`).join('')}</div><p class="muted small">${esc(t().fieldP)}</p>` : ''}
-    ${S.role ? `<h2 class="mt" id="goalH">${esc(t().goal)}</h2><p class="muted small" id="goalP">${esc(t().goalP)}</p><div class="chips" role="group" aria-labelledby="goalH" aria-describedby="goalP">${goalsOn().map(g => { const on = S.goals.includes(g[0]); return `<button class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-goal="${g[0]}" ${!on && S.goals.length >= MAXGOALS ? 'disabled' : ''}>${esc(g[1 + li()])}</button>`; }).join('')}</div>
+    return head() + `<h2 id="fieldH">${esc(t().field)}</h2><div class="chips" role="group" aria-labelledby="fieldH">${FIELDS.map(f => `<button class="chip${S.field === f[0] ? ' on' : ''}" aria-pressed="${S.field === f[0]}" data-field="${f[0]}">${esc(f[1 + li()])}</button>`).join('')}</div>
+    ${S.field ? `<h2 class="mt" id="goalH">${esc(t().goal)}</h2><p class="muted small" id="goalP">${esc(t().goalP)}</p><div class="chips" role="group" aria-labelledby="goalH" aria-describedby="goalP">${goalsOn().map(g => { const on = S.goals.includes(g[0]); return `<button class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-goal="${g[0]}" ${!on && S.goals.length >= MAXGOALS ? 'disabled' : ''}>${esc(g[1 + li()])}</button>`; }).join('')}</div>
     ${S.goals.includes('own') ? `<label class="own">${esc(t().ownL)}<input id="goalOwn" maxlength="120" value="${raw(S.goalOwn || '')}" placeholder="${esc(t().ownPh)}"></label>` : ''}` : ''}
     <button class="page-cta go" id="nx" ${roleDone() ? '' : 'disabled'}>${esc(t().next)}</button>`;
   },
@@ -898,7 +902,7 @@ function gapHTML(txt, id, ans, done, start) {
     return `<span class="cw${mark}">${pre}<input id="${id}${i}" data-${id}="${i}" data-pre="${pre}" data-n="${n}" maxlength="${pre.length + n}" placeholder="${done ? '' : '·'.repeat(n)}" enterkeyhint="next" style="width:${n + 1}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${pre}…" value="${raw(a.v || '')}" ${done ? 'disabled' : ''}>${done && !a.ok ? `<sup class="mark--target">${esc(pre + rest.split('/')[0])}</sup>` : ''}</span>`;
   });
 }
-function roleDone() { return S.role && S.goals.length && (S.role !== 'nonit' || S.field) && (!S.goals.includes('own') || (S.goalOwn || '').trim()); }
+function roleDone() { return S.field && S.goals.length && (!S.goals.includes('own') || (S.goalOwn || '').trim()); }
 function predict(q, max, key) {
   return `<h2>${esc(q)}</h2><div class="chips chips--num">${Array.from({ length: max + 1 }, (_, i) => `<button class="chip" data-pred="${key}" data-v="${i}">${i}</button>`).join('')}</div>`;
 }
@@ -919,11 +923,13 @@ function compute() {
   const d = ((S.predB - bOk) / 6 + (S.predC - cOk) / ng) / 2;
   const cal = Math.abs(d) < 0.17 ? 0 : d < 0 ? 1 : 2;
   // habits
-  const bad = [], good = new Set(); const grp = {};
-  HABITS.forEach((h, i) => { const a = S.hab[i]; if (a === undefined) return; const [, kind, key] = h.o[a]; if (kind === 'h') { bad.push(key); grp[GROUP[key]] = (grp[GROUP[key]] || 0) + 1; } if (kind === 'g') good.add(key); });
+  let bad = []; const good = new Set(), grp = {};
+  HABITS.forEach((h, i) => { const a = S.hab[i]; if (a === undefined) return; const [, kind, key] = h.o[a]; if (kind === 'h' && !(key === 'noreview' && good.has('spacing'))) { bad.push(key); grp[GROUP[key]] = (grp[GROUP[key]] || 0) + 1; } if (kind === 'g') good.add(key); });
+  if (bad.includes('noreview')) bad = bad.map(k => k === 'norevisit' ? 'noreview' : k);   // no regular practice covers the words too
   // The plateau type weighs habits first, then what the test itself saw.
   const selfGap = (S.self || 0) - o.mean;
   if (stick === 2) grp.sprinter = (grp.sprinter || 0) + 1;
+  if (good.has('spacing')) delete grp.sprinter;   // "a little, most days" is their own answer: no habit above and no type may deny it
   if (selfGap <= -1) grp.silent = (grp.silent || 0) + 1;
   /* Each type is fed by a different number of questions, so raw counts favour the type with the most questions.
      Compare each count with what random answers would give (in standard deviations) and take the one that stands out most. */
@@ -934,7 +940,8 @@ function compute() {
   else if (!solid) { let best = -Infinity; for (const g of ['silent', 'collector', 'sprinter', 'wanderer', 'autopilot']) { const z = stands(g); if (grp[g] && z > best) { best = z; arch = g; } } }
   const cnt = {}; bad.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; });
   const badU = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || PRIORITY.indexOf(a) - PRIORITY.indexOf(b));
-  return { o, lv, show: shown(o), v, skills, stick, patt, cal, badU, good: [...good], arch, selfGap, rec, nUnknown: unknown.length };
+  const holds = badU.slice(0, 3), named = [arch, ...holds];   // what the reader sees
+  return { o, lv, show: shown(o), v, skills, stick, patt, cal, badU, holds, good: [...good].filter(g => !AGAINST[g]?.some(x => named.includes(x))), arch, selfGap, rec, nUnknown: unknown.length };
 }
 /* The fix as shown: "or" between two right answers follows the page language. */
 const fixOf = b => (lang() === 'ru' ? b.f.replace('(or ', '(или ') : b.f);
@@ -968,7 +975,7 @@ function resultHTML() {
   const at = th => Math.min(100, Math.max(0, (th - 0.5) / L.length * 100)), loP = Math.min(at(r.o.lo), 100 * TOP / L.length), hiP = Math.max(at(r.o.hi), 100 / L.length);   // off either end of the scale, the band fills the last level
   const selfLine = r.selfGap >= 1 && r.lv.i < TOP ? lx.selfHi : r.selfGap <= -1 ? lx.selfLo : '';
   const A = ARCH[r.arch][k];
-  const holds = r.badU.slice(0, 3).map(h => { const x = HABIT_INFO[h]; return `<li><h4>${esc(x.n[k])}</h4><p>${esc(x.w[k])}</p><p class="try"><b>${esc(lx.fixIt)}:</b> ${esc(x.f[k])}</p></li>`; }).join('');
+  const holds = r.holds.map(h => { const x = HABIT_INFO[h]; return `<li><h4>${esc(x.n[k])}</h4><p>${esc(x.w[k])}</p><p class="try"><b>${esc(lx.fixIt)}:</b> ${esc(x.f[k])}</p></li>`; }).join('');
   const works = r.good.map(g => `<li>${esc(GOOD_INFO[g][k])}</li>`).join('');
   // mistakes
   const ms = [];
@@ -982,9 +989,14 @@ function resultHTML() {
   const low = s => s.charAt(0).toLowerCase() + s.slice(1);
   const goals = S.goals.map(x => x === 'own' ? (S.goalOwn || '').trim().replace(/[.\s]+$/, '') : low(GOALS.find(g => g[0] === x)[1 + k])).filter(Boolean).join('; ');
   const tgText = lang() === 'ru'
-    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на бесплатное пробное занятие.`
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на пробное занятие.`
     : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
+  // The smaller first step, as at the end of /english/. Not at A1: a minute of speaking is too much to ask there.
+  const vm = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(lang() === 'ru'
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}. Вот голосовое на минуту — по-английски.`
+    : `Hi! I took your English test. It puts me at ${said(r)}. Here's a 60-second voice message in English.`)}`;
+  const alt = r.show[0] === 0 ? '' : `<p class="res__alt">${esc(lx.alt[0])} <a class="lede__link" href="${esc(vm)}" target="_blank" rel="noopener">${esc(lx.alt[1]).replace('60-second', '<span class="nobr">$&</span>')}</a>${esc(lx.alt[2])}</p>`;
   const cta = esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>');
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
@@ -1010,6 +1022,7 @@ function resultHTML() {
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
     <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
     <p class="muted">${esc(lx.ctaP)}</p>
+    ${alt}
     <p class="quick"><button class="tlink" id="share">${esc(lx.share)}</button><button class="tlink" id="again">${esc(lx.again)}</button></p>
     <p id="shMsg" class="fmsg" role="status"></p>
     <details><summary>${esc(lx.how)}</summary>${howHTML()}</details></div>
@@ -1050,8 +1063,7 @@ function bind() {
     if (b.id === 'restart') { if (confirm(t().sure)) { S = fresh(); save(); go('intro'); } return; }
     if (b.id === 'undo') return undo();
     if (b.id === 'share') return shareResult();
-    if (d.role) { S.role = d.role; keepGoals(); save(); return render(); }
-    if (d.field) { S.field = d.field; save(); return render(); }
+    if (d.field) { S.field = d.field; keepGoals(); save(); return render(); }
     if (d.goal) {
       const on = !S.goals.includes(d.goal); if (on && S.goals.length >= MAXGOALS) return;
       S.goals = on ? [...S.goals, d.goal] : S.goals.filter(g => g !== d.goal); save(); render(); if (on && d.goal === 'own') $('goalOwn')?.focus(); return; }
@@ -1133,6 +1145,7 @@ function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'
 let INTRO = $('app').innerHTML, drawn = false;
 const HINT = document.querySelector('.tools__hint')?.getAttribute('href') || '/english/#contact';
 S = load() || fresh();
+if ('role' in S) { if (S.role !== 'nonit') S.field = S.role && 'it'; delete S.role; }   // saved when an IT job was asked for first
 if (!S.goals) { S.goals = S.goal ? [S.goal] : []; delete S.goal; if (S.sc === 'role') keepGoals(); }   // saved when the test took one goal
 ROOT.classList.add('has-test');
 bind(); render();

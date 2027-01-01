@@ -129,7 +129,8 @@ Shared files, each with one job, plus one HTML file per page:
   .origin__mark, .tools__hint`), never on text links. Plus the routed
   collage view and its lightbox, the specimen reveal and permalinks, the
   method cards' keyboard reach, "Test yourself" (English), the who-rows' Telegram
-  prefills and the phone contact bar.
+  prefills, the phone contact bar and the line for whoever comes back from
+  Telegram (`initSent`).
 - **`style.css`**: one `:root` token block (colours, fonts, easing,
   spacing) feeding every rule; no other file defines a colour or a
   duration. The headline's rise and the masthead mark's drawing are CSS
@@ -189,6 +190,10 @@ Match internal links in CSS or JS by `href^=`, since Russian pages add
 
 Match whichever pattern the surrounding block uses; don't invent a third.
 
+In Russian write ordinary spaces: the build glues one-letter words and dashes to
+their neighbours (`no_stranded_words` in `tools/build/site.py`), so the static
+files don't show it.
+
 ### The reveal/motion system
 
 One easing curve: `cubic-bezier(.16, 1, .3, 1)`, defined once as `--e` in
@@ -234,15 +239,16 @@ Accents are non-text ink only (rules, underlines, glyphs, display numerals),
 charcoal. The one exception, `.mark--specimen` / `.mark--target`, uses the
 text-safe `--amber-text` / `--green-text`.
 
-`--sage` / `--sage-on` are green thinned into the page: the ground of one
-thing, the message button in a discipline page's hero (`.page-cta--msg`, a
-square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
-reads on them; don't spread them to other blocks.
+`--offer` is `--green` as a solid ground (6% darker on charcoal), in one place: the message button in a
+discipline page's hero (`.page-cta--msg`, a square-cornered speech bubble
+without an arrow; Igor, 2026-12-22). It was sage until 2027-01-01, 1.3:1 from the
+page. Its words are `--offer-ink`. Don't spread it to other blocks: it works
+because nothing else is solid.
 
 `--message` is the ground of one other thing: the contact headline on the four
 pages, the same speech bubble grown up, its tail towards the portrait (on home,
-the figure at the table). It is `--sage` on cream and a greener mix on charcoal,
-where sage at that size vanished. Igor saw it in solid green too and took this
+the figure at the table). It is `--sage`, green thinned into the page, in both
+themes, and `--fg` reads on it. Igor saw it in solid green too and took this
 one, and had it instead of a whole green contact section (2026-12-24). The
 notes' ending keeps its plain headline.
 
@@ -258,7 +264,7 @@ held at `opacity: 0` until `theme.js` confirms Lora has loaded
 
 ## Outstanding and placeholder content
 
-Search for `PLACEHOLDER`: the chess and climbing pages have no testimonials
+Search for `PLACEHOLDER`: the chess page has no testimonials
 yet, and some note fields wait on Igor. `SITE-PLAN.md` lists what is open
 and the questions for Igor. There is deliberately **no
 canonical in the source files**: the build writes each language's own (`/`
@@ -279,7 +285,9 @@ These came from Igor directly, so nothing in the code says them:
   `lichess.org/@/yngvibrychenka`), **7c redpoint and Kilter**, said as one
   figure (Igor, 2026-12-22; before that two separate grades). Coaching outcomes, as
   the pages word them: **C2 · IELTS 9** (Igor's own English), **30+
-  students to 1800+** (chess), **5,000+ analysed games** (the chess pattern bank). Nothing
+  students to 1800+** (chess), **5,000+ analysed games** (the chess pattern bank), **50+
+  climbers back from injury or up a grade** (climbing; Igor, 2026-12-30: it counts
+  those who recovered or improved, not everyone he has coached). Nothing
   beyond these is asserted about outcomes.
 - **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
   (Igor, 2026-12-21; it was Latin in both before). Every Russian twin
@@ -299,10 +307,13 @@ These came from Igor directly, so nothing in the code says them:
   the contact text and the search description say the rest.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
-  only page with testimonials (all real, from Igor's LinkedIn
-  recommendations; the two in Russian show only on the Russian page, and
+  page with nine testimonials (all real, from Igor's LinkedIn
+  recommendations; climbing has seven, sent to Igor directly and shown
+  whole, 2026-12-30; the two in Russian show only on the Russian page, and
   the seven in English are translated there, each marked «Перевод с
   английского»: never a translation without the mark, Igor, 2026-12-22).
+  The mark is a switch to the original (Igor, 2026-12-30): mark the
+  English paragraph `data-original="en"` and the build keeps it.
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Every plateau / is a
   habit." / "Каждое плато — / это привычка."), §01 the mark with three
@@ -323,18 +334,27 @@ These came from Igor directly, so nothing in the code says them:
   pages as everywhere (Igor, 2026-12-15). The way back is "Igor Shatsev /"
   above the title; the three group links sit beside the count. Three groups,
   **English, then chess, then climbing**, unnumbered.
-- **Contact channels: Telegram, LinkedIn, the page's own, then email, in
-  that order** (Igor, 2026-12-22; email also stands as "or by email" under
-  the CTA). The page's own is Lichess on chess and Instagram on climbing;
-  home and English have none. Notes follow their shelf. Telegram's line says
+- **Contact channels: Telegram, the page's own, then email, in that order**
+  (Igor, 2026-12-22; email also stands as "or by email" under the CTA). The
+  page's own is LinkedIn on home and English, Lichess on chess and Instagram
+  on climbing; LinkedIn came off those two because the profile is about
+  English (Igor, 2026-12-30). Notes follow their shelf. Telegram's line says
   "I usually reply within a day".
   **One price, "from $20"** ("от 20 $"; per session on climbing), in two
   places on each discipline page: a fourth figure in the hero's facts row
-  and a clause in the contact text (Igor, 2026-12-21). No other prices, and
+  and the second of the contact text's three parts (`.terms`: the trial, after
+  that, what to write; 2027-01-01) (Igor, 2026-12-21). No other prices, and
   none on home. Home doesn't repeat the offer: none in its hero or at
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).
   Every contact section says what happens next (message,
   30-minute trial, a plan).
+- **The Google rating ("5.0", 15 reviews; read off the listing 2026-12-30)**
+  stands on one line under the English page's message button and under the
+  reviews on home, linked to the listing. It ages: change both together
+  (`tests/test_said.py`). Not on chess or climbing unless some of those reviews
+  turn out to be about them.
+- **A review stands once on a page** (Igor, 2027-01-01): the English page's
+  ninth is under its opening (`#said`), so it isn't in the row.
 - **The theme follows the OS** until the reader picks one with the theme
   control.
 - **Motion and the pointer:** Igor likes the magnetic pull on controls and

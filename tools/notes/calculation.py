@@ -111,7 +111,7 @@ INTRO = "\n".join([
 SECTIONS += [
     ("first-idea", "The trap", "Ловушка", "Your first idea is lying to you", "Первая идея тебе врёт", "\n".join([
         PUZZLE,
-        P("This study changed the way I calculate.", "После этого исследования я стал считать по-другому."),
+        P("This study changed the way I calculate.", "После этого исследования я стал считать варианты по-другому."),
         P("Merim Bilalić and his colleagues showed strong players a position with a well-known trick in it: a smothered mate in five. But there was also a mate in three. Less familiar, but faster.",
           "Мерим Билалич с коллегами показывал сильным шахматистам позицию с известным приёмом: спёртый мат в пять ходов. Но там был и мат в три. Менее знакомый, зато быстрее."),
         P("They found the smothered mate and got stuck on it. They said they’d looked for something better. The eye tracker said otherwise. Their eyes kept going back to the squares of the mate they’d already found. They thought they were looking for something new, but they were going in circles.",
@@ -209,6 +209,6 @@ NOTE = dict(
     contact_lede_en="Want to see where your own calculation stops? Tell me your rating and what you play. [[The 30-minute trial lesson is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Хотите увидеть, где обрывается ваш расчёт? Напишите свой рейтинг и во что играете. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
     tg_en="Hi! I came from your note about calculation. I’d like to book a free trial chess lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про расчёт вариантов. Хочу записаться на бесплатное занятие по шахматам.",
+    tg_ru="Здравствуйте! Я с вашей заметки про расчёт вариантов. Хочу записаться на пробное занятие по шахматам.",
 )
 NOTE["minutes"] = max(1, round(words() / 220))

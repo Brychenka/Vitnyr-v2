@@ -56,7 +56,7 @@ FIGURE = ladder([
    "Рис. 1. Drink, {{drank}}, {{drunk}}: вторая форма — для того, что было, третья — после have.", "fig-drunk")
 
 MSG_EN = "Hi! I took the test in your note about “drank”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «drank»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «drank»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -77,7 +77,7 @@ def body(note):
               f"The first reason is sound: the {ipa('[ʌ]')} in drunk comes more naturally to a Russian speaker than the open {ipa('[æ]')} in drank, and the brain takes the easy way out. It’s also the word you hear all the time in films and memes, where it means пьяный, so it’s the first form that comes to mind. The verb table and the movements of your mouth live in different kinds of memory, so tie the form to the movement. [[If your jaw didn’t drop, you said drunk.]] Other verbs follow the same i → a → u pattern:",
               f"Первая причина — звук: {ipa('[ʌ]')} в drunk привычнее для русского речевого аппарата, чем открытый {ipa('[æ]')} в drank, и мозг выбирает путь наименьшего сопротивления. К тому же drunk постоянно звучит в фильмах и мемах в значении «пьяный», поэтому оно первым приходит в голову. Таблица глаголов и произношение живут в разных типах памяти, так что форму надо связать с мышечной памятью. [[Если челюсть не опустилась, вы сказали drunk.]] По той же схеме i → a → u меняются и другие глаголы:"),
         pull([
-            ("пить", "drink · drank · drunk", both("the one people get wrong", "с ним и сбиваются")),
+            ("пить", "drink · drank · drunk", both("the one people get wrong", "здесь и путаются")),
             ("начинать", "begin · began · begun", both("the same i → a → u", "та же схема i → a → u")),
             ("петь", "sing · sang · sung", both("the same i → a → u", "та же схема i → a → u")),
             ("плавать", "swim · swam · swum", both("the same i → a → u", "та же схема i → a → u")),
@@ -128,6 +128,6 @@ NOTE = dict(
     contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “drank”. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «drank». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «drank». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

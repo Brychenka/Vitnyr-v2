@@ -24,9 +24,9 @@ def test_switch_to_russian_updates_dom_and_button(open_site):
     assert html.get_attribute("lang") == "ru"
     assert page.locator(".masthead .langswitch").inner_text().strip() == "EN"
     # a data-en/data-ru node now shows its Russian text
-    eyebrow_city = page.locator('.eyebrow span[data-ru="Ереван"]')
+    eyebrow_city = page.locator('.eyebrow span[data-ru="Ереван и онлайн"]')
     # text_content(), not inner_text(): the eyebrow is text-transform:uppercase
-    assert eyebrow_city.text_content().strip() == "Ереван"
+    assert eyebrow_city.text_content().strip() == "Ереван и онлайн"
 
 
 def test_data_l_blocks_swap_visibility(open_site):
@@ -270,7 +270,7 @@ def test_row_selection_and_language_compose(open_site):
     ru_clause = row.get_attribute("data-prefill-ru")
     assert ru_clause and ru_clause in text
     # 2026-09-12: base offer text updated to Igor's own CTA wording.
-    assert "бесплатное занятие" in text  # the RU base message (Igor's final wording, 5f2cbaf)
+    assert "на пробное занятие" in text  # Igor, 2026-12-30: only the 30-minute trial is free
     assert "screening" not in text     # not a re-encoded English one
     # the selection itself survived the switch
     assert row.locator(".row__pick").get_attribute("aria-pressed") == "true"

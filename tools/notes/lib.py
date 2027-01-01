@@ -37,13 +37,17 @@ def must_sub(pattern, repl, text, flags=0):
 def one_link_bar(tail):
     """The English page's level-test card and two-link phone bar are its own:
     a note ends on its own line to the test (TEST_DOOR), so it keeps the plain
-    bar the other pages have. A page without them passes through."""
+    bar the other pages have: the offer on the left, "Message me" on the right.
+    The English page has room only for the offer. A page without them passes
+    through."""
     if "dock--two" not in tail:
         return tail
     tail = must_sub(r"<!-- The level test's two standing offers.*?</aside>\n", "", tail, re.S)
     tail = must_sub(r'<div class="dock dock--two">\n<a class="dock__test".*?</a>\n(<a class=")dock__msg(".*?</a>)\n</div>', r"\1dock\2", tail, re.S)
+    tail = must_sub(r'<span data-en="Free trial lesson" data-ru="Бесплатный урок">Free trial lesson</span>',
+                    '<span data-en="Message me" data-ru="Написать">Message me</span>', tail)
     return must_sub(r'(\n  )(<span class="dock__v">)',
-                    r'\1<span class="dock__k" data-en="Free trial lesson" data-ru="Бесплатное занятие">Free trial lesson</span>\1\2', tail)
+                    r'\1<span class="dock__k" data-en="Free trial lesson" data-ru="Пробное занятие бесплатно">Free trial lesson</span>\1\2', tail)
 
 
 # ---------------------------------------------------------------- the frame

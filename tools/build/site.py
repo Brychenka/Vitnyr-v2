@@ -9,6 +9,8 @@ source files, into what the live site sends.
    language from its text, hidden text included, so the live site sends one:
    /english/ is the English page, dist/_ru/english/ the Russian one, which
    functions/_middleware.js serves at /english/?lang=ru.
+   The Russian pages also get their line breaks mended (no_stranded_words): the
+   rule is applied here, so nobody has to remember it when writing.
 2. Engravings out of the HTML. They were 80% of the home page's weight and
    held up everything after them. Each large decorative drawing below the
    first screen becomes a file of its own, named by its content (so the footer
@@ -125,7 +127,10 @@ def one_language(root, lang):
     html.attrs["data-only"] = lang          # theme.js: the other language is another address
     for n in nodes:
         if n.attrs.get("data-l") == other:
-            n.parent.kids.remove(n)
+            if "data-original" in n.attrs:
+                del n.attrs["data-l"]       # a translated review keeps its original, hidden until asked for
+            else:
+                n.parent.kids.remove(n)
         # what a screen reader says; the twin has done its work here
         for attr, twin in (("alt", "data-alt-ru"), ("aria-label", "data-label-ru")):
             ru = n.attrs.pop(twin, None)
@@ -157,12 +162,46 @@ def one_language(root, lang):
     if ru_title:
         title.kids = [ru_title]
     card = meta["og:image"].attrs["content"].replace(".png", "-ru.png") if "og:image" in meta else None
+    no_stranded_words(next(n for n in nodes if n.tag == "body"))
     for key, value in {"og:title": ru_title, "twitter:title": ru_title,
                        "description": ru_desc, "og:description": ru_desc, "twitter:description": ru_desc,
                        "og:locale": "ru_RU", "og:locale:alternate": "en_US", "og:url": url,
                        "og:image": card, "twitter:image": card}.items():
         if value and key in meta:
             meta[key].attrs["content"] = value
+
+
+INLINE = set("a abbr b cite code em i mark q s small span strong sub sup u".split())
+NBSP = "\u00a0"
+ONE_LETTER = re.compile(r"(?<![\w-])([а-яё])[ \t\n]+(?=\S)", re.I)
+DASH = re.compile(r"(?<=\S)[ \t\n]+(?=[—–](?:\s|$))")
+
+
+def glue(text):
+    return DASH.sub(NBSP, ONE_LETTER.sub(rf"\1{NBSP}", text))
+
+
+def no_stranded_words(node):
+    """Russian typography: a one-letter word («в», «и», «с») doesn't end a line
+    and a dash doesn't start one, so the space there is a non-breaking one. A
+    text next to a link or bold words is glued across the tag too."""
+    if node.tag in ("script", "style", "svg", "pre"):
+        return
+    if "data-ru" in node.attrs:             # theme.js writes this one in again on load
+        node.attrs["data-ru"] = glue(node.attrs["data-ru"])
+
+    def inline(i):
+        return 0 <= i < len(node.kids) and isinstance(node.kids[i], Node) and node.kids[i].tag in INLINE
+    for i, k in enumerate(node.kids):
+        if isinstance(k, Node):
+            no_stranded_words(k)
+            continue
+        k = glue(k)
+        if inline(i + 1):
+            k = re.sub(r"(?<![\w-])([а-яё])[ \t\n]+$", rf"\1{NBSP}", k, flags=re.I)
+        if inline(i - 1):
+            k = re.sub(r"^[ \t\n]+(?=[—–](?:\s|$))", NBSP, k)
+        node.kids[i] = k
 
 
 def hashed(name, suffix, data):

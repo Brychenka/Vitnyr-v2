@@ -298,6 +298,19 @@ def test_a_discipline_photo_stands_beside_its_title(open_site, path, lang, vp):
     assert r["cta"] <= vp[1]
 
 
+@pytest.mark.parametrize("vp", [(744, 1026), (768, 1024), (820, 1180)])
+def test_a_tablets_first_screen_shows_igor_not_a_plant(open_site, vp):
+    """The English photo is upright: across a tablet it was 864px tall, and the
+    first screen ended at his hair. Face: 31-51% of the photo's height."""
+    page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, path="english/", reduced_motion=True)
+    slot, img = [page.locator(f".page-hero__photo {s}").bounding_box() for s in (".collage__slot", "img")]
+    assert abs(slot["width"] / slot["height"] - 1.5) < .01
+    assert abs(img["height"] - slot["height"]) < 1      # cropped by object-fit, not cut off below
+    drawn = slot["width"] * 1.25
+    chin = slot["y"] - (drawn - slot["height"]) * .48 + drawn * .51
+    assert slot["y"] < chin < vp[1]
+
+
 @pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
 def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
     """At the 52px phone floor it took four lines, «это» alone on the third."""
@@ -315,7 +328,7 @@ def test_ledes_do_not_end_on_one_stranded_word(open_site, path, lang):
     """text-wrap: pretty on running text (2026-12-15)."""
     for width in (375, 768, 1280):
         page, _ = open_site(lang=lang, path=path, viewport={"width": width, "height": 900}, reduced_motion=True)
-        bad = page.evaluate("""() => [...document.querySelectorAll('.stand, .sec__lede p, .contact__text p')]
+        bad = page.evaluate("""() => [...document.querySelectorAll('.stand, .sec__lede p, .contact__text p, .terms dd')]
             .filter(el => el.offsetParent).filter(el => {
                 let last = 0; const tops = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
                 while (w.nextNode()) for (const m of w.currentNode.textContent.matchAll(/\\S+/g)) {
@@ -528,7 +541,7 @@ def test_contact_cta_prefill_text_is_localized(open_site):
     assert ru_href.startswith("https://t.me/vitnyr?text=")
     # decodes to Cyrillic, not a re-encoded copy of the English string
     decoded = page.evaluate("href => decodeURIComponent(href.split('?text=')[1])", ru_href)
-    assert "бесплатное занятие" in decoded  # Igor's final RU wording (5f2cbaf)
+    assert "на пробное занятие" in decoded  # Igor, 2026-12-30
 
 
 def test_see_the_work_reads_at_full_foreground_and_underlined_at_rest(open_site):
@@ -773,14 +786,14 @@ CHANNEL_PAGES = ["index.html", "english/", "chess/", "climbing/", "notes/agree/"
 @pytest.mark.parametrize("path", CHANNEL_PAGES)
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_channels_share_one_row_from_1100px(open_site, path, lang):
-    """The contact channels: one ruled row of three or four from 1100px on every page
+    """The contact channels: one ruled row of three from 1100px on every page
     (the notes' ending had it first), the names at the pull-line size."""
     for width in (1100, 1280):
         page, _ = open_site(viewport={"width": width, "height": 900}, path=path, lang=lang)
         items = page.locator("#contact .channels > li")
         count = items.count()
         tops = {round(items.nth(k).bounding_box()["y"]) for k in range(count)}
-        assert count in (3, 4) and len(tops) == 1, (width, count, tops)
+        assert count == 3 and len(tops) == 1, (width, count, tops)
         for k in range(count):
             box = items.nth(k).locator("a").bounding_box()
             assert box["x"] + box["width"] <= width, "a channel runs off the screen"
@@ -795,7 +808,8 @@ def test_channels_share_one_row_from_1100px(open_site, path, lang):
 def test_channels_stack_below_1100px(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 900}, path="chess/")
     items = page.locator("#contact .channels > li")
-    ys = [items.nth(k).bounding_box()["y"] for k in range(4)]
+    assert items.count() == 3
+    ys = [items.nth(k).bounding_box()["y"] for k in range(3)]
     assert ys == sorted(set(ys))
 
 
@@ -870,9 +884,10 @@ def test_name_story_sits_right_under_the_doors(open_site, width):
 @pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("width", [320, 375, 1280])
 def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width):
-    """Igor, 2026-12-22: a sage message bubble, no arrow, where the offer was
-    a line of text. Its words clear 4.5:1 at rest and under the pointer, and
-    its tail, drawn below the box, never touches the link after it."""
+    """Igor, 2026-12-22: a message bubble, no arrow, where the offer was a line
+    of text; solid green since 2027-01-01, and 3:1 or better from the page. Its
+    words clear 4.5:1 at rest and under the pointer, and its tail, drawn below
+    the box, never touches the link after it."""
     page, _ = open_site(path=path, theme=theme, lang=lang, viewport={"width": width, "height": 812},
                         has_touch=width < 600, reduced_motion=True)
     b = page.locator("#hero .page-cta--msg")
@@ -880,14 +895,15 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
     look = """e => { const lum = c => { const [r, g, b] = c.match(/[\\d.]+/g).slice(0, 3).map(v => { v /= 255;
             return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
         const ground = getComputedStyle(e, '::before').backgroundColor, a = lum(getComputedStyle(e).color), g = lum(ground);
-        return {ground, page: getComputedStyle(document.body).backgroundColor,
+        const p = lum(getComputedStyle(document.body).backgroundColor);
+        return {ground, stands: (Math.max(p, g) + .05) / (Math.min(p, g) + .05),
                 ratio: (Math.max(a, g) + .05) / (Math.min(a, g) + .05)}; }"""
     rest = b.evaluate(look)
-    assert rest["ground"] != rest["page"] and rest["ratio"] >= 4.5, rest
+    assert rest["stands"] >= 3 and rest["ratio"] >= 4.5, rest
     b.focus()
     on = b.evaluate(look)
     assert on["ground"] != rest["ground"] and on["ratio"] >= 4.5, on
-    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions > a").nth(1).bounding_box()
+    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions a").nth(1).bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= width
     assert box["height"] >= 44
     beside = after["x"] >= box["x"] + box["width"]

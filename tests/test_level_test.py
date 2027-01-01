@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 import pytest
 
-from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow
+from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow, there_and_back
 
 PATH = "english/test/"
 HTML = (REPO_ROOT / PATH / "index.html").read_text()
@@ -26,14 +26,13 @@ def tap(page, selector):
     page.locator(selector).first.click()
 
 
-def sit(page, until="result", role="dev", goal="interview", level="4"):
+def sit(page, until="result", field="it", goal="interview", level="4"):
     """Answers everything right up to a screen (or to the end)."""
     def at():
         return page.evaluate(STATE)["sc"] if page.evaluate(STATE) else "intro"
     steps = {
         "intro": lambda: tap(page, "#start"),
-        "role": lambda: (tap(page, f"[data-role={role}]"), role == "nonit" and tap(page, "[data-field=health]"),
-                         tap(page, f"[data-goal={goal}]"), tap(page, "#nx")),
+        "role": lambda: (tap(page, f"[data-field={field}]"), tap(page, f"[data-goal={goal}]"), tap(page, "#nx")),
         "self": lambda: tap(page, f"[data-self='{level}']"),
         "study": lambda: tap(page, "#nx"),
         "rf": lambda: tap(page, "[data-rf='%d']" % page.evaluate(
@@ -67,29 +66,65 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     sit(page)
     assert page.locator(".big span").inner_text() in LEVELS
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
-    # under the level, for phones and tablets, and at the end: the same message
-    assert links.count() == 2
+    # under the level, for phones and tablets, and at the end: the same message;
+    # then the smaller step, a voice message
+    assert links.count() == 3
+    voice = unquote(links.nth(2).get_attribute("href"))
+    assert "It puts me at " in voice and "60-second voice message" in voice and "trial" not in voice
     assert links.nth(0).get_attribute("href") == links.nth(1).get_attribute("href")
     assert not links.nth(0).is_visible() and links.nth(1).is_visible()
     assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
+    # back from Telegram, the app is offered the same result (test_sent.py)
+    there_and_back(page, links.nth(1))
+    app, mail = [a.get_attribute("href") for a in page.locator(".sent a").all()]
+    assert unquote(app).split("text=")[1] == unquote(links.nth(1).get_attribute("href")).split("text=")[1]
+    assert mail == "mailto:igor@vitnyrcoach.com"   # no contact section here to take it from
     console_guard.assert_clean()
 
 
 def test_a_russian_sitting_outside_it(open_site, console_guard):
     page, _ = open_site(path=PATH, lang="ru", reduced_motion=True, viewport=NARROW, has_touch=True)
     console_guard.watch(page)
-    sit(page, role="nonit", goal="travel", level="2")
+    sit(page, field="health", goal="travel", level="2")
     assert "Ваши навыки" in page.locator("#app").inner_text()
     assert not horizontal_overflow(page)
     console_guard.assert_clean()
 
 
+def test_everyone_answers_one_question_about_what_they_do(open_site):
+    """It used to open with eight IT jobs and "Not in IT", and never used the
+    job: a student had to say what they weren't before finding themselves."""
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True, viewport=NARROW, has_touch=True)
+    sit(page, until="role")
+    fields = page.locator("[data-field]")
+    assert fields.evaluate_all("b => b.map(x => x.dataset.field)")[:2] == ["it", "student"]
+    goals = lambda: page.locator("[data-goal]").evaluate_all("b => b.map(x => x.dataset.goal)")
+    for i in range(fields.count()):
+        tap(page, f"[data-field] >> nth={i}")
+        assert page.locator("[data-field][aria-pressed=true]").count() == 1
+        assert ("interview" in goals()) == (i == 0)      # the IT goals are for IT
+
+
+@pytest.mark.parametrize("role,field,now", [("dev", "", "it"), ("new", "", "it"), ("nonit", "health", "health"), ("nonit", "", ""), ("", "", "")])
+def test_a_sitting_saved_before_the_one_question_carries_on(open_site, role, field, now):
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page, until="self")
+    page.evaluate("""([role, field]) => { const s = JSON.parse(localStorage.getItem('vitnyr-test-v2'));
+        s.role = role; s.field = field; localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""", [role, field])
+    page.reload()
+    tap(page, "#undo")
+    state = page.evaluate(STATE)
+    assert (state["field"], state["sc"], "role" in state) == (now, "role", False)
+    pressed = page.locator("[data-field][aria-pressed=true]").evaluate_all("b => b.map(x => x.dataset.field)")
+    assert pressed == ([now] if now else [])
+
+
 def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
     sit(page, until="role")
-    tap(page, "[data-role=dev]")
+    tap(page, "[data-field=it]")
     offered = page.locator("[data-goal]").all_inner_texts()
     goals = ["life", "interview", "own"]
     for goal in goals:
@@ -110,10 +145,27 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     assert len(plan) == 5
     assert "outside work" in plan[0] and "$& money" in plan[1] and "Mock interviews" in plan[2]
     # Igor gets them in the message too, in the language the reader is in
-    message = lambda: unquote(page.locator('#contact a[href^="https://t.me/"]').get_attribute("href").split("?text=")[1])
+    message = lambda: unquote(page.locator('#contact .tcta[href^="https://t.me/"]').get_attribute("href").split("?text=")[1])
     assert "My goals: everyday life and travel; read papers for $& money; pass interviews. I’d like" in message()
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
+
+
+def test_a_first_level_result_asks_for_no_voice_message(open_site):
+    """A minute of spoken English is too much to ask at A1; the lesson stays."""
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page)
+    assert page.locator(".res__alt").count() == 1
+    # knows none of the words, says so, and gets the rest wrong
+    page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('vitnyr-test-v2'));
+        s.self = 0; Object.keys(s.rf).forEach(i => { s.rf[i] = false; });
+        s.bugs.forEach(b => { b.ok = false; }); s.sen.forEach(x => { x.ok = false; });
+        Object.values(s.logAns).forEach(a => { a.ok = false; });
+        localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""")
+    page.reload()
+    assert page.locator(".big span").inner_text() in ("A1", "A1–A2")
+    assert page.locator(".res__alt").count() == 0
+    assert page.locator("#contact .tcta").count() == 1
 
 
 def test_a_sitting_saved_with_one_goal_still_opens(open_site):
@@ -123,6 +175,46 @@ def test_a_sitting_saved_with_one_goal_still_opens(open_site):
     page.evaluate("() => { const s = " + STATE + "; s.goal = s.goals[0]; delete s.goals; localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }")
     page.reload()
     assert page.locator(".plan li").all_inner_texts() == plan
+
+
+# Which answer to each of the ten habit questions, and what the result then shows. A saved sitting holds the answers,
+# not the result, so one finished before this rule gets it too.
+HABIT_ANSWERS = [1, 1, 2, 0, 0, 1, 2, 2, 2, 1]   # no habit named; retrieval, errorlog, chunks and noticing to praise
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_a_result_never_praises_the_opposite_of_what_it_says(open_site, lang):
+    page, _ = open_site(path=PATH, lang=lang, reduced_motion=True)
+    sit(page)
+    cases = [   # question: answer, the habit named, the type, the good points shown
+        ({1: 0, 2: 0, 7: 0, 9: 0}, [], ("The Engineer", "Инженер"),
+         ["retrieval", "spacing", "output", "errorlog", "chunks", "noticing", "target", "wtc"]),
+        ({2: 0, 3: 1, 9: 0}, ["avoid"], ("The Engineer", "Инженер"), ["retrieval", "chunks", "noticing"]),
+        ({1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["retrieval", "errorlog", "chunks", "noticing"]),
+        ({4: 1}, ["words"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
+        ({4: 2}, ["nocapture"], ("The Collector", "Коллекционер"), ["retrieval", "errorlog"]),
+        # not reviewing words has a line of its own, unless "no regular practice" already covers it
+        ({0: 3}, ["norevisit"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        ({0: 3, 1: 3}, ["noreview"], ("The Sprinter", "Спринтер"), ["errorlog", "chunks", "noticing"]),
+        # whoever practises a little most days is told neither "no regular practice" nor "you study in bursts"
+        ({0: 3, 1: 0}, ["norevisit"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({0: 0, 1: 0}, ["reread"], ("The Engineer", "Инженер"), ["spacing", "errorlog", "chunks", "noticing"]),
+        ({1: 0, 5: 3}, [], ("The Engineer", "Инженер"), ["retrieval", "spacing", "errorlog", "chunks"]),
+        # here only the type says the opposite
+        ({3: 2, 7: 0}, ["forget"], ("The Wanderer", "Странник"), ["retrieval", "chunks", "noticing"]),
+        ({5: 2, 8: 1}, ["pretend"], ("The Silent Expert", "Молчаливый эксперт"), ["retrieval", "errorlog", "chunks"]),
+    ]
+    k = ["en", "ru"].index(lang)
+    plain = lambda texts: [x.replace("\u00a0", " ").replace("’", "'") for x in texts]
+    for answers, habits, kind, good in cases:
+        # every new word known and the self-rating near the score, so only the habits pick the type
+        page.evaluate("""hab => { const s = %s; s.hab = hab; s.self = 5; s.known = Object.fromEntries([...Array(12).keys()].map(i => [i, true]));
+            localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""" % STATE, [answers.get(i, a) for i, a in enumerate(HABIT_ANSWERS)])
+        page.reload()
+        want = page.evaluate("([h, g, k]) => [h.map(x => HABIT_INFO[x].n[k]), g.map(x => GOOD_INFO[x][k])]", [habits, good, k])
+        assert plain(page.locator(".holds h4").all_text_contents()) == want[0], answers
+        assert page.locator(".aname").text_content() == kind[k], answers
+        assert plain(page.locator("h3.mt + ul.plain li").all_text_contents()) == want[1], answers
 
 
 def test_a_double_click_answers_one_word(open_site):
@@ -290,7 +382,7 @@ def test_it_runs_when_the_animation_scripts_never_arrive(open_site):
     assert page.evaluate("!window.gsap && !document.documentElement.classList.contains('js')")
     assert not page.locator(".nojs").is_visible()
     tap(page, "#start")
-    assert page.locator("[data-role=dev]").is_visible()
+    assert page.locator("[data-field=it]").is_visible()
 
 
 @pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
@@ -311,6 +403,34 @@ def test_start_is_on_a_phones_first_screen(open_site, lang, size):
     start, first = page.locator("#start").bounding_box(), page.locator(".parts li").first.bounding_box()
     assert start["y"] + start["height"] <= size[1]
     assert first["y"] > start["y"] + start["height"]
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(768, 700), (1024, 600), (1280, 600), (1440, 780)])
+def test_start_is_on_a_laptops_first_screen(open_site, lang, size):
+    """In a 1280x600 window its foot was at 719px, 824 in Russian, beside an
+    empty half. From 900px the list stands there."""
+    page, _ = open_site(path=PATH, lang=lang, viewport=dict(zip(("width", "height"), size)), reduced_motion=True)
+    start, know = page.locator("#start").bounding_box(), page.locator(".tintro__know").bounding_box()
+    assert start["y"] + start["height"] <= size[1]
+    if size[0] >= 900:
+        lede = page.locator(".tintro > .tlede").bounding_box()
+        assert abs(know["y"] - lede["y"]) < 1 and know["x"] > lede["x"] + lede["width"]
+    else:
+        assert know["y"] > start["y"] + start["height"]
+
+
+def test_russian_lines_break_well_in_the_screens_the_script_writes(open_site):
+    page, _ = open_site(path=PATH, lang="ru", reduced_motion=True)
+    sit(page, until="self")
+    text = page.locator("#app").evaluate("e => e.textContent")
+    assert "\u00a0" in text
+    assert not re.search(r"(?<![\w-])[а-яё] \w|\w [—–] ", text, re.I), text
+
+
+def test_no_lookbehind_in_the_script():
+    """Safari before 16.4 refuses a whole file that has one."""
+    assert "(?<" not in (REPO_ROOT / PATH / "test.js").read_text()
 
 
 def test_a_phones_result_offers_the_lesson_under_the_level(open_site):
@@ -436,6 +556,24 @@ def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     page.wait_for_function(f"!{CARD_ON}")                     # the footer's links are in that corner
     console_guard.assert_clean()
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(900, 700), (1280, 720), (1440, 900), (1920, 1080)])
+def test_the_card_makes_way_for_the_reviews(open_site, lang, size):
+    """Igor, 2027-01-01: folded, it lay over a reviewer's name and the row's own
+    controls. Gone while they are in its corner, whichever way the reader comes."""
+    page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})
+    page.locator(".test-card").wait_for()
+    top, end = page.evaluate("(() => { const r = document.querySelector('#voices').getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; })()")
+    last = end - size[1] * .84                                 # from here on they are above its corner
+    down = list(range(int(top) - size[1] + 20, int(last) - 20, size[1] // 4))
+    for y in down + down[::-1]:
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(f"!{CARD_ON}", timeout=2000)
+    for y in (top - size[1] - 200, last + 20):                 # back as soon as they have passed
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(CARD_ON, timeout=2000)
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])

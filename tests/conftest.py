@@ -221,6 +221,16 @@ def console_guard():
     return Guard()
 
 
+def there_and_back(page, link):
+    """Tap a Telegram link, close the tab it opens, and come back. A headless
+    page is never hidden, so its return is announced by hand."""
+    page.context.route("https://t.me/**", lambda route: route.abort())
+    with page.context.expect_page() as tab:
+        link.click()
+    tab.value.close()
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+
+
 def horizontal_overflow(page) -> bool:
     """True if the document is wider than the viewport (ignoring the parked
     skip link, which lives at left:-9999px by design)."""

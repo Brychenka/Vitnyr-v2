@@ -38,8 +38,12 @@
   // A name for an icon-only button: hidden words, not aria-label, so theme.js
   // changes them with the language like any other [data-en].
   function hiddenWords(en, ru) {
-    var s = document.createElement('span');
+    var s = words(en, ru);
     s.className = 'vh';
+    return s;
+  }
+  function words(en, ru) {
+    var s = document.createElement('span');
     s.setAttribute('data-en', en);
     s.setAttribute('data-ru', ru);
     s.textContent = root.getAttribute('data-lang') === 'ru' ? ru : en;
@@ -208,6 +212,7 @@
   initWhoRows();
   initChain();            // §03 on English, chess and climbing: the rows as a ring of links, a control
   initDock();
+  initSent();
   initTestCard();
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
@@ -216,6 +221,7 @@
   initEarTest();          // an affordance, not motion
   initDecisions();        // chess §01: answer buttons, a control
   initWallSwitch();       // climbing §01: the mistake / the fix, a control
+  initOriginals();        // a translated review's switch, a control
 
   /* ---------- reduced motion: show the finished state and stop ---------- */
   if (reduce) {
@@ -479,6 +485,8 @@
         : ((srcImg && srcImg.srcset) || '');
       img.sizes = '100vw';
       img.alt = (srcImg && srcImg.alt) || '';
+      // a tile with a print of its own keeps it here ('' clears the last one's)
+      img.style.setProperty('--lightbox-filter', fig.style.getPropertyValue('--collage-filter'));
       var en = cap ? (cap.getAttribute('data-en') || '') : '';
       var ru = cap ? (cap.getAttribute('data-ru') || '') : '';
       caption.setAttribute('data-en', en);
@@ -823,11 +831,12 @@
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
       // the four pages' contact headline is a bubble; a note's is text
       el.classList.toggle('on-message', !!hot.closest('.sec--contact:not(.sec--contact-note) .contact__cta'));
+      el.classList.toggle('on-offer', !!hot.closest('.page-cta--msg'));
     });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(HOT)) {
         root.classList.remove('cursor-active');
-        el.classList.remove('is-specimen', 'is-target', 'on-message');
+        el.classList.remove('is-specimen', 'is-target', 'on-message', 'on-offer');
       }
     });
   }
@@ -838,14 +847,68 @@
      halfway out and back to zero at the rim. Past the reduced-motion return.
      The home mark is also a .reveal, so on first hover it drops `transform`
      from its transition list and quickTo owns the channel from then on. */
+  /* ---------- in their words: the original behind a translation ----------
+     A review translated for this page (data-original names the language it was
+     written in) gets a switch in place of its mark. The row's second copy
+     carries it too, since half the time it is the one on
+     screen, so a press turns the review in both. Wired before the
+     reduced-motion return: it is a control, not motion. */
+  function initOriginals() {
+    if (root.getAttribute('data-only') === 'en') return;
+    var cards = [];
+    document.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
+      var card = p.closest('.voice, .said__quote'), mark = card.querySelector('.voice__tr');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'voice__flip';
+      [mark.textContent, 'Оригинал'].forEach(function (words) {
+        b.appendChild(document.createElement('span')).textContent = words;
+      });
+      mark.textContent = '';
+      mark.appendChild(b);
+      card.classList.add('has-original');
+      turn(card, false);
+      cards.push(card);
+    });
+    if (!cards.length) return;
+    // The two words never change, only which one is underlined; a screen
+    // reader hears what is showing and what a press does.
+    function turn(card, on) {
+      card.classList.toggle('is-original', on);
+      card.querySelector('.voice__flip').setAttribute('aria-label', on
+        ? 'Оригинал. Показать перевод с английского'
+        : 'Перевод с английского. Показать оригинал');
+    }
+    // On the row itself, not on the document: the marquee's own click listener
+    // looks at the result, so this one has to have run by then.
+    document.querySelectorAll('.voices__band, .said__quote').forEach(function (home) {
+      home.addEventListener('click', function (e) {
+        var b = e.target.closest('.voice__flip');
+        if (!b) return;
+        var card = b.closest('.voice, .said__quote');
+        var on = !card.classList.contains('is-original');
+        if (card === home) { turn(card, on); return; }   // the one under the opening stands alone
+        var i = Array.prototype.indexOf.call(card.parentNode.children, card);
+        home.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+      });
+    });
+    document.addEventListener('vitnyr:langchange', function () {
+      document.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
+    });
+  }
+
   /* ---------- in their words: the testimonials marquee ----------
      Past the reduced-motion return, so reduced motion keeps the static grid.
-     The list is cloned once (aria-hidden and inert, so screen readers and the
-     tab order meet each quote once) and the track drifts one list-width, then
+     The list is cloned once (aria-hidden, its buttons out of the tab order, so
+     screen readers and the keyboard meet each quote once) and the track drifts one list-width, then
      wraps. The page's scroll steers it: down pushes it left and faster, up
      swings it right, then it eases back to a slow drift. Velocity comes from
      scrollPos() deltas, so native touch scrolling steers it too. Hover holds
-     it, Pause stops it, and it idles while off screen. */
+     it, Pause stops it, and it idles while off screen.
+     The reader can also take the row: a sideways trackpad swipe, a drag with
+     the mouse or a finger, or the two arrows. It then rests before drifting on,
+     the way it was last sent. Everything moves the same `x`, so the loop has no
+     end in either direction. */
   function initVoices() {
     var band = document.querySelector('.voices__band');
     var track = band && band.querySelector('.voices__track');
@@ -857,16 +920,37 @@
     var clone = list.cloneNode(true);
     clone.classList.add('is-clone');
     clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
+    clone.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
+    // a press in the copy works but leaves the focus where it was
+    clone.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
     track.appendChild(clone);
     band.classList.add('is-marquee');
     if (toggle) toggle.hidden = false;
     if (hint) hint.hidden = false;
+    var steps = document.querySelector('.voices__steps');
+    if (steps) steps.hidden = false;
 
+    var REST = 6000;        // ms of quiet after the reader has moved the row
     var BASE = 38;          // px per second at rest
     var loopW = 0, x = 0, dir = -1, speed = 1;
     var held = false, paused = false, visible = false;
+    var reading = false;              // an original is open: the row waits for its reader
     var lastY = scrollPos();
+    var restUntil = 0, glide = 0;     // glide: px per second left from a throw
+    var grab = null;                  // the pointer holding the row
+    var step = null, stepAt = 0, stepTo = 0;   // an arrow's tween: now, and where it lands
+
+    function wrap(v) { v = v % loopW; return v > 0 ? v - loopW : v; }
+    // The reader moves the row: whatever else was moving it stops.
+    function take() {
+      if (step) { step.kill(); step = null; }
+      glide = 0;
+      restUntil = performance.now() + REST;
+    }
+    function push(px) {
+      x += px;
+      if (px) dir = px < 0 ? -1 : 1;
+    }
 
     function measure() {
       loopW = clone.offsetLeft - list.offsetLeft;
@@ -881,11 +965,16 @@
       var dt = Math.min(dtMs || 16, 64) / 1000;
       var v = dy / (dt * 60);                         // px per 60fps frame
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
-      var want = (held || paused) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
+      var taken = !!(grab || step || glide) || performance.now() < restUntil;
+      var want = (held || paused || reading || taken) ? 0 : 1 + Math.min(Math.abs(v) * 0.45, 9);
       speed += (want - speed) * Math.min(1, dt * (want > speed ? 6 : 2.5));
-      x += dir * BASE * speed * dt;
-      x = x % loopW;
-      if (x > 0) x -= loopW;
+      if (!taken) x += dir * BASE * speed * dt;
+      if (glide) {
+        x += glide * dt;
+        glide *= Math.exp(-3.2 * dt);
+        if (Math.abs(glide) < 8) glide = 0;
+      }
+      x = wrap(x);
       // Only while the scroll is pushing it: the row leans into its own
       // direction of travel, then straightens as it settles to the drift.
       var skew = -dir * Math.min(Math.max(speed - 1, 0) * 0.8, 6);
@@ -901,6 +990,137 @@
     if (finePointer) {
       band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
       band.addEventListener('pointerleave', function () { held = false; });
+    }
+
+    /* Trackpad (and shift + wheel). A swipe keeps the axis it began on, so a
+       slightly slanted one never moves the page and the row together; only a
+       clear turn changes it. A sideways one is ours whole: preventDefault
+       keeps the browser from going Back, stopPropagation keeps Lenis out. */
+    var axis = '', wheelAt = 0;
+    band.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !loopW) return;                  // a pinch
+      var ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+      var now = performance.now();
+      if (now - wheelAt > 150) axis = '';
+      wheelAt = now;
+      if (!axis) axis = ax > ay ? 'x' : 'y';
+      else if (axis === 'y' && ax > 4 && ax > ay * 2) axis = 'x';
+      else if (axis === 'x' && ay > 4 && ay > ax * 2) axis = 'y';
+      if (axis !== 'x') return;
+      e.preventDefault();
+      e.stopPropagation();
+      take();
+      push(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+    }, { passive: false });
+
+    /* Drag, mouse or finger. The row is taken only after 5px sideways: until
+       then a finger may be starting to scroll the page, which the browser
+       takes over itself (touch-action: pan-y) and reports as pointercancel. */
+    band.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || e.button !== 0 || !loopW) return;
+      if (step || glide) take();                        // a touch catches it
+      grab = { id: e.pointerId, from: e.clientX, at: e.clientX, live: false, path: [] };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      if (!e.buttons) { release(e); return; }           // let go outside the window
+      if (!grab.live) {
+        if (Math.abs(e.clientX - grab.from) < 5) return;
+        grab.live = true;
+        band.setPointerCapture(e.pointerId);
+        band.classList.add('is-dragging');
+      }
+      take();
+      push(e.clientX - grab.at);
+      grab.at = e.clientX;
+      grab.path.push([performance.now(), e.clientX]);
+      if (grab.path.length > 12) grab.path.shift();
+    }, { passive: true });
+    function release(e) {
+      if (!grab || e.pointerId !== grab.id) return;
+      var g = grab, now = performance.now();
+      grab = null;
+      if (!g.live) return;
+      band.classList.remove('is-dragging');
+      take();
+      if (e.type === 'pointercancel') return;
+      // The throw: the pace of the last 100ms, none if the hand had stopped.
+      var recent = g.path.filter(function (p) { return now - p[0] < 100; });
+      if (recent.length < 2) return;
+      var a = recent[0], b = recent[recent.length - 1];
+      if (b[0] > a[0]) glide = Math.max(-2600, Math.min(2600, (b[1] - a[1]) / (b[0] - a[0]) * 1000));
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+
+    band.addEventListener('click', function (e) {
+      if (!e.target.closest('.voice__flip')) return;
+      take();
+      reading = !!list.querySelector('.is-original');
+    });
+    document.addEventListener('vitnyr:langchange', function () { reading = false; });
+    /* The keyboard on a review's button: the row brings that review on screen
+       and stays. The browser would scroll the band to it instead, which leaves
+       the row off its loop, so that scroll is undone. */
+    band.addEventListener('scroll', function () { band.scrollLeft = 0; });
+    band.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      var card = e.target.closest('.voice'), first = firstCard();
+      take();
+      held = true;
+      band.scrollLeft = 0;
+      x = Math.min(0, edgeFor(first) - card.offsetLeft + first.offsetLeft);
+    });
+    band.addEventListener('focusout', function () { held = false; });
+
+    function firstCard() {
+      return Array.prototype.find.call(list.children, function (c) { return c.offsetWidth; });
+    }
+    // where a card starts when its words stand on the page's left edge
+    function edgeFor(card) {
+      return band.nextElementSibling.getBoundingClientRect().left - band.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(card).paddingLeft);
+    }
+
+    /* The arrows: the next review lands with its words on the page's own left
+       edge. One that is nearly there already is passed over, so a press always
+       moves; quick presses count on from where the last one lands. */
+    function stepBy(way) {
+      if (!loopW) return;
+      // stepAt and stepTo run on past the loop's end, where x has wrapped
+      var at = step ? stepAt : x, from = step ? stepTo : x;
+      take();
+      var cards = Array.prototype.filter.call(list.children, function (c) { return c.offsetWidth; });
+      var edge = edgeFor(cards[0]);
+      var least = cards[0].offsetWidth * 0.3;
+      var move = Infinity;
+      cards.forEach(function (c) {
+        // how far the row travels this way to bring the card to the edge
+        var d = (way * (from - edge + c.offsetLeft - cards[0].offsetLeft)) % loopW;
+        if (d < 0) d += loopW;
+        if (d < least) d += loopW;
+        move = Math.min(move, d);
+      });
+      stepTo = from - way * move;
+      dir = -way;
+      stepAt = at;
+      var p = { x: at };
+      step = gsap.to(p, {
+        x: stepTo, duration: D.hero, ease: EASE,
+        onUpdate: function () { x = stepAt = p.x; },
+        onComplete: function () { step = null; x = stepTo; restUntil = performance.now() + REST; }
+      });
+    }
+    if (steps) {
+      steps.addEventListener('click', function (e) {
+        var b = e.target.closest('.voices__step');
+        if (b) stepBy(Number(b.getAttribute('data-step')));
+      });
+      // Pointer or keyboard on the arrows: the reader is still reading.
+      steps.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+      steps.addEventListener('pointerleave', function () { held = false; });
+      steps.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) held = true; });
+      steps.addEventListener('focusout', function () { held = false; });
     }
 
     if (toggle) {
@@ -1408,6 +1628,8 @@
     // .page-cta only where it already opens Telegram: the quiz's goes to the level test.
     var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta[href*="t.me/"]');
     var draft = document.querySelector('.contact__draft');
+    // the phone bar counts the picks under its offer (style.css, [data-picked])
+    var offer = document.querySelector('.dock__k, .dock__msg .dock__v > span');
     function updateCta() {
       var l = lang();
       var href = cta.getAttribute('data-href-' + l);
@@ -1418,6 +1640,10 @@
         href = BASE + encodeURIComponent(message);
       }
       targets.forEach(function (a) { a.setAttribute('href', href); });
+      if (offer) {
+        if (picked.length) offer.setAttribute('data-picked', (l === 'ru' ? 'В сообщении: ' : 'In your message: ') + picked.length);
+        else offer.removeAttribute('data-picked');
+      }
       if (!draft) return;
       if (message === null) {
         draft.classList.remove('is-in');
@@ -1590,6 +1816,8 @@
           var on = !!i;
           if (on === wrap.classList.contains('is-kid')) return;
           wrap.classList.toggle('is-kid', on);
+          // the contact section's smaller first step has a parent's twin (English)
+          Array.prototype.forEach.call(document.querySelectorAll('.contact__alt [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
           Array.prototype.forEach.call(group.querySelectorAll('button'), function (x, j) { x.setAttribute('aria-pressed', (j === 1) === on ? 'true' : 'false'); });
           rows.forEach(function (li) {
             var twin = li.querySelector('.row__kid'), name = li.querySelector('.row__pick .vh');
@@ -1847,11 +2075,76 @@
     io.observe(contact); if (foot) io.observe(foot);
   }
 
+  /* ---------- after a tap on a Telegram link ----------
+     The link opens the app or a new tab, and this page never learns what came
+     of it. From Russia t.me is mostly blocked or broken (about four in five of
+     OONI's tests, September to December 2026), and some readers have no Telegram.
+     So whoever comes back is told when Igor replies and given two ways round:
+     the app itself, past the t.me page, with the same message, and email.
+     The tap is kept in the tab: a browser inside an app (LinkedIn's) may open
+     the link in place of this page, and Back can then load it afresh. */
+  function initSent() {
+    var KEY = 'vitnyr-sent', tapped = '', from = null;
+    function keep(href) {
+      tapped = href;
+      try { if (href) sessionStorage.setItem(KEY, href); else sessionStorage.removeItem(KEY); } catch (e) {}
+    }
+    try { tapped = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    var box = document.createElement('div');
+    box.className = 'sent';
+    box.setAttribute('role', 'status');
+    document.body.appendChild(box);
+
+    function link(href, en, ru) {
+      var a = document.createElement('a');
+      a.className = 'lede__link';
+      a.href = href;
+      a.appendChild(words(en, ru));
+      return a;
+    }
+    function back() {
+      if (document.hidden || !tapped) return;
+      var mail = document.querySelector('.contact__mail a');
+      var p = document.createElement('p');
+      var x = document.createElement('button');
+      [ words('Sent? I usually reply within a day.', 'Написали? Обычно отвечаю в течение дня.'),
+        document.createElement('br'),
+        words('Didn’t open? Try ', 'Не открылось? Вот '),
+        link('tg://resolve?domain=vitnyr&text=' + (tapped.split('?text=')[1] || ''), 'the app', 'приложение'),
+        words(' or ', ' и '),
+        link(mail ? mail.href : 'mailto:igor@vitnyrcoach.com', 'email me', 'почта'),
+        document.createTextNode('.')
+      ].forEach(function (el) { p.appendChild(el); });
+      x.type = 'button';
+      x.className = 'sent__x';
+      x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      x.appendChild(hiddenWords('Close', 'Закрыть'));
+      x.addEventListener('click', function () {
+        box.classList.remove('is-on');
+        box.textContent = '';
+        if (from) from.focus({ preventScroll: true });
+      });
+      box.textContent = '';
+      box.appendChild(p);
+      box.appendChild(x);
+      box.classList.add('is-on');
+      keep('');
+    }
+    // Delegated: the level test writes its link as it goes.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://t.me/"]');
+      if (a) { keep(a.href); from = a; }
+    });
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('pageshow', back);
+  }
+
   /* ---------- the level test's corner card (English page) ----------
      There from the first moment. Once the reader scrolls it sinks to its
      title and stays there, scrolling up included (a card that rose at every
      look back would be in the way); it opens again at the top of the page.
-     Away only at the footer.
+     Away at the footer, and while the reviews are in its corner: it lay over
+     their names, their Pause and their arrows.
      Never for a reader who closed it, followed it or already has a sitting
      saved. Below 900px style.css hides it: the phone bar carries the link. */
   function initTestCard() {
@@ -1861,7 +2154,7 @@
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
     } catch (e) {}
-    var edge = document.querySelector('.foot-edge'), io = null;
+    var away = {}, watching = [];
     // Two lines, not one, so a nudge of the wheel near the top can't flap it.
     function sink() {
       var y = window.scrollY;
@@ -1871,14 +2164,21 @@
     sink();
     card.classList.add('is-on');
     window.addEventListener('scroll', sink, { passive: true });
-    if (edge && 'IntersectionObserver' in window) {
-      // The footer's own links are in that corner. The top margin reaches over
-      // the whole page above, so a jump past the edge counts too.
-      io = new IntersectionObserver(function (entries) {
-        card.classList.toggle('is-on', !entries[entries.length - 1].isIntersecting);
-      }, { rootMargin: '100000px 0px -64px 0px' });
-      io.observe(edge);
+    function awayWhile(selector, margin) {
+      var el = document.querySelector(selector);
+      if (!el || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        away[selector] = entries[entries.length - 1].isIntersecting;
+        card.classList.toggle('is-on', !Object.keys(away).some(function (k) { return away[k]; }));
+      }, { rootMargin: margin });
+      io.observe(el);
+      watching.push(io);
     }
+    // The footer's own links are in that corner. The top margin reaches over
+    // the whole page above, so a jump past the edge counts too.
+    awayWhile('.foot-edge', '100000px 0px -64px 0px');
+    // the window's last sixth: the title bar, and a little before it gets there
+    awayWhile('#voices', '-84% 0px 0px 0px');
     function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
     card.querySelector('.more-link').addEventListener('click', done);
     // Lying low with no pointer to hover it, a tap on the title brings it up.
@@ -1887,7 +2187,7 @@
     });
     card.querySelector('.test-card__x').addEventListener('click', function () {
       done();
-      if (io) io.disconnect();
+      watching.forEach(function (io) { io.disconnect(); });
       card.classList.remove('is-on');
     });
   }
@@ -2037,7 +2337,7 @@
         natural: 'мимо: так говорят',
         habits: function (l) { return 'Где вы споткнулись: ' + l + '.'; },
         strict: 'Ни одна ошибка не прошла мимо; вы оказались строже самого английского.',
-        clean: 'Всё верно. Следующий навык — сказать так же под давлением, с этого и начинается занятие.'
+        clean: 'Всё верно. Следующий шаг — не ошибаться и в живом разговоре, с этого и начинается занятие.'
       }
     };
     function lang() { return document.documentElement.getAttribute('data-lang') === 'ru' ? 'ru' : 'en'; }

@@ -353,6 +353,30 @@ def test_progress_rule_switches_ink_at_origin(open_site, scheme):
 # over the contact CTA. Colour lives in the stylesheet off --ink-*; main.js
 # only toggles .is-specimen / .is-target on .cursor. ---
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_the_hero_button_is_the_one_solid_green(open_site, theme):
+    """Igor, 2027-01-01: the button is --green itself, so one thing on the page
+    is loud; the contact headline keeps its pale bubble. The dot takes the
+    button's words' ink: either accent would fade on the green."""
+    page, _ = open_site(path="chess/", theme=theme)
+    ground = "s => getComputedStyle(document.querySelector(s), '::before').backgroundColor"
+    assert page.evaluate(ground, ".page-cta--msg") == _resolve_var(page, "--offer")
+    assert page.evaluate(ground, ".contact__cta") == _resolve_var(page, "--sage")
+    page.locator(".page-cta--msg").hover()
+    page.wait_for_timeout(900)
+    dot = page.locator(".cursor__dot").evaluate("el => getComputedStyle(el).backgroundColor")
+    assert dot == _resolve_var(page, "--offer-ink")
+
+
+@pytest.mark.parametrize("path", ["chess/", "notes/calculation/"])
+def test_black_pieces_have_a_heavier_outline_on_charcoal(open_site, path):
+    """Igor, 2026-12-27: there a black piece is nothing but its outline."""
+    look = """[...new Set([...document.querySelectorAll('.piece--b.piece--flat :is(.piece__line, .piece__cut)')]
+        .map(e => getComputedStyle(e).strokeWidth))]"""
+    assert open_site(path=path, theme="dark")[0].evaluate(look) == ["2.1px"]
+    assert open_site(path=path, theme="light")[0].evaluate(look) == ["1.1px"]
+
+
 def test_cursor_takes_target_ink_over_the_contact_cta(open_site):
     # theme="dark": --cursor-active-ink is target green on charcoal but specimen
     # amber on cream (C15), so this assertion is charcoal's.
@@ -886,3 +910,33 @@ def test_specimen_permalink_cold_load_lands_on_it_and_focuses_it(open_site, spec
     assert page.evaluate(f"document.activeElement.id === '{specimen_id}'"), (
         "scroll alone is not navigation — the specimen itself must receive focus"
     )
+
+
+# --- 2026-12-26: what belongs to a revealed line arrives with it. The switch,
+# the numbers, the review controls and "Opens Telegram" were never .reveal, so
+# they stood alone on an empty screen until their line came. ---
+
+@pytest.mark.parametrize("path, line, control", [
+    ("chess/", ".rows__hint", ".chain__for"),
+    ("english/", ".rows__hint", ".chain__for"),
+    ("climbing/", ".chain__stage", ".chain__dots"),
+    ("english/", ".voices__band", ".voices__foot"),
+    ("index.html", ".contact__big", ".contact__via"),
+    ("notes/percent/", ".contact__big", ".contact__via"),
+])
+def test_a_control_waits_for_the_line_it_belongs_to(open_site, path, line, control):
+    page, _ = open_site(path=path)
+    opacity = lambda: page.locator(control).evaluate("el => parseFloat(getComputedStyle(el).opacity)")
+    assert "is-in" not in page.locator(line).get_attribute("class").split()
+    assert opacity() == 0, f"{control} stands without {line}"
+    page.evaluate("sel => document.querySelector(sel).scrollIntoView({block: 'center'})", line)
+    page.wait_for_timeout(1800)
+    assert "is-in" in page.locator(line).get_attribute("class").split()
+    assert opacity() > 0.95
+
+
+def test_a_waiting_control_shows_under_keyboard_focus(open_site):
+    page, _ = open_site(path="chess/")
+    page.locator(".chain__for button").first.evaluate("el => el.focus({preventScroll: true})")
+    page.wait_for_timeout(1200)
+    assert page.locator(".chain__for").evaluate("el => parseFloat(getComputedStyle(el).opacity)") > 0.95

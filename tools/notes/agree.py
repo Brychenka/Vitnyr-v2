@@ -53,7 +53,7 @@ def body(note):
                  [[w, ("register__w", r)] for w, r in FORMS], cls=" register--pairs"),
         # DRAFT for Igor (NQ38): where be + agreed is right.
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Agreed does turn up after be: We’re agreed (formal), It was agreed that we’d wait. But am before plain agree never works.</span>'
-        '<span data-l="ru">Agreed после be бывает: We’re agreed (в официальной речи), It was agreed that we’d wait. А вот перед самим agree am не ставят никогда.</span></p>',
+        '<span data-l="ru">Agreed после be бывает: We’re agreed (в официальной речи), It was agreed that we’d wait. А вот am прямо перед agree не ставят никогда.</span></p>',
     ]))
     why = section("why", "\n".join([
         head2("Russian says it with an adjective.", "По-русски это прилагательное.",
@@ -85,7 +85,7 @@ NOTE = dict(
     card_v=2,  # the first card said "A state or an action?"
     card_spec='I <span class="x">am</span> agree<span class="to">→</span>I <span class="ok">agree</span>',
     h1_en=["An adjective", "or a verb?"], h1_ru=["Прилагательное", "или глагол?"],
-    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] People still understand you, so nobody corrects it, and the mistake lives on for years.",
+    stand_en="“I am agree” is a mistake I hear a lot. The Russian word behind it, {{согласен}}, is an adjective, so am feels right. [[But agree is a verb, and it doesn’t need one.]] Add am anyway and people still understand you, so nobody corrects it, and the mistake lives on for years.",
     stand_ru="«I am agree» я слышу очень часто. Русское {{согласен}} — прилагательное, вот и хочется добавить am. [[А agree — глагол, никакого am ему не нужно.]] Вас всё равно понимают, поэтому никто не поправляет, и ошибка живёт годами.",
     figure=FIGURE,
     comment="/notes/agree/: the English page's first specimen as a note.",
@@ -100,6 +100,6 @@ NOTE = dict(
     contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “I am agree”. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «I am agree». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «I am agree». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

@@ -58,7 +58,7 @@ FIGURE = ladder([
    "Рис. 1. «Злиться на» дословно даёт angry on. По-английски на человека злятся with.", "fig-angry")
 
 MSG_EN = "Hi! I took the test in your note about “angry”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «angry»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «angry»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -76,7 +76,7 @@ def body(note):
         '  <p class="note-cite note-cite--but reveal"><span data-l="en">Angry at a person is common too, especially in American English (Are you angry at me?), where mad at is the everyday word. '
         'On never introduces who or what you’re angry with: angry on someone’s behalf means angry for them.</span>'
         '<span data-l="ru">Angry at о человеке тоже встречается, особенно в американском английском (Are you angry at me?), где в разговоре говорят mad at. '
-        'А с on никогда не называют того, на кого злятся: angry on someone’s behalf — «злиться за кого-то, переживая за него».</span></p>',
+        'А после on никогда не стоит тот, на кого злятся: angry on someone’s behalf — «злиться за кого-то, переживая за него».</span></p>',
     ]))
     why = section("why", "\n".join([
         # Page 2, "Why your brain defaults to ON", and the post's advice.
@@ -132,6 +132,6 @@ NOTE = dict(
     contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “angry”. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «angry». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «angry». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

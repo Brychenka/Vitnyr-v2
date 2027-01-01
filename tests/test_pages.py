@@ -127,13 +127,14 @@ def test_page_body_never_names_the_other_disciplines(open_site, slug):
     """The rule: every sentence on a discipline page makes sense to someone who
     only wants that discipline; the masthead's icons are the way to the other
     two. The contact channels' own descriptions (what each profile is about)
-    are the one exception. Checked on rendered text, both languages."""
+    are one exception; the other is what says a review is translated from
+    English, which names a language, not a discipline. Checked on rendered text, both languages."""
     for lang in ("en", "ru"):
         page, _ = open_site(path=f"{slug}/", lang=lang)
         text = page.evaluate(
             """() => {
                 const main = document.querySelector('main').cloneNode(true);
-                main.querySelectorAll('.channels, .vh, [hidden]').forEach(e => e.remove());
+                main.querySelectorAll('.channels, .vh, .voice__tr, .voices__from, [hidden]').forEach(e => e.remove());
                 document.body.appendChild(main);
                 main.style.position = 'absolute';
                 const t = main.innerText;
@@ -187,12 +188,13 @@ def test_page_is_clean_at_phone_width_in_russian_dark(open_site, console_guard, 
 
 @pytest.mark.parametrize("slug", PAGES)
 def test_page_has_no_testimonials_it_cannot_back(open_site, slug):
-    """Real material only: the nine testimonials are all from English
-    students, so only /english/ carries them. Chess and climbing keep a
-    PLACEHOLDER comment until real quotes exist, never an invented one."""
+    """Real material only: the nine LinkedIn testimonials are all from English
+    students, so only /english/ carries them; climbing has its own seven
+    (2026-12-30). Chess keeps a PLACEHOLDER comment until a real quote exists,
+    never an invented one."""
     page, _ = open_site(path=f"{slug}/")
     voices = page.locator(".sec--voices").count()
-    if slug == "english":
+    if slug in ("english", "climbing"):
         assert voices == 1
     else:
         assert voices == 0
@@ -222,22 +224,28 @@ def test_footer_clock_stands_on_the_colophon_rule(open_site, path, viewport):
 # the message (message, a free 30-minute trial, then a plan), in both
 # languages. Since 2026-11-24 it is said once, in the contact text; the
 # separate three-step strip repeated it and was cut. Prices (2026-12-21): a
-# discipline page's contact text names one, "from $20"; home names none. ---
+# discipline page's contact text names one, "from $20"; home names none. Since
+# 2027-01-01 a discipline page's text stands in three labelled parts, the trial
+# first: in one paragraph the trial and the price were in the middle. ---
 
 @pytest.mark.parametrize("path", ["index.html"] + [f"{s}/" for s in PAGES])
 def test_contact_says_what_happens_next(open_site, path):
-    for lang, trial, plan in (("en", "30-minute trial", "agree on a plan"),
+    home = path == "index.html"
+    for lang, trial, plan in (("en", "30-minute trial" if home else "30 minutes, free", "agree on a plan"),
                               ("ru", "30 минут", "составим план")):
         page, _ = open_site(path=path, lang=lang)
         text = page.locator("#contact").inner_text()
         assert trial in text and plan in text, (path, lang)
         assert page.locator("#contact .steps").count() == 0
         prices = re.findall(r"[$€₽֏]|AMD|USD|руб|драм", text, re.I)
-        if path == "index.html":
+        if home:
             assert not prices, "no prices on home"
         else:
-            assert re.search(r"from \$20" if lang == "en" else r"от 20\s\$", text), (path, lang)
             assert prices == ["$"], (path, lang, prices)
+            parts = page.locator("#contact .terms dd:visible").all_inner_texts()
+            assert len(parts) == page.locator("#contact .terms dt:visible").count() == 3, (path, lang)
+            assert trial in parts[0] and plan in parts[0], (path, lang)
+            assert re.match(r"From \$20" if lang == "en" else r"От 20\s\$", parts[1]), (path, lang)
 
 
 # --- SITE-PLAN G3/G4 (2026-11-20): GSAP, Lenis and the fonts are served from
@@ -262,22 +270,55 @@ def test_pages_load_nothing_from_third_parties(open_site, site_url, path, lang):
 @pytest.mark.parametrize("path", ["", "english/"])
 def test_translated_reviews_say_so(open_site, path):
     """On the Russian page every review reads in Russian, and exactly the seven
-    written in English carry the "translated" mark. On the English page there
+    written in English carry the "translated" mark (on the English page one of
+    the seven is under the opening, not in the row). On the English page there
     is neither a Russian quote nor a mark."""
     page, _ = open_site(path=path, lang="ru")
     cards = page.locator(".voices__list:not(.is-clone) .voice").evaluate_all("""els => els
         .filter(e => getComputedStyle(e).display !== 'none')
         .map(e => ({
             quote: e.querySelector('.voice__q').innerText,
-            mark: [...e.querySelectorAll('.voice__tr')].map(m => m.innerText).join('') }))""")
-    assert len(cards) == 9
+            mark: [...e.querySelectorAll('.voice__tr span:first-child')].map(m => m.innerText).join('') }))""")
+    moved = path == "english/"
+    assert len(cards) == 9 - moved
     for c in cards:
         assert re.search("[а-я]{3}", c["quote"]) and not re.search("[a-z]{3}", c["quote"]), c
-    assert [c["mark"] for c in cards if c["mark"]] == ["Перевод с английского"] * 7
+    assert [c["mark"] for c in cards if c["mark"]] == ["Перевод с английского"] * (7 - moved)
 
     page, _ = open_site(path=path, lang="en")
     text = page.locator(".voices__band").inner_text()
     assert not re.search("[а-яА-Я]", text)
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_climbers_reviews(open_site, lang):
+    """2026-12-30: seven, each signed in the page's language, the Russian ones
+    marked as translations, grades marked where a quote has a before and an
+    after. No link to LinkedIn: they aren't there."""
+    page, _ = open_site(path="climbing/", lang=lang)
+    cards = page.locator(".voices__list:not(.is-clone) .voice")
+    names = cards.locator(".voice__name").all_inner_texts()
+    assert names == {"en": ["Nastya", "Artem D.", "Zhenya D.", "Igor F.", "Vlad T.", "Irina P.", "Nastya I."],
+                     "ru": ["Настя", "Артём Д.", "Женя Д.", "Игорь Ф.", "Влад Т.", "Ирина П.", "Настя И."]}[lang]
+    for quote in cards.locator(".voice__q").all_inner_texts():
+        assert bool(re.search("[а-я]{3}", quote)) == (lang == "ru"), quote
+    assert cards.locator(".voice__tr:visible").count() == (7 if lang == "ru" else 0)
+    assert page.locator(".voices__from:visible").count() == (lang == "ru")
+    marks = cards.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
+    assert [m[:3].strip() for m in marks] == ["6a", "6c", "6a", "6b+", "6a+", "7a"]
+    assert page.locator("#voices a").count() == 0
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(375, 780), (1280, 800)], ids=["375", "1280"])
+def test_a_whole_climbing_review_fits_the_screen(open_site, lang, size):
+    """They are whole, not excerpts: at the other pages' type size the row was
+    1042px tall in Russian on a laptop, so no review could be read at once."""
+    page, _ = open_site(path="climbing/", lang=lang, viewport={"width": size[0], "height": size[1]},
+                        has_touch=size[0] < 600)
+    page.wait_for_selector(".voices__list.is-clone", state="attached")
+    page.evaluate("document.fonts.ready")
+    assert page.locator(".voices__band").evaluate("e => e.offsetHeight") < size[1] - 90
 
 
 @pytest.mark.parametrize("path", ["", "english/"])
@@ -285,21 +326,25 @@ def test_translated_reviews_say_so(open_site, path):
 def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, lang):
     """Amber under the "before", green under the "after", only in the two
     quotes that say both. Words inside the quote only, so the marks add nothing
-    to what the reviewer wrote. The strip's copy carries them too."""
+    to what the reviewer wrote. The strip's copy carries them too. On the
+    English page the second of the two stands under the opening instead."""
     page, _ = open_site(path=path, lang=lang)
     page.wait_for_selector(".voices__list.is-clone", state="attached")
     ink = page.evaluate("""() => ['--ink-specimen', '--ink-target'].map(v => {
         const s = document.createElement('i'); s.style.color = `var(${v})`; document.body.append(s);
         const c = getComputedStyle(s).color; s.remove(); return c; })""")
-    for which in (":not(.is-clone)", ".is-clone"):
-        got = page.locator(f".voices__list{which} .voice").evaluate_all("""els => els
+    row = [".voices__list:not(.is-clone) .voice", ".voices__list.is-clone .voice"]
+    for where in row + ([".said__quote"] if path else []):
+        got = page.locator(where).evaluate_all("""els => els
             .map(e => [...e.querySelectorAll('.voice__q .voice__was, .voice__q .voice__now')]
-                .filter(m => m.closest('p').offsetParent)
+                .filter(m => m.closest('p').offsetParent && getComputedStyle(m).visibility !== 'hidden')
                 .map(m => [m.textContent, getComputedStyle(m).textDecorationColor]))
             .filter(m => m.length)""")
         words = {"en": [["basic A1–A2 level", "confident B2+ level"],
                         ["kinda fumbling through conversations", "chat with ease"]],
                  "ru": [["базового A1–A2", "уверенного B2+"],
                         ["давались мне со скрипом", "болтаю легко"]]}[lang]
+        if path:
+            words = words[:1] if where in row else words[1:]
         assert [[t for t, _ in m] for m in got] == words
-        assert [[c for _, c in m] for m in got] == [ink, ink]
+        assert [[c for _, c in m] for m in got] == [ink] * len(words)

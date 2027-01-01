@@ -55,7 +55,7 @@ FIGURE = ladder([
    "Рис. 1. Are взято из continuous, hear — из simple. Вместе получается ни то ни другое.", "fig-hear")
 
 MSG_EN = "Hi! I took the test in your note about “hear”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «hear»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «hear»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -77,7 +77,7 @@ def body(note):
         # Igor: the three verbs after it.
         head2("Two forces pull in opposite directions.", "Две силы тянут в разные стороны.",
               "The first is “now”. In Russian, {{слышите меня?}} feels like something happening right now, so the brain reaches for continuous, and for are. The second is the verb itself: {{hear}} is a stative verb and almost never takes -ing, so your ear has no pattern for {{are you hearing}}, and the -ing stays off. [[One force adds are, the other blocks -ing, and the form is left half-built both ways.]] See, understand and know also resist -ing:",
-              "Первая — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Вторая — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому {{are you hearing}} вы почти не слышали, и -ing не ставится. [[Одна сила добавляет are, вторая не даёт добавить -ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -ing:"),
+              "Первая — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Вторая — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому {{are you hearing}} вы почти не слышали и -ing не добавляете. [[Одна сила добавляет are, вторая не даёт добавить -ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -ing:"),
         pull([
             ("видеть", "see", "Can you see the slides?"),
             ("понимать", "understand", "I understand."),
@@ -128,6 +128,6 @@ NOTE = dict(
     contact_lede_en="This one usually turns up in the first minute of a call. In the trial lesson I’ll catch it, and the ones that come after. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Эта ошибка обычно звучит в первую же минуту созвона. На пробном занятии я поймаю её и те, что прозвучат после. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “hear”. I'd like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «hear». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «hear». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

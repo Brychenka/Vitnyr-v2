@@ -60,7 +60,7 @@ FIGURE = ladder([
    "Рис. 1. После этого {{to}} нужен глагол с\u00a0-\u2060ing.", "fig-look-forward")
 
 MSG_EN = "Hi! I took the test in your note about “look forward to”: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «look forward to»: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про «look forward to»: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -134,6 +134,6 @@ NOTE = dict(
     contact_lede_en="Slips like this go out in email after email, and nobody writes back to correct them. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки кочуют из письма в письмо, и никто вам о них не скажет. На пробном занятии покажу, какие есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about “look forward to”. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про «look forward to». Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про «look forward to». Хочу записаться на пробное занятие по английскому.",
     body=body,
 )

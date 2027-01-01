@@ -111,7 +111,7 @@ SECTIONS += [
         P("How much force does a hold actually need? Your body is bad at guessing, and it guesses high.",
           "Сколько силы на самом деле нужно зацепке? Тело угадывает плохо и всегда с запасом."),
         P("In a 2007 study, Frédéric Danion measured how much extra grip people used beyond the minimum needed to stop an object slipping. When the load was heavy, climbers and non-climbers alike squeezed about two and a half times as hard as they needed to. His conclusion was that grip force is poorly tuned under big loads, especially when you plan to hold on for a while, and that this raises the risk of hand injury in climbers.",
-          "В 2007 году Фредерик Даньон измерил, насколько люди сжимают сильнее, чем нужно, чтобы предмет не выскользнул. Тяжёлый предмет и скалолазы, и обычные люди сжимали примерно в два с половиной раза сильнее, чем нужно. Его вывод: под большой нагрузкой хват настроен грубо, особенно если собираешься держать долго, и это повышает риск травм кисти у скалолазов."),
+          "В 2007 году Фредерик Даньон измерил, насколько люди сжимают сильнее, чем нужно, чтобы предмет не выскользнул. И скалолазы, и обычные люди сжимали тяжёлый предмет примерно в два с половиной раза сильнее, чем нужно. Его вывод: под большой нагрузкой хват настроен грубо, особенно если собираешься держать долго, и это повышает риск травм кисти у скалолазов."),
         P("A 2020 study in Frontiers in Psychology mentions earlier work showing that experienced climbers press on holds with less force than less experienced ones. Over years on the wall they learn to hold closer to the point where their fingers would actually slip.",
           "В исследовании 2020 года в Frontiers in Psychology упоминаются более ранние работы: опытные скалолазы давят на зацепки слабее, чем новички. С годами на стене они учатся держать ближе к той точке, где пальцы правда начнут соскальзывать."),
         P("So the climber at your gym who looks relaxed on everything is often not stronger than you on that hold. <strong class=\"mark mark--target\">They have just learned to give it less.</strong>",
@@ -198,6 +198,6 @@ NOTE = dict(
     contact_lede_en="Want someone to watch how you hold? Tell me what you climb now and where you get stuck. [[The 30-minute trial session is free]], and if we’re a good fit, we agree on a plan.",
     contact_lede_ru="Хотите, чтобы кто-то посмотрел, как вы держите зацепки? Напишите, что сейчас лазаете и где застреваете. [[Пробное занятие — 30 минут, бесплатно]], а если подойдём друг другу, составим план.",
     tg_en="Hi! I came from your note about overgripping. I’d like to book a free trial climbing session.",
-    tg_ru="Здравствуйте! Я с вашей заметки про пережим зацепок. Хочу записаться на бесплатное занятие по скалолазанию.",
+    tg_ru="Здравствуйте! Я с вашей заметки про пережим зацепок. Хочу записаться на пробное занятие по скалолазанию.",
 )
 NOTE["minutes"] = max(1, round(words() / 220))

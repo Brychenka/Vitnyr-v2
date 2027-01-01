@@ -6110,7 +6110,6 @@ phones: the chess door's facts now take two lines. A second run of the old
 `main` against itself shows the same 28px flicker at the bottom of
 `english-en-1280-light`, so that one is noise.
 
-
 ## Footer: the three readings out (2026-11-21, `feature/footer-clean`)
 
 Igor, with a screenshot of the readings row: "can we remove this and adjust
@@ -6204,6 +6203,20 @@ control; too heavy for this bar), a dash from the caption into the icons
   heading's placement over exactly the three icons (603/900/1280, both
   languages), the hover swap and bracket, keyboard focus, aria-hidden, and
   the phone keeping its inline caption.
+
+### 2027-01-01: on a phone each icon has its name (`feature/header-names`)
+
+The heading names an icon only under a pointer or the Tab key. A finger has
+neither, so on a phone the book, the board and the carabiner went unnamed.
+Up to 680px the heading gives its room to the names: "English", "Chess" and
+"Climbing" under the icons, "Notes" on the same line. From 681px nothing changes.
+
+- CSS only: the names are the icons' own `.vh` spans, brought into sight.
+- The bar keeps its height (120px), so `--head` is the same number.
+- The columns are the Russian words' widths in `em`, 12px (11 under 360px), so
+  a switch of language in place moves no icon.
+- An absolute line placed with `grid-column: 1` runs to the container's edge:
+  for such a child the missing end means the padding edge. It has to be `1 / 2`.
 
 ## Discipline pages: the closing "bridge" removed (2026-11-23, `feature/bridge-out`)
 
@@ -7077,7 +7090,6 @@ CSS or JS change.
   fine" punned on fine, so this note says "A few are right".
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 258 passed. Full suite not run.
-
 
 ## Russian share titles (2026-11-29, `feature/ru-og-title`)
 
@@ -8301,7 +8313,6 @@ Baseline on main before the change: 1043 passed.
 
 Not in the artifact: it holds the four main pages only.
 
-
 ## Lighthouse pass: WebP photos, honest sizes, deferred scripts (2026-12-08, `feature/lighthouse`)
 
 G5. Lighthouse 12.8 (mobile: simulated slow 4G, 4x CPU), run on the deploy
@@ -8883,6 +8894,9 @@ hidden for its first hours and opened the same day (last point below).
   level" took the place of the "Free trial lesson" label. Both are on
   `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
   the notes, which have their own line to the test.
+  Since 2027-01-01 (`feature/test-card-away`) the card is away while any of the
+  reviews stands in the window's last sixth: folded to its title, it still lay
+  over a reviewer's name, Pause and the arrows.
 - **"Test yourself" ends on the full test** (2026-12-20, `feature/quiz-ending`,
   Igor). The quiz stays: it takes half a minute and shows a reader a mistake of
   their own, which the long test can't do for someone still skimming. But its
@@ -9361,6 +9375,20 @@ without the arrow. He chose the speech bubble in the medium sage.
 
 style.css `?v=20261222j`. New test:
 `test_layout.py::test_the_hero_offer_is_a_message_button`.
+
+### 2027-01-01: the button is solid green (`feature/solid-button`)
+
+Same bubble, same words, same size; the ground is `--green` itself instead of
+sage. Sage stood 1.27:1 from the page on cream and 2:1 on charcoal, too faint
+to read as a button at a glance; green stands 5.6:1 and 3.5:1. What Igor turned
+down on 2026-12-22 was the near-black one with an arrow square, not this one.
+
+- Three tokens, `--offer`, `--offer-on`, `--offer-ink`. Words 5.6:1 on cream
+  and 4.6:1 on charcoal, where the ground is `--green` taken 6% darker (on the
+  full one they read 4.3:1); more under the pointer, where it goes darker still.
+- The contact headline stays sage, so one thing per page is solid.
+- Amber is 1.8:1 on the green and green is 1:1, so the pointer dot takes the
+  words' ink there (`.on-offer`, its own state beside `.on-message`).
 
 ## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
 
@@ -10019,3 +10047,319 @@ note changed its point, its headline or its share card.
   Igor's elbows are back in the Russian: both of his own drafts have them.
 - **Aagaard is «Огард» in Russian**, as on his Russian editions.
 - Still not readable from here: McVittie's elbow article (NQ40).
+- **Read once more on 2027-01-01,** every changed line in full: ten of the edits
+  were reworded (two English, eight Russian), at Igor's word.
+
+## The test's start, Russian line breaks, a lighter photo (2026-12-25, `feature/test-start-breaks-photo`)
+
+Four changes Igor picked from the design review, each built in the simplest
+of the ways compared.
+
+- **The level test asks one thing about you.** It opened with eight IT jobs
+  and "Not in IT", which led to a second list. The job was never used: only
+  IT or not picks the questions. Now one list of nine, IT first, students
+  second. `S.role` is gone and `S.field` says it all; a sitting saved
+  before carries on. "School or university" alone could be a teacher's
+  answer, so it says "School or university student" / «Учусь в школе или
+  вузе».
+- **"Start the test" is on the first screen everywhere.** In a 1280x600
+  window its foot was at 719px (Russian 824), now 480 (585). The button
+  comes before "At the end you'll know" in the HTML itself, so the phone's
+  `order` rules went; from 900px that list stands in the empty right half.
+- **Russian lines break well.** A one-letter word doesn't end a line, a dash
+  doesn't start one: the build puts a non-breaking space there
+  (`no_stranded_words` in `tools/build/site.py`), about 44 bytes a page and
+  no script. On 44 pages at 320, 390 and 1440px, 759 bad breaks became 9,
+  letters that the notes quote as letters among them. Write ordinary spaces;
+  the static files and the artifact don't show it. The test writes its own
+  screens, so `glue` in `test.js` repeats the rule.
+- **The English photo is printed lighter, and wide on a tablet.** The figure
+  takes `--collage-filter-lit`; the same photo elsewhere is unchanged. A tone
+  curve saved into the file kept more of the tiles but left the face as grey
+  as the wall behind it. Between 681 and 899px the photo is 3:2 like the
+  other two pages', so the first screen shows Igor and not the plant.
+
+Two traps. A regular expression with a lookbehind makes Safari before 16.4
+refuse the whole script, so `glue` has none (a test checks). And a grid row
+left at `auto` grows to a tall photo: the box was 3:2 but showed the photo's
+top, until the row was `minmax(0, 1fr)`.
+
+## Fewer words on the discipline pages (2026-12-26, `feature/small-tweaks`)
+
+Igor's small cuts, no layout change.
+
+- **No captions under the photos** on `/english/`, `/chess/` and
+  `/climbing/`: neither the hero photo nor the engraving that closes the
+  method. The photo view on the home page keeps its own.
+- **The contact line doesn't name the discipline:** "Message me for a free
+  trial lesson." (climbing: "session") / «Напишите мне — первое занятие
+  бесплатно.», on the notes too. The Telegram prefill still names it.
+
+## The reviews can be taken by hand (2026-12-26, `feature/reviews-grab`)
+
+The row on home and `/english/` only answered the page's own scroll, so a
+review that had gone by couldn't be brought back. It is the same drifting
+marquee (Igor kept it over a still swipe row on 2026-12-05), and now a
+sideways trackpad swipe, a drag with the mouse or a finger, and two arrows
+beside Pause move it too. It then rests 6 seconds (`REST`) and drifts on the
+way it was last sent; under the pointer it holds as before.
+
+- **One `x`.** Drift, swipe, throw and arrow all move the same number in
+  `initVoices()`, so the loop has no end either way. A native scroller was
+  not used: jumping `scrollLeft` at the seam kills the swipe's own glide.
+- **A swipe keeps the axis it began on**, so a slanted one doesn't move the
+  page and the row together. Sideways, `preventDefault` stops the browser
+  going Back and `stopPropagation` keeps Lenis out.
+- **On touch** the row has `touch-action: pan-y pinch-zoom`: up and down is
+  still the browser's.
+- **The arrows** are the way to do it without dragging (WCAG 2.5.7). They
+  bring the next review's words to the page's left edge.
+- The words in the row can't be selected any more, since a drag moves it.
+
+A trap: `x` wraps at the loop's end but a running arrow tween doesn't, so a
+quick second press started from the wrong side and ran a whole loop. `stepAt`
+and `stepTo` keep the unwrapped numbers.
+
+## The climbing teasers, engraved (2026-12-26, `feature/overgrip-gauge`)
+
+Igor saw that the three teasers on `/notes/climbing/` don't speak the
+notebook's language: even outlines, no hatching, solid blocks of colour. They
+were drawn by hand outside the generator. Same three ideas, redrawn in it; the
+gauge is his pick of four sketches.
+
+- **`vignettes.py gauge`, `hammock` and `claw`** write `overgrip.svg`,
+  `rest-alone.svg` and `talon-grip.svg` in `tools/notes/covers/`. Shaded on
+  one side, ruled behind, the colours as strokes.
+- **A finger alone reads as a sausage or a trunk.** In the hammock it has a
+  whole nail, creases and a blanket over its base; the claw has a thumb and
+  two more fingers.
+- **A teaser carries its own line weights** (`TEASER_INK`, `Teaser`), since it
+  stands outside `.vig`. At 290 units wide its lines match the notebook's on
+  screen. Don't hatch closer than 2.8: at 116px on a phone it turns grey.
+
+## The perspective note, in English (2026-12-26, `feature/note-perspective`)
+
+`/notes/perspective/`, from Igor's post; the post and the brief are in
+`reference/linkedin-posts/perspective.md`. The parts are the other word notes'
+(ladder, table, pull rows, test), nothing new in the CSS.
+
+- **The fix comes before the explanation**, the other way round from the post:
+  a reader arrives with "perspective job" and wants the phrase.
+- **English first, then the Russian, written from the post** and not from the
+  English page. The lines differ where the languages do: in Russian what the
+  native speaker hears is said in Russian, as on the serial and cook notes.
+- **The newest note isn't always the index's first row.** It opens its own
+  chapter; Grammar stays on top. The chapters test had it the other way, which
+  only held while the newest notes were Grammar.
+
+## The climbers on §01's wall get a body (2026-12-27, `feature/climber-anatomy`)
+
+Igor, from his phone: the "quads push, hips in" figure "doesn't look like real
+anatomy". It didn't: the knee bent backwards, away from the wall, with the shin
+level behind it, and nobody had hands, feet or a neck. The same pose stood in
+both overgripping drawings, and "where now?" had the same knee.
+
+- **All six drawings are one person now**, `man()` in `mistakes_r5.py`: an
+  outline round each bone, with segment lengths at a real body's share of its
+  height. `ik()` places the elbow and the knee, and a pose out of reach stops
+  the generator.
+- **The muscle is drawn on the limb, where it is** (quads on the front of the
+  thigh, biceps, the finger flexors on the wall side of the forearm), not as an
+  oval round a stick.
+- **The holds moved with the poses.** Long arms and long legs need a taller
+  span than bent ones, so each pose names its own two holds.
+- **One path per part.** Its paper edge is the same path's stroke under the
+  fill (`paint-order`), and the curves are relative: written twice in absolute
+  numbers they added 100 KB to the page, this way about 40 KB (7 KB compressed).
+- The finger notes and the plates keep their own stroke figures (`.person`).
+- **Inked as an engraving, not a silhouette** (`feature/climber-engraved`). Solid
+  bodies were the loudest thing in the section, louder than the muscle they
+  were there to show. Now a contour with paper inside, a few strokes on the
+  shaded side (`shade()`, longest in the middle, 3.3 apart so they stay
+  separate at 150px on a phone), the far limbs fainter, the shoulder an open
+  line, and the muscle the only solid shape.
+
+## Four small fixes, mostly on charcoal (2026-12-27, `feature/dark-mode-fixes`)
+
+From a designer's look at the two themes side by side; Igor picked all four
+from before-and-after pictures.
+
+- **The hero's button takes the contact headline's green on charcoal.** At 30%
+  green it stood 1.4:1 from the page, now 2:1. `--sage` is that mix now and
+  `--message` just points at it. The pointer dot turns cream over the button,
+  as it did over the headline.
+- **Black chess pieces have a heavier outline on charcoal** (2.1, was 1.1),
+  on the chess page and in the notes: there the outline is all they are.
+- **The climbing photo is printed about 12% dimmer on charcoal**
+  (`--collage-filter-dim`): its white wall was brighter than the headline.
+- **The bench photo that opens the photo view is printed about 40% lighter** in
+  both themes (`--collage-filter-dusk`); it was the darkest of the fifteen.
+  Enlarged, a photo with a print of its own keeps it.
+
+Looked at and dropped: a lighter green on charcoal (it changes the mark, and as
+text the two inks are already close, 4.7:1 and 5.1:1) and a softer white for
+headlines (no visible gain). Dimming the English photo hides Igor's face.
+
+## Climbers' reviews (2026-12-30, `feature/climbing-review`)
+
+Seven, from Igor's climbing students, between "Who this is for" and the
+contact section, unnumbered, where the page's placeholder was. The same
+drifting row as home and English, without the LinkedIn link.
+
+- **Their texts whole**, only spelling tidied. The Russian is a translation,
+  put the way climbers talk rather than word for word, and gives no gender. A
+  line under the title says so, and so does each card. Grades are marked amber and green in the
+  three quotes that have a before and an after.
+- **Smaller type on wider cards** (`.voices__band--long`). Whole reviews are two
+  or three times as long as the LinkedIn excerpts: at the usual size the row was
+  1042px tall in Russian at 1280px, more than a laptop's screen.
+- The test that keeps other disciplines off a page skips "Перевод с
+  английского": it names a language, not a discipline.
+- The home strip stays "English students": all of its reviews are.
+
+## A translated review shows its original (2026-12-30, `feature/review-originals`)
+
+Igor's idea: a way to see the original of every translated review on the Russian
+home, English and climbing pages. The mark «Перевод с английского» is now a
+switch, "Перевод с английского / Оригинал". The reviews written in Russian have
+none, and the English pages need none.
+
+- **First built as an eye button under the text**, "Показать оригинал", then
+  redrawn the same day: the mark above and the button below were one idea in two
+  corners, the button's words changed on every press, and an eye says "show or
+  hide", not "another language". It now looks like the For me / For my child
+  switch, its words never change, and it sits above the text, so the reading
+  starts under the finger that pressed it.
+- **The build used to strip the English.** The original is marked
+  `data-original="en"`, and `site.py` keeps such a paragraph on the Russian
+  page, hidden. It is the one place where a page carries two languages.
+- **The row's second copy was inert**, so half the time the switch on screen
+  would have been dead. The copy's buttons work now, stay out of the tab order,
+  and a press turns the review in both copies.
+- **The row waits** while an original is open. Both texts share one grid cell,
+  so nothing on the page moves.
+- With the keyboard, each switch brings its review on screen: the browser's own
+  scroll to it would have shifted the row off its loop.
+
+## The trial says what's free (2026-12-30, `feature/trial-wording`)
+
+Five wording changes Igor picked from a before-and-after list, then edited once
+more in each language.
+
+- **Russian says «пробное занятие бесплатно»**, not «первое занятие»: the free
+  part is 30 minutes, and a chess lesson is 60. Buttons, contact headlines, the
+  phone bar and the 404 page. «Мне» went from «Напишите мне —»: with it, home's
+  headline ran to three lines on a phone.
+- **The Russian Telegram messages ask for a «пробное занятие»**, without
+  «бесплатное»: nobody writes both, and the page has already said it's free.
+- **English says "free, no strings attached"**, where Russian already said «без
+  обязательств».
+- **Home's top line is "Igor Shatsev / Yerevan & online"**: nothing in the hero
+  said lessons are online. "1-on-1 & groups" went, so it stays on one phone line.
+- **Chess and climbing offer the small first step after the examples**: "Send me
+  … and I'll name one." One, not the whole set, because the contact section
+  promises one. The same link and the same message as there.
+- The portrait on a discipline page is described by that discipline only.
+
+## LinkedIn off chess and climbing (2026-12-30, `feature/linkedin-off-chess-climbing`)
+
+Igor's call: the profile is about English, so it is no use to someone who came
+for chess or climbing. Their contact rows are now Telegram, the page's own
+(Lichess, Instagram) and email; the notes on those two shelves follow. Home and
+English keep LinkedIn. Every row is three across from 1100px, where these two
+had four. The search data (`sameAs`) still names the profile: it says who Igor
+is and nobody reads it on the page.
+
+## Climbing's facts row gets a result (2026-12-30, `feature/climbing-fifty`)
+
+"50+ climbers back from injury or up a grade" stands between 7c and the price.
+Climbing was the one discipline whose first screen said nothing about its
+clients. The number is Igor's, and counts the ones who recovered or improved.
+
+- **The label is a clause, so it has its own layout** (`.creds__long`). On a
+  phone it takes the full row under the two short figures: in half a phone the
+  Russian ran to five lines. Wider, it is held to 340px (230px from 900 to
+  1100px), so the Russian folds and the price stays in the same row.
+- The labels' 1.4 leading and their start alignment now hold at every width, not
+  only on a phone, or a wrapped label pushes its neighbours off their numbers.
+
+## From reading to writing (2027-01-01, `feature/easier-to-message`)
+
+Igor asked for more messages without losing the look, and for this to stand on
+`main` alone, apart from the other open branches. What a reader needs before
+writing was already on the pages; the weak places were the steps around the
+message itself.
+
+- **The contact text on the discipline pages is three labelled parts**
+  (`.terms`): the trial, what comes after it, what to write. It was one grey
+  paragraph, 8 to 12 lines on a phone, with the trial and the price in the
+  middle. The words are the paragraph's own, and the parts replace it. The two
+  blocks cut in November ("How sessions run" and First / Then / After) repeated
+  it, so don't add a fourth. Home's short text is as it was. The chess and
+  climbing note shelves used to borrow the whole paragraph; they have a short
+  text of their own now (`lede_en` in `tools/notes/build.py`), as the English
+  shelf did, because a note's ending is short.
+- It is a `dl` with no `<div>` inside, because `tools/notes/lib.py` cuts the
+  text at the first `</div>`.
+- **The phone bar counts what is ticked** under "Which of these is you?": "In your
+  message: 2". A tick already joined the message, but once the list had scrolled
+  away nothing said so. CSS draws it from an attribute (`data-picked`), since
+  `applyLang()` would flatten a child; the bar keeps its height.
+- **A line for whoever comes back from Telegram** (`.sent`, `initSent()`). The
+  link leaves the page, and the page never learns what came of it. In OONI's open
+  data about four in five tests of `t.me` from Russia found it blocked or broken,
+  every month from September to December 2026 (in Armenia, Georgia and
+  Kazakhstan, 0 to 1%). So on the way back the page says when Igor replies and
+  offers the app itself (`tg://`, with the same message) and the page's own
+  email link. It is empty until a tap, has a close button, and sends nothing
+  anywhere.
+- The tap is kept in the tab (`sessionStorage`), and the line listens for
+  `pageshow` as well as `visibilitychange`: a browser inside an app can open the
+  link in the same tab, and Back then loads the page afresh.
+- **The figure for his students leads to their reviews**: "100+" on English and
+  "50+" on climbing, with "In their words", the section's own title. The first
+  review is about 8 phone screens down on English and 6 on climbing. No count
+  beside it: "6 reviews" under "100+" makes the 100 look smaller. Chess has no
+  reviews yet, so no link.
+- **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
+  вас нет Telegram»: the link fails for people who do have it.
+
+## Proof where people still look (2026-12-30, `feature/proof-near-top`)
+
+Small pieces from the marketing review, at Igor's word; the second round
+2027-01-01, before it was merged.
+
+- **One review straight after the English page's opening** (`#said`). The row of
+  reviews starts more than seven phone screens down. Shokhrukh's, because the
+  headline says "You know English far better than you speak it" and he says the
+  same, then the opposite. In the row's own style; in Russian it has the
+  translation switch, so `initOriginals()` no longer needs the row.
+- **It is moved there, not copied.** The first version cut it at the "…" and
+  kept the full one in the row; Igor asked whether the page repeats itself, and
+  it did. The row has five reviews in English and eight in Russian.
+- **The Google rating, as a link:** one line under the message button, and under
+  the reviews on home. It first stood beside the review, a screen later than the
+  decision it helps. Button and figure are one flex item (`.page-hero__offer`),
+  so the figure stays with the button in Russian, where the level-test link
+  wraps. The `cid` address opens the listing itself; Google's share link opens a
+  search full of other Igors. Not on chess or climbing: nobody has checked that
+  any of those reviews are about them. **It ages:** change both places together
+  (`tests/test_said.py` compares them).
+- **The contact text says what the trial gives:** "In it, I'll tell you which of
+  your mistakes keep coming back." Most of the English notes already promised
+  it; the page they lead to didn't.
+- **The phone bar says "Free trial lesson"** where it said "Message me": an
+  iPhone's first screen stops above the button, so nothing on it said "free".
+  «Бесплатный урок» in Russian, because «Пробное бесплатно» pushed "Узнать
+  уровень" onto two lines up to 360px; under 360px the Russian gives up the
+  arrow. The notes keep their own bar (`one_link_bar` in `tools/notes/lib.py`
+  puts "Message me" back, or they would say the offer twice).
+- **Home's first try put both links beside the arrows on a phone,** and each
+  fell into four lines. There the controls now keep the row under the reviews
+  and the links stand below, a line each. Up to 1000px the drag hint gives way.
+- **The level test's result offers the voice message** the English page already
+  promises, under the trial lesson, with the level in the message. Not at A1: a
+  minute of speaking is too much to ask there.
+- **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
+  headline. From 375px it fits the two lines that were there,
+  so nothing moved down (Russian at 320px takes a third).

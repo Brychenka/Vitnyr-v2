@@ -29,15 +29,19 @@ PAGES = ("english/", "chess/", "climbing/")
 
 
 def test_chess_rating_is_a_peak_stated_without_fide(open_site):
-    # Igor's wording: 2100 is his peak (his live rating moves around
-    # 1950-2100), never "FIDE". \b so this doesn't trip on "confidence".
+    # 2100 is his peak (his live rating moves around 1950-2100), never
+    # "FIDE". \b so this doesn't trip on "confidence". Beside the number the
+    # reader sees where it's from, so nobody takes it for a FIDE rating.
     # The figure is on the home page's chess door and in /chess/'s hero.
-    for path in ("index.html", "chess/"):
-        for lang, peak in (("en", "peak rating"), ("ru", "пик рейтинга")):
+    for path, figure, wording in (
+        ("index.html", ".door--chess .door__facts", {"en": "lichess peak 2100", "ru": "пик 2100 на lichess"}),
+        ("chess/", ".creds__link", {"en": "2100 lichess peak", "ru": "2100 пик на lichess"}),
+    ):
+        for lang, peak in wording.items():
             page, _ = open_site(lang=lang, path=path)
             text = visible_text(page).replace("\xa0", " ")
-            assert "2100" in text, (path, lang)
-            assert peak in text.lower(), (path, lang)
+            fact = " ".join(page.locator(figure).inner_text().split()).lower()
+            assert peak in fact, (path, lang, fact)
             assert not re.search(r"\bFIDE\b", text, re.I), "'FIDE' must not appear"
 
 
@@ -51,6 +55,21 @@ def test_chess_rating_links_to_lichess(open_site):
     assert "https://lichess.org/@/yngvibrychenka" in page.content()   # the Person's sameAs
 
 
+@pytest.mark.parametrize("path,figure", [("english/", "100+"), ("climbing/", "50+")])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_student_figure_leads_to_the_reviews(open_site, path, figure, lang):
+    """2027-01-01: the first review stands about 8 phone screens down on English
+    and 6 on climbing, and nothing at the top said they were there. The link says
+    the section's own words, so a new title there has to reach it."""
+    page, _ = open_site(path=path, lang=lang, reduced_motion=True, viewport={"width": 390, "height": 844}, has_touch=True)
+    link = page.locator(".creds a[href='#voices']")
+    assert link.locator(".creds__k").inner_text() == figure
+    assert link.locator(".creds__more").inner_text().strip().lower() in page.locator("#voices-title").inner_text().lower()
+    link.click()
+    page.wait_for_function("Math.abs(document.querySelector('#voices').getBoundingClientRect().top) < innerHeight / 2")
+    assert page.evaluate("document.activeElement.id") == "voices"
+
+
 def test_climbing_grades_are_kept_distinct(open_site):
     # rendered text, not source: J2 (Jury Pass II) established that a
     # climbing grade's 7c/7C case must survive an uppercase ancestor rule.
@@ -61,7 +80,7 @@ def test_climbing_grades_are_kept_distinct(open_site):
     assert facts == "7c redpoint and Kilter"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
-    assert keys == ["7c", "from $20"]
+    assert keys == ["7c", "50+", "from $20"]
 
 
 def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
@@ -108,8 +127,9 @@ def test_home_page_has_no_specimens_left(open_site):
     assert page.locator("#specimen, .spec").count() == 0
 
 
+LINKEDIN = [("LinkedIn", "https://www.linkedin.com/in/vitnyrcoach/")]
 OWN_CHANNEL = {
-    "index.html": [], "english/": [], "notes/agree/": [],
+    "index.html": LINKEDIN, "english/": LINKEDIN, "notes/agree/": LINKEDIN,
     "chess/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
     "notes/calculation/": [("Lichess", "https://lichess.org/@/yngvibrychenka")],
     "climbing/": [("Instagram", "https://www.instagram.com/brychenka/")],
@@ -121,8 +141,9 @@ OWN_CHANNEL = {
 def test_contact_handles_are_real(open_site, path):
     """The real handles landed 2026-09 (commit dd1ff9c): no more `.ch__todo`
     chips, and every href is a real link rather than "#". Since 2026-12-22
-    each page lists only its own channels: Lichess on chess, Instagram on
-    climbing, neither on home or English; a note follows its shelf."""
+    each page lists only its own channel: Lichess on chess, Instagram on
+    climbing, LinkedIn on home and English (off the other two since
+    2026-12-30: the profile is about English); a note follows its shelf."""
     page, _ = open_site(path=path)
     assert page.locator(".channels .ch__todo").count() == 0
     hrefs = page.locator(".channels a").evaluate_all(
@@ -130,7 +151,6 @@ def test_contact_handles_are_real(open_site, path):
     )
     assert hrefs == [
         "https://t.me/vitnyr",
-        "https://www.linkedin.com/in/vitnyrcoach/",
         *[href for _, href in OWN_CHANNEL[path]],
         "mailto:igor@vitnyrcoach.com",
     ]
@@ -156,10 +176,10 @@ def test_email_is_offered_beside_telegram(open_site, path, lang, word, subject):
 
 
 @pytest.mark.parametrize("path", OWN_CHANNEL)
-def test_contact_channel_order_is_telegram_linkedin_own_email(open_site, path):
+def test_contact_channel_order_is_telegram_own_email(open_site, path):
     page, _ = open_site(path=path)
     order = page.locator(".channels .ch__k").all_inner_texts()
-    assert [o.strip() for o in order] == ["Telegram", "LinkedIn", *[n for n, _ in OWN_CHANNEL[path]], "Email"]
+    assert [o.strip() for o in order] == ["Telegram", *[n for n, _ in OWN_CHANNEL[path]], "Email"]
 
 
 @pytest.mark.parametrize("lang,line", [("en", "I usually reply within a day"), ("ru", "Обычно отвечаю в течение дня")])
@@ -485,7 +505,7 @@ def test_english_page_offers_interview_and_exam_prep_in_its_own_words(open_site,
     # text say it without a click; two links of the chain say how it's done.
     page, _ = open_site(path="english/", lang=lang)
     for section in ("#who", "#contact"):
-        lede = page.locator(f"{section} .sec__lede p[data-l={lang}]").inner_text()
+        lede = page.locator(f"{section} .sec__lede").inner_text()
         assert interview in lede and "IELTS" in lede and "TOEFL" in lede, section
     said = page.locator("#who .rows > li").evaluate_all(f"els => els.map(e => e.getAttribute('data-prefill-{lang}'))")
     assert any(interview in s for s in said) and any("IELTS" in s for s in said)

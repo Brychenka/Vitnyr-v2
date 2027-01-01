@@ -244,15 +244,23 @@
   --amber-dim: #D0B484;
   --green-dim: #96A893;
 
-  /* The hero's message button: --green thinned into --bg (17%, and 27% under
-     the pointer), solid for the same reason. A ground for --fg text, not an
-     accent: --fg reads 10.7:1 and 9.2:1 on them (11.7 and 9.9 on charcoal). */
+  /* The hero's message button: --green itself, and the same green a fifth of
+     the way to --fg under the pointer. The one place green is a solid ground.
+     --offer-ink is its words and the pointer dot over it: 5.6:1 and 6.7:1
+     (4.6 and 5.8 on charcoal). The button stands 5.6:1 from the page, where
+     the sage one stood 1.3:1. */
+  --offer:     var(--green);
+  --offer-on:  #37583D;
+  --offer-ink: var(--bg);
+
+  /* --green thinned into --bg (17%, and 27% under the pointer), solid for the
+     same reason as the dim strokes. A ground for --fg text, not an accent:
+     --fg reads 10.7:1 and 9.2:1 on them (8.2 and 6.9 on charcoal). */
   --sage:    #D1D4C8;
   --sage-on: #BFC7B8;
 
-  /* The contact headline's speech bubble (.contact__cta): the hero button's
-     sage here, a greener mix of its own on charcoal. --message-dot is the
-     pointer dot over it. */
+  /* The contact headline's speech bubble (.contact__cta), in sage.
+     --message-dot is the pointer dot over it. */
   --message:     var(--sage);
   --message-on:  var(--sage-on);
   --message-dot: var(--cursor-active-ink);
@@ -317,6 +325,17 @@
      multiply there would turn the photo black. The lightbox shows the photo
      itself, unblended, with its own filter. */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.04);
+  /* For a dim photo that has to show a face small, on both grounds: the English
+     page's, taken in a café at night. A figure takes it as its own
+     --collage-filter. Past about 1.4 the lit wall in it turns blank. */
+  --collage-filter-lit: grayscale(1) contrast(1.04) brightness(1.25);
+  /* For the bench photo that opens the photo view, taken at dusk: the darkest
+     of them, its face lost in shadow. Its figure takes this as its own
+     --collage-filter, on both grounds. */
+  --collage-filter-dusk: grayscale(1) contrast(1.04) brightness(1.45);
+  /* For the climbing page's photo, whose white wall outshines the headline on
+     charcoal. Nothing to do on cream, where the page tones it down. */
+  --collage-filter-dim: var(--collage-filter);
   --lightbox-filter: grayscale(1) contrast(1.08) brightness(0.98);
   --photo-blend: multiply;
   --photo-lift: .94;   /* dims the lightbox photo's white to --bg's lightness, where its growth starts */
@@ -337,12 +356,14 @@
   /* the same halfway blend as the cream pair's dim tokens, against this ground */
   --amber-dim: #624A1F;
   --green-dim: #304936;
-  --sage:    #273224;   /* 30% and 42% here: a dark ground needs more green to show the same step */
-  --sage-on: #2D3E2C;
-  --message:     #344C34;   /* 55% and 67%: at the button's 30% a shape this big all but vanished (1.4:1, now 2:1) */
-  --message-on:  #3B583C;
+  --offer:     #497450;   /* --green 6% darker: on the full one the words read 4.3:1 */
+  --offer-on:  #3D6543;   /* the cream pair's green: lighter would cost the words their 4.5:1 */
+  --offer-ink: var(--fg);
+  --sage:    #344C34;   /* 55% and 67% here: at 30% the bubble all but vanished (1.4:1, now 2:1) */
+  --sage-on: #3B583C;
   --message-dot: var(--fg);   /* green doesn't show on it */
   --collage-filter: grayscale(1) contrast(1.08) brightness(1.02);
+  --collage-filter-dim: grayscale(1) contrast(1.08) brightness(.9);
   --lightbox-filter: var(--collage-filter);
   --photo-blend: normal;
   --photo-lift: 1;
@@ -611,10 +632,9 @@ html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .t
 html.past-origin .progress__fill--target { opacity: 1; }
 
 /* ---------- collage nav icons ---------- */
-/* The caption for the three icons: at every width a small heading over them,
+/* The caption for the three icons, from 681px: a small heading over them,
    on a hairline bracket that spans exactly the three, so it can't read as a
-   fourth link. (On a phone it used to sit in the row before them; moving it
-   up, 2026-11-30, made room for Notes in that row.) Point at
+   fourth link. (On a phone each icon has its name under it instead.) Point at
    an icon (or tab to it) and the bracket closes onto it while the heading
    says its name; leave and it reads "Coaching" again. The names are
    stacked in one grid cell and crossfade; the swap is CSS (:has), so
@@ -680,9 +700,6 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    lifts the target to 44x44; the matching negative margin hands the extra
    back, so the row's layout box (and its fit at 320px) is unchanged. */
 @media (pointer: coarse) { .langswitch { padding: 14px 12px; margin: -3px -8px; } }
-/* "Notes" in the phone row, on touch: 44px tall the same way; its width is
-   already past 44. Phones only, so the desktop row's underline stays put. */
-@media (max-width: 680px) and (pointer: coarse) { .tools__notes { padding-block: 14px; margin-block: -3px; } }
 
 /* ---------- "message me" ----------
    The last thing in the row, after its own rule: the way into #contact,
@@ -710,11 +727,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 @media (max-width: 680px) {
   .masthead { flex-wrap: wrap; }
   .tools { flex-basis: 100%; justify-content: flex-end; flex-wrap: nowrap; }
-  /* the bar's 8 + 4px of padding, the 14px between its rows, a 44px icon and the rule */
+  /* the bar's 8 + 4px of padding, the 8px between its rows, a 50px icon with its name and the rule */
   :root { --head: calc(var(--lockup) * 0.2762 + 71px); }
-  /* Notes closes the phone row, where the caption used to open it. 44px tall
-     on touch the same way as "RU": the padding lifts the target, the
-     negative margin hands the extra back. */
   /* a 16px floor, so the English row fits at 375 without the nav sliding on
      a language switch */
   .tools { gap: clamp(16px, 4.3vw, 18px); }
@@ -741,9 +755,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 
 /* The phone masthead is two rows, up to 680px: with Notes in it the one-row
    bar leaves the mark 24px of air at 603px and 65px at 681 (touch). The
-   lockup with the toggles beside it, then the caption and the discipline
-   icons with Notes. Both rows stand on the page's two margins (2026-12-25):
-   the mark's ink and the bracket over the icons on the left one, "RU" and
+   lockup with the toggles beside it, then the discipline icons, each over
+   its name, with Notes. Both rows stand on the page's two margins
+   (2026-12-25): the mark's ink and the first name on the left one, "RU" and
    "Notes" ending on the right one. .masthead is a
    two-column grid and .tools spans both rows on a subgrid, so its groups
    land in different rows without leaving the <nav> (display: contents would
@@ -757,8 +771,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 16px;
-    /* the heading over the icons starts where the mark's clear space ends */
-    row-gap: 14px;
+    row-gap: 8px;
     padding-block: 8px 4px;
   }
   /* the mark's ink starts 4.6% into its box, the brand's clear space; the
@@ -774,26 +787,37 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   }
   .tools > * { pointer-events: auto; }
   .tools__group--util { grid-column: 2; grid-row: 1; justify-self: end; }
-  .tools__group--nav { grid-column: 1 / -1; grid-row: 2; }
-  .tools__notes { margin-left: auto; text-align: right; }
-  .tools__notes::after, .tools__notes .tool__now { left: auto; right: 0; }
   .tools__rule { display: none; }
+  /* Each icon says its name under it (Igor, 2027-01-01). The heading over them
+     named one only under a pointer, which a finger hasn't got, so the names
+     take its room and the bar is no taller. The four columns are the widths of
+     the Russian words, the wider ones, in em: a switch of language moves none
+     of them. */
+  .tools__label { display: none; }
+  .tools__group--nav {
+    grid-column: 1 / -1; grid-row: 2;
+    display: grid; grid-template-columns: 5.9em 4.75em 7.2em 4.3em;
+    justify-content: space-between; gap: 0; font-size: 12px;
+  }
+  .tools__group--nav .tool {
+    display: grid; grid-template-columns: max-content; align-content: end; row-gap: 4px;
+    height: 50px; margin: 0; padding: 0 0 4px;
+    font-size: inherit; line-height: 15px; letter-spacing: 0; text-transform: none;
+  }
+  .tools__group--nav .tools__photos { display: none; }
+  .tools__group--nav .tools__notes { justify-content: end; }
+  .tools__notes::before { display: none; }
+  .tool--icon svg { margin-left: -4px; }   /* the drawing's own edge, not its box, over the first letter */
+  .tools__group--nav .vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
+  /* placed in the word's own column, so the line is as long as the word */
+  html .masthead .tools__group--nav .tool::after, html .masthead .tools__group--nav .tool .tool__now {
+    grid-column: 1 / 2; left: 0; right: 0; bottom: 2px; width: auto;
+  }
 }
-/* On touch the padding that makes a 44px target hangs outside the margins. */
+@media (max-width: 359.98px) { .tools__group--nav { font-size: 11px; } }
+/* On touch the padding that makes "RU" a 44px target hangs outside the margin. */
 @media (max-width: 680px) and (pointer: coarse) {
-  .tools__group--nav { margin-left: -10px; }
-  .tools__label::after { margin-inline: 10px; }
-  .tool--icon::after, .tool--icon .tool__now { left: 10px; right: 10px; }   /* under the glyph: the target's edge is past the margin */
-  .tools__notes { margin-right: -5px; }
-  .tools__notes::after, .tools__notes .tool__now { right: 5px; }
   .langswitch { margin-right: -13px; }
-}
-/* The heading over the icons tucks into a touch icon's 10px padding and
-   clears the mark at the 10px row gap. With a mouse the icons carry 4px, so
-   the heading rises 8px higher and the rows stand that much further apart
-   (a narrow desktop window, not a phone). */
-@media (max-width: 680px) and (pointer: fine) {
-  .masthead { row-gap: 22px; padding-bottom: 8px; }
 }
 /* A phone on its side: one row, as low as the heading over the icons allows. */
 @media (min-width: 681px) and (max-height: 480px) and (pointer: coarse) {
@@ -807,9 +831,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    shrinks a link that is already taller (a two-line offer). */
 @media (pointer: coarse) {
   .eyebrow__home, .scrollcue, .page-cta, .more-link, .note-pager__all,
-  .note-source__link, .voices__more, .toc a, .foot__base .tool { position: relative; }
+  .note-source__link, .voices__more, .page-hero__sum a, .toc a, .foot__base .tool { position: relative; }
   .eyebrow__home::before, .scrollcue::before, .page-cta::before, .more-link::before, .note-pager__all::before,
-  .note-source__link::before, .voices__more::before, .toc a::before, .foot__base .tool::before {
+  .note-source__link::before, .voices__more::before, .page-hero__sum a::before, .toc a::before, .foot__base .tool::before {
     content: ""; position: absolute; inset-inline: 0;
     inset-block: min(0px, (100% - 44px) / 2);
   }
@@ -1582,7 +1606,7 @@ html:not(.js) .dec__answers { display: none; }
   .rungs__moretext { padding-left: 8px; }
   .line-spec.rung__line { padding-left: 10px; }
   /* FDP and its pointer: 8px at this size, and the open row names the muscle */
-  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M176 45H198"] { display: none; }
+  .rung__fig .vig__anat, .rung__fig .vig__lead[d="M154 39H187"] { display: none; }
 }
 html:not(.js) .flip { display: none; }
 html:not(.js) .rungs .rung__say--r { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
@@ -2520,6 +2544,22 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
+/* ---------- one review under the opening (a discipline page) ----------
+   The words stand in the opening's text column; the photo's column beside them
+   stays empty, which keeps the lines short. Quieter than a section: no title,
+   less air. */
+.sec.said { padding-block: clamp(36px, 5vw, 64px); display: grid; gap: 28px; }
+.said__quote { position: relative; margin: 0; display: grid; }
+.said__quote .voice__tr { position: static; margin-bottom: 14px; }
+.said__quote .voice__flip { margin: -14px 0 0; padding-inline: 0; justify-content: flex-start; }
+.said__quote .voice__who { padding-top: 18px; }
+@media (min-width: 900px) {
+  .sec.said {
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 320px);
+    column-gap: clamp(40px, 5vw, 64px);
+  }
+}
+
 /* ---------- in their words (testimonials marquee) ----------
    The base rules are the static state (no JS, no GSAP, reduced motion): a
    plain grid, every quote readable. .is-marquee (JS only) turns the list
@@ -2578,6 +2618,45 @@ html[data-lang="ru"] #origin .proof__text {
   letter-spacing: -.012em;
   text-wrap: pretty;
 }
+/* The original of a translated review, behind the switch above it (main.js,
+   initOriginals). Both texts share one grid cell, so the card keeps its
+   height whichever is showing. Without a script there is only the mark, and the
+   original stays out. */
+html[data-lang="ru"] .voice__q [data-original="en"] { display: none; }
+html[data-lang="ru"] .has-original .voice__q { display: grid; }
+html[data-lang="ru"] .has-original .voice__q p { grid-area: 1 / 1; transition: opacity var(--t) var(--e); }
+html[data-lang="ru"] .has-original .voice__q [data-original="en"] { display: block !important; }
+html[data-lang="ru"] .has-original:not(.is-original) .voice__q [data-original="en"],
+html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility: hidden; opacity: 0; transition: none; }
+/* The mark becomes a two-word switch, drawn like For me / For my child: the
+   text that is showing is underlined, and the words stay put, so the finger
+   that pressed it can press again. One button, so a press anywhere on it turns
+   the review. Where the two don't fit beside the quote mark (a phone, and
+   the narrower cards up to 1100px) they stand one above the other. */
+.voice__flip {
+  appearance: none; background: none; border: 0; margin: -14px -10px 0 0; padding: 14px 10px 8px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px;
+  font: inherit; letter-spacing: inherit; color: var(--fg2); cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.voice__flip span {
+  padding-bottom: 3px; border-bottom: 1px solid transparent;
+  transition: color var(--t) var(--e), border-color var(--t) var(--e);
+}
+.voice__flip:hover span,
+.has-original:not(.is-original) .voice__flip span:first-child,
+.is-original .voice__flip span:last-child { color: var(--fg); }
+.has-original:not(.is-original) .voice__flip span:first-child,
+.is-original .voice__flip span:last-child { border-bottom-color: var(--fg); }
+@media (pointer: coarse) { .voice__flip { min-height: 44px; } }
+@media (max-width: 1100px) {
+  .voices__band:not(.voices__band--long) .voice__flip { flex-direction: column; align-items: flex-end; }
+  html[data-lang="ru"] .voices__band:not(.voices__band--long):has(.voice__flip) .voice__glyph { margin-bottom: 24px; }
+}
+@media (max-width: 602px) {
+  .voices__band--long .voice__flip { flex-direction: column; align-items: flex-end; }
+  html[data-lang="ru"] .voices__band--long:has(.voice__flip) .voice__glyph { margin-bottom: 24px; }
+}
 /* Marked like homework: where the student started in amber, where they got to
    in green. Only in a quote that says both itself, in the reviewer's own
    words, so the words carry the meaning and the ink only points at it. 2px,
@@ -2602,6 +2681,12 @@ html[data-lang="ru"] #origin .proof__text {
 }
 
 /* marquee state */
+/* The row is a thing to grab: sideways is ours, up and down stays the page's. */
+.voices__band.is-marquee {
+  touch-action: pan-y pinch-zoom; cursor: grab;
+  user-select: none; -webkit-user-select: none;
+}
+.voices__band.is-dragging { cursor: grabbing; }
 .voices__band.is-marquee .voices__track {
   display: flex; width: max-content; padding-inline: 0;
   will-change: transform;
@@ -2619,6 +2704,20 @@ html[data-lang="ru"] #origin .proof__text {
 @media (max-width: 602px) {
   .voices__band.is-marquee .voice { width: 82vw; }
 }
+/* Russian page: under the title, that every review here is a translation. */
+#voices .sec__head:has(.voices__from) { row-gap: 18px; }
+.voices__from { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--fg2); }
+/* Whole reviews, two or three times the length of the excerpts on the other
+   pages (climbing): smaller type on a wider card, so one fits on a screen. */
+.voices__band--long .voice__q p { font-size: var(--fs-serif-s); line-height: 1.38; letter-spacing: 0; }
+/* Standing still it has no controls and no link under it, so it ends the
+   section and leaves the rule below to the next one. */
+.voices__band--long:not(.is-marquee) { border-bottom: 0; padding-bottom: 0; }
+.voices__band--long:not(.is-marquee) + .voices__foot { display: none; }
+@media (max-width: 602px) { .voices__band--long .voice__q p { font-size: var(--fs-body); line-height: 1.42; } }
+@media (min-width: 603px) {
+  .voices__band--long.is-marquee .voice { width: clamp(340px, 36vw, 560px); }
+}
 /* Holding the row under the pointer brings the one being read forward and
    lets the rest recede — colour only, no scale, nothing that moves text. */
 @media (hover: hover) and (pointer: fine) {
@@ -2631,7 +2730,17 @@ html[data-lang="ru"] #origin .proof__text {
   gap: 16px; margin-top: 18px;
 }
 .voices__actions { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-left: auto; }
-.voices__hint[hidden], .voices__toggle[hidden] { display: none; }
+.voices__hint[hidden], .voices__toggle[hidden], .voices__steps[hidden] { display: none; }
+.voices__steps { display: flex; flex: none; gap: 4px; }
+.voices__step {
+  appearance: none; background: none; border: 0; margin: 0; padding: 7px;
+  position: relative;               /* its hidden name */
+  color: var(--fg2); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color var(--t) var(--e);
+}
+.voices__step:hover, .voices__step:focus-visible { color: var(--fg); }
+.voices__step svg { width: 22px; height: 22px; display: block; }
+@media (pointer: coarse) { .voices__step { padding: 11px; } }
 .voices__hint {
   font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .04em; color: var(--fg2);
 }
@@ -2653,6 +2762,20 @@ html[data-lang="ru"] #origin .proof__text {
 .voices__more::after { transform: scaleX(.33); }
 @media (pointer: coarse) { .voices__more, .voices__toggle { padding-block: 13px; } }
 @media (max-width: 602px), (hover: none) { .voices__hint { display: none !important; } }
+/* Two links (home). On a phone they don't fit beside the arrows: the controls
+   stay under the row they move, the links stand under them, a line each. */
+.voices__links { display: flex; gap: clamp(20px, 3vw, 40px); }
+.voices__links .voices__more { white-space: nowrap; }
+/* no room for the hint as well; in Russian it pushed Pause off a tablet */
+@media (max-width: 1000px) {
+  .voices__links { flex-direction: column; align-items: flex-start; gap: 0; }
+  .voices__foot:has(.voices__links) .voices__hint { display: none; }
+}
+@media (max-width: 602px) {
+  .voices__actions:has(> .voices__links) { flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; }
+  .voices__links ~ .voices__steps { margin-left: -11px; }
+  .voices__links { order: 1; flex: 1 0 100%; }
+}
 
 /* ---------- contact ---------- */
 .sec--contact { padding-bottom: clamp(60px, 8vh, 110px); }
@@ -2670,9 +2793,9 @@ html[data-lang="ru"] #origin .proof__text {
    rule, so the channels read as a quieter tier under the CTA; hover
    still draws the underline under the platform name. Quiet by size too
    (2026-12-06): the names at the pull-line size, and from 1100px they
-   share one ruled row, three or four of them (each page lists its own), the
+   share one ruled row, three of them (the middle one is the page's own), the
    layout the notes' ending had first; narrower, "LinkedIn /in/vitnyrcoach"
-   breaks inside a quarter, so they stack. */
+   breaks inside a column, so they stack. */
 .channels { margin-top: clamp(56px, 7vw, 96px); border-top: 2px solid var(--rule); }
 .channels li { border-bottom: 1px solid var(--rule); }
 .channels a {
@@ -2688,7 +2811,7 @@ html[data-lang="ru"] #origin .proof__text {
   /* one row: the rules are the list's own, top and bottom, so the items
      neither bleed nor rule themselves */
   .channels > li { border-bottom: 0; margin-inline: 0; padding-inline: 0; }
-  /* a quarter is too narrow for name and handle side by side: the handle
+  /* a column is too narrow for name and handle side by side: the handle
      goes under the name in every one, not only where it happens to wrap */
   .channels .ch__text { flex-direction: column; gap: 4px; }
 }
@@ -2758,6 +2881,21 @@ html[data-lang="ru"] #origin .proof__text {
    under the main button and before the lede: the lede's voice, the same
    gap below as "Opens Telegram". Discipline pages only. */
 .contact__alt { max-width: var(--measure); color: var(--fg2); margin: 0 0 clamp(24px, 3vw, 40px); }
+/* Then what the message leads to, in three labelled parts: the trial, what
+   comes after it, what to write. One paragraph until 2027-01-01, with the
+   trial and the price in the middle of it. Discipline pages only: a note's
+   ending is short. */
+.terms dt {
+  padding-top: 18px; border-top: 1px solid var(--rule);
+  font-size: var(--fs-label); font-weight: 500; line-height: 1.35;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.terms dd { margin: 0; padding: 4px 0 18px; }
+@media (min-width: 600px) {
+  .terms { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+  .terms dt { padding: 22px 28px 0 0; }   /* puts the label on the text's baseline */
+  .terms dd { padding-block: 14px; border-top: 1px solid var(--rule); }
+}
 
 /* The contact portrait, in colour on purpose (in black and white a lone
    portrait read as a memorial card). The grade is baked into the file
@@ -2985,7 +3123,14 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
   }
   html.js.collage-open .dock { opacity: 0; visibility: hidden; }
 }
-.dock__k { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); letter-spacing: .02em; }
+.dock__k { font-family: var(--mono); font-size: var(--fs-label); line-height: 1.35; color: var(--fg2); letter-spacing: .02em; }
+/* What the reader has ticked, counted under the offer (main.js, updateCta):
+   the tick is screens away from the button by then. */
+.dock [data-picked]::after {
+  content: attr(data-picked); display: block; white-space: nowrap;
+  font: 400 var(--fs-label)/1.35 var(--mono); letter-spacing: .02em; color: var(--fg2);
+}
+.dock [data-picked] ~ .dock__v { white-space: nowrap; }
 .dock__v {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--sans); font-size: var(--fs-aside); font-weight: 500; color: var(--fg);
@@ -3007,6 +3152,8 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 }
 .dock__msg { justify-content: flex-end; padding-left: 12px; }
 .dock__msg .dock__v { white-space: nowrap; }
+/* the Russian halves need the arrow's room, or the left one takes two lines */
+@media (max-width: 359.98px) { html[data-lang="ru"] .dock__msg .dock__arrow { display: none; } }
 .dock__msg:active .dock__arrow svg, .dock__msg:focus-visible .dock__arrow svg { color: var(--fg); transform: translateX(6px); }
 .dock__test:focus-visible, .dock__msg:focus-visible { outline-offset: -4px; }
 
@@ -3051,14 +3198,14 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
   }
 }
 .test-card__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); line-height: 1.3; padding-top: 4px; }
-.test-card__x {
+.test-card__x, .sent__x {
   -webkit-appearance: none; appearance: none;
   background: none; border: 0; padding: 12px; margin: -6px -16px 0 0;
   color: var(--fg2); cursor: pointer; transition: color var(--t) var(--e);
 }
-.test-card__x:hover { color: var(--fg); }
-.test-card__x:focus-visible { outline-offset: -6px; }
-.test-card__x svg { display: block; width: 20px; height: 20px; }
+.test-card__x:hover, .sent__x:hover { color: var(--fg); }
+.test-card__x:focus-visible, .sent__x:focus-visible { outline-offset: -6px; }
+.test-card__x svg, .sent__x svg { display: block; width: 20px; height: 20px; }
 .test-card__text, .test-card__scale { grid-column: 1 / -1; }
 .test-card__text { font-size: var(--fs-aside); color: var(--fg2); margin-top: 2px; }
 .test-card__scale {
@@ -3068,6 +3215,28 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 .test-card__scale li { position: relative; padding-top: 14px; }
 .test-card__scale li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 8px; background: var(--fg2); }
 .test-card .more-link { grid-column: 1 / -1; justify-self: start; }
+
+/* ---------- after a tap on a Telegram link (main.js, initSent) ----------
+   When Igor replies, and the two ways round if Telegram didn't open. It takes
+   the message bar's place on a phone and the level card's corner on a laptop,
+   and looks like them. Empty and see-through until then, not hidden: a screen
+   reader announces only what changes in a box it already knows. */
+.sent {
+  position: fixed; inset: auto 0 0 0; z-index: 39;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+  padding: 14px var(--gut) max(14px, env(safe-area-inset-bottom));
+  background: var(--bg); border-top: 1px solid var(--rule);
+  font-size: var(--fs-aside); color: var(--fg2);
+  opacity: 0; pointer-events: none;
+}
+.sent.is-on { opacity: 1; pointer-events: auto; transition: opacity var(--t) var(--e); }
+html.js.collage-open .sent { visibility: hidden; }
+@media (max-width: 389.98px) { .sent { font-size: var(--fs-small); } }   /* two lines from 360px up, in Russian too */
+@media (pointer: coarse) { .sent .lede__link::before { inset: -15px 0; } }   /* 44px at these sizes */
+@media (min-width: 900px) {
+  .sent { left: auto; min-width: 356px; padding: 20px 28px 24px; border: solid var(--fg2); border-width: 1px 0 0 1px; }
+  body:has(.sent.is-on) .test-card { display: none; }
+}
 
 /* ---------- footer: "Your move" ----------
    The flipped pair: under a cream page the footer is charcoal, under a
@@ -3253,9 +3422,11 @@ html.has-cursor.cursor-out .cursor { opacity: 0; }
 html.has-cursor.cursor-active .cursor__dot { background: var(--cursor-active-ink); }
 html.has-cursor.cursor-active .cursor.is-specimen .cursor__dot { background: var(--ink-specimen); }
 html.has-cursor.cursor-active .cursor.is-target .cursor__dot { background: var(--cursor-active-ink); }
-/* On the contact bubble: the usual accent on cream, the words' cream on
-   charcoal. main.js sets .on-message. */
+/* On the contact headline's bubble: the usual accent on cream, the words'
+   cream on charcoal. main.js sets .on-message. */
 html.has-cursor.cursor-active .cursor.on-message .cursor__dot { background: var(--message-dot); }
+/* On the hero's green button both accents fade, so the dot takes its words' ink. */
+html.has-cursor.cursor-active .cursor.on-offer .cursor__dot { background: var(--offer-ink); }
 /* Over the footer the ground is the other pair, so the dot flips with it;
    over the footer's controls it takes amber, the accent that carries on both
    grounds. main.js sets .on-foot. */
@@ -3279,6 +3450,25 @@ html.js .reveal.is-in {
   opacity: 1; transform: none;
   transition: opacity .9s var(--e), transform .9s var(--e);
   transition-delay: var(--d, 0s);
+}
+/* What belongs to a revealed line waits for it and rises behind it, so no
+   control stands alone on an empty screen: the For me / For my child switch
+   (the hint above it), the numbers (the link they turn), the review controls
+   (the reviews), "Opens Telegram" and the drafted message (the contact
+   headline). .32s is the stagger's last beat, so none gets ahead of its line
+   when a whole section arrives at once. Keyboard focus shows one at once.
+   Here and not as .reveal in the markup: the notes copy the contact section. */
+@media (prefers-reduced-motion: no-preference) {
+  .chain__for, .chain__dots, .voices__foot, .contact__via {
+    transition: opacity .9s var(--e) .32s, transform .9s var(--e) .32s;
+  }
+  html.js .rows__hint.reveal:not(.is-in) ~ .chain > .chain__for:not(:focus-within),
+  html.js .chain__stage.reveal:not(.is-in) ~ .chain__dots:not(:focus-within),
+  html.js .voices__band.reveal:not(.is-in) ~ .voices__foot:not(:focus-within),
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__via:not(:focus-within) {
+    opacity: 0; transform: translateY(24px);
+  }
+  html.js .contact__big.reveal:not(.is-in) ~ .contact__draft { opacity: 0; }
 }
 
 /* Collage tiles wipe in with clip-path instead of rising: the same .9s, --e
@@ -3488,7 +3678,6 @@ html.js .collage .reveal.is-in .collage__slot {
   .hero--discipline .page-hero__text { grid-area: text; align-self: start; }
   .hero--discipline .page-hero__photo { grid-area: face; align-self: start; }
   .hero--discipline .page-hero__photo .collage__slot { aspect-ratio: 4 / 5; }
-  .hero--discipline .page-hero__photo img { object-position: var(--crop, 50% 50%); }
   html[data-lang="ru"] .hero--discipline .hero__title {
     font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
   }
@@ -3496,7 +3685,12 @@ html.js .collage .reveal.is-in .collage__slot {
 .page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
 .page-hero__photo { margin: 0; min-width: 0; }
-.page-hero__photo .collage__slot { aspect-ratio: 3 / 2; }
+/* The row is held to the box: left to itself it grows to a photo taller than
+   the box, which then shows the photo's top and cuts the rest off. */
+.page-hero__photo .collage__slot { aspect-ratio: 3 / 2; grid-template-rows: minmax(0, 1fr); }
+/* An upright photo keeps its shape on a phone. On a tablet it was 864px tall,
+   and the first screen ended at Igor's hair. */
+@media (max-width: 680px) { .page-hero__photo--tall .collage__slot { aspect-ratio: 4 / 5; } }
 /* A phone on its side: the photo at its own shape, no taller than the screen
    under the masthead. At the full width it was nearly three screens tall. */
 @media (max-width: 899.98px) and (max-height: 480px) and (orientation: landscape) {
@@ -3511,7 +3705,8 @@ html.js .collage .reveal.is-in .collage__slot {
    ratio box), without the collage's lightbox or hover zoom. */
 .page-hero__photo img {
   display: block; width: 100%; height: 100%;
-  object-fit: cover; filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
+  object-fit: cover; object-position: var(--crop, 50% 50%);
+  filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
 .page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
@@ -3520,22 +3715,31 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Credential strip: one hairline row, the numbers in the serif at body size,
    their gloss in the label voice. */
 .creds { display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3.4vw, 44px); border-top: 1px solid var(--rule); padding-top: 16px; }
-.creds li { display: grid; gap: 2px; }
+/* start: a taller neighbour must not push a label down off its number */
+.creds li { display: grid; gap: 2px; align-content: start; }
+/* A label that is a clause, not two words (climbing's 50+): held to a width
+   that keeps the English on one line and folds the longer Russian in two, so
+   the price stays in the same row. */
+.creds__long .creds__v { max-width: 340px; text-wrap: balance; }
+/* the text column is at its narrowest just after the photo moves beside it */
+@media (min-width: 900px) and (max-width: 1099.98px) { .creds__long .creds__v { max-width: 230px; } }
 /* On a phone the free wrap broke the figures into rows whose second column
    started at a different x each time (chess: 137px, then 169px). Two equal
    columns keep every figure on one of two left edges. */
 @media (max-width: 719.98px) {
   .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* a taller neighbour must not push this label down off its number */
-  .creds li, .creds__link { align-content: start; }
-  /* half a phone's width wraps the longer labels; body leading is too open
-     for two lines of spaced caps */
-  .creds__v { line-height: 1.4; }
+  .creds__link { align-content: start; }
   /* an odd one out has the row to itself, so its label needn't wrap */
   .creds li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* the long label takes the full row itself, under the two short ones: in
+     half a phone the Russian ran to five lines */
+  .creds .creds__long { grid-column: 1 / -1; order: 1; }
+  .creds .creds__long ~ li:last-child { grid-column: auto; }
 }
 .creds__k { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); color: var(--fg); letter-spacing: -.01em; }
-.creds__v { font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
+/* 1.4: the longer labels wrap, and body leading is too open for two lines of
+   spaced caps */
+.creds__v { font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2); }
 /* A checkable figure: the number carries the same hairline underline as
    .lede__link, firming to the text colour on hover/focus. */
 .creds__link { display: grid; gap: 2px; color: inherit; text-decoration: none; }
@@ -3545,8 +3749,17 @@ html.js .collage .reveal.is-in .collage__slot {
   transition: text-decoration-color var(--t) var(--e);
 }
 .creds__link:hover .creds__k, .creds__link:focus-visible .creds__k { text-decoration-color: currentColor; }
+/* Where the figure leads, when its label doesn't say: the reviews further down. */
+.creds__more { display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; font-size: var(--fs-label); font-weight: 500; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); }
+.creds__more svg { width: 7px; height: 14px; }
 
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px clamp(28px, 4vw, 48px); }
+/* The Google figure on one line under the button (English page). The two are one
+   block, so the figure stays with the button where the second link wraps; the
+   links then share a baseline, since centred the second would hang between. */
+.page-hero__actions:has(.page-hero__offer) { align-items: baseline; }
+.page-hero__sum { margin-top: 24px; }   /* clear of the bubble's tail, and on a 1280x800 first screen */
+.page-hero__sum .creds__link { display: inline-flex; align-items: baseline; gap: 10px; }
 /* Inline text, not a flex row: when "Message me for a free trial lesson"
    wraps on a phone, the arrow follows the last word instead of standing at
    the far right of a full-width label box. balance keeps the two lines
@@ -3575,21 +3788,21 @@ html.js .collage .reveal.is-in .collage__slot {
 .page-cta--msg {
   isolation: isolate; display: inline-flex; align-items: center;
   min-height: 54px; padding: 14px 26px;
-  font-size: var(--fs-serif-s); line-height: 1.25;
+  font-size: var(--fs-serif-s); line-height: 1.25; color: var(--offer-ink);
 }
 .page-cta--msg::before {
   content: ""; position: absolute; inset: 0 0 -14px; z-index: -1;
-  background: var(--sage);
+  background: var(--offer);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 46px calc(100% - 14px), 26px calc(100% - 3px), 26px calc(100% - 14px), 0 calc(100% - 14px));
   transition: background-color var(--t) var(--e), clip-path var(--t) var(--e);
 }
 .page-cta--msg::after { display: none; }
 .page-cta--msg:hover::before, .page-cta--msg:focus-visible::before {
-  background: var(--sage-on);
+  background: var(--offer-on);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 54px calc(100% - 14px), 26px 100%, 26px calc(100% - 14px), 0 calc(100% - 14px));
 }
 /* on a phone the full column: its own width stopped a few px short of it */
-@media (max-width: 479.98px) { .page-hero__actions .page-cta--msg { width: 100%; justify-content: space-between; } }
+@media (max-width: 479.98px) { .page-hero__offer, .page-hero__actions .page-cta--msg { width: 100%; justify-content: space-between; } }
 @media (max-width: 599.98px) { .page-cta--msg { padding-inline: 20px; } }
 
 /* Method on a discipline page: under each card's principle, this
@@ -4382,7 +4595,8 @@ html[data-lang="ru"] .ledger-ch__head h3 { letter-spacing: -.008em; }
 .vig .piece__cut { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-opacity: .82; stroke-linecap: round; stroke-linejoin: round; }
 .vig .piece--b .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
 :root[data-theme="dark"] .vig .piece--w .piece__cut { stroke: var(--bg); stroke-opacity: 1; }
-:root[data-theme="dark"] .vig .piece--b .piece__cut { stroke: currentColor; stroke-opacity: .82; }
+/* On charcoal a black piece is only its outline, so it is drawn heavier. */
+:root[data-theme="dark"] .vig .piece--b.piece--flat :is(.piece__line, .piece__cut) { stroke: currentColor; stroke-width: 2.1; stroke-opacity: 1; }
 .vig__way-halo { fill: none; stroke: var(--bg); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .vig__way--specimen { stroke: var(--ink-specimen); }

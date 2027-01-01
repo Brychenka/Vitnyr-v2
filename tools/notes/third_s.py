@@ -55,7 +55,7 @@ FIGURE = ladder([
    "Рис. 1. В present simple глагол после he, she или it получает {{-s}}.", "fig-third-s")
 
 MSG_EN = "Hi! I took the test in your note about the -s: {n}/{t}. I’d like a free trial English lesson."
-MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про -s: {n}/{t}. Хочу записаться на бесплатное пробное занятие по английскому."
+MSG_RU = "Здравствуйте! Мой результат в тесте из заметки про -s: {n}/{t}. Хочу записаться на пробное занятие по английскому."
 
 
 def body(note):
@@ -74,7 +74,7 @@ def body(note):
         # The post's three reasons.
         head2("Easy to skip, hard to unlearn.", "Пропустить легко, переучиться трудно.",
               "The -s keeps slipping, for three reasons. Without it you’re still understood, so nothing forces you to fix it. You learn it at A1, and the habit of leaving it off forms right then. An old habit is hard to break. [[And while you speak, your working memory is busy with bigger things than one letter.]] When you write it, the spelling has traps of its own:",
-              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что исправляться ничто не заставляет. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
+              "-s продолжает теряться, и причин три. Без неё вас всё равно понимают, так что следить за ней ничто не заставляет. Её проходят в самом начале, тогда же закрепляется привычка её не ставить, а старую привычку трудно выковырять. [[А пока вы говорите, оперативная память занята делами поважнее одной буквы.]] На письме у -s ещё и свои ловушки:"),
         pull([
             ("смотреть", "watch → watches", both("-es after s, sh, ch, x, z", "-es после s, sh, ch, x, z")),
             ("ходить", "go → goes", both("-es after o, as in does", "-es после o, как в does")),
@@ -125,6 +125,6 @@ NOTE = dict(
     contact_lede_en="Mistakes like this are easier to hear from the outside. In the trial lesson I’ll tell you which ones you make. [[It’s 30 minutes, and it’s free]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
     contact_lede_ru="Такие ошибки проще услышать со стороны. На пробном занятии скажу, какие из них есть у вас. [[Это 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
     tg_en="Hi! I came from your note about the -s. I’d like to book a free trial English lesson.",
-    tg_ru="Здравствуйте! Я с вашей заметки про -s. Хочу записаться на бесплатное занятие по английскому.",
+    tg_ru="Здравствуйте! Я с вашей заметки про -s. Хочу записаться на пробное занятие по английскому.",
     body=body,
 )
