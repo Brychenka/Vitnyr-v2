@@ -385,7 +385,7 @@ def test_it_runs_when_the_animation_scripts_never_arrive(open_site):
     assert page.locator("[data-field=it]").is_visible()
 
 
-@pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
+@pytest.mark.parametrize("lang,start", [("en", "Mistakes don’t"), ("ru", "Ошибки сами")])
 @pytest.mark.parametrize("viewport", [WIDE, NARROW])
 def test_the_opening_screen(open_site, lang, start, viewport):
     page, _ = open_site(path=PATH, lang=lang, viewport=viewport, has_touch=viewport is NARROW)
@@ -460,7 +460,7 @@ def test_the_page_has_no_footer_down_its_sides(open_site, theme, viewport):
 
 def test_the_opening_screen_reads_without_scripts(open_site):
     page, _ = open_site(path=PATH, java_script_enabled=False)
-    assert page.locator("h1").inner_text().startswith("Every plateau")
+    assert page.locator("h1").inner_text().startswith("Mistakes don’t")
     assert "needs JavaScript" in page.locator("main").inner_text()
 
 

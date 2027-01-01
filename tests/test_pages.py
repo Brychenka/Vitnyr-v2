@@ -108,6 +108,51 @@ def test_home_doors_and_mark_lead_to_the_three_pages(open_site):
         assert page.locator(f'.hero__title [data-l="en"] a.hero__door[href="/{slug}/"]').count() == 1
 
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_the_home_titles_links_look_like_links_at_rest(open_site, theme):
+    """They showed only on hover, which a phone never has (2027-01-02). Each
+    name is in full ink, with its own stroke of the mark beside it."""
+    page, _ = open_site(theme=theme)
+    doors = page.evaluate("""() => { const ink = v => { const p = document.createElement('i'); p.style.color = `var(${v})`;
+            document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; };
+        const names = {[ink('--amber')]: 'amber', [ink('--green')]: 'green'}, fg = ink('--fg');
+        return [...document.querySelectorAll('.hero__door')].map(a => { const s = a.querySelector('.hero__stroke');
+            return [a.dataset.discipline, getComputedStyle(a).color === fg, names[getComputedStyle(s).stroke],
+                    s.getAttribute('aria-hidden'), a.textContent.trim().length > 4]; }); }""")
+    one = [["english", True, "amber", "true", True], ["chess", True, "amber", "true", True], ["climbing", True, "green", "true", True]]
+    assert doors == one * 2, doors
+
+
+def test_pointing_at_a_title_link_dims_the_other_two(open_site):
+    """As the mark in the navigation does, by pointer and by keyboard."""
+    page, _ = open_site(reduced_motion=True)
+    dim = """() => { const on = [...document.querySelectorAll('.hero__door')].filter(a => a.getClientRects().length);
+        const full = getComputedStyle(document.querySelector('.hero__title')).color;
+        return on.map(a => getComputedStyle(a).color !== full); }"""
+    doors = page.locator(".hero__door:visible")
+    assert page.evaluate(dim) == [False, False, False]
+    doors.nth(1).hover()
+    page.wait_for_timeout(150)
+    assert page.evaluate(dim) == [True, False, True]
+    page.mouse.move(5, 400)
+    page.locator(".masthead .tools__notes").focus()
+    for _ in range(12):
+        page.keyboard.press("Tab")
+        if page.evaluate("document.activeElement.matches('.hero__door')"):
+            break
+    page.wait_for_timeout(150)
+    assert page.evaluate(dim) == [False, True, True]
+    # and its focus ring is whole: the title's mask cut the top off
+    assert page.evaluate("getComputedStyle(document.activeElement.closest('.line')).overflow") == "visible"
+
+
+def test_the_home_title_still_reads_as_a_sentence(open_site):
+    """The commas are for a screen reader and a search result only."""
+    for lang, words in (("en", "English, chess, climbing."), ("ru", "Английский, шахматы, скалолазание.")):
+        page, _ = open_site(lang=lang)
+        assert page.locator(f'.hero__title [data-l="{lang}"] em').text_content().replace("\u00a0", " ").strip() == words
+
+
 @pytest.mark.parametrize("slug", PAGES)
 def test_masthead_links_the_pages_and_marks_the_current_one(open_site, slug):
     page, _ = open_site(path=f"{slug}/")

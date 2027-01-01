@@ -10418,3 +10418,55 @@ From the second marketing review, at Igor's word.
   green once it doesn't (3, 4).
 - **It adds height:** about half a phone screen on a page that is already long.
 - Not on home: there the method is five names with a line each.
+
+## Home says it plainly (2027-01-02, `feature/clearer-headline`)
+
+People told Igor that "Каждое плато — это привычка" sounded odd. Outside sport
+"плато" is a landform, and a standstill isn't a habit in either language. He
+picked the new line after four rounds of mock-ups.
+
+- **Headline:** "Mistakes don’t / fix themselves." / "Ошибки сами / не
+  исправятся." The level test's title said the old one too, and now reads
+  "Mistakes don’t fix themselves. Find yours."
+- **The text under it is one thought and one fact.** It used to list the three
+  disciplines again, in the same words as the doors a screen below. It has to
+  make sense alone: on a phone the portrait stands between it and the headline.
+  "At first I catch them, then you do" is the four steps in one line.
+- **The three links show as links.** Their underline appeared only on hover, so
+  on a phone never. It was a green line at rest first; Igor didn't like it, and
+  he was right: a green line on this site marks the right answer, while most
+  text links have a grey hairline. Now each name is in full ink with **its own
+  stroke of the mark** beside it, the one it has in the navigation below, and
+  pointing at one dims the other two, as the mark does. He chose it on his
+  phone, "for now", over small arrows (`feature/try-links-arrows`), the clearest
+  sign of a link and the one to try next if people don't tap. Tried and dropped:
+  a grey line, arrows in a row (they read as steps in order), icons, boxes,
+  tiles, slashes, coloured first letters, the names in amber and green. The
+  amber stands beside a word, never under or through it: that is a mistake. The
+  commas are still there for a screen reader (`.vh`).
+- **On a phone they stand on one row**, with a 44px finger area; on two rows
+  they were 26px apart. In Russian that takes the line from 26px to 18px at
+  390px wide, and the portrait moves up about 20px (30px in English).
+- **The headline's size follows its own longest line** (the divisors in
+  `.hero--home .hero__title`). A new headline needs them measured again.
+- **After a look at the finished page** (same day, Igor said yes to all five):
+  the links' underline is thinner (gone since, see above); the Russian links stand
+  clear of the "р" above them; from 1210px the portrait takes the height of the
+  title and the pitch, so its foot is level with the last line (it ended
+  anywhere from 14px above to 27px below); above a phone's width the second
+  sentence moves down whole; the Russian share card has its three names on one
+  row.
+- **The fact line counts all three** (Igor, same day): "Ten years of teaching,
+  200+ clients across all three." / "Десять лет преподаю, больше двухсот
+  учеников по всем трём направлениям." It said "coaching English, 100+". The
+  words "across all three" are there because the English door a screen below
+  still says 100+, its own number. Home's share card says 200+ too.
+- **The line over the title says he teaches:** "Coach in Yerevan & online" /
+  "Уроки в Ереване и онлайн". It used to give only the place.
+- **Share card:** `og-share-2`, with "Игорь Шацев" on the Russian one. The old
+  files stay, for links that already point at them. The Russian cards of the
+  English page, the notes index and 28 notes (those exported before
+  2026-12-22) still show the name in Latin; chess and climbing don't.
+- «Упёрлись в плато» became «застряли» on chess and climbing (§03). «Плато»
+  still stands in Russian in the climbing headline and its §01 (climbers say
+  it), twice on the English page and in the level test's result.
