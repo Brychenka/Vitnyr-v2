@@ -85,9 +85,10 @@ answer is in this file.
 ### D3. About block [FT2.1] · M · waits (Q4)
 
 Three true sentences from Igor (why these three disciplines; whether rehab
-is part of his own story), with the Vitnyr name story moved in next to
-them. The portrait is already in the hero, so the About block has no second
-photo. It sits right after the discipline chooser. Until Q4 is answered,
+is part of his own story). The portrait is already in the hero, so the About
+block has no second photo. It sits right after the discipline chooser. The
+Vitnyr name story stays at the end of the page, where Igor moved it on
+2027-01-02. Until Q4 is answered,
 nothing moves.
 
 ### E4. Reviews you can check [new] · S · waits (Igor's yes + links)

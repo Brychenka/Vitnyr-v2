@@ -10525,3 +10525,21 @@ review under the opening since 2027-01-01), chess has none.
   (`#work`, unnumbered): both lead away from the page. Not above the doors:
   choosing is home's job, and the reviews there are all from English students.
 - **English** stays as it is. **Chess** waits for a real review.
+
+## The name closes the page (2027-01-02, `feature/name-at-the-end`)
+
+Igor asked for a better place for the rune stone and the note on the name. They
+stood under the three doors since 2026-12-06, where the stone repeated the big
+mark above it and kept the reviews about 300px further down.
+
+- **Now they are home's last words:** after the contact links, right above
+  "Your move". The note ends on the V and the Y, and the footer's line is drawn
+  with both. Nothing a reader needs waits behind it.
+- **Tried first: between the notes strip and §02.** It reads as a loose end
+  under the notes, much as it did before 2026-12-06, and its last sentence is
+  about the mark, not the method.
+- **The price:** fewer people scroll that far, and three drawings (the table,
+  the stone, the chess clock) now follow one another.
+- `.origin__coda` and `.origin__note` are now `.namestory` and
+  `.namestory__text`, since the block has left `#origin`. The plate's paths and
+  the words are unchanged.

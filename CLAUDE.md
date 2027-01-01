@@ -330,9 +330,10 @@ These came from Igor directly, so nothing in the code says them:
   themselves." / "Ошибки сами / не исправятся."), §01 the mark with three
   doors (`#origin`), the reviews, the "See me at work" photo strip with the
   notes strip (`#work`; after the reviews since 2027-01-02, Igor), §02 the
-  method's five names, §03 contact. Every sentence on a discipline page
-  must make sense to someone who only wants that discipline, and the page
-  ends on contact: the closing "bridge" to the other two was removed
+  method's five names, §03 contact, which ends on the name story and its rune
+  stone (`.namestory`, right above "Your move"; Igor, 2027-01-02). Every
+  sentence on a discipline page must make sense to someone who only wants
+  that discipline, and the page ends on contact: the closing "bridge" to the other two was removed
   (2026-11-23, Igor: redundant with the masthead and home), and so was
   "How sessions run" (2026-11-23): format and place live in the contact
   text, who it's for under "Which of these is you?", so a discipline page

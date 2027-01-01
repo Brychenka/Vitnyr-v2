@@ -1472,21 +1472,20 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .vig .eng--alt { display: none; }
 }
 
-/* §01: the note on the name, with the stone, right under the doors (it
-   used to close the section, after the photo and notes strips, far from the
-   mark it explains). A caption to the mark: on a phone the stone, then the
-   lines, centred like §01's head; from 900px one compact pair, stone then
-   text, centred in the column. The stone stays smaller than the Y above. */
-.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(20px, 3vw, 32px); }
-.origin__coda .origin__note { margin-top: 0; text-align: center; margin-inline: auto; max-width: 46ch; }
-.origin__coda .vig--runestone { order: -1; }
+/* The note on the name, with the stone: home's last words, after the contact
+   links and right above "Your move". On a phone the stone, then the lines,
+   centred; from 900px one compact pair, stone then text, centred in the
+   column. */
+.namestory { margin-top: clamp(56px, 8vw, 110px); display: grid; gap: clamp(20px, 3vw, 32px); }
+.namestory__text { color: var(--fg2); text-align: center; margin-inline: auto; max-width: 46ch; }
+.namestory .vig--runestone { order: -1; }
 .vig--runestone { height: clamp(140px, 36vw, 170px); justify-self: center; }
 @media (min-width: 900px) {
-  .origin__coda {
+  .namestory {
     grid-template-columns: auto minmax(0, 46ch); justify-content: center;
     column-gap: clamp(32px, 4vw, 56px); align-items: center;
   }
-  .origin__coda .origin__note { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
+  .namestory__text { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
   .vig--runestone { grid-column: 1; grid-row: 1; height: clamp(160px, 15vw, 200px); }
 }
 /* §02: a frieze between the lede and the five principles; on phones it is
@@ -1957,10 +1956,6 @@ html.js .origin__mark.is-in #glyphClipStem  rect { animation: glyph-draw-stem .4
   outline: 2px solid var(--ink-target); outline-offset: 8px;
 }
 
-
-
-
-.origin__note { color: var(--fg2); max-width: var(--measure); margin-top: clamp(32px, 5vw, 56px); }
 
 /* ---------- who ---------- */
 /* One edge: every row's hairline runs to the section's edge like the top
@@ -3724,7 +3719,6 @@ html.js .collage .reveal.is-in .collage__slot {
   .door--climbing .door__name { justify-self: center; }
   .door--climbing .door__name::after { transform-origin: center; }
 }
-.sec--doors .origin__coda { margin-top: clamp(56px, 8vw, 110px); }
 
 /* ==========================================================================
    Discipline pages: the parts a discipline page has that home doesn't.
