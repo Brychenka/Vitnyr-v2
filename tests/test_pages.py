@@ -108,6 +108,18 @@ def test_home_doors_and_mark_lead_to_the_three_pages(open_site):
         assert page.locator(f'.hero__title [data-l="en"] a.hero__door[href="/{slug}/"]').count() == 1
 
 
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_the_home_titles_links_look_like_links_at_rest(open_site, theme):
+    """They were underlined only on hover, which a phone never has
+    (2027-01-02). Green, all three: amber means a mistake."""
+    page, _ = open_site(theme=theme)
+    inks = page.evaluate("""() => { const probe = document.createElement('i'); probe.style.color = 'var(--ink-target)';
+        document.body.append(probe); const green = getComputedStyle(probe).color;
+        return [...document.querySelectorAll('.hero__door')].map(a => { const c = getComputedStyle(a);
+            return c.textDecorationLine === 'underline' && c.textDecorationColor === green; }); }""")
+    assert len(inks) == 6 and all(inks), inks
+
+
 @pytest.mark.parametrize("slug", PAGES)
 def test_masthead_links_the_pages_and_marks_the_current_one(open_site, slug):
     page, _ = open_site(path=f"{slug}/")

@@ -322,6 +322,33 @@ def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
     assert all(h < 1.5 for h in lines), lines
 
 
+@pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 540, 680])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_three_links_of_the_home_title_stand_on_one_row_on_a_phone(open_site, width, lang):
+    """On two rows they were 26px apart, too close for a finger once they
+    showed as links (2027-01-02). No line of the title may leave its mask."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 800}, has_touch=True, reduced_motion=True)
+    r = page.evaluate("""() => { const on = e => e.getClientRects().length;
+        const ink = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+        const doors = [...document.querySelectorAll('.hero__door')].filter(on);
+        const reach = doors.map(e => { const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+            const hit = y => { const t = document.elementFromPoint(x, y); return !!t && e.contains(t); };
+            let up = 0, down = 0; while (up < 60 && hit(y - up - 1)) up++; while (down < 60 && hit(y + down + 1)) down++;
+            return up + down + 1; });
+        return {tops: new Set(doors.map(e => Math.round(e.getBoundingClientRect().top))).size, reach,
+            spill: [...document.querySelectorAll('.hero__title .line__inner')].filter(on)
+                .map(e => Math.round(ink(e) - e.parentElement.clientWidth))}; }""")
+    assert r["tops"] == 1
+    assert max(r["spill"]) <= 0, r["spill"]
+    assert min(r["reach"]) >= 43, r["reach"]
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_line_over_the_home_title_keeps_one_row_from_360px(open_site, lang):
+    page, _ = open_site(lang=lang, viewport={"width": 360, "height": 640}, has_touch=True, reduced_motion=True)
+    assert page.locator(".hero .eyebrow").bounding_box()["height"] < 24
+
+
 @pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_ledes_do_not_end_on_one_stranded_word(open_site, path, lang):
@@ -355,8 +382,9 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
 @pytest.mark.parametrize("vp", [(1024, 768), (1280, 800), (1440, 900), (1920, 1080)])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
-    """2026-12-22: the bigger portrait spans the title and the pitch and ends
-    about level with it; "Where to start" is under the pitch."""
+    """2026-12-22: the bigger portrait spans the title and the pitch;
+    "Where to start" is under the pitch. Since the pitch is two lines
+    (2027-01-02) the portrait ends between the two, by "Where to start"."""
     page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
@@ -364,7 +392,7 @@ def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     c = page.locator(".hero--home .scrollcue").bounding_box()
     assert s["x"] + s["width"] < f["x"]
     assert abs(s["y"] - (t["y"] + t["height"]) - 28) < 2, "the pitch follows straight after the title"
-    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 8 or vp[0] < 1100
+    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 32 or vp[0] < 1100
     assert c["x"] == pytest.approx(s["x"], abs=1) and c["y"] > s["y"] + s["height"]
     assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
 

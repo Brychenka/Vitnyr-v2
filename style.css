@@ -1053,6 +1053,8 @@ html.js .line:nth-child(n+4) > .line__inner { animation-delay: .24s; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
    Language-specific because --measure feeds other copy too. */
 html[data-lang="ru"] .stand { max-width: 68ch; }
+/* home: the years and the clients, a line of their own */
+.stand__facts { display: block; margin-top: .55em; }
 
 .scrollcue {
   display: inline-flex; align-items: center; gap: 12px;
@@ -1080,13 +1082,24 @@ html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em;
    с занятий.), so they keep the English size instead of shrinking to half. */
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
-/* Home on a phone: at the 52px floor the title broke into four lines with
-   «это» alone on the third (2026-12-15). It follows the column instead
-   ("Каждое плато —" is 7.73em), so it breaks where it is written to. It
-   meets the 52px at ~450px wide. */
+/* Home on a phone: the title follows the column, so it breaks where it is
+   written to ("не исправятся." is 7.03em, "fix themselves." 6.61em; a longer
+   headline needs a new divisor). It meets the 52px at ~400px wide. */
 @media (max-width: 479.98px) {
-  html[data-lang="ru"] .hero--home .hero__title { font-size: min(52px, calc((100vw - 2 * var(--gut)) / 7.8)); }
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); }
+  html[data-lang="ru"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 7.15)); }
+  html[data-lang="en"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 6.75)); }
+}
+/* The three links stand on one row on a phone (18.08em and 10.44em of their
+   own size). On two rows "скалолазание" sat 26px under "Английский", too
+   close for a finger once they showed as links (2027-01-02). */
+@media (max-width: 680px) {
+  .hero--home .hero__title em, html[data-lang="ru"] .hero--home .hero__title em { margin-top: .3em; }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 18.4)); }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 10.7)); }
+  /* a 44px finger area: the mask grows upwards only, so the rise stays hidden */
+  .hero--home .line:last-child { padding-top: 18px; margin-top: -18px; }
+  .hero__door { position: relative; }
+  .hero__door::before { content: ""; position: absolute; inset: -24px 0 -8px; }
 }
 html[data-lang="ru"] .sec__head h2   { letter-spacing: -.010em; }
 html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
@@ -1114,12 +1127,21 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 }
 /* A short phone (iPhone SE: 553px between Safari's bars): the title a step
    smaller and everything closer, or the message bar cuts the face at the
-   eyes (2026-12-25). The English line of links then fits on one row. */
+   eyes (2026-12-25). */
 @media (max-width: 680px) and (max-height: 600px) {
   .hero--home { padding-top: calc(var(--head) + 10px); }
   .hero--home, .hero--home > .hero__head { gap: 12px; }
+  .hero--home { --h1-cap: 43px; }
   .hero--home .hero__title { font-size: 43px; }
-  html[data-lang="en"] .hero--home .hero__title em { font-size: .68em; }
+}
+/* The line over the title says he teaches ("Coach in Yerevan & online"), and
+   at .1em it is 324px of Inter: closer letters keep it on one row down to
+   360px. Narrower, it takes two, without the stroke between them. */
+@media (max-width: 389.98px) { .hero--home .eyebrow { letter-spacing: .055em; } }
+@media (max-width: 359.98px) {
+  .hero--home .eyebrow { row-gap: 0; }
+  .hero--home .eyebrow .sep { display: none; }
+  .hero--home .eyebrow > :last-child { flex-basis: 100%; }
 }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
@@ -1152,7 +1174,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
     grid-template-areas:
       "head  face"
       "stand face"
-      "cue   .";
+      "cue   face";
     align-content: center;
     column-gap: var(--face-gap);
     row-gap: 28px;
@@ -1165,6 +1187,9 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .hero--home > .hero__foot { display: contents; }
   .hero--home .stand { grid-area: stand; align-self: start; }
   .hero--home .scrollcue { grid-area: cue; justify-self: start; }
+  /* the years and the clients are one line of 724px in Russian: the whole
+     column, or the stand-in font breaks it and the text jumps as Inter lands */
+  html[data-lang="ru"] .hero--home .stand { max-width: none; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
      past the 8.6 the column allows, so it wrapped inside its mask. .46em
      brings it to 8.32 and keeps the title itself the same size in both
@@ -3517,25 +3542,26 @@ html.js .collage .reveal.is-in .collage__slot {
 
 /* ==========================================================================
    Home: the way out to the discipline pages. The hero's three links, the
-   method's per-discipline lines, and the mark with a door per stroke. Amber
-   for the two V arms (English, chess), green for the stem (climbing), as
-   rules and underlines only, never as text.
+   method's per-discipline lines, and the mark with a door per stroke. At the
+   mark, amber for the two V arms (English, chess) and green for the stem
+   (climbing), as rules only, never as text.
    ========================================================================== */
 
-/* Hero: the italic line is three links. The word keeps the line's own grey;
-   on hover/focus it takes full --fg and its stroke's ink as an underline. */
+/* Hero: the italic line is three links, and says so at rest with a link's
+   green underline (2027-01-02; it showed only on hover, which a phone never
+   has). All three green, not the mark's two ambers and a green: amber means a
+   mistake, and the headline above is about mistakes. Hover and focus lift the
+   word to full --fg. */
 .hero__door {
-  --door-ink: var(--ink-specimen);
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: transparent;
+  text-decoration-color: var(--ink-target);
   text-decoration-thickness: .045em;
   text-underline-offset: .14em;
-  transition: color var(--t) var(--e), text-decoration-color var(--t) var(--e);
+  transition: color var(--t) var(--e);
 }
-.hero__door[data-discipline="climbing"] { --door-ink: var(--ink-target); }
 .hero__door:hover,
-.hero__door:focus-visible { color: var(--fg); text-decoration-color: var(--door-ink); }
+.hero__door:focus-visible { color: var(--fg); }
 
 /* §02 the mark, centred, with its three doors. Phones: the mark first, then
    the doors as a big-type index. >=900px: each door in its stroke's corner —

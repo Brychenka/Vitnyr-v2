@@ -161,7 +161,8 @@ Shared files, each with one job, plus one HTML file per page:
   view's doors, and loads `style.css` and `theme.js`, not `main.js`.
 - **`assets/share/`**: the share cards, exported from `share-card.html`
   (`?page=`, `?lang=ru`) at 1200x630; a built Russian page names the `-ru`
-  twin. **`tools/engraving/`** generates the engraved
+  twin. A card whose picture changes takes a new number (`og-share-2`), because
+  `/assets/*` is cached for a year. **`tools/engraving/`** generates the engraved
   plates and vignettes; regenerate rather than hand-edit their paths.
 
 ### i18n: dual-language DOM, not a template system
@@ -228,7 +229,8 @@ Two fixed pairs, swapped wholesale by `data-theme`:
 **In the content, amber means a mistake and nothing else** (Igor,
 2026-12-24): a link's underline is green, and a line that only separates is
 `--rule` or isn't there. Amber stays in the brand's own ink: the mark, the
-English and chess doors that echo its strokes, the scroll line that turns
+English and chess doors around it that echo its strokes (the three links in
+home's title are green like any link), the scroll line that turns
 from amber to green, and the pointer dot.
 
 `--cursor-active-ink` (the pointer dot over a control) is amber on cream
@@ -322,8 +324,8 @@ These came from Igor directly, so nothing in the code says them:
   The mark is a switch to the original (Igor, 2026-12-30): mark the
   English paragraph `data-original="en"` and the build keeps it.
 - **A home page that sends people to a page per discipline** (2026-10-31).
-  Home: hero (all three disciplines in the headline: "Every plateau / is a
-  habit." / "Каждое плато — / это привычка."), §01 the mark with three
+  Home: hero (all three disciplines in the headline: "Mistakes don’t / fix
+  themselves." / "Ошибки сами / не исправятся."), §01 the mark with three
   doors (`#origin`) and the "See me at work" photo strip, the reviews, §02
   the method's five names, §03 contact. Every sentence on a discipline page
   must make sense to someone who only wants that discipline, and the page
@@ -334,6 +336,10 @@ These came from Igor directly, so nothing in the code says them:
   runs 01-04. The masthead's three icons always link to the discipline
   pages; "Photos" and "Notes" are text links. New blocks are unnumbered,
   so the counts stand.
+- **"Плато" is off the home page** (Igor, 2027-01-02): people told him "Каждое
+  плато — это привычка" sounded odd. Chess and climbing say «застряли» in §03
+  too. The climbing headline keeps «плато», a climber's word. The English page
+  and the level test still have it in a few Russian lines, not decided yet.
 - **The photo view is a routed view inside the home page**, not a separate
   page: `#collage`, deep-linkable; Back closes it, focus moves to its
   heading. **It has no bar of its own**: the site's masthead stays on screen

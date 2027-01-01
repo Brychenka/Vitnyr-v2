@@ -196,7 +196,7 @@ def test_og_url_and_image_use_the_real_domain(open_site):
     assert page.locator('meta[property="og:url"]').get_attribute("content") == "https://vitnyrcoach.com/"
     assert (
         page.locator('meta[property="og:image"]').get_attribute("content")
-        == "https://vitnyrcoach.com/assets/share/og-share.png"
+        == "https://vitnyrcoach.com/assets/share/og-share-2.png"
     )
     assert page.locator('meta[property="og:title"]').count() == 1
 
@@ -242,10 +242,10 @@ def test_share_card_asset_is_actually_served(open_site, site_url):
     itself has to exist at that same path once the domain is swapped in —
     checked here against the real path, relative to site root."""
     page, _ = open_site()
-    resp = page.request.get(f"{site_url}/assets/share/og-share.png")
+    resp = page.request.get(f"{site_url}/assets/share/og-share-2.png")
     assert resp.ok
     assert resp.headers.get("content-type", "").startswith("image/")
-    ru = page.request.get(f"{site_url}/assets/share/og-share-ru.png")
+    ru = page.request.get(f"{site_url}/assets/share/og-share-2-ru.png")
     assert ru.ok
 
 
