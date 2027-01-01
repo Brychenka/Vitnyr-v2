@@ -244,7 +244,8 @@ def test_stem_no_longer_gets_an_extra_scale_on_activation(open_site):
 def test_the_big_mark_is_the_mastheads_mark(open_site):
     """Igor, 2027-01-02: the two differed where the green ends. The big one had
     the stem over the V and a --bg outline on every stroke; the original is the
-    stem first, the V over it, and no outline."""
+    stem first, the V over it, at full width. Home keeps one thing of its own,
+    a pale gap between the two, as a separate shape."""
     page, _ = open_site(reduced_motion=True)
     marks = page.evaluate("""() => {
         const strokes = (sel, v) => [...document.querySelectorAll(sel)].map(e => {
@@ -256,6 +257,12 @@ def test_the_big_mark_is_the_mastheads_mark(open_site):
     }""")
     assert len(marks[0]) == 3 and marks[0] == marks[1], marks
     assert marks[1][0][0].startswith("M 44.5 50"), "the stem is painted first"
+    order = page.evaluate("""() => [...document.querySelectorAll('#origin .glyph > use, #origin .glyph > path')]
+        .map(e => e.getAttribute('class').split('--').pop())""")
+    assert order == ["stem", "glyph__gap", "left", "right"], order
+    gap = page.locator("#origin .glyph__gap").evaluate(
+        "el => { const c = getComputedStyle(el), b = getComputedStyle(document.body).backgroundColor; return [c.fill, c.stroke === b, c.strokeWidth]; }")
+    assert gap == ["none", True, "2.5px"], gap
     # the V's halves overlap, or a hair of the page shows between them
     for clip in ("lockClip", "glyphClip"):
         box = {side: page.locator(f"#{clip}{side} rect").evaluate("el => { const b = el.getBBox(); return [b.x, b.width]; }")

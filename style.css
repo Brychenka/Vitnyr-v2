@@ -1823,8 +1823,10 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 /* Both marks: the V's left half runs 3 units under the right one. Two
    edges meeting exactly at 50 let a hair of the page through the vertex. */
 #lockClipLeft rect, #glyphClipLeft rect { width: 53px; }
-/* No outline: the mark is the masthead's, the stem first and the V over it
-   (2027-01-02; a --bg keyline thinned every stroke and ringed the stem). */
+/* The strokes are the masthead's, at their full width. The pale gap under the
+   V is its own shape, painted between the stem and the V: as a stroke on the
+   parts themselves it thinned all three (2027-01-02). Half of it shows. */
+.glyph__gap { fill: none; stroke: var(--bg); stroke-width: 2.5px; }
 /* Dimmed strokes use solid per-theme tokens, not opacity, so they can't
    bleed into the stroke they overlap. */
 .glyph__part--left.is-dim,
