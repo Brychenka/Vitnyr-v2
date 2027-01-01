@@ -829,14 +829,14 @@
       if (!hot) return;
       el.classList.toggle('is-specimen', !!hot.closest('#specimen'));
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
-      // the hero's button and the four pages' contact headline are bubbles;
-      // a note's headline is text
-      el.classList.toggle('on-message', !!hot.closest('.page-cta--msg, .sec--contact:not(.sec--contact-note) .contact__cta'));
+      // the four pages' contact headline is a bubble; a note's is text
+      el.classList.toggle('on-message', !!hot.closest('.sec--contact:not(.sec--contact-note) .contact__cta'));
+      el.classList.toggle('on-offer', !!hot.closest('.page-cta--msg'));
     });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(HOT)) {
         root.classList.remove('cursor-active');
-        el.classList.remove('is-specimen', 'is-target', 'on-message');
+        el.classList.remove('is-specimen', 'is-target', 'on-message', 'on-offer');
       }
     });
   }

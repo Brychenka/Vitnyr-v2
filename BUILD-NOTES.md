@@ -9362,6 +9362,20 @@ without the arrow. He chose the speech bubble in the medium sage.
 style.css `?v=20261222j`. New test:
 `test_layout.py::test_the_hero_offer_is_a_message_button`.
 
+### 2027-01-01: the button is solid green (`feature/solid-button`)
+
+Same bubble, same words, same size; the ground is `--green` itself instead of
+sage. Sage stood 1.27:1 from the page on cream and 2:1 on charcoal, too faint
+to read as a button at a glance; green stands 5.6:1 and 3.5:1. What Igor turned
+down on 2026-12-22 was the near-black one with an arrow square, not this one.
+
+- Three tokens, `--offer`, `--offer-on`, `--offer-ink`. Words 5.6:1 on cream
+  and 4.6:1 on charcoal, where the ground is `--green` taken 6% darker (on the
+  full one they read 4.3:1); more under the pointer, where it goes darker still.
+- The contact headline stays sage, so one thing per page is solid.
+- Amber is 1.8:1 on the green and green is 1:1, so the pointer dot takes the
+  words' ink there (`.on-offer`, its own state beside `.on-message`).
+
 ## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
 
 From the design pass; Igor picked it from before-and-after pictures. (The
