@@ -354,7 +354,34 @@ def test_the_three_links_of_the_home_title_stand_on_one_row(open_site, width, la
 def test_the_pitchs_second_sentence_stays_whole(open_site, width, lang):
     """It broke as "потом / вы сами." at 1024px (2027-01-02)."""
     page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
-    assert page.locator(".hero--home .stand__tail:visible").bounding_box()["height"] < 30
+    tail = page.locator(".hero--home .stand__tail:visible")
+    row = tail.evaluate("e => parseFloat(getComputedStyle(e).lineHeight)")
+    assert tail.bounding_box()["height"] < 1.5 * row
+
+
+@pytest.mark.parametrize("width", [390, 1024, 1210, 1280, 1440, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_pitch_is_a_step_between_the_title_and_the_facts(open_site, width, lang):
+    """The home title was 90px and all under it 17px grey (2027-01-02). The two
+    sentences are in the title's ink, and from 1210px larger than the facts, on
+    one row that ends no further right than the three links above, give or take."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    r = page.evaluate("""() => {
+        const on = s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width);
+        const [s] = on('.hero--home .stand'), [t] = on('.stand__tail'), [f] = on('.stand__facts');
+        const css = e => getComputedStyle(e), range = document.createRange();
+        range.setStart(s, 0); range.setEndAfter(t);
+        const b = range.getBoundingClientRect();
+        return {ink: css(s).color, title: css(on('.hero__door')[0]).color, grey: css(f).color,
+            size: parseFloat(css(s).fontSize), small: parseFloat(css(f).fontSize),
+            rows: Math.round(b.height / parseFloat(css(s).lineHeight)),
+            past: b.right - on('.hero__door').pop().getBoundingClientRect().right}; }""")
+    assert r["ink"] == r["title"] != r["grey"]
+    assert r["small"] == 17
+    if width < 1210:
+        assert r["size"] == 17
+    else:
+        assert 18.5 < r["size"] <= 20 and r["rows"] == 1 and r["past"] < 20
 
 
 @pytest.mark.parametrize("width", [820, 1024, 1440])
