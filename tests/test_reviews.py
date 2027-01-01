@@ -145,7 +145,7 @@ def _cyrillic(text):
 def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
     page, _ = open_site(path=path, lang="ru", reduced_motion=reduced)
     flips = page.locator(FLIP)
-    assert flips.count() == 7
+    assert flips.count() == 7 - page.locator("#said .voice__flip").count()   # the one under the opening isn't in the row
     assert page.locator(".voice:not(.has-original) .voice__tr").count() == 0
     card = page.locator(".voices__list:not(.is-clone) .has-original").first
     height = page.locator(BAND).evaluate("e => e.offsetHeight")
@@ -155,7 +155,7 @@ def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
         assert not original or card.locator(".voice__q p:visible").get_attribute("lang") == "en"
         words = flips.first.locator("span")
         assert [w.replace("\u00a0", " ") for w in words.all_inner_texts()] == ["Перевод с английского", "Оригинал"]
-        page.wait_for_function("document.querySelector('.has-original .voice__tr').getAnimations({subtree: true}).length === 0")
+        page.wait_for_function("document.querySelector('.voices__list .has-original .voice__tr').getAnimations({subtree: true}).length === 0")
         lines = words.evaluate_all("els => els.map(e => getComputedStyle(e).borderBottomColor !== 'rgba(0, 0, 0, 0)')")
         assert lines == [not original, original]
         assert flips.first.get_attribute("aria-label").startswith("Оригинал." if original else "Перевод с английского.")
@@ -236,5 +236,5 @@ def test_the_switch_clears_the_quote_mark_and_the_words(open_site, path, width):
         const s = [...c.querySelectorAll('.voice__flip span')].map(e => e.getBoundingClientRect());
         return [Math.min(...s.map(r => r.left)) - mark.getBoundingClientRect().right,
                 c.querySelector('.voice__q').getBoundingClientRect().top - Math.max(...s.map(r => r.bottom))]; })""")
-    assert len(gaps) == 7
+    assert len(gaps) == 7 - page.locator("#said .voice__flip").count()
     assert all(side >= 8 and below >= 8 for side, below in gaps), gaps

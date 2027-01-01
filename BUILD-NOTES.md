@@ -10299,3 +10299,43 @@ message itself.
   reviews yet, so no link.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
+
+## Proof where people still look (2026-12-30, `feature/proof-near-top`)
+
+Small pieces from the marketing review, at Igor's word; the second round
+2027-01-01, before it was merged.
+
+- **One review straight after the English page's opening** (`#said`). The row of
+  reviews starts more than seven phone screens down. Shokhrukh's, because the
+  headline says "You know English far better than you speak it" and he says the
+  same, then the opposite. In the row's own style; in Russian it has the
+  translation switch, so `initOriginals()` no longer needs the row.
+- **It is moved there, not copied.** The first version cut it at the "…" and
+  kept the full one in the row; Igor asked whether the page repeats itself, and
+  it did. The row has five reviews in English and eight in Russian.
+- **The Google rating, as a link:** one line under the message button, and under
+  the reviews on home. It first stood beside the review, a screen later than the
+  decision it helps. Button and figure are one flex item (`.page-hero__offer`),
+  so the figure stays with the button in Russian, where the level-test link
+  wraps. The `cid` address opens the listing itself; Google's share link opens a
+  search full of other Igors. Not on chess or climbing: nobody has checked that
+  any of those reviews are about them. **It ages:** change both places together
+  (`tests/test_said.py` compares them).
+- **The contact text says what the trial gives:** "In it, I'll tell you which of
+  your mistakes keep coming back." Most of the English notes already promised
+  it; the page they lead to didn't.
+- **The phone bar says "Free trial lesson"** where it said "Message me": an
+  iPhone's first screen stops above the button, so nothing on it said "free".
+  «Бесплатный урок» in Russian, because «Пробное бесплатно» pushed "Узнать
+  уровень" onto two lines up to 360px; under 360px the Russian gives up the
+  arrow. The notes keep their own bar (`one_link_bar` in `tools/notes/lib.py`
+  puts "Message me" back, or they would say the offer twice).
+- **Home's first try put both links beside the arrows on a phone,** and each
+  fell into four lines. There the controls now keep the row under the reviews
+  and the links stand below, a line each. Up to 1000px the drag hint gives way.
+- **The level test's result offers the voice message** the English page already
+  promises, under the trial lesson, with the level in the message. Not at A1: a
+  minute of speaking is too much to ask there.
+- **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
+  headline. From 375px it fits the two lines that were there,
+  so nothing moved down (Russian at 320px takes a third).

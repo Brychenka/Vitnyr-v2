@@ -554,6 +554,7 @@ const T = {
     rBugs: 'Your mistakes, fixed', right: 'Right',
     rPlan: 'Where I\'d start', cta: 'Book a free 30-minute trial lesson',
     ctaP: 'I\'ll listen to how you speak, which this test can\'t do, and we\'ll make a plan from there.',
+    alt: ['Not ready for a lesson?', 'Send me a 60-second voice message in English', ', about your work or your day. I\'ll reply with the one habit I hear.'],
     tg: 'Message me on Telegram',                     again: 'Take the test again',
     how: 'How this test works',
     lv: { it: { A1: 'A1 is the very start. Begin with simple sentences about your work.', A2: 'At A2 you can manage short, familiar exchanges. Meetings and interviews in English are still hard.', B1: 'At B1 you follow work topics you know and get your point across, but it takes effort. Fast meetings and interviews come next.', B2: 'At B2 you can work in English on most topics. Next you get faster and more exact, and sound natural.', C1: 'From C1 up, English at work is comfortable. What\'s left is the fine stuff: tone, and talking under pressure.' },
@@ -602,6 +603,7 @@ const T = {
     rBugs: 'Разбор ваших ошибок', right: 'Верно',
     rPlan: 'С чего бы я начал', cta: 'Бесплатное пробное занятие, 30 минут',
     ctaP: 'Послушаю, как вы говорите (тест этого не умеет), и составим план.',
+    alt: ['Не готовы к занятию?', 'Пришлите голосовое на минуту', ' — по-английски, о работе или о своём дне. Я скажу, какую привычку в нём слышу.'],
     tg: 'Написать мне в Telegram',                     again: 'Пройти тест ещё раз',
     how: 'Как устроен тест',
     lv: { it: { A1: 'A1 — это самое начало. Первым делом — простые фразы о своей работе.', A2: 'На A2 по силам короткий разговор на знакомую тему. Созвоны и собеседования пока даются тяжело.', B1: 'На B1 вы понимаете знакомые рабочие темы и можете объяснить, что хотели сказать, но пока это даётся с усилием. Дальше — быстрые созвоны и собеседования.', B2: 'На B2 по-английски можно обсудить почти любую рабочую тему. Дальше — говорить быстрее, точнее и естественнее.', C1: 'Начиная с C1 английским на работе пользуются свободно. Остаются тонкости: тон и уверенность в сложных разговорах.' },
@@ -990,6 +992,11 @@ function resultHTML() {
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на пробное занятие.`
     : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
+  // The smaller first step, as at the end of /english/. Not at A1: a minute of speaking is too much to ask there.
+  const vm = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(lang() === 'ru'
+    ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}. Вот голосовое на минуту — по-английски.`
+    : `Hi! I took your English test. It puts me at ${said(r)}. Here's a 60-second voice message in English.`)}`;
+  const alt = r.show[0] === 0 ? '' : `<p class="res__alt">${esc(lx.alt[0])} <a class="lede__link" href="${esc(vm)}" target="_blank" rel="noopener">${esc(lx.alt[1]).replace('60-second', '<span class="nobr">$&</span>')}</a>${esc(lx.alt[2])}</p>`;
   const cta = esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>');
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
@@ -1015,6 +1022,7 @@ function resultHTML() {
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
     <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
     <p class="muted">${esc(lx.ctaP)}</p>
+    ${alt}
     <p class="quick"><button class="tlink" id="share">${esc(lx.share)}</button><button class="tlink" id="again">${esc(lx.again)}</button></p>
     <p id="shMsg" class="fmsg" role="status"></p>
     <details><summary>${esc(lx.how)}</summary>${howHTML()}</details></div>

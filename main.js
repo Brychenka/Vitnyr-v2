@@ -854,11 +854,10 @@
      screen, so a press turns the review in both. Wired before the
      reduced-motion return: it is a control, not motion. */
   function initOriginals() {
-    var band = document.querySelector('.voices__band');
-    if (!band || root.getAttribute('data-only') === 'en') return;
+    if (root.getAttribute('data-only') === 'en') return;
     var cards = [];
-    band.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
-      var card = p.closest('.voice'), mark = card.querySelector('.voice__tr');
+    document.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
+      var card = p.closest('.voice, .said__quote'), mark = card.querySelector('.voice__tr');
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'voice__flip';
@@ -880,16 +879,21 @@
         ? 'Оригинал. Показать перевод с английского'
         : 'Перевод с английского. Показать оригинал');
     }
-    band.addEventListener('click', function (e) {
-      var b = e.target.closest('.voice__flip');
-      if (!b) return;
-      var card = b.closest('.voice');
-      var on = !card.classList.contains('is-original');
-      var i = Array.prototype.indexOf.call(card.parentNode.children, card);
-      band.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+    // On the row itself, not on the document: the marquee's own click listener
+    // looks at the result, so this one has to have run by then.
+    document.querySelectorAll('.voices__band, .said__quote').forEach(function (home) {
+      home.addEventListener('click', function (e) {
+        var b = e.target.closest('.voice__flip');
+        if (!b) return;
+        var card = b.closest('.voice, .said__quote');
+        var on = !card.classList.contains('is-original');
+        if (card === home) { turn(card, on); return; }   // the one under the opening stands alone
+        var i = Array.prototype.indexOf.call(card.parentNode.children, card);
+        home.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+      });
     });
     document.addEventListener('vitnyr:langchange', function () {
-      band.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
+      document.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
     });
   }
 
