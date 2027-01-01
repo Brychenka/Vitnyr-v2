@@ -10470,3 +10470,30 @@ picked the new line after four rounds of mock-ups.
 - «Упёрлись в плато» became «застряли» on chess and climbing (§03). «Плато»
   still stands in Russian in the climbing headline and its §01 (climbers say
   it), twice on the English page and in the level test's result.
+
+## Lighter headlines (2027-01-02, `feature/lighter-headlines`)
+
+Lora was tried on the site's own pages at 400, 450, 500 and 600, beside
+Alegreya, Source Serif 4, Piazzolla and EB Garamond. Igor chose Lora 400.
+
+- **The largest type only:** the page titles (notes too), the contact headline
+  on the four pages and the footer's line. Section titles, card titles, quotes
+  and buttons keep 500: small letters need the weight.
+- **The weight is set on the font's axis** (`font-variation-settings`), because
+  the faces are declared 500 and 600. A 400 face would also have thinned every
+  small serif line that names no weight.
+- **Lora's italic files hold one weight.** The upright ones hold them all, so
+  400 costs nothing there; the last line in italics needed its own two files
+  (`lora-italic-400-*`, 23 KB Latin, 13 KB Cyrillic), as the family
+  `Lora Light`. Without them the italic stood heavier than the words above it.
+- **The grey last line stays grey.** Full ink was tried, and so was the page's
+  own stroke of the mark beside it: on home that stroke marks a link, and amber
+  by "you speak it" reads as a mistake. Igor likes the grey for its mood.
+- **In Russian that line is now the English size** on the three discipline
+  pages (78% of the title, 66% or less on a phone). It was half, a size made
+  for home's three names, and "чем на нём говорите" turns the whole sentence.
+- **Lines stand a little further apart:** 1.05 in the titles, where "p" stood
+  about 1px over "b" on the climbing page, and 1.07 in the contact headline,
+  where "g" nearly met "i". The message button moves down by 10 to 23px at
+  1280x800 and stays on the first screen.
+- Source Serif 4 was the other finalist (`feature/try-type-source-serif`).
