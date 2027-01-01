@@ -295,6 +295,8 @@ These came from Igor directly, so nothing in the code says them:
   fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
   Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
   visible.
+- **The site may say Igor grew up in Belarus** (Igor, 2027-01-02): one line in
+  §03 of the English page. Say no more about his past than he has written.
 - **In Russian Igor is "преподаватель английского"**, not "коуч" (Igor,
   2026-12-24); chess and climbing stay "тренер". "Репетитор", the word
   people search for, is only on the English page (its title, the line

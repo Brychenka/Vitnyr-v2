@@ -10300,6 +10300,13 @@ message itself.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
 
+## Where he learned his English (2027-01-02, `feature/grew-up-in-belarus`)
+
+One sentence in §03 of the English page, from Igor's own post of 24 July 2026:
+"C2 · IELTS 9" reads like a certificate and didn't say he had been through it.
+Not in the hero: a line more there pushes the message button to the bottom edge
+of a 1280x800 window.
+
 ## Proof where people still look (2026-12-30, `feature/proof-near-top`)
 
 Small pieces from the marketing review, at Igor's word; the second round
