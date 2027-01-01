@@ -10470,3 +10470,21 @@ picked the new line after four rounds of mock-ups.
 - «Упёрлись в плато» became «застряли» on chess and climbing (§03). «Плато»
   still stands in Russian in the climbing headline and its §01 (climbers say
   it), twice on the English page and in the level test's result.
+
+## The reviews come sooner (2027-01-02, `feature/reviews-higher`)
+
+Igor asked whether the reviews should stand closer to the top. Measured on the
+live site, in screens on a phone: home 4.4, climbing 7.5, English 2.2 (one
+review under the opening since 2027-01-01), chess has none.
+
+- **Climbing:** Vlad's review stands straight after the opening, whole, at 1.7.
+  Of the seven it has the clearest result (6a+ to 7a in eight months), says why
+  it worked and is the shortest of those with a grade. Moved, not copied: the
+  row keeps the other six and now opens with Nastya's. The block is the English
+  page's `#said`; nothing new in the CSS or `main.js`. It was first built on
+  `feature/results-first`, with home text that has been replaced since.
+- **Home:** the reviews follow the three doors, at 3.4. The photo strip and the
+  notes strip, which stood between, moved after them into a section of their own
+  (`#work`, unnumbered): both lead away from the page. Not above the doors:
+  choosing is home's job, and the reviews there are all from English students.
+- **English** stays as it is. **Chess** waits for a real review.
