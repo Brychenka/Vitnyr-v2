@@ -8883,6 +8883,9 @@ hidden for its first hours and opened the same day (last point below).
   level" took the place of the "Free trial lesson" label. Both are on
   `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
   the notes, which have their own line to the test.
+  Since 2027-01-01 (`feature/test-card-away`) the card is away while any of the
+  reviews stands in the window's last sixth: folded to its title, it still lay
+  over a reviewer's name, Pause and the arrows.
 - **"Test yourself" ends on the full test** (2026-12-20, `feature/quiz-ending`,
   Igor). The quiz stays: it takes half a minute and shows a reader a mistake of
   their own, which the long test can't do for someone still skimming. But its
