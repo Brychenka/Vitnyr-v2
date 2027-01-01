@@ -34,7 +34,7 @@ def test_footer_is_the_same_on_all_four_pages():
         f = _common(_block(path, r"<footer\b.*?</footer>"))
         return re.sub(r"\s+", " ", f).strip()
     base = norm(PAGES[0])
-    for path in PAGES[1:] + ["english/test/index.html"]:
+    for path in PAGES[1:] + ["english/test/index.html", "english/it/index.html"]:
         assert norm(path) == base, f"{path}: footer has drifted from index.html's"
 
 
@@ -47,7 +47,7 @@ def test_masthead_is_the_same_on_all_four_pages():
         return re.sub(r"\s+", " ", h).strip()
     base = norm(PAGES[0])
     # the level test carries the same bar (it shows before and after the questions)
-    for path in PAGES[1:] + ["english/test/index.html"]:
+    for path in PAGES[1:] + ["english/test/index.html", "english/it/index.html"]:
         assert norm(path) == base, f"{path}: masthead has drifted from index.html's"
 
 
@@ -56,7 +56,7 @@ def test_masthead_is_the_same_on_all_four_pages():
 # Russian title to write in and exactly one tag of each kind to write it to. ---
 
 def test_every_page_gives_the_ru_build_a_share_title(deploy):
-    pages = PAGES + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "notes").rglob("index.html"))
+    pages = PAGES + ["english/it/index.html"] + sorted(str(p.relative_to(ROOT)) for p in (ROOT / "notes").rglob("index.html"))
     for path in pages:
         head = _block(path, r"<head>.*?</head>")
         ru = re.search(r'<title data-head-ru="([^"]+)">', head)

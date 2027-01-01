@@ -2555,6 +2555,11 @@ html[data-lang="ru"] #origin .proof__text {
   margin-inline: auto;
 }
 .voices__list.is-clone { display: none; }
+/* A few that don't drift (/english/it/): no track, so main.js leaves them, and
+   the rule stops at the page's own margins. None under them: the next
+   section's own line is enough. */
+.voices__band--still { margin-inline: 0; border-bottom: 0; padding-bottom: 0; }
+.voices__band--still .voices__list { max-width: none; }
 
 .voice {
   position: relative;               /* .voice__tr */

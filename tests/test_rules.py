@@ -22,7 +22,7 @@ PAGES = [
     "index.html", "english/", "chess/", "climbing/", "notes/",
     # one note per kind of ruled block: a pull list, a table, a practice pair
     "notes/agree/", "notes/actual/", "notes/dev-deaf/",
-    "english/test/",
+    "english/test/", "english/it/",
 ]
 WIDTHS = [1440, 390]
 
