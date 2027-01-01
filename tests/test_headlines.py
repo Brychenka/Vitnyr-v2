@@ -41,3 +41,30 @@ def test_the_russian_last_line_keeps_to_one_row(open_site, path, width):
         const r = document.createRange(); r.selectNodeContents(el);
         return r.getBoundingClientRect().height / parseFloat(getComputedStyle(el).fontSize); }""")
     assert rows < 1.9, f"{path} wraps at {width}px ({rows:.2f})"
+
+
+ROWS = """() => { const t = document.querySelector('h1.hero__title'), rows = [];
+    const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) for (const m of n.data.matchAll(/\\S+/g)) {
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        const b = r.getBoundingClientRect(); if (!b.width) continue;
+        const last = rows[rows.length - 1];
+        if (last && Math.abs(last.y - b.bottom) < b.height * .45) last.t += ' ' + m[0];
+        else rows.push({y: b.bottom, t: m[0]});
+        rows.right = Math.max(rows.right || 0, b.right); }
+    return {rows: rows.map(r => r.t), fits: rows.right <= innerWidth}; }"""
+
+
+@pytest.mark.parametrize("path,lang", [
+    *((p, l) for p in DISCIPLINES for l in ("en", "ru")),
+    ("notes/calculation/", "ru"), ("notes/agree/", "ru"), ("notes/hear/", "en"), ("notes/theme-topic/", "en")])
+def test_a_small_phone_breaks_the_title_where_a_normal_one_does(open_site, path, lang):
+    """At a fixed 40px a 360px phone left "Вы" alone on the first row."""
+    got = {}
+    for width in (390, 375, 360, 344, 320):
+        page, _ = open_site(path=path, lang=lang, viewport={"width": width, "height": 800},
+                            has_touch=True, reduced_motion=True)
+        page.evaluate("() => document.fonts.ready.then(() => true)")
+        got[width] = page.evaluate(ROWS)
+        assert got[width]["fits"], f"{width}px: {got[width]}"
+        assert got[width]["rows"] == got[390]["rows"], f"{width}px: {got[width]}"

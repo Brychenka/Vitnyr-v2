@@ -10498,4 +10498,12 @@ Alegreya, Source Serif 4, Piazzolla and EB Garamond. Igor chose Lora 400.
   1280x800 and stays on the first screen. At 1024x768 the Russian English page
   had only 7px to spare, so on desktop screens under 800px high the gaps
   around a discipline page's title are 4vh, not 5vh.
+- **Under 390px a page's title shrinks with the column** (`.hero--page`), so
+  every smaller phone breaks it where a 390px one does. It used to stop at 40px:
+  at 360px "Вы" stood alone over "проигрываете", and on the narrowest phones
+  "Прилагательное" lost its last letters. A written line wider than 8.7em needs
+  a new divisor.
+- **Measure line breaks on the built pages** (`build.sh`, then `dist/`), not on
+  the source: only the build glues a dash and a one-letter word to their
+  neighbour, so the source shows breaks no reader sees.
 - Source Serif 4 was the other finalist (`feature/try-type-source-serif`).

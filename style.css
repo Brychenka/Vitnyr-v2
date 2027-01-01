@@ -3735,6 +3735,13 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Hero: the home hero's line-mask title and its timing, smaller, because a
    discipline page's H1 is a sentence, not three words. */
 .hero--page .hero__title { font-size: clamp(40px, 6vw, 88px); }
+/* Under 390px the title shrinks with the column, so a small phone breaks it
+   where a 390px one does. At a fixed 40px, "Вы" stood alone over "проигрываете"
+   at 360px and "Прилагательное" was cut off at 344px (2027-01-02). The widest
+   written line that fits at 390px, "Change the subject,", is 8.7em. */
+@media (max-width: 680px) {
+  .hero--page .hero__title { font-size: min(clamp(40px, 6vw, 88px), calc((100vw - 2 * var(--gut)) / 8.75)); }
+}
 /* Not a full-screen statement like the home hero: the offer and the CTA
    have to be on the first screen at 1280x800, so the hero sizes to its
    content and starts right under the masthead. */
