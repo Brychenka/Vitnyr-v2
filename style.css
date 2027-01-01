@@ -1820,9 +1820,11 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .glyph__part {
   transition: fill var(--t) var(--e);
 }
-/* A thin --bg keyline, painted last, cuts a clean edge where the amber V and
-   the green stem meet, so they read as three strokes; no path is redrawn. */
-.glyph__part { stroke: var(--bg); stroke-width: 1.25px; }
+/* Both marks: the V's left half runs 3 units under the right one. Two
+   edges meeting exactly at 50 let a hair of the page through the vertex. */
+#lockClipLeft rect, #glyphClipLeft rect { width: 53px; }
+/* No outline: the mark is the masthead's, the stem first and the V over it
+   (2027-01-02; a --bg keyline thinned every stroke and ringed the stem). */
 /* Dimmed strokes use solid per-theme tokens, not opacity, so they can't
    bleed into the stroke they overlap. */
 .glyph__part--left.is-dim,

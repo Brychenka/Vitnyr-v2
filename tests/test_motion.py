@@ -241,15 +241,26 @@ def test_stem_no_longer_gets_an_extra_scale_on_activation(open_site):
     assert transform in ("none", "matrix(1, 0, 0, 1, 0, 0)")
 
 
-def test_glyph_parts_carry_a_bg_coloured_keyline(open_site):
-    """Alongside C5, not a separate finding: the amber V and the green stem
-    meet at a shared vertex, and two overlapping fills read as one two-tone
-    shape at exactly the seam the page's own copy calls three separate
-    strokes. A thin --bg stroke, not a change to any path coordinate, keeps
-    the seam clean."""
-    page, _ = open_site(theme="dark")
-    stroke = page.locator("#origin .glyph__part--stem").evaluate("el => getComputedStyle(el).stroke")
-    assert stroke == "rgb(23, 19, 16)"  # --bg on charcoal
+def test_the_big_mark_is_the_mastheads_mark(open_site):
+    """Igor, 2027-01-02: the two differed where the green ends. The big one had
+    the stem over the V and a --bg outline on every stroke; the original is the
+    stem first, the V over it, and no outline."""
+    page, _ = open_site(reduced_motion=True)
+    marks = page.evaluate("""() => {
+        const strokes = (sel, v) => [...document.querySelectorAll(sel)].map(e => {
+            const shape = e.tagName === 'use' ? document.querySelector(e.getAttribute('href')) : e;
+            const c = getComputedStyle(e);
+            return [shape.getAttribute('d'), c.fill, c.stroke];
+        });
+        return [strokes('.masthead .lockmark__part'), strokes('#origin .glyph__part')];
+    }""")
+    assert len(marks[0]) == 3 and marks[0] == marks[1], marks
+    assert marks[1][0][0].startswith("M 44.5 50"), "the stem is painted first"
+    # the V's halves overlap, or a hair of the page shows between them
+    for clip in ("lockClip", "glyphClip"):
+        box = {side: page.locator(f"#{clip}{side} rect").evaluate("el => { const b = el.getBBox(); return [b.x, b.width]; }")
+               for side in ("Left", "Right")}
+        assert box["Left"] == [0, 53] and box["Right"][0] == 50, box
 
 
 def _progress_scale_x(page):
