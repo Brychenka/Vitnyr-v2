@@ -14,7 +14,8 @@ instead of three, without shrinking any 44px target (J4).
 Covers structure, accessible names, glyph fidelity, ink tokens, the links,
 the gallery's switcher, and the responsive guards the sizing passes earned:
 the wordmark's brand floor, icons never running off a phone screen, 44px
-targets, the caption always visible.
+targets, and a name in sight for every icon: the caption over the row, or on a
+phone the word under each (2027-01-01).
 """
 
 import pytest
@@ -293,9 +294,10 @@ def test_message_me_closes_the_row_on_the_margin(open_site, lang):
 @pytest.mark.parametrize("scrolled", [False, True])
 def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     """C5: row 1 is the mark with theme + language beside it, row 2 the
-    three icons, then Notes on the right margin. Since 2026-11-30 the caption is a
-    heading over the icons (as on the one-row bar), which made room for Notes; it
-    clears the wordmark's ink. Same layout before and after scrolling."""
+    three icons, then Notes on the right margin. Since 2027-01-01 each icon has
+    its name under it there (Igor: a phone has no pointer to ask the heading
+    with), all on Notes' line, and the heading steps aside. Same layout before
+    and after scrolling."""
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
     if scrolled:
         page.evaluate("window.scrollTo(0, 50)")
@@ -305,7 +307,6 @@ def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     lockup = page.locator(".lockup").bounding_box()
     theme = page.locator(".masthead .themeswitch").bounding_box()
     lang_btn = page.locator(".masthead .langswitch").bounding_box()
-    label = page.locator(".tools__label").bounding_box()
     notes = page.locator(".masthead .tools__notes").bounding_box()
     icons = [_icons(page).nth(i).bounding_box() for i in range(3)]
 
@@ -318,36 +319,42 @@ def test_phone_masthead_is_two_rows(open_site, width, lang, scrolled):
     for box in icons + [notes]:
         assert abs(box["y"] + box["height"] / 2 - (row2 + icons[0]["height"] / 2)) < 6
     assert notes["x"] > icons[2]["x"] + icons[2]["width"], "Notes closes the row"
-    # the caption: over the icons, under the mark's ink
-    assert label["y"] + label["height"] <= row2 + 8
-    ink = page.evaluate("""() => Math.max(...[...document.querySelectorAll(
-        '.masthead .lockup .wm text, .masthead .lockup .lockmark__part')]
-        .map(e => e.getBoundingClientRect().bottom))""")
-    assert label["y"] >= ink + 2, f"{width}/{lang}: the heading touches the wordmark"
-    assert page.locator(".tools__label").evaluate("el => getComputedStyle(el).display") != "none"
+    assert not page.locator(".tools__label").is_visible()
+    # the names: in sight, whole, on one line with Notes and clear of each other
+    words = page.evaluate("""() => [...document.querySelectorAll('.tools__group--nav .tool')].filter(e => e.offsetParent).map(e => {
+        const g = document.createRange(); g.selectNodeContents(e.querySelector('span'));
+        const r = g.getBoundingClientRect(), b = e.getBoundingClientRect(), svg = e.querySelector('svg');
+        return {text: g.toString(), left: r.left, right: r.right, bottom: r.bottom,
+                under: !svg || svg.getBoundingClientRect().bottom <= r.top + 1, fits: r.right <= b.right + .5 && r.left >= b.left - .5}; })""")
+    assert [w["text"] for w in words[:3]] == ICON_NAMES[lang] and len(words) == 4
+    assert all(w["under"] and w["fits"] for w in words), words
+    assert max(w["bottom"] for w in words) - min(w["bottom"] for w in words) < 1, words
+    assert all(b["left"] - a["right"] >= 9 for a, b in zip(words, words[1:])), words
+    for box in icons + [notes]:
+        assert box["height"] >= 44 and box["width"] >= 44
     height = page.locator(".masthead").bounding_box()["height"]
-    assert height <= 150, f"{width}/{lang}: masthead {height}px tall"
+    assert height <= 122, f"{width}/{lang}: masthead {height}px tall"
 
 
 @pytest.mark.parametrize("width", [320, 375, 390])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_phone_masthead_stands_on_the_pages_margins(open_site, width, lang):
-    """2026-12-25: the mark's ink and the bracket over the icons start on the
-    left margin, the language switch and Notes end on the right one."""
+    """2026-12-25: the mark's ink and the first name under the icons start on
+    the left margin, the language switch and Notes end on the right one."""
     page, _ = open_site(viewport={"width": width, "height": 664}, has_touch=True, lang=lang)
     page.wait_for_timeout(250)
     at = page.evaluate("""() => {
         const box = s => document.querySelector('.masthead ' + s).getBoundingClientRect();
-        const l = box('.tools__label'), after = getComputedStyle(document.querySelector('.masthead .tools__label'), '::after');
+        const first = document.createRange(); first.selectNodeContents(document.querySelector('.masthead .tools__group--nav .tool--icon .vh'));
         const word = document.createRange(); word.selectNodeContents(document.querySelector('.masthead .tools__notes span'));
         const sw = document.querySelector('.masthead .langswitch');
-        return {left: [box('.lockmark__part--left').left, l.left + parseFloat(after.marginLeft)],
+        return {left: [box('.lockmark__part--left').left, first.getBoundingClientRect().left],
                 right: [word.getBoundingClientRect().right, sw.getBoundingClientRect().right - parseFloat(getComputedStyle(sw).paddingRight)],
                 height: document.querySelector('.masthead').offsetHeight};
     }""")
     for x in at["left"]:
         assert x == pytest.approx(20, abs=1), at
-    for x in at["right"]:      # a tracked word ends in a pixel of tracking
+    for x in at["right"]:      # "RU" is tracked and ends in a pixel of it
         assert x == pytest.approx(width - 20, abs=1.5), at
     assert at["height"] <= 122
 
@@ -366,8 +373,21 @@ def test_the_masthead_hides_on_a_phone_held_sideways(open_site):
 
 def test_phone_masthead_no_taller_than_two_rows_without_js(open_site):
     page, _ = open_site(viewport={"width": 375, "height": 700}, has_touch=True, java_script_enabled=False)
-    assert page.locator(".tools__label").evaluate("el => getComputedStyle(el).display") != "none"
-    assert page.locator(".masthead").bounding_box()["height"] <= 150
+    assert page.locator(".masthead .tool--icon .vh").first.bounding_box()["width"] > 30   # the names need no script
+    assert page.locator(".masthead").bounding_box()["height"] <= 122
+
+
+@pytest.mark.parametrize("width", [320, 375, 680])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_line_under_a_phones_name_is_as_long_as_the_name(open_site, width, lang):
+    """The link is as wide as the Russian word in both languages, so the line
+    once ran on past "English"."""
+    for path, at in (("english/", 0), ("chess/", 1), ("climbing/", 2), ("notes/", 3)):
+        page, _ = open_site(path=path, viewport={"width": width, "height": 700}, has_touch=True, lang=lang)
+        word, line = page.evaluate("""i => { const t = [...document.querySelectorAll('.tools__group--nav .tool')].filter(e => e.offsetParent)[i];
+            const g = document.createRange(); g.selectNodeContents(t.querySelector('span'));
+            return [g, t.querySelector('.tool__now')].map(x => { const r = x.getBoundingClientRect(); return [r.left, r.right]; }); }""", at)
+        assert line == pytest.approx(word, abs=1), (path, word, line)
 
 
 def test_the_mark_stays_clickable_under_the_tools_box(open_site):
@@ -390,7 +410,7 @@ def test_nav_icons_stay_inside_the_viewport_on_a_phone(open_site, width, lang):
     page, _ = open_site(viewport={"width": width, "height": 780}, has_touch=True, lang=lang)
     page.wait_for_timeout(200)
     vw = page.evaluate("() => window.innerWidth")
-    for sel in (".tools__label", ".masthead .themeswitch", ".masthead .langswitch"):
+    for sel in (".masthead .themeswitch", ".masthead .langswitch", ".masthead .tools__notes"):
         box = page.locator(sel).bounding_box()
         assert box["x"] >= -0.5 and box["x"] + box["width"] <= vw + 0.5, f"{sel} clipped at {width}/{lang}"
     for i in range(3):
@@ -429,7 +449,7 @@ def test_text_tool_touch_targets_clear_24px_on_coarse_pointers(open_site):
 
 
 # --- P10: the icons carry one shared visible caption (a touch reader never
-# sees aria-label or title). ---
+# sees aria-label or title); on a phone, a name each instead. ---
 
 def test_icons_have_one_shared_visible_caption(open_site):
     page, _ = open_site()
@@ -477,11 +497,11 @@ def _heading(page):
     }""")
 
 
-@pytest.mark.parametrize("width", [320, 375, 680, 681, 900, 1280])
+@pytest.mark.parametrize("width", [681, 768, 900, 1280])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_caption_is_a_heading_over_exactly_the_three_icons(open_site, width, lang):
-    """At every width since 2026-11-30 (phones used to carry it inline)."""
-    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, has_touch=width <= 680)
+    """From 681px; below it the names stand under the icons."""
+    page, _ = open_site(viewport={"width": width, "height": 800}, lang=lang, has_touch=width <= 768)
     h = _heading(page)
     # on touch it tucks into the icons' 10px padding, still above the glyphs
     assert h["bottom"] <= h["glyphTop"] + 1, "the heading sits above the icons"
