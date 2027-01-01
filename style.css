@@ -1053,8 +1053,12 @@ html.js .line:nth-child(n+4) > .line__inner { animation-delay: .24s; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
    Language-specific because --measure feeds other copy too. */
 html[data-lang="ru"] .stand { max-width: 68ch; }
-/* home: the years and the clients, a line of their own */
+/* home: the years and the clients, a line of their own; above a phone's
+   width the second sentence moves down whole when it doesn't fit beside the
+   first ("потом / вы сами" at 1024px). A phone breaks there by itself, and at
+   320px the sentence is wider than the column. */
 .stand__facts { display: block; margin-top: .55em; }
+@media (min-width: 681px) { .stand__tail { display: inline-block; } }
 
 .scrollcue {
   display: inline-flex; align-items: center; gap: 12px;
@@ -1080,6 +1084,8 @@ html[data-lang="ru"] .hero__title    { letter-spacing: -.018em; }
 html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em; margin-top: .25em; }
 /* The notes' Russian endings are one or two short words (мало., нечего.,
    с занятий.), so they keep the English size instead of shrinking to half. */
+/* home: clear of the tail of "р" in "исправятся" (it was 8px away) */
+html[data-lang="ru"] .hero--home .hero__title em { margin-top: .5em; }
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
 /* Home on a phone: the title follows the column, so it breaks where it is
@@ -1195,6 +1201,20 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
      brings it to 8.32 and keeps the title itself the same size in both
      languages. */
   html[data-lang="ru"] .hero--home .hero__title em { font-size: .46em; }
+}
+/* From here the pitch is two single lines in both languages, and the portrait
+   ends level with the second: it takes the height of the title and the pitch
+   (0.77 to 0.84 wide, a few pixels off its 4:5) and "Where to start" hangs
+   below. Narrower, the Russian pitch wraps and the crop would get too thin. */
+@media (min-width: 1210px) {
+  .hero--home {
+    grid-template-areas:
+      "head  face"
+      "stand face"
+      "cue   .";
+  }
+  .hero--home > .hero__portrait { position: relative; align-self: stretch; }
+  .hero--home .hero__portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
 }
 
 /* ---------- mechanisms ---------- */
@@ -3556,7 +3576,10 @@ html.js .collage .reveal.is-in .collage__slot {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-color: var(--ink-target);
-  text-decoration-thickness: .045em;
+  /* 2px at most, like the site's other accent lines, and unbroken: cut round
+     the g, it left a crumb of green after "climbing" */
+  text-decoration-thickness: clamp(1px, .045em, 2px);
+  text-decoration-skip-ink: none;
   text-underline-offset: .14em;
   transition: color var(--t) var(--e);
 }

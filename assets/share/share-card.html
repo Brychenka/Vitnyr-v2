@@ -98,6 +98,8 @@
     text-wrap: balance;
   }
   .headline em { font-style: italic; }
+  /* the home card's three names on one row in Russian too */
+  [data-page="home"] .headline[data-l="ru"] em { font-size: .84em; white-space: nowrap; }
   [data-l] { display: none; }
   html[data-lang="en"] [data-l="en"], html[data-lang="ru"] [data-l="ru"] { display: revert; }
   html[data-lang="en"] [data-l="ru"], html[data-lang="ru"] [data-l="en"] { display: none !important; }

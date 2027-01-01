@@ -118,6 +118,10 @@ def test_the_home_titles_links_look_like_links_at_rest(open_site, theme):
         return [...document.querySelectorAll('.hero__door')].map(a => { const c = getComputedStyle(a);
             return c.textDecorationLine === 'underline' && c.textDecorationColor === green; }); }""")
     assert len(inks) == 6 and all(inks), inks
+    # never heavier than the site's other accent lines, and not cut round the "g"
+    lines = page.evaluate("""() => [...document.querySelectorAll('.hero__door')].map(a => { const c = getComputedStyle(a);
+        return [parseFloat(c.textDecorationThickness), c.textDecorationSkipInk]; })""")
+    assert all(1 <= w <= 2 and skip == "none" for w, skip in lines), lines
 
 
 @pytest.mark.parametrize("slug", PAGES)

@@ -349,6 +349,23 @@ def test_the_three_links_of_the_home_title_stand_on_one_row_on_a_phone(open_site
     assert min(r["reach"]) >= 43, r["reach"]
 
 
+@pytest.mark.parametrize("width", [820, 1024, 1440])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_pitchs_second_sentence_stays_whole(open_site, width, lang):
+    """It broke as "потом / вы сами." at 1024px (2027-01-02)."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    assert page.locator(".hero--home .stand__tail:visible").bounding_box()["height"] < 30
+
+
+@pytest.mark.parametrize("width", [820, 1024, 1440])
+def test_the_russian_links_clear_the_line_above(open_site, width):
+    """The tail of "р" in "исправятся" came within 8px of them (2027-01-02)."""
+    page, _ = open_site(lang="ru", viewport={"width": width, "height": 900}, reduced_motion=True)
+    gap = page.evaluate("""() => { const [, b, c] = [...document.querySelectorAll('.hero__title [data-l="ru"] .line__inner')]
+        .map(e => e.getBoundingClientRect()); return c.top - b.bottom; }""")
+    assert gap > 17, gap
+
+
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_line_over_the_home_title_keeps_one_row_from_360px(open_site, lang):
     page, _ = open_site(lang=lang, viewport={"width": 360, "height": 640}, has_touch=True, reduced_motion=True)
@@ -382,15 +399,16 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
     e = page.locator(".hero .eyebrow").bounding_box()
     assert f["x"] >= t["x"] + t["width"], "the portrait overlaps the title's column"
     assert abs(f["y"] - e["y"]) < 2, "the portrait's top should sit on the eyebrow's line"
-    assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01)
+    # 4:5; from 1210px its height follows the title and the pitch (2027-01-02)
+    assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01 if width < 1210 else 0.05)
 
 
-@pytest.mark.parametrize("vp", [(1024, 768), (1280, 800), (1440, 900), (1920, 1080)])
+@pytest.mark.parametrize("vp", [(1024, 768), (1212, 730), (1280, 800), (1440, 900), (1920, 1080)])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     """2026-12-22: the bigger portrait spans the title and the pitch;
     "Where to start" is under the pitch. Since the pitch is two lines
-    (2027-01-02) the portrait ends between the two, by "Where to start"."""
+    (2027-01-02) the portrait ends level with the second, from 1210px up."""
     page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
@@ -398,7 +416,10 @@ def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     c = page.locator(".hero--home .scrollcue").bounding_box()
     assert s["x"] + s["width"] < f["x"]
     assert abs(s["y"] - (t["y"] + t["height"]) - 28) < 2, "the pitch follows straight after the title"
-    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 32 or vp[0] < 1100
+    if vp[0] >= 1210:
+        assert abs(f["y"] + f["height"] - (s["y"] + s["height"])) < 1.5
+        img = page.locator(".hero__portrait img:visible").bounding_box()
+        assert abs(img["height"] - f["height"]) < 1 and 0.76 < img["width"] / img["height"] < 0.86
     assert c["x"] == pytest.approx(s["x"], abs=1) and c["y"] > s["y"] + s["height"]
     assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
 

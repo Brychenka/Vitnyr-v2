@@ -10419,6 +10419,14 @@ picked the new line after four rounds of mock-ups.
   390px wide, and the portrait moves up about 20px (30px in English).
 - **The headline's size follows its own longest line** (the divisors in
   `.hero--home .hero__title`). A new headline needs them measured again.
+- **After a look at the finished page** (same day, Igor said yes to all five):
+  the links' underline is 2px at most and unbroken (it was 3.2px in English and
+  left a crumb of green after the "g" of "climbing"); the Russian links stand
+  clear of the "р" above them; from 1210px the portrait takes the height of the
+  title and the pitch, so its foot is level with the last line (it ended
+  anywhere from 14px above to 27px below); above a phone's width the second
+  sentence moves down whole; the Russian share card has its three names on one
+  row.
 - **The line over the title says he teaches:** "Coach in Yerevan & online" /
   "Уроки в Ереване и онлайн". It used to give only the place.
 - **Share card:** `og-share-2`, with "Игорь Шацев" on the Russian one. The old
