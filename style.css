@@ -2529,20 +2529,19 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
-/* ---------- one review under the opening (English page) ----------
-   The words on the left, the Google figure in the photo's column above it, so
-   both keep an edge the opening has already drawn. Quieter than a section: no
-   title, less air. */
+/* ---------- one review under the opening (a discipline page) ----------
+   The words stand in the opening's text column; the photo's column beside them
+   stays empty, which keeps the lines short. Quieter than a section: no title,
+   less air. */
 .sec.said { padding-block: clamp(36px, 5vw, 64px); display: grid; gap: 28px; }
 .said__quote { position: relative; margin: 0; display: grid; }
 .said__quote .voice__tr { position: static; margin-bottom: 14px; }
 .said__quote .voice__flip { margin: -14px 0 0; padding-inline: 0; justify-content: flex-start; }
 .said__quote .voice__who { padding-top: 18px; }
-.said__sum .creds__link { justify-content: start; justify-items: start; }
 @media (min-width: 900px) {
   .sec.said {
     grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 320px);
-    column-gap: clamp(40px, 5vw, 64px); align-items: end;
+    column-gap: clamp(40px, 5vw, 64px);
   }
 }
 

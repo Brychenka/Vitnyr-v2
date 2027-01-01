@@ -145,7 +145,7 @@ def _cyrillic(text):
 def test_the_switch_shows_the_original_and_back(open_site, path, reduced):
     page, _ = open_site(path=path, lang="ru", reduced_motion=reduced)
     flips = page.locator(FLIP)
-    assert flips.count() == 7
+    assert flips.count() == 7 - page.locator("#said .voice__flip").count()   # the one under the opening isn't in the row
     assert page.locator(".voice:not(.has-original) .voice__tr").count() == 0
     card = page.locator(".voices__list:not(.is-clone) .has-original").first
     height = page.locator(BAND).evaluate("e => e.offsetHeight")
@@ -215,7 +215,7 @@ def test_a_drag_that_starts_on_the_switch_only_drags(open_site):
 def test_the_keyboard_reaches_every_switch_on_screen(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     page.locator(FLIP).first.evaluate("b => { b.closest('.voices__band').setAttribute('tabindex', '-1'); b.closest('.voices__band').focus(); }")
-    for i in range(7):
+    for i in range(6):
         page.keyboard.press("Tab")
         page.wait_for_timeout(200)
         at = page.evaluate("""() => { const b = document.activeElement, r = b.getBoundingClientRect();
@@ -223,7 +223,7 @@ def test_the_keyboard_reaches_every_switch_on_screen(open_site):
                     document.querySelector('.voices__band').scrollLeft]; }""")
         assert at[0] == i and at[1] >= 0 and at[2] <= 1280 and at[3] == 0, at
     page.keyboard.press("Enter")
-    assert not _cyrillic(_shown(page, nth=6))
+    assert not _cyrillic(_shown(page, nth=5))
 
 
 @pytest.mark.parametrize("path", ["", "english/", "climbing/"])
@@ -236,5 +236,5 @@ def test_the_switch_clears_the_quote_mark_and_the_words(open_site, path, width):
         const s = [...c.querySelectorAll('.voice__flip span')].map(e => e.getBoundingClientRect());
         return [Math.min(...s.map(r => r.left)) - mark.getBoundingClientRect().right,
                 c.querySelector('.voice__q').getBoundingClientRect().top - Math.max(...s.map(r => r.bottom))]; })""")
-    assert len(gaps) == 7
+    assert len(gaps) == 7 - page.locator("#said .voice__flip").count()
     assert all(side >= 8 and below >= 8 for side, below in gaps), gaps

@@ -10246,7 +10246,9 @@ as "good at none", so each now shows a result before it asks for trust.
 - **A climber's review straight after the climbing page's opening** (`#said`);
   the row starts about six phone screens down. Vlad's: from 6a+ to 7a, on a page
   for climbers under 7a. Whole, like the other climbers' reviews, at the row's
-  size for whole reviews (`.said--long`).
+  size for whole reviews (`.said--long`). Moved there, not copied (2027-01-01):
+  the page showed it twice, and Igor asked whether that reads as repetition. The
+  row keeps six.
 - **The block is the one the English page gets in `feature/proof-near-top`**
   (PR 76, open that day): its CSS and `initOriginals()` are the same lines here,
   so the two branches meet without a clash there.

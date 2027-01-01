@@ -284,20 +284,21 @@ def test_translated_reviews_say_so(open_site, path):
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_climbers_reviews(open_site, lang):
-    """2026-12-30: seven, each signed in the page's language, the Russian ones
+    """2026-12-30: seven, one of them under the opening and not in the row
+    (Igor, 2027-01-01), each signed in the page's language, the Russian ones
     marked as translations, grades marked where a quote has a before and an
     after. No link to LinkedIn: they aren't there."""
     page, _ = open_site(path="climbing/", lang=lang)
     cards = page.locator(".voices__list:not(.is-clone) .voice")
     names = cards.locator(".voice__name").all_inner_texts()
-    assert names == {"en": ["Nastya", "Artem D.", "Zhenya D.", "Igor F.", "Vlad T.", "Irina P.", "Nastya I."],
-                     "ru": ["Настя", "Артём Д.", "Женя Д.", "Игорь Ф.", "Влад Т.", "Ирина П.", "Настя И."]}[lang]
+    assert names == {"en": ["Nastya", "Artem D.", "Zhenya D.", "Igor F.", "Irina P.", "Nastya I."],
+                     "ru": ["Настя", "Артём Д.", "Женя Д.", "Игорь Ф.", "Ирина П.", "Настя И."]}[lang]
     for quote in cards.locator(".voice__q").all_inner_texts():
         assert bool(re.search("[а-я]{3}", quote)) == (lang == "ru"), quote
-    assert cards.locator(".voice__tr:visible").count() == (7 if lang == "ru" else 0)
+    assert cards.locator(".voice__tr:visible").count() == (6 if lang == "ru" else 0)
     assert page.locator(".voices__from:visible").count() == (lang == "ru")
     marks = cards.locator(".voice__was:visible, .voice__now:visible").all_inner_texts()
-    assert [m[:3].strip() for m in marks] == ["6a", "6c", "6a", "6b+", "6a+", "7a"]
+    assert [m[:3].strip() for m in marks] == ["6a", "6c", "6a", "6b+"]
     assert page.locator("#voices a").count() == 0
 
 

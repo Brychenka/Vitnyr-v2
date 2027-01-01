@@ -1,5 +1,5 @@
-"""The climber's review under the climbing page's opening (2026-12-30): the same
-words as in the row further down, whole, in both languages."""
+"""The climber's review under the climbing page's opening (2026-12-30): whole, in
+both languages, and not in the row further down as well."""
 
 import re
 
@@ -10,21 +10,16 @@ from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow
 CLIMBING = (REPO_ROOT / "climbing/index.html").read_text(encoding="utf-8")
 
 
-def _words(html):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html).replace("&nbsp;", " ")).strip()
-
-
-@pytest.mark.parametrize("which", [r'data-l="en" data-original="en" lang="en"', 'data-l="ru"'])
-def test_the_early_review_is_one_of_the_row_s_whole(which):
-    """Igor shows the climbers' reviews whole, so this one isn't cut either."""
+def test_the_early_review_stands_once_on_the_page():
+    """Igor, 2027-01-01: a page that repeats a review reads as padded. Vlad's is
+    under the opening in both languages, and the other six are in the row."""
     early = CLIMBING[CLIMBING.index('id="said"'):CLIMBING.index('id="specimen"')]
     row = CLIMBING[CLIMBING.index('id="voices"'):]
-    text = re.search(rf"<blockquote.*?<p {which}>(.*?)</p>", early, re.S)[1]
-    cards = re.findall(r'<li class="voice">.*?</li>', row, re.S)
-    card = [c for c in cards if _words(text) in _words(c)]
-    assert len(card) == 1
-    name = re.search(r'<span class="voice__name"[^>]*>', early)[0]
-    assert name in card[0]
+    names = [re.findall(r'class="voice__name" data-en="(.*?)"', part) for part in (early, row)]
+    assert names[0] == ["Vlad T."]
+    assert len(names[1]) == 6 and not set(names[0]) & set(names[1])
+    for words in ("Eight months later", "Прошло восемь месяцев", "elbows", "локтей"):
+        assert words in early and words not in row
 
 
 def test_the_early_review_turns_to_its_original_on_its_own(open_site):
