@@ -38,8 +38,12 @@
   // A name for an icon-only button: hidden words, not aria-label, so theme.js
   // changes them with the language like any other [data-en].
   function hiddenWords(en, ru) {
-    var s = document.createElement('span');
+    var s = words(en, ru);
     s.className = 'vh';
+    return s;
+  }
+  function words(en, ru) {
+    var s = document.createElement('span');
     s.setAttribute('data-en', en);
     s.setAttribute('data-ru', ru);
     s.textContent = root.getAttribute('data-lang') === 'ru' ? ru : en;
@@ -208,6 +212,7 @@
   initWhoRows();
   initChain();            // §03 on English, chess and climbing: the rows as a ring of links, a control
   initDock();
+  initSent();
   initTestCard();
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
@@ -2064,6 +2069,70 @@
     }, { rootMargin: '0px 0px -56px 0px' });
     if (cta) io.observe(cta);
     io.observe(contact); if (foot) io.observe(foot);
+  }
+
+  /* ---------- after a tap on a Telegram link ----------
+     The link opens the app or a new tab, and this page never learns what came
+     of it. From Russia t.me is mostly blocked or broken (about four in five of
+     OONI's tests, September to December 2026), and some readers have no Telegram.
+     So whoever comes back is told when Igor replies and given two ways round:
+     the app itself, past the t.me page, with the same message, and email.
+     The tap is kept in the tab: a browser inside an app (LinkedIn's) may open
+     the link in place of this page, and Back can then load it afresh. */
+  function initSent() {
+    var KEY = 'vitnyr-sent', tapped = '', from = null;
+    function keep(href) {
+      tapped = href;
+      try { if (href) sessionStorage.setItem(KEY, href); else sessionStorage.removeItem(KEY); } catch (e) {}
+    }
+    try { tapped = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    var box = document.createElement('div');
+    box.className = 'sent';
+    box.setAttribute('role', 'status');
+    document.body.appendChild(box);
+
+    function link(href, en, ru) {
+      var a = document.createElement('a');
+      a.className = 'lede__link';
+      a.href = href;
+      a.appendChild(words(en, ru));
+      return a;
+    }
+    function back() {
+      if (document.hidden || !tapped) return;
+      var mail = document.querySelector('.contact__mail a');
+      var p = document.createElement('p');
+      var x = document.createElement('button');
+      [ words('Sent? I usually reply within a day.', 'Написали? Обычно отвечаю в течение дня.'),
+        document.createElement('br'),
+        words('Didn’t open? Try ', 'Не открылось? Вот '),
+        link('tg://resolve?domain=vitnyr&text=' + (tapped.split('?text=')[1] || ''), 'the app', 'приложение'),
+        words(' or ', ' и '),
+        link(mail ? mail.href : 'mailto:igor@vitnyrcoach.com', 'email me', 'почта'),
+        document.createTextNode('.')
+      ].forEach(function (el) { p.appendChild(el); });
+      x.type = 'button';
+      x.className = 'sent__x';
+      x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      x.appendChild(hiddenWords('Close', 'Закрыть'));
+      x.addEventListener('click', function () {
+        box.classList.remove('is-on');
+        box.textContent = '';
+        if (from) from.focus({ preventScroll: true });
+      });
+      box.textContent = '';
+      box.appendChild(p);
+      box.appendChild(x);
+      box.classList.add('is-on');
+      keep('');
+    }
+    // Delegated: the level test writes its link as it goes.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://t.me/"]');
+      if (a) { keep(a.href); from = a; }
+    });
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('pageshow', back);
   }
 
   /* ---------- the level test's corner card (English page) ----------

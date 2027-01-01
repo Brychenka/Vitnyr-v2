@@ -11,7 +11,7 @@ from urllib.parse import unquote
 
 import pytest
 
-from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow
+from conftest import NARROW, REPO_ROOT, WIDE, horizontal_overflow, there_and_back
 
 PATH = "english/test/"
 HTML = (REPO_ROOT / PATH / "index.html").read_text()
@@ -73,6 +73,11 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
+    # back from Telegram, the app is offered the same result (test_sent.py)
+    there_and_back(page, links.nth(1))
+    app, mail = [a.get_attribute("href") for a in page.locator(".sent a").all()]
+    assert unquote(app).split("text=")[1] == unquote(links.nth(1).get_attribute("href")).split("text=")[1]
+    assert mail == "mailto:igor@vitnyrcoach.com"   # no contact section here to take it from
     console_guard.assert_clean()
 
 

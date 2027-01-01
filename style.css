@@ -3151,14 +3151,14 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
   }
 }
 .test-card__title { font-family: var(--serif); font-weight: 500; font-size: var(--fs-serif-s); line-height: 1.3; padding-top: 4px; }
-.test-card__x {
+.test-card__x, .sent__x {
   -webkit-appearance: none; appearance: none;
   background: none; border: 0; padding: 12px; margin: -6px -16px 0 0;
   color: var(--fg2); cursor: pointer; transition: color var(--t) var(--e);
 }
-.test-card__x:hover { color: var(--fg); }
-.test-card__x:focus-visible { outline-offset: -6px; }
-.test-card__x svg { display: block; width: 20px; height: 20px; }
+.test-card__x:hover, .sent__x:hover { color: var(--fg); }
+.test-card__x:focus-visible, .sent__x:focus-visible { outline-offset: -6px; }
+.test-card__x svg, .sent__x svg { display: block; width: 20px; height: 20px; }
 .test-card__text, .test-card__scale { grid-column: 1 / -1; }
 .test-card__text { font-size: var(--fs-aside); color: var(--fg2); margin-top: 2px; }
 .test-card__scale {
@@ -3168,6 +3168,28 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 .test-card__scale li { position: relative; padding-top: 14px; }
 .test-card__scale li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 8px; background: var(--fg2); }
 .test-card .more-link { grid-column: 1 / -1; justify-self: start; }
+
+/* ---------- after a tap on a Telegram link (main.js, initSent) ----------
+   When Igor replies, and the two ways round if Telegram didn't open. It takes
+   the message bar's place on a phone and the level card's corner on a laptop,
+   and looks like them. Empty and see-through until then, not hidden: a screen
+   reader announces only what changes in a box it already knows. */
+.sent {
+  position: fixed; inset: auto 0 0 0; z-index: 39;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+  padding: 14px var(--gut) max(14px, env(safe-area-inset-bottom));
+  background: var(--bg); border-top: 1px solid var(--rule);
+  font-size: var(--fs-aside); color: var(--fg2);
+  opacity: 0; pointer-events: none;
+}
+.sent.is-on { opacity: 1; pointer-events: auto; transition: opacity var(--t) var(--e); }
+html.js.collage-open .sent { visibility: hidden; }
+@media (max-width: 389.98px) { .sent { font-size: var(--fs-small); } }   /* two lines from 360px up, in Russian too */
+@media (pointer: coarse) { .sent .lede__link::before { inset: -15px 0; } }   /* 44px at these sizes */
+@media (min-width: 900px) {
+  .sent { left: auto; min-width: 356px; padding: 20px 28px 24px; border: solid var(--fg2); border-width: 1px 0 0 1px; }
+  body:has(.sent.is-on) .test-card { display: none; }
+}
 
 /* ---------- footer: "Your move" ----------
    The flipped pair: under a cream page the footer is charcoal, under a
