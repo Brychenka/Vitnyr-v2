@@ -10300,6 +10300,11 @@ message itself.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
 
+## The line above the three examples (2027-01-02, `feature/three-examples-line`)
+
+On the English page it is now only "Here are three examples." / «Вот три
+примера.»; Igor cut the second sentence, about the speaker not hearing them.
+
 ## Where he learned his English (2027-01-02, `feature/grew-up-in-belarus`)
 
 One sentence in §03 of the English page, from Igor's own post of 24 July 2026:
