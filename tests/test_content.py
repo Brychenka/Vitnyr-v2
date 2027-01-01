@@ -309,15 +309,16 @@ def test_section_numbering_is_sequential(open_site, path, count):
     assert [n.strip() for n in nums] == [f"{i:02d}" for i in range(1, count + 1)]
 
 
-def test_home_runs_hero_doors_voices_method_contact(open_site):
+def test_home_runs_hero_doors_voices_work_method_contact(open_site):
     """SITE-PLAN D2 (2026-11-20), replacing Discipline pages Stage 1's
     hero -> method -> doors: home is a doorway. The mark with its three
     doors comes straight after the hero (§01), then the reviews, then the
-    method, shortened to its five names (§02), then contact (§03). Cheap
+    photos and the notes (between the doors and the reviews until
+    2027-01-02: they kept the reviews four screens down), then the method, shortened to its five names (§02), then contact (§03). Cheap
     regression guard against a later change moving them around."""
     page, _ = open_site()
     ids = page.locator(".sec[id]").evaluate_all("els => els.map(e => e.id)")
-    assert ids == ["origin", "voices", "method", "contact"]
+    assert ids == ["origin", "voices", "work", "method", "contact"]
     assert page.locator("#origin .label .num").inner_text().strip() == "01"
     assert page.locator("#method .label .num").inner_text().strip() == "02"
 

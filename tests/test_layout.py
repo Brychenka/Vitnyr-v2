@@ -142,7 +142,7 @@ def test_a_link_to_one_english_mistake_opens_its_row(open_site, reduced):
 @pytest.mark.parametrize("container,path", [
     ('#specimen .specimens-group[data-discipline-group="english"] .specs', "english/"),
     # ("#who .rows" left 2026-12-22: §03 is a chain with no row dividers on every page)
-    ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
+    ("#contact .channels", "index.html"), ("#work .proof", "index.html"),
     ("#method .mechanisms", "chess/"), ("#contact .channels", "climbing/"),
 ])
 def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, container, path):
@@ -921,13 +921,23 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
 
 
 @pytest.mark.parametrize("width", [375, 1280])
+def test_homes_photos_and_notes_share_a_section_with_one_rule_above(open_site, width):
+    """They closed §01 until 2027-01-02, each with a rule of its own."""
+    page, _ = open_site(viewport={"width": width, "height": 800}, reduced_motion=True)
+    work, link = (page.locator(s).bounding_box() for s in ("#work", "#work .proof"))
+    assert abs(work["y"] - link["y"]) <= 1
+    assert page.locator("#work .proof").evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
+    assert page.locator("#work > .nstrip").count() == 1
+
+
+@pytest.mark.parametrize("width", [375, 1280])
 def test_name_story_sits_right_under_the_doors(open_site, width):
     page, _ = open_site(viewport={"width": width, "height": 900}, reduced_motion=True)
     assert page.evaluate("document.querySelector('#origin .doors').nextElementSibling.classList.contains('origin__coda')")
     doors = page.locator("#origin .doors").bounding_box()
     coda = page.locator("#origin .origin__coda").bounding_box()
-    proof = page.locator("#origin .proof").bounding_box()
-    assert doors["y"] + doors["height"] <= coda["y"] < proof["y"]
+    reviews = page.locator("#voices").bounding_box()
+    assert doors["y"] + doors["height"] <= coda["y"] < reviews["y"]
     # the stone stays smaller than the mark it echoes
     stone = page.locator("#origin .vig--runestone").bounding_box()
     mark = page.locator("#origin .origin__mark").bounding_box()

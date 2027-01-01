@@ -460,63 +460,6 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
 </svg>
 </figure>
   </div>
-  <!-- Entry to the photographs view (#collage): the doors lead to one
-       discipline, this opens all of them. A plain #collage link with JS off. -->
-  <div class="proof reveal">
-    <a class="proof__link" href="#collage" data-collage-open data-magnetic>
-      <span class="proof__text" data-en="See me at work" data-ru="Посмотреть меня в деле">See me at work</span>
-      <span class="proof__arrow" aria-hidden="true">
-        <svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        <svg aria-hidden="true" class="proof__arrow--echo" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-      </span>
-      <!-- Three real frames from the gallery, one per discipline, English
-           first, edge to edge and inside the same link (the whole row opens
-           #collage), so they are decoration (alt="", aria-hidden). -->
-      <span class="proof__strip" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/collage/en-03-club.webp 450w, assets/collage/en-03-club@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/en-03-club.jpg" srcset="assets/collage/en-03-club.jpg 450w, assets/collage/en-03-club@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source type="image/webp" srcset="assets/collage/chess-09-cascade.webp 450w, assets/collage/chess-09-cascade@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/chess-09-cascade.jpg" srcset="assets/collage/chess-09-cascade.jpg 450w, assets/collage/chess-09-cascade@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
-        <picture><source type="image/webp" srcset="assets/collage/climb-01-board.webp 450w, assets/collage/climb-01-board@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/climb-01-board.jpg" srcset="assets/collage/climb-01-board.jpg 450w, assets/collage/climb-01-board@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
-      </span>
-    </a>
-  </div>
-  <!-- The newest notes, as cards: the library's proof, under the photos'.
-       Written by tools/notes/build.py between the markers; edit it there. -->
-  <!-- notes:strip (tools/notes/build.py) -->
-  <div class="nstrip reveal">
-    <a class="proof__link nstrip__head" href="/notes/">
-      <span class="nstrip__text">
-        <span class="proof__text" data-en="Notes from the lessons" data-ru="Заметки с занятий">Notes from the lessons</span>
-        <span class="nstrip__count" data-en="37 notes" data-ru="37 заметок">37 notes</span>
-      </span>
-      <span class="proof__arrow" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="proof__arrow--echo" aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
-    </a>
-    <ol class="nstrip__row">
-      <li>
-        <a class="nstrip__card" href="/notes/perspective/">
-          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
-          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">a <del class="mark--specimen">perspective</del> project</span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a <ins class="mark--target">promising</ins> project</span></span>
-          <span class="ledger__title" data-en="Perspective has no prospects." data-ru="У perspective нет перспектив.">Perspective has no prospects.</span>
-        </a>
-      </li>
-      <li>
-        <a class="nstrip__card nstrip__card--essay" href="/notes/analysis/">
-          <span class="ledger__kind" data-en="Chess" data-ru="Шахматы">Chess</span>
-          <span class="nstrip__essay" data-en="Ten thousand games. Same rating." data-ru="Десять тысяч партий. Рейтинг тот же.">Ten thousand games. Same rating.</span>
-          <span class="ledger__title" data-en="Maybe it’s time to look at some of them" data-ru="Может, пора хотя бы часть из них разобрать">Maybe it’s time to look at some of them</span>
-          <span class="ledger__count" data-en="3 min read" data-ru="3 мин чтения">3 min read</span>
-        </a>
-      </li>
-      <li>
-        <a class="nstrip__card nstrip__card--essay" href="/notes/talon-grip/">
-          <span class="ledger__kind" data-en="Climbing" data-ru="Скалолазание">Climbing</span>
-          <span class="nstrip__essay" data-en="A new grip from one of the best." data-ru="Новый хват от одного из лучших.">A new grip from one of the best.</span>
-          <span class="ledger__title" data-en="The talon grip, and whether you should bother" data-ru="Talon grip, или хват когтем, и надо ли оно тебе">The talon grip, and whether you should bother</span>
-          <span class="ledger__count" data-en="6 min read" data-ru="6 мин чтения">6 min read</span>
-        </a>
-      </li>
-    </ol>
-  </div>
-  <!-- /notes:strip -->
 </section>
 
 <!-- ================================================================
@@ -693,6 +636,71 @@ if (location.hash === '#collage') document.documentElement.classList.add('collag
       </button>
     </div>
   </div>
+</section>
+
+<!-- ================================================================
+     SEE ME AT WORK, AND THE NOTES: unnumbered. They closed §01 until
+     2027-01-02, which kept the reviews four screens down; both lead away
+     from the page, so they come after the students' words.
+     ================================================================ -->
+<section class="sec sec--work" id="work" aria-label="Photos and notes" data-label-ru="Фотографии и заметки">
+  <!-- Entry to the photographs view (#collage): the doors lead to one
+       discipline, this opens all of them. A plain #collage link with JS off. -->
+  <div class="proof reveal">
+    <a class="proof__link" href="#collage" data-collage-open data-magnetic>
+      <span class="proof__text" data-en="See me at work" data-ru="Посмотреть меня в деле">See me at work</span>
+      <span class="proof__arrow" aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        <svg aria-hidden="true" class="proof__arrow--echo" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </span>
+      <!-- Three real frames from the gallery, one per discipline, English
+           first, edge to edge and inside the same link (the whole row opens
+           #collage), so they are decoration (alt="", aria-hidden). -->
+      <span class="proof__strip" aria-hidden="true">
+        <picture><source type="image/webp" srcset="assets/collage/en-03-club.webp 450w, assets/collage/en-03-club@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/en-03-club.jpg" srcset="assets/collage/en-03-club.jpg 450w, assets/collage/en-03-club@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
+        <picture><source type="image/webp" srcset="assets/collage/chess-09-cascade.webp 450w, assets/collage/chess-09-cascade@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/chess-09-cascade.jpg" srcset="assets/collage/chess-09-cascade.jpg 450w, assets/collage/chess-09-cascade@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
+        <picture><source type="image/webp" srcset="assets/collage/climb-01-board.webp 450w, assets/collage/climb-01-board@2x.webp 900w" sizes="(max-width: 719.98px) 40vw, 34vw"><img src="assets/collage/climb-01-board.jpg" srcset="assets/collage/climb-01-board.jpg 450w, assets/collage/climb-01-board@2x.jpg 900w" sizes="(max-width: 719.98px) 40vw, 34vw" width="450" height="563" loading="lazy" decoding="async" alt=""></picture>
+      </span>
+    </a>
+  </div>
+  <!-- The newest notes, as cards: the library's proof, under the photos'.
+       Written by tools/notes/build.py between the markers; edit it there. -->
+  <!-- notes:strip (tools/notes/build.py) -->
+  <div class="nstrip reveal">
+    <a class="proof__link nstrip__head" href="/notes/">
+      <span class="nstrip__text">
+        <span class="proof__text" data-en="Notes from the lessons" data-ru="Заметки с занятий">Notes from the lessons</span>
+        <span class="nstrip__count" data-en="37 notes" data-ru="37 заметок">37 notes</span>
+      </span>
+      <span class="proof__arrow" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="proof__arrow--echo" aria-hidden="true" viewBox="0 0 26 8"><path d="M0 4h23M19 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+    </a>
+    <ol class="nstrip__row">
+      <li>
+        <a class="nstrip__card" href="/notes/perspective/">
+          <span class="ledger__kind" data-en="Vocabulary" data-ru="Лексика">Vocabulary</span>
+          <span class="ledger__spec"><span class="vh" data-en="Incorrect: " data-ru="Неверно: ">Incorrect: </span><span lang="en">a <del class="mark--specimen">perspective</del> project</span> <span class="ledger__to" aria-hidden="true">→</span> <span class="vh" data-en="Correct: " data-ru="Верно: ">Correct: </span><span lang="en">a <ins class="mark--target">promising</ins> project</span></span>
+          <span class="ledger__title" data-en="Perspective has no prospects." data-ru="У perspective нет перспектив.">Perspective has no prospects.</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card nstrip__card--essay" href="/notes/analysis/">
+          <span class="ledger__kind" data-en="Chess" data-ru="Шахматы">Chess</span>
+          <span class="nstrip__essay" data-en="Ten thousand games. Same rating." data-ru="Десять тысяч партий. Рейтинг тот же.">Ten thousand games. Same rating.</span>
+          <span class="ledger__title" data-en="Maybe it’s time to look at some of them" data-ru="Может, пора хотя бы часть из них разобрать">Maybe it’s time to look at some of them</span>
+          <span class="ledger__count" data-en="3 min read" data-ru="3 мин чтения">3 min read</span>
+        </a>
+      </li>
+      <li>
+        <a class="nstrip__card nstrip__card--essay" href="/notes/talon-grip/">
+          <span class="ledger__kind" data-en="Climbing" data-ru="Скалолазание">Climbing</span>
+          <span class="nstrip__essay" data-en="A new grip from one of the best." data-ru="Новый хват от одного из лучших.">A new grip from one of the best.</span>
+          <span class="ledger__title" data-en="The talon grip, and whether you should bother" data-ru="Talon grip, или хват когтем, и надо ли оно тебе">The talon grip, and whether you should bother</span>
+          <span class="ledger__count" data-en="6 min read" data-ru="6 мин чтения">6 min read</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+  <!-- /notes:strip -->
 </section>
 
 <!-- The method, after the doors and the reviews: home is the doorway, and

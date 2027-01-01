@@ -929,7 +929,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .pull:last-child > .pull__row:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
 .specimens-group:last-child > .nstrip:last-child .nstrip__row,
-.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home §01 ends on the notes strip */
+.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home's #work ends on the notes strip */
 /* ...and with the rule it gives back its bottom padding, so the section's
    own padding is the whole gap after the last line of text, as it is after
    every other section's last block (2026-12-06: the item's padding stacked
@@ -2559,6 +2559,9 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    row. Full --fg at rest so it reads as a door; the drawn underline adds to
    the focus ring, never replaces it. */
 .proof { margin-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+/* home: it opens its own section, whose top rule is the link's */
+.sec--work { padding-top: 0; }
+.sec--work > .proof:first-child { margin-top: 0; border-top: 0; }
 .proof__link {
   display: flex; align-items: center; justify-content: space-between;
   gap: 24px; position: relative;
@@ -2604,7 +2607,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    beside a 12px gap and the 40px arrow). The notes' title under it follows. */
 .proof > .proof__link { column-gap: 12px; }
 .proof > .proof__link .proof__text { flex: 1 1 0; line-height: 1.15; }
-html[data-lang="ru"] #origin .proof__text {
+html[data-lang="ru"] #work .proof__text {
   font-size: min(var(--fs-title), calc((100vw - 2 * var(--gut) - 52px) / 11.75));
 }
 .proof > .proof__link::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }

@@ -328,8 +328,9 @@ These came from Igor directly, so nothing in the code says them:
 - **A home page that sends people to a page per discipline** (2026-10-31).
   Home: hero (all three disciplines in the headline: "Mistakes don’t / fix
   themselves." / "Ошибки сами / не исправятся."), §01 the mark with three
-  doors (`#origin`) and the "See me at work" photo strip, the reviews, §02
-  the method's five names, §03 contact. Every sentence on a discipline page
+  doors (`#origin`), the reviews, the "See me at work" photo strip with the
+  notes strip (`#work`; after the reviews since 2027-01-02, Igor), §02 the
+  method's five names, §03 contact. Every sentence on a discipline page
   must make sense to someone who only wants that discipline, and the page
   ends on contact: the closing "bridge" to the other two was removed
   (2026-11-23, Igor: redundant with the masthead and home), and so was
@@ -369,7 +370,8 @@ These came from Igor directly, so nothing in the code says them:
   (`tests/test_said.py`). Not on chess or climbing unless some of those reviews
   turn out to be about them.
 - **A review stands once on a page** (Igor, 2027-01-01): the English page's
-  ninth is under its opening (`#said`), so it isn't in the row.
+  ninth is under its opening (`#said`), so it isn't in the row. Climbing does
+  the same with Vlad's (6a+ to 7a), Igor's pick (2027-01-02).
 - **The theme follows the OS** until the reader picks one with the theme
   control.
 - **Motion and the pointer:** Igor likes the magnetic pull on controls and
