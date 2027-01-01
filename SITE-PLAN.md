@@ -202,6 +202,13 @@ line and the schema. What's left needs Igor's accounts:
    climbing page.
 5. **Reviews**: every real review on Google lifts the map listing (H2).
 
+### H6. A 40-second clip of Igor · waits (Igor records it)
+Its place is built (`feature/video-slot`), with a stand-in clip. To record: phone
+upright, held still, window light on the face, a quiet room, English. Who you are
+and who you teach; one mistake you hear all the time, fixed on the spot; what
+happens in the free half hour. Then: crop to 4:5, 720x900, H.264, under 12 MB,
+captions in both languages, `meet-v1.mp4`, and the real length on the button.
+
 ### H2. Ask for chess and climbing reviews [Q9] · Igor, off the site
 
 Ask the 30 chess students (or their parents) and the 13 climbers for one

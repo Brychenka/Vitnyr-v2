@@ -217,6 +217,7 @@
   initFoot();             // a clock and a focus fix, not motion
   initSpecimenPermalinks();
   initFigureZoom();       // a note's figures, full screen
+  initMeet();             // the clip over the English hero's photo, a control
   initMethodCards();      // same: no motion, only keyboard reach for the sideways row
   initEarTest();          // an affordance, not motion
   initDecisions();        // chess §01: answer buttons, a control
@@ -1188,6 +1189,55 @@
         qx(0); qy(0);   // the same tween, retargeted — not a second one fighting it
       });
     });
+  }
+
+  /* ---------- "Meet me": the clip over the hero's photo ----------
+     Nothing of it is fetched until the reader presses the photo; then it plays
+     in the photo's place, with the browser's own controls and captions in the
+     page's language. At the end the photo comes back. Without this it is a
+     link to the file. */
+  function initMeet() {
+    var link = document.querySelector('.meet');
+    if (!link || !document.createElement('video').canPlayType) return;
+    var video = null;
+
+    function track(lang, label) {
+      var t = document.createElement('track');
+      t.kind = lang === 'en' ? 'captions' : 'subtitles';
+      t.srclang = lang;
+      t.label = label;
+      t.src = link.getAttribute('href').replace(/mp4$/, lang + '.vtt');
+      t.default = lang === (root.getAttribute('data-lang') === 'ru' ? 'ru' : 'en');
+      return t;
+    }
+    function stop(focus) {
+      if (!video) return;
+      video.pause();
+      video.remove();
+      video = null;
+      link.hidden = false;
+      if (focus) link.focus({ preventScroll: true });
+    }
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // a new tab, as on any link
+      e.preventDefault();
+      video = document.createElement('video');
+      video.className = 'meet__video';
+      video.controls = true;
+      video.playsInline = true;
+      video.src = link.getAttribute('href');
+      video.setAttribute('aria-label', link.textContent.trim().replace(/\s+/g, ' '));
+      video.appendChild(track('en', 'English'));
+      video.appendChild(track('ru', 'Русский'));
+      video.addEventListener('ended', function () { stop(document.activeElement === video); });
+      link.parentNode.appendChild(video);
+      link.hidden = true;
+      video.focus({ preventScroll: true });
+      var playing = video.play();
+      if (playing) playing.catch(function () {});   // the controls are there to start it by hand
+    });
+    // the captions follow the language: back to the photo, ready to start again
+    document.addEventListener('vitnyr:langchange', function () { stop(false); });
   }
 
   /* ---------- a note's figures, full screen ----------
