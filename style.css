@@ -3774,6 +3774,11 @@ html.js .collage .reveal.is-in .collage__slot {
     font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
   }
 }
+/* A 768px-high screen: the Russian English page's message button ended 11px
+   below it once the title's lines stood further apart (2027-01-02). */
+@media (min-width: 900px) and (max-height: 799.98px) {
+  .hero--discipline { row-gap: clamp(24px, 4vh, 60px); }
+}
 .page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
 .page-hero__photo { margin: 0; min-width: 0; }

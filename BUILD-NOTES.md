@@ -10495,5 +10495,7 @@ Alegreya, Source Serif 4, Piazzolla and EB Garamond. Igor chose Lora 400.
 - **Lines stand a little further apart:** 1.05 in the titles, where "p" stood
   about 1px over "b" on the climbing page, and 1.07 in the contact headline,
   where "g" nearly met "i". The message button moves down by 10 to 23px at
-  1280x800 and stays on the first screen.
+  1280x800 and stays on the first screen. At 1024x768 the Russian English page
+  had only 7px to spare, so on desktop screens under 800px high the gaps
+  around a discipline page's title are 4vh, not 5vh.
 - Source Serif 4 was the other finalist (`feature/try-type-source-serif`).
