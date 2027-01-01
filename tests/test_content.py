@@ -55,6 +55,17 @@ def test_chess_rating_links_to_lichess(open_site):
     assert "https://lichess.org/@/yngvibrychenka" in page.content()   # the Person's sameAs
 
 
+@pytest.mark.parametrize("lang,count,own", [
+    ("en", "200+ clients across all three", "100+ clients"),
+    ("ru", "больше двухсот учеников по всем трём направлениям", "100+ учеников")])
+def test_home_counts_all_three_and_english_its_own(open_site, lang, count, own):
+    """Igor, 2027-01-02: 200+ is English, chess and climbing together, so the
+    line says so, and the English door keeps its own 100+."""
+    page, _ = open_site(lang=lang)
+    assert count in page.locator(".hero--home .stand:visible").inner_text().replace("\u00a0", " ")
+    assert own in page.locator(".door--english").inner_text().replace("\u00a0", " ")
+
+
 @pytest.mark.parametrize("path,figure", [("english/", "100+"), ("climbing/", "50+")])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_student_figure_leads_to_the_reviews(open_site, path, figure, lang):

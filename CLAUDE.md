@@ -281,7 +281,8 @@ These came from Igor directly, so nothing in the code says them:
 - **Real material only.** No invented clients, results, testimonials or
   statistics, ever. Every claim is real or a clearly marked placeholder.
 - **The confirmed facts, worded this way:** 10 years coaching, 100+
-  one-on-one clients, a **2100 peak rating** in chess, never with "FIDE"
+  one-on-one clients in English and **200+ clients across all three** (Igor,
+  2027-01-02; home's hero and its share card, nowhere else), a **2100 peak rating** in chess, never with "FIDE"
   (Igor, 2026-11-21: his live rating moves between about 1950 and 2100, so
   the site says "peak" and the number links to his Lichess profile,
   `lichess.org/@/yngvibrychenka`), **7c redpoint and Kilter**, said as one

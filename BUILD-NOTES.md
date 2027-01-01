@@ -10427,6 +10427,11 @@ picked the new line after four rounds of mock-ups.
   anywhere from 14px above to 27px below); above a phone's width the second
   sentence moves down whole; the Russian share card has its three names on one
   row.
+- **The fact line counts all three** (Igor, same day): "Ten years of teaching,
+  200+ clients across all three." / "Десять лет преподаю, больше двухсот
+  учеников по всем трём направлениям." It said "coaching English, 100+". The
+  words "across all three" are there because the English door a screen below
+  still says 100+, its own number. Home's share card says 200+ too.
 - **The line over the title says he teaches:** "Coach in Yerevan & online" /
   "Уроки в Ереване и онлайн". It used to give only the place.
 - **Share card:** `og-share-2`, with "Игорь Шацев" on the Russian one. The old
