@@ -481,7 +481,7 @@ def build_cards(notes):
 STRIP_START, STRIP_END = "<!-- notes:strip (tools/notes/build.py) -->", "<!-- /notes:strip -->"
 STRIP_PAGES = {   # page: (shelf or None for every shelf, the head's link, heading en, ru)
     "index.html": (None, "/notes/", "Notes from the lessons", "Заметки с занятий"),
-    "english/index.html": ("english", "/notes/", "More mistakes: notes from the lessons", "Ещё ошибки: заметки с занятий"),
+    "english/index.html": ("english", "/notes/", "More mistakes", "Ещё ошибки"),
     "chess/index.html": ("chess", "/notes/chess/", "Notes from the board", "Заметки за доской"),
     "climbing/index.html": ("climbing", "/notes/climbing/", "Notes from the wall", "Заметки с тренировок"),
 }
