@@ -70,7 +70,7 @@ def body(note):
         # in leave, prize and code the last letter is a silent e, so "sound".
         head2("The vowel gives it away.", "Выдаёт гласная.",
               "It isn’t only the last sound. [[Before a voiced consonant the vowel stretches]], and the listener hears it before the consonant itself.",
-              "Дело не только в последнем звуке. [[Перед звонким согласным гласная тянется]], и это слышно раньше, чем сам согласный."),
+              "Дело не только в последнем звуке. [[Перед звонкой согласной гласная тянется]], и это слышно раньше, чем сама согласная."),
         register("Seven pairs: a voiced ending and a voiceless one", "Семь пар: звонкий конец и глухой",
                  [("Voiced (v d g z)", "Звонкий (v d g z)"), ("Voiceless (f t k s)", "Глухой (f t k s)")],
                  [[cell(f"<b>{a}</b>", b), ("register__w", cell(f"<b>{c}</b>", d))]
@@ -80,7 +80,7 @@ def body(note):
         # From slide 06-dub; the loanword rows are DRAFT (cold review: код and приз came from French).
         head2("Russian devoices the end of a word. English doesn’t.", "Русский оглушает конец слова. Английский — нет.",
               "In Russian {{дуб}} is said [дуп], {{код}} [кот], {{глаз}} [глас]: a voiced consonant at the end of a word goes voiceless, and you never hear yourself do it. [[The habit comes with you into English]], where the last sound can change the word. Words Russian borrowed from English bring it straight in:",
-              "По-русски {{дуб}} звучит как [дуп], {{код}} — [кот], {{глаз}} — [глас]: звонкий на конце слова оглушается, и мы этого не замечаем. [[Эта привычка переходит и в английский]], а там от последнего звука может зависеть смысл. Легче всего она проскальзывает в словах, пришедших из английского:"),
+              "По-русски {{дуб}} звучит как [дуп], {{код}} — [кот], {{глаз}} — [глас]: звонкая согласная на конце слова оглушается, и мы этого не замечаем. [[Эта привычка переходит и в английский]], а там от последнего звука может зависеть смысл. Легче всего она проскальзывает в словах, пришедших из английского:"),
         pull([
             ("баг [бак]", "bug", "≠ buck"),
             ("лог [лок]", "log", "≠ lock"),
@@ -114,7 +114,7 @@ NOTE = dict(
     card_spec='I’m a de<span class="x">f</span><span class="to">→</span>I’m a de<span class="ok">v</span>',
     h1_en=["I’m a dev,", "not deaf."], h1_ru=["Dev,", "а не deaf."],
     # The post, lightly cleaned. The English is a DRAFT.
-    stand_en="A client of mine is a developer. When he says “I’m a dev”, it comes out as “I’m deaf”. If native speakers smile in a meeting, it isn’t always because they’re such friendly people: maybe you just made them laugh. [[Watch the voiced and voiceless sounds at the ends of words.]]",
+    stand_en="A client of mine is a developer. When he says “I’m a dev”, it comes out as “I’m deaf”. If native speakers smile in a meeting, it isn’t always because they’re friendly. Maybe you just made them laugh. [[Watch the voiced and voiceless sounds at the ends of words.]]",
     stand_ru="Мой клиент — разработчик. Когда он говорит «I’m a dev», слышится «I’m deaf». Если носители улыбаются на встрече, это не всегда потому, что они очень дружелюбные ребята: может, вы их просто рассмешили. [[Аккуратнее со звонкими и глухими звуками на конце слов.]]",
     figure=FIGURE,
     comment="/notes/dev-deaf/: Igor's LinkedIn post on dev and deaf, with the slides he made for it, set as a note. The Russian is his post, lightly cleaned; the English is a translation, a draft for Igor to confirm.",

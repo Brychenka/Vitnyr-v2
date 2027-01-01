@@ -6110,7 +6110,6 @@ phones: the chess door's facts now take two lines. A second run of the old
 `main` against itself shows the same 28px flicker at the bottom of
 `english-en-1280-light`, so that one is noise.
 
-
 ## Footer: the three readings out (2026-11-21, `feature/footer-clean`)
 
 Igor, with a screenshot of the readings row: "can we remove this and adjust
@@ -7091,7 +7090,6 @@ CSS or JS change.
   fine" punned on fine, so this note says "A few are right".
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 258 passed. Full suite not run.
-
 
 ## Russian share titles (2026-11-29, `feature/ru-og-title`)
 
@@ -8314,7 +8312,6 @@ beside the title, no engraving on a phone, one rule between chapters.
 Baseline on main before the change: 1043 passed.
 
 Not in the artifact: it holds the four main pages only.
-
 
 ## Lighthouse pass: WebP photos, honest sizes, deferred scripts (2026-12-08, `feature/lighthouse`)
 
@@ -10025,6 +10022,33 @@ A trap: shortening `.essay > :not(.essay__plate):not(.essay__vig)` lowered
 its weight, and `.essay > .puzzle { max-width: none }`, which had never
 applied, began to. The chess note grew 21px. Only the pixel comparison with
 the old build saw it.
+
+## Every note, edited twice (2026-12-25, `feature/notes-line-edit`)
+
+Igor asked for two passes over the 36 notes instead of approving each line:
+one as an English editor, one as a Russian editor. About 80 small changes; no
+note changed its point, its headline or its share card.
+
+- **English:** lines translated word for word from Russian ("the one to fix",
+  "how they sound to a native ear"), a dangling "as a noun, the weight…",
+  "Finally I managed to" (which reads as relief) to "In the end". One
+  spelling for the whole library, British: analyse, recognise. A bare `)` as a
+  smile is Russian; the English has `:)`.
+- **Russian:** phrases built on English ones («разная работа», «наслушанный
+  паттерн»), the report tone in the calculation note, missing dashes before
+  «это», and phonetics words: consonants are feminine throughout, and s is a
+  свистящий, so used to «свистит», not «шипит».
+- **A number was wrong.** Danion's grip study (PubMed 17879895) gives the
+  margin on top of the minimum: 155% for climbers, 148% for others. That is
+  about two and a half times the force needed. The Russian said one and a
+  half; the English could be read both ways.
+- **The overgrip note has its sources**, five studies. Four
+  abstracts were read; Fuss 2020 only through a search summary.
+  Igor's elbows are back in the Russian: both of his own drafts have them.
+- **Aagaard is «Огард» in Russian**, as on his Russian editions.
+- Still not readable from here: McVittie's elbow article (NQ40).
+- **Read once more on 2027-01-01,** every changed line in full: ten of the edits
+  were reworded (two English, eight Russian), at Igor's word.
 
 ## The test's start, Russian line breaks, a lighter photo (2026-12-25, `feature/test-start-breaks-photo`)
 

@@ -79,7 +79,7 @@ def body(note):
         # and the close's line as the lede. DRAFT for Igor: the third row.
         head2("Theme won’t impress an interviewer.", "Theme не оценят на собеседовании.",
               "Using theme to mean a topic comes straight from Russian. Nobody will say so out loud; they’ll just decide, for a second, that your English is a step lower than it is. [[It shows you were translating, right when you can least afford it.]] In English the words have different jobs:",
-              "Theme в значении «тема разговора» — калька с русского. Вслух вам никто ничего не скажет, просто на секунду решат, что ваш английский на ступеньку ниже, чем на самом деле. [[По этому слову слышно, что вы переводили, и слышно это ровно тогда, когда это меньше всего нужно.]] По-английски у этих слов разная работа:"),
+              "Theme в значении «тема разговора» — калька с русского. Вслух вам никто ничего не скажет, просто на секунду решат, что ваш английский на ступеньку ниже, чем на самом деле. [[По этому слову слышно, что вы переводили, и слышно это ровно тогда, когда это меньше всего нужно.]] А в английском эти слова значат разное:"),
         pull([
             ("сквозная мысль, красная нить", "theme", "the theme of the novel"),
             ("предмет разговора", "topic, subject", "the topic of the meeting"),
