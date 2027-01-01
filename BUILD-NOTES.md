@@ -10536,6 +10536,22 @@ on a phone in English, three in Russian. The idea is from `feature/results-first
 door stood 15px right of the mark's stem, as "Скалолазание" is wider than the
 door's 32ch; it is centred now.
 
+## Home: a step between the title and the small print (2027-01-02, `feature/home-key-line`)
+
+Igor asked whether the big white title and the small grey words under it are too
+far apart. The contrast itself is fine: the title is 16:1 on charcoal and 13.5:1
+on cream, the grey 8:1 and 5.5:1. But on home the size and the colour dropped at
+the same moment, 90px to 17px and ink to grey, with nothing between. The
+discipline pages have a phrase in full ink inside the grey; home had none.
+
+- **The two sentences are in `--fg`, the facts stay in `--fg2`.** From 1210px the
+  sentences are 18.8 to 20px and end about level with the three links.
+- **Phones and tablets keep 17px**: at 20px the facts slid under the phone bar.
+- Tried and left: only "At first I catch them, then you do." in ink, with and
+  without weight (a line in two colours, and its "them" has lost its noun); the
+  same on a row of its own; both sentences in Lora (a second, smaller title); a
+  softer title (it looked faded, and the grey no clearer).
+
 ## Faster tests (2027-01-02, `feature/faster-tests`)
 
 Igor asked whether all the tests are needed. Nearly all: the cost was time, and
