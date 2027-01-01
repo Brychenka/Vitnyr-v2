@@ -239,15 +239,16 @@ Accents are non-text ink only (rules, underlines, glyphs, display numerals),
 charcoal. The one exception, `.mark--specimen` / `.mark--target`, uses the
 text-safe `--amber-text` / `--green-text`.
 
-`--sage` / `--sage-on` are green thinned into the page: the ground of one
-thing, the message button in a discipline page's hero (`.page-cta--msg`, a
-square-cornered speech bubble without an arrow; Igor, 2026-12-22). `--fg`
-reads on them; don't spread them to other blocks.
+`--offer` is `--green` as a solid ground (6% darker on charcoal), in one place: the message button in a
+discipline page's hero (`.page-cta--msg`, a square-cornered speech bubble
+without an arrow; Igor, 2026-12-22). It was sage until 2027-01-01, 1.3:1 from the
+page. Its words are `--offer-ink`. Don't spread it to other blocks: it works
+because nothing else is solid.
 
 `--message` is the ground of one other thing: the contact headline on the four
 pages, the same speech bubble grown up, its tail towards the portrait (on home,
-the figure at the table). It is `--sage` in both themes: on charcoal the button
-took the headline's greener mix (Igor, 2026-12-27; it had all but vanished). Igor saw it in solid green too and took this
+the figure at the table). It is `--sage`, green thinned into the page, in both
+themes, and `--fg` reads on it. Igor saw it in solid green too and took this
 one, and had it instead of a whole green contact section (2026-12-24). The
 notes' ending keeps its plain headline.
 
