@@ -539,6 +539,24 @@ def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(900, 700), (1280, 720), (1440, 900), (1920, 1080)])
+def test_the_card_makes_way_for_the_reviews(open_site, lang, size):
+    """Igor, 2027-01-01: folded, it lay over a reviewer's name and the row's own
+    controls. Gone while they are in its corner, whichever way the reader comes."""
+    page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})
+    page.locator(".test-card").wait_for()
+    top, end = page.evaluate("(() => { const r = document.querySelector('#voices').getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; })()")
+    last = end - size[1] * .84                                 # from here on they are above its corner
+    down = list(range(int(top) - size[1] + 20, int(last) - 20, size[1] // 4))
+    for y in down + down[::-1]:
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(f"!{CARD_ON}", timeout=2000)
+    for y in (top - size[1] - 200, last + 20):                 # back as soon as they have passed
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(CARD_ON, timeout=2000)
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
 @pytest.mark.parametrize("size", [(900, 700), (1000, 700), (1280, 500), (1280, 585), (1280, 640), (1280, 720), (1366, 768), (1536, 819), (1536, 820), (1440, 900)])
 def test_the_card_covers_none_of_the_first_screens_words(open_site, lang, size):
     page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})

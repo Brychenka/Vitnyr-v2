@@ -2139,7 +2139,8 @@
      There from the first moment. Once the reader scrolls it sinks to its
      title and stays there, scrolling up included (a card that rose at every
      look back would be in the way); it opens again at the top of the page.
-     Away only at the footer.
+     Away at the footer, and while the reviews are in its corner: it lay over
+     their names, their Pause and their arrows.
      Never for a reader who closed it, followed it or already has a sitting
      saved. Below 900px style.css hides it: the phone bar carries the link. */
   function initTestCard() {
@@ -2149,7 +2150,7 @@
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
     } catch (e) {}
-    var edge = document.querySelector('.foot-edge'), io = null;
+    var away = {}, watching = [];
     // Two lines, not one, so a nudge of the wheel near the top can't flap it.
     function sink() {
       var y = window.scrollY;
@@ -2159,14 +2160,21 @@
     sink();
     card.classList.add('is-on');
     window.addEventListener('scroll', sink, { passive: true });
-    if (edge && 'IntersectionObserver' in window) {
-      // The footer's own links are in that corner. The top margin reaches over
-      // the whole page above, so a jump past the edge counts too.
-      io = new IntersectionObserver(function (entries) {
-        card.classList.toggle('is-on', !entries[entries.length - 1].isIntersecting);
-      }, { rootMargin: '100000px 0px -64px 0px' });
-      io.observe(edge);
+    function awayWhile(selector, margin) {
+      var el = document.querySelector(selector);
+      if (!el || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        away[selector] = entries[entries.length - 1].isIntersecting;
+        card.classList.toggle('is-on', !Object.keys(away).some(function (k) { return away[k]; }));
+      }, { rootMargin: margin });
+      io.observe(el);
+      watching.push(io);
     }
+    // The footer's own links are in that corner. The top margin reaches over
+    // the whole page above, so a jump past the edge counts too.
+    awayWhile('.foot-edge', '100000px 0px -64px 0px');
+    // the window's last sixth: the title bar, and a little before it gets there
+    awayWhile('#voices', '-84% 0px 0px 0px');
     function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
     card.querySelector('.more-link').addEventListener('click', done);
     // Lying low with no pointer to hover it, a tap on the title brings it up.
@@ -2175,7 +2183,7 @@
     });
     card.querySelector('.test-card__x').addEventListener('click', function () {
       done();
-      if (io) io.disconnect();
+      watching.forEach(function (io) { io.disconnect(); });
       card.classList.remove('is-on');
     });
   }
