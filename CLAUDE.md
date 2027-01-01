@@ -129,7 +129,8 @@ Shared files, each with one job, plus one HTML file per page:
   .origin__mark, .tools__hint`), never on text links. Plus the routed
   collage view and its lightbox, the specimen reveal and permalinks, the
   method cards' keyboard reach, "Test yourself" (English), the who-rows' Telegram
-  prefills and the phone contact bar.
+  prefills, the phone contact bar and the line for whoever comes back from
+  Telegram (`initSent`).
 - **`style.css`**: one `:root` token block (colours, fonts, easing,
   spacing) feeding every rule; no other file defines a colour or a
   duration. The headline's rise and the masthead mark's drawing are CSS
@@ -340,7 +341,8 @@ These came from Igor directly, so nothing in the code says them:
   "I usually reply within a day".
   **One price, "from $20"** ("от 20 $"; per session on climbing), in two
   places on each discipline page: a fourth figure in the hero's facts row
-  and a clause in the contact text (Igor, 2026-12-21). No other prices, and
+  and the second of the contact text's three parts (`.terms`: the trial, after
+  that, what to write; 2027-01-01) (Igor, 2026-12-21). No other prices, and
   none on home. Home doesn't repeat the offer: none in its hero or at
   the end of the photo view (Igor, 2026-12-15: too many "message me"s).
   Every contact section says what happens next (message,

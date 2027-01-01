@@ -62,6 +62,8 @@ SHELVES = [
      "og_alt": "Notes from the board. Igor Shatsev, chess coach in Yerevan.",
      "tg_en": "Hi! I came from your chess notes. I’d like to book a free trial chess lesson.",
      "tg_ru": "Здравствуйте! Я с ваших заметок о шахматах. Хочу записаться на пробное занятие по шахматам.",
+     "lede_en": "Send me your Lichess or Chess.com username and tell me where your games go wrong. [[The 30-minute trial lesson is free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
+     "lede_ru": "Пришлите ник на Lichess или Chess.com и напишите, где ваши партии идут не так. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
      "plate": ("vig--scorebook", vignettes.scorebook),
      "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
@@ -81,6 +83,8 @@ SHELVES = [
      "og_alt": "Notes from the wall. Igor Shatsev, climbing coach in Yerevan.",
      "tg_en": "Hi! I came from your climbing notes. I’d like to book a free trial climbing session.",
      "tg_ru": "Здравствуйте! Я с ваших заметок о скалолазании. Хочу записаться на пробное занятие по скалолазанию.",
+     "lede_en": "Tell me what you climb now and where you get stuck: the grade, the style, the move. [[The 30-minute trial session is free, no strings attached]]. If we’re a good fit, we agree on a plan, in the gym in Yerevan or over video.",
+     "lede_ru": "Напишите, что вы сейчас лазаете и где застреваете: категория, стиль, движение. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, в зале в Ереване или по видео.",
      "plate": ("vig--route", vignettes.route_notebook),
      "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
                 ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
@@ -703,7 +707,7 @@ def build_shelf(every, sid):
          og_title=f"{sh['name']} — Igor Shatsev", og_desc=sh["og_desc"],
          og_image=f"og-{sid}", og_alt=sh["og_alt"],
          og_type="website", jsonld=jsonld, body=body,
-         contact_lede_en=None, contact_lede_ru=None,
+         contact_lede_en=sh["lede_en"], contact_lede_ru=sh["lede_ru"],
          tg_en=sh["tg_en"], tg_ru=sh["tg_ru"], frame=sid)
     return [(path, max(n["iso"] for n in notes))] + [(f"/notes/{n['slug']}/", n["iso"]) for n in notes]
 
