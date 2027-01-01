@@ -346,10 +346,12 @@ These came from Igor directly, so nothing in the code says them:
   Every contact section says what happens next (message,
   30-minute trial, a plan).
 - **The Google rating ("5.0", 15 reviews; read off the listing 2026-12-30)**
-  stands under the English page's opening (`#said`) and under the reviews on
-  home, linked to the listing. It ages: change both together
+  stands on one line under the English page's message button and under the
+  reviews on home, linked to the listing. It ages: change both together
   (`tests/test_said.py`). Not on chess or climbing unless some of those reviews
   turn out to be about them.
+- **A review stands once on a page** (Igor, 2027-01-01): the English page's
+  ninth is under its opening (`#said`), so it isn't in the row.
 - **The theme follows the OS** until the reader picks one with the theme
   control.
 - **Motion and the pointer:** Igor likes the magnetic pull on controls and

@@ -1,4 +1,5 @@
-"""The review under the English page's opening, and the Google figure
+"""The review under the English page's opening, and the Google figure under its
+button
 (2026-12-30). The figure stands in two places and ages, so both have to say
 the same, in both languages, and lead to the listing itself."""
 
@@ -26,7 +27,7 @@ def test_the_google_figure_stays_off_chess_and_climbing(path):
     assert LISTING not in (REPO_ROOT / path).read_text()
 
 
-@pytest.mark.parametrize("path,where", [("english/", ".said__sum a"), ("", ".voices__links a:last-child")])
+@pytest.mark.parametrize("path,where", [("english/", ".page-hero__sum a"), ("", ".voices__links a:last-child")])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_google_link_opens_the_listing_in_the_readers_language(open_site, path, where, lang):
     page, _ = open_site(path=path, lang=lang)
@@ -37,14 +38,37 @@ def _words(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html)).strip()
 
 
-@pytest.mark.parametrize("which", [r'data-l="en" data-original="en" lang="en"', 'data-l="ru"'])
-def test_the_early_review_is_cut_from_the_one_in_the_row(which):
-    """Real words only: what stands under the opening opens the full review."""
-    strip, row = ENGLISH[ENGLISH.index('id="said"'):ENGLISH.index('id="specimen"')], ENGLISH[ENGLISH.index('id="voices"'):]
-    early = _words(re.search(rf"<p {which}>(.*?)</p>", strip, re.S)[1])
-    assert early.endswith("…")
-    full = [_words(m) for m in re.findall(rf"<p {which}>(.*?)</p>", row, re.S)]
-    assert any(f.startswith(early[:-1]) for f in full), early
+def _reviews(html):
+    """{who: [the quote in English, in Russian]} for every review in this markup."""
+    return {_words(who): [_words(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", quote, re.S)]
+            for quote, who in re.findall(r'<blockquote class="voice__q".*?>\n(.*?)</blockquote>.*?class="voice__name"[^>]*>(.*?)</span>', html, re.S)}
+
+
+def test_the_early_review_stands_once_on_the_page():
+    """2027-01-01, Igor: a page that repeats a review reads as padded. The one
+    under the opening isn't in the row, and nothing was lost or reworded: with
+    it the page has the nine reviews home has, word for word."""
+    early, row = ENGLISH[ENGLISH.index('id="said"'):ENGLISH.index('id="specimen"')], ENGLISH[ENGLISH.index('id="voices"'):]
+    early, row, home = _reviews(early), _reviews(row), _reviews(HOME)
+    assert list(early) == ["Shokhrukh Yokubov"]
+    assert len(row) == 8 and not set(early) & set(row)
+    assert early | row == home
+
+
+@pytest.mark.parametrize("width", [320, 375, 768, 900, 1100, 1280, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_google_figure_is_one_line_under_the_button(open_site, lang, width):
+    """Under the button at every width, clear of its tail, with the level test
+    beside the button where both fit and after the figure where they don't."""
+    page, _ = open_site(path="english/", lang=lang, viewport={"width": width, "height": 800}, has_touch=width < 800, reduced_motion=True)
+    button, figure, test = (page.locator(s).bounding_box() for s in
+                            (".page-cta--msg", ".page-hero__sum a", ".page-hero__actions > .more-link"))
+    assert figure["x"] == pytest.approx(button["x"], abs=1) and figure["x"] + figure["width"] <= width
+    assert 20 <= figure["y"] - (button["y"] + button["height"]) <= 34
+    assert figure["height"] < 44      # one line: two would be 60 and up
+    beside = test["x"] >= button["x"] + button["width"] and test["y"] + test["height"] <= button["y"] + button["height"]
+    assert beside or test["y"] >= figure["y"] + figure["height"] + 14
+    assert beside or lang == "ru" or width < 1100
 
 
 def test_the_early_review_turns_to_its_original_on_its_own(open_site):

@@ -816,9 +816,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    shrinks a link that is already taller (a two-line offer). */
 @media (pointer: coarse) {
   .eyebrow__home, .scrollcue, .page-cta, .more-link, .note-pager__all,
-  .note-source__link, .voices__more, .toc a, .foot__base .tool { position: relative; }
+  .note-source__link, .voices__more, .page-hero__sum a, .toc a, .foot__base .tool { position: relative; }
   .eyebrow__home::before, .scrollcue::before, .page-cta::before, .more-link::before, .note-pager__all::before,
-  .note-source__link::before, .voices__more::before, .toc a::before, .foot__base .tool::before {
+  .note-source__link::before, .voices__more::before, .page-hero__sum a::before, .toc a::before, .foot__base .tool::before {
     content: ""; position: absolute; inset-inline: 0;
     inset-block: min(0px, (100% - 44px) / 2);
   }
@@ -2529,20 +2529,19 @@ html[data-lang="ru"] #origin .proof__text {
 }
 @media (max-width: 719.98px) { .proof__strip img { aspect-ratio: 2 / 3; } }
 
-/* ---------- one review under the opening (English page) ----------
-   The words on the left, the Google figure in the photo's column above it, so
-   both keep an edge the opening has already drawn. Quieter than a section: no
-   title, less air. */
+/* ---------- one review under the opening (a discipline page) ----------
+   The words stand in the opening's text column; the photo's column beside them
+   stays empty, which keeps the lines short. Quieter than a section: no title,
+   less air. */
 .sec.said { padding-block: clamp(36px, 5vw, 64px); display: grid; gap: 28px; }
 .said__quote { position: relative; margin: 0; display: grid; }
 .said__quote .voice__tr { position: static; margin-bottom: 14px; }
 .said__quote .voice__flip { margin: -14px 0 0; padding-inline: 0; justify-content: flex-start; }
 .said__quote .voice__who { padding-top: 18px; }
-.said__sum .creds__link { justify-content: start; justify-items: start; }
 @media (min-width: 900px) {
   .sec.said {
     grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 320px);
-    column-gap: clamp(40px, 5vw, 64px); align-items: end;
+    column-gap: clamp(40px, 5vw, 64px);
   }
 }
 
@@ -3116,6 +3115,8 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 }
 .dock__msg { justify-content: flex-end; padding-left: 12px; }
 .dock__msg .dock__v { white-space: nowrap; }
+/* the Russian halves need the arrow's room, or the left one takes two lines */
+@media (max-width: 359.98px) { html[data-lang="ru"] .dock__msg .dock__arrow { display: none; } }
 .dock__msg:active .dock__arrow svg, .dock__msg:focus-visible .dock__arrow svg { color: var(--fg); transform: translateX(6px); }
 .dock__test:focus-visible, .dock__msg:focus-visible { outline-offset: -4px; }
 
@@ -3689,6 +3690,12 @@ html.js .collage .reveal.is-in .collage__slot {
 .creds__link:hover .creds__k, .creds__link:focus-visible .creds__k { text-decoration-color: currentColor; }
 
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px clamp(28px, 4vw, 48px); }
+/* The Google figure on one line under the button (English page). The two are one
+   block, so the figure stays with the button where the second link wraps; the
+   links then share a baseline, since centred the second would hang between. */
+.page-hero__actions:has(.page-hero__offer) { align-items: baseline; }
+.page-hero__sum { margin-top: 24px; }   /* clear of the bubble's tail, and on a 1280x800 first screen */
+.page-hero__sum .creds__link { display: inline-flex; align-items: baseline; gap: 10px; }
 /* Inline text, not a flex row: when "Message me for a free trial lesson"
    wraps on a phone, the arrow follows the last word instead of standing at
    the far right of a full-width label box. balance keeps the two lines
@@ -3731,7 +3738,7 @@ html.js .collage .reveal.is-in .collage__slot {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 54px calc(100% - 14px), 26px 100%, 26px calc(100% - 14px), 0 calc(100% - 14px));
 }
 /* on a phone the full column: its own width stopped a few px short of it */
-@media (max-width: 479.98px) { .page-hero__actions .page-cta--msg { width: 100%; justify-content: space-between; } }
+@media (max-width: 479.98px) { .page-hero__offer, .page-hero__actions .page-cta--msg { width: 100%; justify-content: space-between; } }
 @media (max-width: 599.98px) { .page-cta--msg { padding-inline: 20px; } }
 
 /* Method on a discipline page: under each card's principle, this

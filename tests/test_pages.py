@@ -264,7 +264,8 @@ def test_pages_load_nothing_from_third_parties(open_site, site_url, path, lang):
 @pytest.mark.parametrize("path", ["", "english/"])
 def test_translated_reviews_say_so(open_site, path):
     """On the Russian page every review reads in Russian, and exactly the seven
-    written in English carry the "translated" mark. On the English page there
+    written in English carry the "translated" mark (on the English page one of
+    the seven is under the opening, not in the row). On the English page there
     is neither a Russian quote nor a mark."""
     page, _ = open_site(path=path, lang="ru")
     cards = page.locator(".voices__list:not(.is-clone) .voice").evaluate_all("""els => els
@@ -272,10 +273,11 @@ def test_translated_reviews_say_so(open_site, path):
         .map(e => ({
             quote: e.querySelector('.voice__q').innerText,
             mark: [...e.querySelectorAll('.voice__tr span:first-child')].map(m => m.innerText).join('') }))""")
-    assert len(cards) == 9
+    moved = path == "english/"
+    assert len(cards) == 9 - moved
     for c in cards:
         assert re.search("[а-я]{3}", c["quote"]) and not re.search("[a-z]{3}", c["quote"]), c
-    assert [c["mark"] for c in cards if c["mark"]] == ["Перевод с английского"] * 7
+    assert [c["mark"] for c in cards if c["mark"]] == ["Перевод с английского"] * (7 - moved)
 
     page, _ = open_site(path=path, lang="en")
     text = page.locator(".voices__band").inner_text()
@@ -318,14 +320,16 @@ def test_a_whole_climbing_review_fits_the_screen(open_site, lang, size):
 def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, lang):
     """Amber under the "before", green under the "after", only in the two
     quotes that say both. Words inside the quote only, so the marks add nothing
-    to what the reviewer wrote. The strip's copy carries them too."""
+    to what the reviewer wrote. The strip's copy carries them too. On the
+    English page the second of the two stands under the opening instead."""
     page, _ = open_site(path=path, lang=lang)
     page.wait_for_selector(".voices__list.is-clone", state="attached")
     ink = page.evaluate("""() => ['--ink-specimen', '--ink-target'].map(v => {
         const s = document.createElement('i'); s.style.color = `var(${v})`; document.body.append(s);
         const c = getComputedStyle(s).color; s.remove(); return c; })""")
-    for which in (":not(.is-clone)", ".is-clone"):
-        got = page.locator(f".voices__list{which} .voice").evaluate_all("""els => els
+    row = [".voices__list:not(.is-clone) .voice", ".voices__list.is-clone .voice"]
+    for where in row + ([".said__quote"] if path else []):
+        got = page.locator(where).evaluate_all("""els => els
             .map(e => [...e.querySelectorAll('.voice__q .voice__was, .voice__q .voice__now')]
                 .filter(m => m.closest('p').offsetParent && getComputedStyle(m).visibility !== 'hidden')
                 .map(m => [m.textContent, getComputedStyle(m).textDecorationColor]))
@@ -334,5 +338,7 @@ def test_two_reviews_mark_where_the_student_started_and_got_to(open_site, path, 
                         ["kinda fumbling through conversations", "chat with ease"]],
                  "ru": [["базового A1–A2", "уверенного B2+"],
                         ["давались мне со скрипом", "болтаю легко"]]}[lang]
+        if path:
+            words = words[:1] if where in row else words[1:]
         assert [[t for t, _ in m] for m in got] == words
-        assert [[c for _, c in m] for m in got] == [ink, ink]
+        assert [[c for _, c in m] for m in got] == [ink] * len(words)
