@@ -354,17 +354,18 @@ def test_progress_rule_switches_ink_at_origin(open_site, scheme):
 # only toggles .is-specimen / .is-target on .cursor. ---
 
 @pytest.mark.parametrize("theme", ["light", "dark"])
-def test_the_hero_button_is_the_contact_bubbles_green(open_site, theme):
-    """Igor, 2026-12-27: on charcoal the button all but vanished (1.4:1). It
-    takes the contact headline's ground, and the dot its ink: green on green
-    would vanish."""
+def test_the_hero_button_is_the_one_solid_green(open_site, theme):
+    """Igor, 2027-01-01: the button is --green itself, so one thing on the page
+    is loud; the contact headline keeps its pale bubble. The dot takes the
+    button's words' ink: either accent would fade on the green."""
     page, _ = open_site(path="chess/", theme=theme)
     ground = "s => getComputedStyle(document.querySelector(s), '::before').backgroundColor"
-    assert page.evaluate(ground, ".page-cta--msg") == page.evaluate(ground, ".contact__cta")
+    assert page.evaluate(ground, ".page-cta--msg") == _resolve_var(page, "--offer")
+    assert page.evaluate(ground, ".contact__cta") == _resolve_var(page, "--sage")
     page.locator(".page-cta--msg").hover()
     page.wait_for_timeout(900)
     dot = page.locator(".cursor__dot").evaluate("el => getComputedStyle(el).backgroundColor")
-    assert dot == _resolve_var(page, "--message-dot")
+    assert dot == _resolve_var(page, "--offer-ink")
 
 
 @pytest.mark.parametrize("path", ["chess/", "notes/calculation/"])

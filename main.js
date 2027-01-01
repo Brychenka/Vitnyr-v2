@@ -829,14 +829,14 @@
       if (!hot) return;
       el.classList.toggle('is-specimen', !!hot.closest('#specimen'));
       el.classList.toggle('is-target', !!hot.closest('.contact__cta'));
-      // the hero's button and the four pages' contact headline are bubbles;
-      // a note's headline is text
-      el.classList.toggle('on-message', !!hot.closest('.page-cta--msg, .sec--contact:not(.sec--contact-note) .contact__cta'));
+      // the four pages' contact headline is a bubble; a note's is text
+      el.classList.toggle('on-message', !!hot.closest('.sec--contact:not(.sec--contact-note) .contact__cta'));
+      el.classList.toggle('on-offer', !!hot.closest('.page-cta--msg'));
     });
     document.addEventListener('mouseout', function (e) {
       if (e.target.closest && e.target.closest(HOT)) {
         root.classList.remove('cursor-active');
-        el.classList.remove('is-specimen', 'is-target', 'on-message');
+        el.classList.remove('is-specimen', 'is-target', 'on-message', 'on-offer');
       }
     });
   }
@@ -854,11 +854,10 @@
      screen, so a press turns the review in both. Wired before the
      reduced-motion return: it is a control, not motion. */
   function initOriginals() {
-    var band = document.querySelector('.voices__band');
-    if (!band || root.getAttribute('data-only') === 'en') return;
+    if (root.getAttribute('data-only') === 'en') return;
     var cards = [];
-    band.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
-      var card = p.closest('.voice'), mark = card.querySelector('.voice__tr');
+    document.querySelectorAll('.voice__q [data-original="en"]').forEach(function (p) {
+      var card = p.closest('.voice, .said__quote'), mark = card.querySelector('.voice__tr');
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'voice__flip';
@@ -880,16 +879,21 @@
         ? 'Оригинал. Показать перевод с английского'
         : 'Перевод с английского. Показать оригинал');
     }
-    band.addEventListener('click', function (e) {
-      var b = e.target.closest('.voice__flip');
-      if (!b) return;
-      var card = b.closest('.voice');
-      var on = !card.classList.contains('is-original');
-      var i = Array.prototype.indexOf.call(card.parentNode.children, card);
-      band.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+    // On the row itself, not on the document: the marquee's own click listener
+    // looks at the result, so this one has to have run by then.
+    document.querySelectorAll('.voices__band, .said__quote').forEach(function (home) {
+      home.addEventListener('click', function (e) {
+        var b = e.target.closest('.voice__flip');
+        if (!b) return;
+        var card = b.closest('.voice, .said__quote');
+        var on = !card.classList.contains('is-original');
+        if (card === home) { turn(card, on); return; }   // the one under the opening stands alone
+        var i = Array.prototype.indexOf.call(card.parentNode.children, card);
+        home.querySelectorAll('.voices__list').forEach(function (l) { turn(l.children[i], on); });
+      });
     });
     document.addEventListener('vitnyr:langchange', function () {
-      band.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
+      document.querySelectorAll('.is-original').forEach(function (c) { turn(c, false); });
     });
   }
 
@@ -2143,7 +2147,8 @@
      There from the first moment. Once the reader scrolls it sinks to its
      title and stays there, scrolling up included (a card that rose at every
      look back would be in the way); it opens again at the top of the page.
-     Away only at the footer.
+     Away at the footer, and while the reviews are in its corner: it lay over
+     their names, their Pause and their arrows.
      Never for a reader who closed it, followed it or already has a sitting
      saved. Below 900px style.css hides it: the phone bar carries the link. */
   function initTestCard() {
@@ -2153,7 +2158,7 @@
     try {
       if (localStorage.getItem(KEY) || localStorage.getItem('vitnyr-test-v2')) return;   // the second key is test.js's
     } catch (e) {}
-    var edge = document.querySelector('.foot-edge'), io = null;
+    var away = {}, watching = [];
     // Two lines, not one, so a nudge of the wheel near the top can't flap it.
     function sink() {
       var y = window.scrollY;
@@ -2163,14 +2168,21 @@
     sink();
     card.classList.add('is-on');
     window.addEventListener('scroll', sink, { passive: true });
-    if (edge && 'IntersectionObserver' in window) {
-      // The footer's own links are in that corner. The top margin reaches over
-      // the whole page above, so a jump past the edge counts too.
-      io = new IntersectionObserver(function (entries) {
-        card.classList.toggle('is-on', !entries[entries.length - 1].isIntersecting);
-      }, { rootMargin: '100000px 0px -64px 0px' });
-      io.observe(edge);
+    function awayWhile(selector, margin) {
+      var el = document.querySelector(selector);
+      if (!el || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        away[selector] = entries[entries.length - 1].isIntersecting;
+        card.classList.toggle('is-on', !Object.keys(away).some(function (k) { return away[k]; }));
+      }, { rootMargin: margin });
+      io.observe(el);
+      watching.push(io);
     }
+    // The footer's own links are in that corner. The top margin reaches over
+    // the whole page above, so a jump past the edge counts too.
+    awayWhile('.foot-edge', '100000px 0px -64px 0px');
+    // the window's last sixth: the title bar, and a little before it gets there
+    awayWhile('#voices', '-84% 0px 0px 0px');
     function done() { try { localStorage.setItem(KEY, 'done'); } catch (e) {} }
     card.querySelector('.more-link').addEventListener('click', done);
     // Lying low with no pointer to hover it, a tap on the title brings it up.
@@ -2179,7 +2191,7 @@
     });
     card.querySelector('.test-card__x').addEventListener('click', function () {
       done();
-      if (io) io.disconnect();
+      watching.forEach(function (io) { io.disconnect(); });
       card.classList.remove('is-on');
     });
   }

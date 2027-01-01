@@ -6205,6 +6205,20 @@ control; too heavy for this bar), a dash from the caption into the icons
   languages), the hover swap and bracket, keyboard focus, aria-hidden, and
   the phone keeping its inline caption.
 
+### 2027-01-01: on a phone each icon has its name (`feature/header-names`)
+
+The heading names an icon only under a pointer or the Tab key. A finger has
+neither, so on a phone the book, the board and the carabiner went unnamed.
+Up to 680px the heading gives its room to the names: "English", "Chess" and
+"Climbing" under the icons, "Notes" on the same line. From 681px nothing changes.
+
+- CSS only: the names are the icons' own `.vh` spans, brought into sight.
+- The bar keeps its height (120px), so `--head` is the same number.
+- The columns are the Russian words' widths in `em`, 12px (11 under 360px), so
+  a switch of language in place moves no icon.
+- An absolute line placed with `grid-column: 1` runs to the container's edge:
+  for such a child the missing end means the padding edge. It has to be `1 / 2`.
+
 ## Discipline pages: the closing "bridge" removed (2026-11-23, `feature/bridge-out`)
 
 Igor: the bridge ("I coach chess and climbing the same way…" plus two
@@ -8883,6 +8897,9 @@ hidden for its first hours and opened the same day (last point below).
   level" took the place of the "Free trial lesson" label. Both are on
   `/english/` only: `one_link_bar()` in `tools/notes/lib.py` keeps them out of
   the notes, which have their own line to the test.
+  Since 2027-01-01 (`feature/test-card-away`) the card is away while any of the
+  reviews stands in the window's last sixth: folded to its title, it still lay
+  over a reviewer's name, Pause and the arrows.
 - **"Test yourself" ends on the full test** (2026-12-20, `feature/quiz-ending`,
   Igor). The quiz stays: it takes half a minute and shows a reader a mistake of
   their own, which the long test can't do for someone still skimming. But its
@@ -9361,6 +9378,20 @@ without the arrow. He chose the speech bubble in the medium sage.
 
 style.css `?v=20261222j`. New test:
 `test_layout.py::test_the_hero_offer_is_a_message_button`.
+
+### 2027-01-01: the button is solid green (`feature/solid-button`)
+
+Same bubble, same words, same size; the ground is `--green` itself instead of
+sage. Sage stood 1.27:1 from the page on cream and 2:1 on charcoal, too faint
+to read as a button at a glance; green stands 5.6:1 and 3.5:1. What Igor turned
+down on 2026-12-22 was the near-black one with an arrow square, not this one.
+
+- Three tokens, `--offer`, `--offer-on`, `--offer-ink`. Words 5.6:1 on cream
+  and 4.6:1 on charcoal, where the ground is `--green` taken 6% darker (on the
+  full one they read 4.3:1); more under the pointer, where it goes darker still.
+- The contact headline stays sage, so one thing per page is solid.
+- Amber is 1.8:1 on the green and green is 1:1, so the pointer dot takes the
+  words' ink there (`.on-offer`, its own state beside `.on-message`).
 
 ## Home: a bigger portrait, first on a phone (2026-12-22, `feature/home-portrait`)
 
@@ -10268,3 +10299,43 @@ message itself.
   reviews yet, so no link.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
+
+## Proof where people still look (2026-12-30, `feature/proof-near-top`)
+
+Small pieces from the marketing review, at Igor's word; the second round
+2027-01-01, before it was merged.
+
+- **One review straight after the English page's opening** (`#said`). The row of
+  reviews starts more than seven phone screens down. Shokhrukh's, because the
+  headline says "You know English far better than you speak it" and he says the
+  same, then the opposite. In the row's own style; in Russian it has the
+  translation switch, so `initOriginals()` no longer needs the row.
+- **It is moved there, not copied.** The first version cut it at the "…" and
+  kept the full one in the row; Igor asked whether the page repeats itself, and
+  it did. The row has five reviews in English and eight in Russian.
+- **The Google rating, as a link:** one line under the message button, and under
+  the reviews on home. It first stood beside the review, a screen later than the
+  decision it helps. Button and figure are one flex item (`.page-hero__offer`),
+  so the figure stays with the button in Russian, where the level-test link
+  wraps. The `cid` address opens the listing itself; Google's share link opens a
+  search full of other Igors. Not on chess or climbing: nobody has checked that
+  any of those reviews are about them. **It ages:** change both places together
+  (`tests/test_said.py` compares them).
+- **The contact text says what the trial gives:** "In it, I'll tell you which of
+  your mistakes keep coming back." Most of the English notes already promised
+  it; the page they lead to didn't.
+- **The phone bar says "Free trial lesson"** where it said "Message me": an
+  iPhone's first screen stops above the button, so nothing on it said "free".
+  «Бесплатный урок» in Russian, because «Пробное бесплатно» pushed "Узнать
+  уровень" onto two lines up to 360px; under 360px the Russian gives up the
+  arrow. The notes keep their own bar (`one_link_bar` in `tools/notes/lib.py`
+  puts "Message me" back, or they would say the offer twice).
+- **Home's first try put both links beside the arrows on a phone,** and each
+  fell into four lines. There the controls now keep the row under the reviews
+  and the links stand below, a line each. Up to 1000px the drag hint gives way.
+- **The level test's result offers the voice message** the English page already
+  promises, under the trial lesson, with the level in the message. Not at A1: a
+  minute of speaking is too much to ask there.
+- **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
+  headline. From 375px it fits the two lines that were there,
+  so nothing moved down (Russian at 320px takes a third).

@@ -66,8 +66,11 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     sit(page)
     assert page.locator(".big span").inner_text() in LEVELS
     links = page.locator('#app a[href^="https://t.me/vitnyr"]')
-    # under the level, for phones and tablets, and at the end: the same message
-    assert links.count() == 2
+    # under the level, for phones and tablets, and at the end: the same message;
+    # then the smaller step, a voice message
+    assert links.count() == 3
+    voice = unquote(links.nth(2).get_attribute("href"))
+    assert "It puts me at " in voice and "60-second voice message" in voice and "trial" not in voice
     assert links.nth(0).get_attribute("href") == links.nth(1).get_attribute("href")
     assert not links.nth(0).is_visible() and links.nth(1).is_visible()
     assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
@@ -152,13 +155,30 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     assert len(plan) == 5
     assert "outside work" in plan[0] and "$& money" in plan[1] and "Mock interviews" in plan[2]
     # Igor gets them in the message too, in the language the reader is in
-    message = lambda: unquote(page.locator('#contact a[href^="https://t.me/"]').get_attribute("href").split("?text=")[1])
+    message = lambda: unquote(page.locator('#contact .tcta[href^="https://t.me/"]').get_attribute("href").split("?text=")[1])
     assert "My goals: everyday life and travel; read papers for $& money; pass interviews. I’d like" in message()
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
     letter = unquote(page.locator("#contact .contact__mail a").get_attribute("href"))
     assert letter == f"mailto:igor@vitnyrcoach.com?subject=Бесплатное пробное занятие&body={message()}"
     assert unquote(page.locator(".foot__move").get_attribute("href")).endswith("?text=" + message())
+
+
+def test_a_first_level_result_asks_for_no_voice_message(open_site):
+    """A minute of spoken English is too much to ask at A1; the lesson stays."""
+    page, _ = open_site(path=PATH, lang="en", reduced_motion=True)
+    sit(page)
+    assert page.locator(".res__alt").count() == 1
+    # knows none of the words, says so, and gets the rest wrong
+    page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('vitnyr-test-v2'));
+        s.self = 0; Object.keys(s.rf).forEach(i => { s.rf[i] = false; });
+        s.bugs.forEach(b => { b.ok = false; }); s.sen.forEach(x => { x.ok = false; });
+        Object.values(s.logAns).forEach(a => { a.ok = false; });
+        localStorage.setItem('vitnyr-test-v2', JSON.stringify(s)); }""")
+    page.reload()
+    assert page.locator(".big span").inner_text() in ("A1", "A1–A2")
+    assert page.locator(".res__alt").count() == 0
+    assert page.locator("#contact .tcta").count() == 1
 
 
 def test_a_sitting_saved_with_one_goal_still_opens(open_site):
@@ -549,6 +569,24 @@ def test_the_card_is_there_from_the_start_and_sinks_once_the_reader_scrolls(open
     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     page.wait_for_function(f"!{CARD_ON}")                     # the footer's links are in that corner
     console_guard.assert_clean()
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("size", [(900, 700), (1280, 720), (1440, 900), (1920, 1080)])
+def test_the_card_makes_way_for_the_reviews(open_site, lang, size):
+    """Igor, 2027-01-01: folded, it lay over a reviewer's name and the row's own
+    controls. Gone while they are in its corner, whichever way the reader comes."""
+    page, _ = open_site(path="english/", lang=lang, reduced_motion=True, viewport={"width": size[0], "height": size[1]})
+    page.locator(".test-card").wait_for()
+    top, end = page.evaluate("(() => { const r = document.querySelector('#voices').getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; })()")
+    last = end - size[1] * .84                                 # from here on they are above its corner
+    down = list(range(int(top) - size[1] + 20, int(last) - 20, size[1] // 4))
+    for y in down + down[::-1]:
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(f"!{CARD_ON}", timeout=2000)
+    for y in (top - size[1] - 200, last + 20):                 # back as soon as they have passed
+        page.evaluate("y => window.scrollTo(0, y)", y)
+        page.wait_for_function(CARD_ON, timeout=2000)
 
 
 @pytest.mark.parametrize("lang", ["en", "ru"])

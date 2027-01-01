@@ -238,6 +238,7 @@ html .test .hero__title em { font-size: .78em; margin-top: 0; }
 .test .tcta { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.12; letter-spacing: -.015em; margin-bottom: 20px; }
 .test .tcta svg { width: 44px; height: 14px; }
 .res--contact .contact__via { margin: 0 0 20px; }
+.res__alt { margin-top: 18px; max-width: var(--measure); color: var(--fg2); }
 .res--contact .quick { margin-top: 24px; }
 .res--contact details { margin-top: 8px; }
 .res--contact summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-aside); color: var(--fg2); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .3em; list-style: none; }
