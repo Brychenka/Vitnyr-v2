@@ -61,7 +61,7 @@ MSG_RU = "Здравствуйте! Мой результат в тесте из
 def body(note):
     words = section("words", "\n".join([
         # Page 3, «Как правильно», and its last line.
-        head2("Hear rarely takes -ing.", "Hear почти не ставят в continuous.",
+        head2("Hear rarely takes -\u2060ing.", "Hear почти не ставят в continuous.",
               "To check the mic on a call, use can: {{Can you hear me?}} The answer is {{Yes, I can hear you}}, or just {{I hear you}}. [[{{Do you hear me?}} asks whether your point landed, and it sounds stern.]]",
               "Когда на созвоне проверяют микрофон, спрашивают с can: {{Can you hear me?}} Отвечают {{Yes, I can hear you}} или просто {{I hear you}}. [[{{Do you hear me?}} — это уже про смысл: дошло ли. И звучит жёстко.]]"),
         register("Six phrases with слышать, and what English says", "Шесть фраз со «слышать» и как сказать по-английски",
@@ -76,8 +76,8 @@ def body(note):
         # calls them «2 противоборствующие силы». DRAFT for
         # Igor: the three verbs after it.
         head2("Two forces pull in opposite directions.", "Две силы тянут в разные стороны.",
-              "The first is “now”. In Russian, {{слышите меня?}} feels like something happening right now, so the brain reaches for continuous, and for are. The second is the verb itself: {{hear}} is a stative verb and almost never takes -ing, so your ear has no pattern for {{are you hearing}}, and the -ing stays off. [[One force adds are, the other blocks -ing, and the form is left half-built both ways.]] See, understand and know also resist -ing:",
-              "Первая — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Вторая — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому наслушанного паттерна {{are you hearing}} нет, и -ing не ставится. [[Одна сила добавляет are, вторая не даёт добавить -ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -ing:"),
+              "The first is “now”. In Russian, {{слышите меня?}} feels like something happening right now, so the brain reaches for continuous, and for are. The second is the verb itself: {{hear}} is a stative verb and almost never takes -\u2060ing, so your ear has no pattern for {{are you hearing}}, and the -\u2060ing stays off. [[One force adds are, the other blocks -\u2060ing, and the form is left half-built both ways.]] See, understand and know also resist -\u2060ing:",
+              "Первая — «сейчас». По-русски {{слышите меня?}} ощущается как процесс в моменте, и мозг тянется к continuous, то есть к are. Вторая — сам глагол: {{hear}} — stative verb и в continuous почти не встречается, поэтому {{are you hearing}} вы почти не слышали и -\u2060ing не добавляете. [[Одна сила добавляет are, вторая не даёт добавить -\u2060ing, и получается форма, недоделанная в обе стороны.]] See, understand и know тоже не любят -\u2060ing:"),
         pull([
             ("видеть", "see", "Can you see the slides?"),
             ("понимать", "understand", "I understand."),

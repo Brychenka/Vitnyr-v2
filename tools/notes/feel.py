@@ -61,7 +61,7 @@ def body(note):
                  [("What comes out", "Привычка"), ("What English says", "Правильно")],
                  [[w, ("register__w", r)] for w, r in PHRASES], cls=" register--pairs"),
         '  <h3 class="practice__h reveal"><span data-l="en">So what does feel myself mean?</span><span data-l="ru">А что тогда значит feel myself?</span> '
-        '<span class="practice__rule" data-en="without good" data-ru="если без good">without good</span></h3>',
+        '<span class="practice__rule" data-en="on its own" data-ru="само по себе">on its own</span></h3>',
         register("Three meanings of feel myself", "Три значения feel myself",
                  [("What people say", "Как говорят"), ("What it means", "Что это значит")],
                  [[w, ("register__ipa", m)] for w, m in MEANINGS]),
