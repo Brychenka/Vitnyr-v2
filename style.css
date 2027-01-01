@@ -117,6 +117,20 @@
   src: url(assets/fonts/lora-latin-v37.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* TRIAL (2027-01-02): Lora's italic at 400, for the headline's last line only. The
+   upright files are variable; the italic ones hold weight 500 alone. */
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-cyrillic-v37.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-latin-v37.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* cyrillic */
 @font-face {
   font-family: 'Marck Script';
@@ -1016,7 +1030,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .hero__title {
   font-size: clamp(52px, 8.6vw, 124px);
   font-weight: 500;                  /* 600 fills Lora's serifs in at display size */
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -.025em;           /* -.035 collided serifs on adjacent stems */
   margin: 0;
 }
@@ -1088,6 +1102,20 @@ html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em;
 html[data-lang="ru"] .hero--home .hero__title em { margin-top: .5em; }
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
+/* TRIAL (2027-01-02): the discipline pages' Russian last line at the English
+   size. It was half the title, a size made for home's three names; these lines
+   are short ("просто в разных дебютах.", the longest, is 12.5em), so they fit,
+   and the grey stays readable. On a phone it follows the column. */
+html[data-lang="ru"] .hero--discipline .hero__title em { font-size: .78em; margin-top: .04em; }
+@media (max-width: 680px) {
+  html[data-lang="ru"] .hero--discipline .hero__title em { font-size: min(.66em, calc((100vw - 2 * var(--gut)) / 12.9)); }
+}
+/* TRIAL (2027-01-02): the largest type at weight 400. The upright files are
+   variable; the italic has its own 400 files. Set on the axis, not with
+   font-weight: the faces above are declared 500 and 600, and a 400 face would
+   also thin every small serif line that never asked for a weight. */
+.hero__title, .sec--contact:not(.sec--contact-note) .contact__big, .foot__line { font-variation-settings: "wght" 400; }
+.hero__title em { font-family: 'Lora Light', var(--serif); }
 /* Home on a phone: the title follows the column, so it breaks where it is
    written to ("не исправятся." is 7.03em, "fix themselves." 6.61em; a longer
    headline needs a new divisor). It meets the 52px at ~400px wide. */
@@ -3069,7 +3097,7 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 @media (min-width: 900px) {
   .sec--contact:not(.sec--contact-note) .contact__big {
     --tail: 30px; --tail-y: 92px;
-    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.02;
+    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.07;
   }
   html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big { font-size: clamp(34px, 6.4vw, 88px); }
   .sec--contact:not(.sec--contact-note) .contact__cta { padding: 34px 38px 42px; }
