@@ -1251,9 +1251,11 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .hero--home > .hero__portrait { position: relative; align-self: stretch; }
   .hero--home .hero__portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
   /* the sentences end about level with "climbing" above them. 1.55vw keeps
-     the Russian ones on one row down to 1210px; --measure would break them. */
-  .hero--home .stand { font-size: clamp(var(--fs-body), 1.55vw, 20px); max-width: none; }
-  .hero--home .stand__facts { font-size: var(--fs-body); }
+     the Russian ones on one row down to 1210px; --measure would break them.
+     1.4 keeps the row as tall as it was at 17px: the portrait stretches with
+     it, and a taller row makes its crop too thin on a small laptop. */
+  .hero--home .stand { font-size: clamp(var(--fs-body), 1.55vw, 20px); line-height: 1.4; max-width: none; }
+  .hero--home .stand__facts { font-size: var(--fs-body); line-height: 1.65; }
 }
 
 /* ---------- mechanisms ---------- */
