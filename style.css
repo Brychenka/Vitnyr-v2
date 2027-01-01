@@ -1100,8 +1100,8 @@ html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top
    close for a finger once they showed as links (2027-01-02). */
 @media (max-width: 680px) {
   .hero--home .hero__title em, html[data-lang="ru"] .hero--home .hero__title em { margin-top: .3em; }
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 18.4)); }
-  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 10.7)); }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 19.65)); }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 11.75)); }
   /* a 44px finger area: the mask grows upwards only, so the rise stays hidden */
   .hero--home .line:last-child { padding-top: 18px; margin-top: -18px; }
   .hero__door { position: relative; }
@@ -1200,7 +1200,8 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
      past the 8.6 the column allows, so it wrapped inside its mask. .46em
      brings it to 8.32 and keeps the title itself the same size in both
      languages. */
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: .46em; }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: .44em; }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: .74em; }
 }
 /* From here the pitch is two single lines in both languages, and the portrait
    ends level with the second: it takes the height of the title and the pitch
@@ -3571,24 +3572,22 @@ html.js .collage .reveal.is-in .collage__slot {
    (climbing), as rules only, never as text.
    ========================================================================== */
 
-/* Hero: the italic line is three links, and says so at rest with a link's
-   green underline (2027-01-02; it showed only on hover, which a phone never
-   has). All three green, not the mark's two ambers and a green: amber means a
-   mistake, and the headline above is about mistakes. Hover and focus lift the
-   word to full --fg. */
-.hero__door {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: var(--ink-target);
-  /* 2px at most, like the site's other accent lines, and unbroken: cut round
-     the g, it left a crumb of green after "climbing" */
-  text-decoration-thickness: clamp(1px, .045em, 2px);
-  text-decoration-skip-ink: none;
-  text-underline-offset: .14em;
-  transition: color var(--t) var(--e);
+/* TRIAL (2027-01-02): the italic line is three links, and a small arrow says
+   so, not a line. Up and to the right: a level arrow read as steps in order,
+   English, then chess, then climbing. Names in full ink. */
+.hero--home .hero__title em { word-spacing: .05em; }
+.hero__door { color: var(--fg); white-space: nowrap; }
+.hero__go {
+  display: inline-block; width: .4em; height: .4em; margin-left: .12em; vertical-align: .36em;
+  color: var(--fg2); transition: color var(--t) var(--e), transform var(--t) var(--e);
 }
-.hero__door:hover,
-.hero__door:focus-visible { color: var(--fg); }
+.hero__door:hover .hero__go,
+.hero__door:focus-visible .hero__go { color: var(--fg); transform: translate(.06em, -.06em); }
+/* the Russian names are 18px on a phone: a bigger, darker arrow, or it reads
+   as a stray apostrophe */
+@media (max-width: 680px) {
+  html[data-lang="ru"] .hero__go { width: .52em; height: .52em; margin-left: .1em; vertical-align: .24em; color: var(--fg); }
+}
 
 /* §02 the mark, centred, with its three doors. Phones: the mark first, then
    the doors as a big-type index. >=900px: each door in its stroke's corner —
