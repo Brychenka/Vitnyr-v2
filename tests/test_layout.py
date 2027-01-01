@@ -328,7 +328,7 @@ def test_ledes_do_not_end_on_one_stranded_word(open_site, path, lang):
     """text-wrap: pretty on running text (2026-12-15)."""
     for width in (375, 768, 1280):
         page, _ = open_site(lang=lang, path=path, viewport={"width": width, "height": 900}, reduced_motion=True)
-        bad = page.evaluate("""() => [...document.querySelectorAll('.stand, .sec__lede p, .contact__text p')]
+        bad = page.evaluate("""() => [...document.querySelectorAll('.stand, .sec__lede p, .contact__text p, .terms dd')]
             .filter(el => el.offsetParent).filter(el => {
                 let last = 0; const tops = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
                 while (w.nextNode()) for (const m of w.currentNode.textContent.matchAll(/\\S+/g)) {

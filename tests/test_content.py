@@ -490,7 +490,7 @@ def test_english_page_offers_interview_and_exam_prep_in_its_own_words(open_site,
     # text say it without a click; two links of the chain say how it's done.
     page, _ = open_site(path="english/", lang=lang)
     for section in ("#who", "#contact"):
-        lede = page.locator(f"{section} .sec__lede p[data-l={lang}]").inner_text()
+        lede = page.locator(f"{section} .sec__lede").inner_text()
         assert interview in lede and "IELTS" in lede and "TOEFL" in lede, section
     said = page.locator("#who .rows > li").evaluate_all(f"els => els.map(e => e.getAttribute('data-prefill-{lang}'))")
     assert any(interview in s for s in said) and any("IELTS" in s for s in said)

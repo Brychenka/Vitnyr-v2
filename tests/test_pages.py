@@ -224,22 +224,28 @@ def test_footer_clock_stands_on_the_colophon_rule(open_site, path, viewport):
 # the message (message, a free 30-minute trial, then a plan), in both
 # languages. Since 2026-11-24 it is said once, in the contact text; the
 # separate three-step strip repeated it and was cut. Prices (2026-12-21): a
-# discipline page's contact text names one, "from $20"; home names none. ---
+# discipline page's contact text names one, "from $20"; home names none. Since
+# 2027-01-01 a discipline page's text stands in three labelled parts, the trial
+# first: in one paragraph the trial and the price were in the middle. ---
 
 @pytest.mark.parametrize("path", ["index.html"] + [f"{s}/" for s in PAGES])
 def test_contact_says_what_happens_next(open_site, path):
-    for lang, trial, plan in (("en", "30-minute trial", "agree on a plan"),
+    home = path == "index.html"
+    for lang, trial, plan in (("en", "30-minute trial" if home else "30 minutes, free", "agree on a plan"),
                               ("ru", "30 минут", "составим план")):
         page, _ = open_site(path=path, lang=lang)
         text = page.locator("#contact").inner_text()
         assert trial in text and plan in text, (path, lang)
         assert page.locator("#contact .steps").count() == 0
         prices = re.findall(r"[$€₽֏]|AMD|USD|руб|драм", text, re.I)
-        if path == "index.html":
+        if home:
             assert not prices, "no prices on home"
         else:
-            assert re.search(r"from \$20" if lang == "en" else r"от 20\s\$", text), (path, lang)
             assert prices == ["$"], (path, lang, prices)
+            parts = page.locator("#contact .terms dd:visible").all_inner_texts()
+            assert len(parts) == page.locator("#contact .terms dt:visible").count() == 3, (path, lang)
+            assert trial in parts[0] and plan in parts[0], (path, lang)
+            assert re.match(r"From \$20" if lang == "en" else r"От 20\s\$", parts[1]), (path, lang)
 
 
 # --- SITE-PLAN G3/G4 (2026-11-20): GSAP, Lenis and the fonts are served from

@@ -2836,6 +2836,21 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
    under the main button and before the lede: the lede's voice, the same
    gap below as "Opens Telegram". Discipline pages only. */
 .contact__alt { max-width: var(--measure); color: var(--fg2); margin: 0 0 clamp(24px, 3vw, 40px); }
+/* Then what the message leads to, in three labelled parts: the trial, what
+   comes after it, what to write. One paragraph until 2027-01-01, with the
+   trial and the price in the middle of it. Discipline pages only: a note's
+   ending is short. */
+.terms dt {
+  padding-top: 18px; border-top: 1px solid var(--rule);
+  font-size: var(--fs-label); font-weight: 500; line-height: 1.35;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.terms dd { margin: 0; padding: 4px 0 18px; }
+@media (min-width: 600px) {
+  .terms { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+  .terms dt { padding: 22px 28px 0 0; }   /* puts the label on the text's baseline */
+  .terms dd { padding-block: 14px; border-top: 1px solid var(--rule); }
+}
 
 /* The contact portrait, in colour on purpose (in black and white a lone
    portrait read as a memorial card). The grade is baked into the file
