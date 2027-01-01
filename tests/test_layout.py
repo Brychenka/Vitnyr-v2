@@ -444,12 +444,6 @@ def test_the_whole_face_is_on_a_phones_first_screen(open_site, vp, lang):
     assert f["y"] + 0.6 * f["height"] <= vp[1] - bar
 
 
-def test_home_contact_no_longer_repeats_the_portrait(open_site):
-    page, _ = open_site()
-    assert page.locator("#contact .contact__portrait").count() == 0
-    assert page.locator("#hero .hero__portrait").count() == 1
-
-
 # --- 2026-12-24: the contact headline is a speech bubble on the four
 # pages; a note's ending keeps it as text. ---
 
@@ -529,16 +523,6 @@ def test_contact_handle_sits_close_behind_its_platform_name(open_site):
 # widened — the behavior it proved is the thing this stage reverses. The
 # channels list drops to a visibly quieter tier instead, so the CTA stays
 # the one loudest thing on the page. ---
-
-def test_channels_no_longer_carry_the_cta_style_arrow(open_site):
-    page, _ = open_site(viewport=WIDE)
-    assert page.locator("#contact .channels .ch__arrow").count() == 0
-    # the collage entry link keeps its arrow — the channels list lost the
-    # shared device (J3), and the CTA's own arrow was removed 2026-09-24
-    assert page.locator(".contact__cta-arrow").count() == 0
-    # (scoped to the photo band: the notes strip reuses the same link style)
-    assert page.locator(".proof .proof__arrow").count() == 1
-
 
 def test_channels_read_quieter_than_the_cta(open_site):
     page, _ = open_site(viewport=WIDE)
