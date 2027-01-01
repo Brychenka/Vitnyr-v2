@@ -1619,6 +1619,8 @@
     // .page-cta only where it already opens Telegram: the quiz's goes to the level test.
     var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta[href*="t.me/"]');
     var draft = document.querySelector('.contact__draft');
+    // the phone bar counts the picks under its offer (style.css, [data-picked])
+    var offer = document.querySelector('.dock__k, .dock__msg .dock__v > span');
     function updateCta() {
       var l = lang();
       var href = cta.getAttribute('data-href-' + l);
@@ -1629,6 +1631,10 @@
         href = BASE + encodeURIComponent(message);
       }
       targets.forEach(function (a) { a.setAttribute('href', href); });
+      if (offer) {
+        if (picked.length) offer.setAttribute('data-picked', (l === 'ru' ? 'В сообщении: ' : 'In your message: ') + picked.length);
+        else offer.removeAttribute('data-picked');
+      }
       if (!draft) return;
       if (message === null) {
         draft.classList.remove('is-in');

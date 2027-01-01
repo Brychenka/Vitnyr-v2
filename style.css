@@ -3063,7 +3063,14 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
   }
   html.js.collage-open .dock { opacity: 0; visibility: hidden; }
 }
-.dock__k { font-family: var(--mono); font-size: var(--fs-label); color: var(--fg2); letter-spacing: .02em; }
+.dock__k { font-family: var(--mono); font-size: var(--fs-label); line-height: 1.35; color: var(--fg2); letter-spacing: .02em; }
+/* What the reader has ticked, counted under the offer (main.js, updateCta):
+   the tick is screens away from the button by then. */
+.dock [data-picked]::after {
+  content: attr(data-picked); display: block; white-space: nowrap;
+  font: 400 var(--fs-label)/1.35 var(--mono); letter-spacing: .02em; color: var(--fg2);
+}
+.dock [data-picked] ~ .dock__v { white-space: nowrap; }
 .dock__v {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--sans); font-size: var(--fs-aside); font-weight: 500; color: var(--fg);

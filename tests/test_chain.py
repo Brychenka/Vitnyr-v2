@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 import pytest
 
-from conftest import NARROW, WIDE
+from conftest import NARROW, WIDE, horizontal_overflow
 
 FRONT = ".chain .rows > li.is-front"
 
@@ -188,3 +188,26 @@ def test_without_js_the_parent_row_stays(open_site, path):
     assert page.locator(".chain").count() == 0
     assert page.locator("#who .rows__kid h3").is_visible()
     assert page.locator("#who .row__kid").first.is_hidden()
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+def test_the_phone_bar_counts_what_is_ticked(open_site, path):
+    """2027-01-01: the bar follows the reader down the page with the message
+    button, and nothing on it said the ticks were in that message."""
+    page, _ = _open(open_site, path, viewport=NARROW, has_touch=True, reduced_motion=True)
+    page.locator(".dock.is-on").wait_for()
+    said = lambda: page.locator(".dock [data-picked]").evaluate_all("els => els.map(e => e.dataset.picked)")
+    height = page.locator(".dock").bounding_box()["height"]
+    assert said() == []
+    for i in (0, 3):
+        page.locator(".chain__dots button").nth(i).click()
+        page.locator(FRONT + " .row__pick").click()
+    assert said() == ["In your message: 2"]
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.wait_for_timeout(200)
+    assert said() == ["В сообщении: 2"]
+    assert page.locator(".dock").bounding_box()["height"] == height and not horizontal_overflow(page)
+    for i in (0, 3):
+        page.locator(".chain__dots button").nth(i).click()
+        page.locator(FRONT + " .row__pick").click()
+    assert said() == []
