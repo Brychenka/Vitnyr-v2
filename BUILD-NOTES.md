@@ -6205,6 +6205,20 @@ control; too heavy for this bar), a dash from the caption into the icons
   languages), the hover swap and bracket, keyboard focus, aria-hidden, and
   the phone keeping its inline caption.
 
+### 2027-01-01: on a phone each icon has its name (`feature/header-names`)
+
+The heading names an icon only under a pointer or the Tab key. A finger has
+neither, so on a phone the book, the board and the carabiner went unnamed.
+Up to 680px the heading gives its room to the names: "English", "Chess" and
+"Climbing" under the icons, "Notes" on the same line. From 681px nothing changes.
+
+- CSS only: the names are the icons' own `.vh` spans, brought into sight.
+- The bar keeps its height (120px), so `--head` is the same number.
+- The columns are the Russian words' widths in `em`, 12px (11 under 360px), so
+  a switch of language in place moves no icon.
+- An absolute line placed with `grid-column: 1` runs to the container's edge:
+  for such a child the missing end means the padding edge. It has to be `1 / 2`.
+
 ## Discipline pages: the closing "bridge" removed (2026-11-23, `feature/bridge-out`)
 
 Igor: the bridge ("I coach chess and climbing the same way…" plus two

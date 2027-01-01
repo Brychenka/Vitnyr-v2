@@ -620,10 +620,9 @@ html[data-lang="ru"] .tools__notes::after, html[data-lang="ru"] .tools__notes .t
 html.past-origin .progress__fill--target { opacity: 1; }
 
 /* ---------- collage nav icons ---------- */
-/* The caption for the three icons: at every width a small heading over them,
+/* The caption for the three icons, from 681px: a small heading over them,
    on a hairline bracket that spans exactly the three, so it can't read as a
-   fourth link. (On a phone it used to sit in the row before them; moving it
-   up, 2026-11-30, made room for Notes in that row.) Point at
+   fourth link. (On a phone each icon has its name under it instead.) Point at
    an icon (or tab to it) and the bracket closes onto it while the heading
    says its name; leave and it reads "Coaching" again. The names are
    stacked in one grid cell and crossfade; the swap is CSS (:has), so
@@ -689,9 +688,6 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
    lifts the target to 44x44; the matching negative margin hands the extra
    back, so the row's layout box (and its fit at 320px) is unchanged. */
 @media (pointer: coarse) { .langswitch { padding: 14px 12px; margin: -3px -8px; } }
-/* "Notes" in the phone row, on touch: 44px tall the same way; its width is
-   already past 44. Phones only, so the desktop row's underline stays put. */
-@media (max-width: 680px) and (pointer: coarse) { .tools__notes { padding-block: 14px; margin-block: -3px; } }
 
 /* ---------- "message me" ----------
    The last thing in the row, after its own rule: the way into #contact,
@@ -719,11 +715,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 @media (max-width: 680px) {
   .masthead { flex-wrap: wrap; }
   .tools { flex-basis: 100%; justify-content: flex-end; flex-wrap: nowrap; }
-  /* the bar's 8 + 4px of padding, the 14px between its rows, a 44px icon and the rule */
+  /* the bar's 8 + 4px of padding, the 8px between its rows, a 50px icon with its name and the rule */
   :root { --head: calc(var(--lockup) * 0.2762 + 71px); }
-  /* Notes closes the phone row, where the caption used to open it. 44px tall
-     on touch the same way as "RU": the padding lifts the target, the
-     negative margin hands the extra back. */
   /* a 16px floor, so the English row fits at 375 without the nav sliding on
      a language switch */
   .tools { gap: clamp(16px, 4.3vw, 18px); }
@@ -750,9 +743,9 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 
 /* The phone masthead is two rows, up to 680px: with Notes in it the one-row
    bar leaves the mark 24px of air at 603px and 65px at 681 (touch). The
-   lockup with the toggles beside it, then the caption and the discipline
-   icons with Notes. Both rows stand on the page's two margins (2026-12-25):
-   the mark's ink and the bracket over the icons on the left one, "RU" and
+   lockup with the toggles beside it, then the discipline icons, each over
+   its name, with Notes. Both rows stand on the page's two margins
+   (2026-12-25): the mark's ink and the first name on the left one, "RU" and
    "Notes" ending on the right one. .masthead is a
    two-column grid and .tools spans both rows on a subgrid, so its groups
    land in different rows without leaving the <nav> (display: contents would
@@ -766,8 +759,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: 16px;
-    /* the heading over the icons starts where the mark's clear space ends */
-    row-gap: 14px;
+    row-gap: 8px;
     padding-block: 8px 4px;
   }
   /* the mark's ink starts 4.6% into its box, the brand's clear space; the
@@ -783,26 +775,37 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   }
   .tools > * { pointer-events: auto; }
   .tools__group--util { grid-column: 2; grid-row: 1; justify-self: end; }
-  .tools__group--nav { grid-column: 1 / -1; grid-row: 2; }
-  .tools__notes { margin-left: auto; text-align: right; }
-  .tools__notes::after, .tools__notes .tool__now { left: auto; right: 0; }
   .tools__rule { display: none; }
+  /* Each icon says its name under it (Igor, 2027-01-01). The heading over them
+     named one only under a pointer, which a finger hasn't got, so the names
+     take its room and the bar is no taller. The four columns are the widths of
+     the Russian words, the wider ones, in em: a switch of language moves none
+     of them. */
+  .tools__label { display: none; }
+  .tools__group--nav {
+    grid-column: 1 / -1; grid-row: 2;
+    display: grid; grid-template-columns: 5.9em 4.75em 7.2em 4.3em;
+    justify-content: space-between; gap: 0; font-size: 12px;
+  }
+  .tools__group--nav .tool {
+    display: grid; grid-template-columns: max-content; align-content: end; row-gap: 4px;
+    height: 50px; margin: 0; padding: 0 0 4px;
+    font-size: inherit; line-height: 15px; letter-spacing: 0; text-transform: none;
+  }
+  .tools__group--nav .tools__photos { display: none; }
+  .tools__group--nav .tools__notes { justify-content: end; }
+  .tools__notes::before { display: none; }
+  .tool--icon svg { margin-left: -4px; }   /* the drawing's own edge, not its box, over the first letter */
+  .tools__group--nav .vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; }
+  /* placed in the word's own column, so the line is as long as the word */
+  html .masthead .tools__group--nav .tool::after, html .masthead .tools__group--nav .tool .tool__now {
+    grid-column: 1 / 2; left: 0; right: 0; bottom: 2px; width: auto;
+  }
 }
-/* On touch the padding that makes a 44px target hangs outside the margins. */
+@media (max-width: 359.98px) { .tools__group--nav { font-size: 11px; } }
+/* On touch the padding that makes "RU" a 44px target hangs outside the margin. */
 @media (max-width: 680px) and (pointer: coarse) {
-  .tools__group--nav { margin-left: -10px; }
-  .tools__label::after { margin-inline: 10px; }
-  .tool--icon::after, .tool--icon .tool__now { left: 10px; right: 10px; }   /* under the glyph: the target's edge is past the margin */
-  .tools__notes { margin-right: -5px; }
-  .tools__notes::after, .tools__notes .tool__now { right: 5px; }
   .langswitch { margin-right: -13px; }
-}
-/* The heading over the icons tucks into a touch icon's 10px padding and
-   clears the mark at the 10px row gap. With a mouse the icons carry 4px, so
-   the heading rises 8px higher and the rows stand that much further apart
-   (a narrow desktop window, not a phone). */
-@media (max-width: 680px) and (pointer: fine) {
-  .masthead { row-gap: 22px; padding-bottom: 8px; }
 }
 /* A phone on its side: one row, as low as the heading over the icons allows. */
 @media (min-width: 681px) and (max-height: 480px) and (pointer: coarse) {
