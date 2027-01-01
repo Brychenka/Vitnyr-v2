@@ -72,6 +72,7 @@ def body(note):
 
 NOTE = dict(
     slug="agree",
+    interview=True,   # its mistake stands on /english/interviews/
     iso="2026-12",
     date_short_en="Dec 2026", date_short_ru="декабрь 2026",
     date_long_en="December 2026", date_long_ru="декабрь 2026",

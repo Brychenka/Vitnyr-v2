@@ -9436,24 +9436,35 @@ No score or job is promised anywhere. Left out: a line in the hero (it pushed
 the button down 28px and blurred the headline) and a section of its own. The
 Russian and English lines are drafts for Igor.
 
-### 2027-01-01: a page of its own for IT (`feature/it-interviews-page`)
+### 2027-01-01: a page of its own for interviews (`feature/it-interviews-page`)
 
-`/english/it/`: eight of the nine reviews on `/english/` are from people in IT,
-and that page has to stay broad. This one doesn't: calls, messages and, above
-all, interviews. About 7 phone screens where `/english/` has 11.
+`/english/interviews/`, for someone with an interview in English coming up.
+`/english/` has to stay broad; this page can name one worry. It was built as
+`/english/it/` and turned round the same day, before it was ever live: IT is a
+job, an interview is a reason to write this week, and nearly every review on
+`/english/` is from someone in IT already. So it says "You don't have to be in IT".
 
 - **Nothing on it is a new claim.** The three mistakes are from Igor's notes
-  (manage, chief-chef, perspective), each with its link. "What we practise" is
-  the level test's own lines for those goals (`GOALLINE`). The three reviews are
-  already on `/english/`. `tests/test_it_page.py` holds it to that.
+  (manage, agree, perspective), each with its link. "How we prepare" is the
+  level test's own lines (`GOALLINE`). The three reviews are already on
+  `/english/`, the two about interviews first. `tests/test_interview_page.py`
+  holds it to that.
 - **Left out on purpose**: how a mock interview runs step by step, how many
-  lessons people need, "many of my students are in IT". Nobody has confirmed them.
+  lessons people need. Nobody has confirmed them (NQ47); the page waits for that.
+- **It is a part of English, not a fourth discipline**: no icon of its own. The
+  English icon is the current one, as "Notes" is on a note, and the line over
+  the headline reads Igor Shatsev / English / Interviews / Yerevan & online,
+  two lines on a phone, where the English page's takes two as well.
+- **Four ways in**: §03's intro; the words "mock interviews" in the chain's
+  interview row (inside the paragraph, so the For my child switch takes the link
+  away with it); the end of the three notes, above the level test's line; and
+  the level test's plan, for someone who chose "Pass interviews". `test.js`
+  writes `?lang=ru` itself, since the build only sees the static files.
 - **The reviews stand still.** `.voices__band` without a `.voices__track` is
   skipped by `initVoices()`, and the Original switch still works.
 - The photo is `en-06-article`, 4:5. The bench photo is 900x600 and would be soft
   in an upright slot on a good screen.
-- Linked from one place, the interview sentence in §03's intro. In the
-  sitemap. The share card is the English page's.
+- In the sitemap. The share card is the English page's.
 
 ## The method intro says one thing (2026-12-22, `feature/method-intro`)
 

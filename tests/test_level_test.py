@@ -144,11 +144,15 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     plan = page.locator(".plan li").all_inner_texts()
     assert len(plan) == 5
     assert "outside work" in plan[0] and "$& money" in plan[1] and "Mock interviews" in plan[2]
+    # the one goal with a page of its own leads there, in the reader's language
+    leads = lambda: page.locator(".plan a").evaluate_all("a => a.map(x => x.getAttribute('href'))")
+    assert leads() == ["/english/interviews/"]
     # Igor gets them in the message too, in the language the reader is in
     message = lambda: unquote(page.locator('#contact .tcta[href^="https://t.me/"]').get_attribute("href").split("?text=")[1])
     assert "My goals: everyday life and travel; read papers for $& money; pass interviews. I’d like" in message()
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
+    assert leads() == ["/english/interviews/?lang=ru"]
 
 
 def test_a_first_level_result_asks_for_no_voice_message(open_site):

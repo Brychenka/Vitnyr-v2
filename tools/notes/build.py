@@ -134,11 +134,18 @@ TEST_DOOR = """<div class="test-door test-door--note">
 </div>"""
 
 
+# The notes whose mistakes stand on the interview page lead to it (interview=True).
+INTERVIEW_DOOR = """<div class="test-door test-door--note test-door--also">
+  <p data-l="en">Got a job interview coming up? <a class="lede__link" href="/english/interviews/">Here’s how we prepare for it</a></p>
+  <p data-l="ru">Впереди собеседование на английском? <a class="lede__link" href="/english/interviews/">Вот как мы к нему готовимся</a></p>
+</div>"""
+
+
 def build_note(note, nxt, wrapped):
     path = f"/notes/{note['slug']}/"
     card = card_name(note)
     kind = ("Newest note", "Самая новая заметка") if wrapped else ("Earlier note", "Предыдущая заметка")
-    body = "\n\n".join([hero(note), note["body"](note), TEST_DOOR, pager(nxt, *kind) if nxt else ""])
+    body = "\n\n".join([hero(note), note["body"](note)] + ([INTERVIEW_DOOR] if note.get("interview") else []) + [TEST_DOOR, pager(nxt, *kind) if nxt else ""])
     page(path=path, comment=note["comment"],
          title_en=note["title"], title_ru=note["title_ru_head"],
          desc_en=note["desc_en"], desc_ru=note["desc_ru"],

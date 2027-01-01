@@ -95,6 +95,7 @@ def body(note):
 
 NOTE = dict(
     slug="perspective",
+    interview=True,   # its mistake stands on /english/interviews/
     iso="2026-12-26",
     date_short_en="Dec 2026", date_short_ru="декабрь 2026",
     date_long_en="26 December 2026", date_long_ru="26 декабря 2026",

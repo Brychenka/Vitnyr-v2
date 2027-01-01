@@ -641,6 +641,8 @@ const GOALLINE = {
   talk: ['Conversations about things you care about. We fix what you say most often.', 'Разговоры на темы, которые вам интересны. Исправляем ошибки, которые вы делаете чаще всего.'],
   confidence: ['We talk until English stops feeling like an exam.', 'Разговариваем, пока английский не перестанет быть экзаменом.']
 };
+/* A goal with a page of its own (2027-01-01): its line in the plan links there. */
+const GOALPAGE = { interview: ['/english/interviews/', 'How we prepare', 'Как готовимся'] };
 const LEVELLINE = [
   ['The grammar you need to start talking: present, past, questions.', 'Грамматика, без которой не заговорить: настоящее, прошедшее, вопросы.'],
   ['The mistakes that make you sound unsure. Start with the ones above.', 'Ошибки, из-за которых вы звучите неуверенно. Начните с тех, что выше.'],
@@ -1018,7 +1020,7 @@ function resultHTML() {
     ${works ? `<h3 class="mt">${esc(lx.rWork)}</h3><ul class="plain">${works}</ul>` : ''}</div>
   </section>
   <section class="res"><h2>${esc(lx.rBugs)}</h2><div class="res__body">${ms.length ? `<ul class="ms">${ms.join('')}</ul>` : `<p>${esc(lx.noBugs)}</p>`}</div></section>
-  <section class="res"><h2>${esc(lx.rPlan)}</h2><div class="res__body"><ol class="plan">${plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>
+  <section class="res"><h2>${esc(lx.rPlan)}</h2><div class="res__body"><ol class="plan">${plan.map(x => `<li>${esc(x)}${goalPage(x, k)}</li>`).join('')}</ol></div></section>
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
     <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
     <p class="muted">${esc(lx.ctaP)}</p>
@@ -1027,6 +1029,11 @@ function resultHTML() {
     <p id="shMsg" class="fmsg" role="status"></p>
     <details><summary>${esc(lx.how)}</summary>${howHTML()}</details></div>
   </section>`;
+}
+/* Matched by its line, since the plan is a list of lines. The live site has an address per language. */
+function goalPage(line, k) {
+  const g = Object.keys(GOALPAGE).find(x => S.goals.includes(x) && GOALLINE[x][k] === line);
+  return g ? ` <a class="lede__link" href="${GOALPAGE[g][0]}${k ? '?lang=ru' : ''}">${esc(GOALPAGE[g][1 + k])}</a>` : '';
 }
 function howHTML() {
   const en = [
