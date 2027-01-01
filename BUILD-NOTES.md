@@ -10398,8 +10398,9 @@ picked the new line after four rounds of mock-ups.
 - **The line over the title says he teaches:** "Coach in Yerevan & online" /
   "Уроки в Ереване и онлайн". It used to give only the place.
 - **Share card:** `og-share-2`, with "Игорь Шацев" on the Russian one. The old
-  files stay, for links that already point at them. The other Russian cards
-  (three pages, the notes) still show the name in Latin.
+  files stay, for links that already point at them. The Russian cards of the
+  English page, the notes index and 28 notes (those exported before
+  2026-12-22) still show the name in Latin; chess and climbing don't.
 - «Упёрлись в плато» became «застряли» on chess and climbing (§03). «Плато»
   still stands in Russian in the climbing headline and its §01 (climbers say
   it), twice on the English page and in the level test's result.
