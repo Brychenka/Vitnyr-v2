@@ -66,6 +66,19 @@ def test_home_counts_all_three_and_english_its_own(open_site, lang, count, own):
     assert own in page.locator(".door--english").inner_text().replace("\u00a0", " ")
 
 
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_homes_climbing_door_says_what_the_climbing_page_says(open_site, lang):
+    """2027-01-02: each door gives Igor's own level and his students'. The
+    figure is the climbing page's, word for word, so a change there has to come
+    here; and it never parts from its noun at the end of a row."""
+    page, _ = open_site(path="climbing/", lang=lang)
+    figure = " ".join(page.locator(f".creds__long {s}").text_content().strip() for s in (".creds__k", ".creds__v"))
+    page, _ = open_site(lang=lang)
+    door = page.locator(".door--climbing .door__facts").inner_text()
+    assert door.replace("\u00a0", " ").endswith(" · " + figure.replace("\u00a0", " "))
+    assert "50+\u00a0" in door
+
+
 @pytest.mark.parametrize("path,figure", [("english/", "100+"), ("climbing/", "50+")])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_student_figure_leads_to_the_reviews(open_site, path, figure, lang):
@@ -88,7 +101,7 @@ def test_climbing_grades_are_kept_distinct(open_site):
     # 2026-10-31) to the home page's climbing door and /climbing/'s hero.
     page, _ = open_site()
     facts = page.locator(".door--climbing .door__facts").inner_text()
-    assert facts == "7c redpoint and Kilter"
+    assert facts.replace("\u00a0", " ") == "7c redpoint and Kilter · 50+ climbers back from injury or up a grade"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
     assert keys == ["7c", "50+", "from $20"]

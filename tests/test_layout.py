@@ -904,6 +904,17 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before
 
 
+@pytest.mark.parametrize("width", [900, 1024, 1280, 1440, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_climbing_door_stands_under_the_marks_stem(open_site, lang, width):
+    """"Скалолазание" is wider than the door, and sat 15px right of the stem at
+    1440px, with the lines under it (2027-01-02)."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    off = page.evaluate("""() => { const c = s => { const r = document.querySelector(s).getBoundingClientRect(); return r.left + r.width / 2; };
+        return ['.door__name', '.door__facts', '.door__go'].map(s => c('.door--climbing ' + s) - c('.origin__mark')); }""")
+    assert max(map(abs, off)) <= 1, off
+
+
 @pytest.mark.parametrize("width", [375, 1280])
 def test_homes_photos_and_notes_share_a_section_with_one_rule_above(open_site, width):
     """They closed §01 until 2027-01-02, each with a rule of its own."""
