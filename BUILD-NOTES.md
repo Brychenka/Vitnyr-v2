@@ -10733,3 +10733,21 @@ test, adds one to a total for that day, page and language.
   only for a page and a link the site has. The 404 page's link isn't counted (it
   doesn't load `main.js`), nor is "Try the app" in the line for whoever comes
   back from Telegram.
+
+## Three Russian phrases (2027-01-02, `feature/russian-wording`)
+
+Found while the Yandex card's texts were edited, which had borrowed them from
+the site.
+
+- Chess, the link under §01 and the one in the contact text: «проигранную из
+  выигранной позиции» mixed two phrases; now «партию, в которой вы проиграли
+  выигранную позицию». The message each link writes for the reader says «партия,
+  в которой не удалось удержать выигранную позицию»: no «проиграл», because the
+  reader may be a woman.
+- Climbing §01, the third card: the sequence of moves is «расклад» in all three
+  of its lines, the climbers' own word. «Связка» is also a rope team and a
+  ligament, and the page has a finger pulley, «кольцевая связка», in a review.
+- Climbing §03: «сдаёт голова» was «сдают нервы» crossed with something else;
+  now «подводит голова».
+
+`tools/engraving/mistakes_texts.py` holds the cards' copy and changed with them.
