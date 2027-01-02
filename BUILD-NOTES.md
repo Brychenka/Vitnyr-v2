@@ -10604,3 +10604,18 @@ calls. Chess swapped nothing: "one game you lost", "where your games go wrong".
 - The sentence about children stays in the English page's own version, for the
   parent who never touches the switch.
 - Drafts for Igor, both languages. Tests: `tests/test_chain.py`.
+
+## Email carries the message (2026-12-26, `feature/email-carries-message`)
+
+"or by email" opened an empty letter whatever was ticked. `updateCta()` now
+writes the composed message into it as `&body=`; unticked, it is the subject
+alone again. The level test's result has the same "Opens Telegram · or by email"
+line as the four pages, and its footer sends the result (`footMove()` in
+`test.js`, which copies the button's link). `theme.js` puts the footer's plain
+link back on load and on a switch, so `footMove()` also runs on
+`vitnyr:langchange`.
+
+Since 2027-01-02 the subject names the discipline, as the Telegram message does:
+"Free trial chess lesson", "Free trial climbing session". A letter with nothing
+ticked said only "Free trial lesson". Home names none; the notes follow their
+shelf.
