@@ -10587,6 +10587,21 @@ mark above it and kept the reviews about 300px further down.
   `.namestory__text`, since the block has left `#origin`. The plate's paths and
   the words are unchanged.
 
+## Email carries the message (2026-12-26, `feature/email-carries-message`)
+
+"or by email" opened an empty letter whatever was ticked. `updateCta()` now
+writes the composed message into it as `&body=`; unticked, it is the subject
+alone again. The level test's result has the same "Opens Telegram · or by email"
+line as the four pages, and its footer sends the result (`footMove()` in
+`test.js`, which copies the button's link). `theme.js` puts the footer's plain
+link back on load and on a switch, so `footMove()` also runs on
+`vitnyr:langchange`.
+
+Since 2027-01-02 the subject names the discipline, as the Telegram message does:
+"Free trial chess lesson", "Free trial climbing session". A letter with nothing
+ticked said only "Free trial lesson". Home names none; the notes follow their
+shelf.
+
 ## The page rests (2027-01-02, `feature/smoother-pages`)
 
 Igor asked for the site's speed to be checked with different measures. Loading
@@ -10603,8 +10618,8 @@ deploy build with the CPU slowed 4x.
   a rest the first step would be seconds long and the scroll would jump to its
   end: `lenis.time = 0` at every start.
 - **Already good, left alone:** first text in 0.7-0.9s (phone, 1.6 Mbit/s,
-  150 ms) and 0.2s on a second visit, layout shift 0, no dropped frames in a
-  phone's scroll, 24-72 ms from a tap to its answer, and nothing left behind by
+  150 ms) and 0.2s on a second visit, layout shift 0, hardly a dropped frame in
+  a phone's scroll, 24-72 ms from a tap to its answer, and nothing left behind by
   opening and closing the photo view fifteen times.
 - **Not done:** home's portrait at a lower quality (16 KB, but it is his face),
   and one italic file in place of two (the headline's last line needs the 400).

@@ -77,13 +77,23 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     assert links.nth(0).get_attribute("href") == links.nth(1).get_attribute("href")
     assert not links.nth(0).is_visible() and links.nth(1).is_visible()
     assert "It puts me at " in unquote(links.nth(1).get_attribute("href"))
+    # the footer and the email link say the same (2026-12-26)
+    foot = page.locator(".foot__move")
+    assert foot.get_attribute("href") == links.nth(1).get_attribute("href")
+    mail = page.locator("#contact .contact__mail a").get_attribute("href")
+    assert mail.startswith("mailto:igor@vitnyrcoach.com?subject=Free%20trial%20English%20lesson&body=")
+    assert mail.split("&body=")[1] == links.nth(1).get_attribute("href").split("?text=")[1]
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
     # back from Telegram, the app is offered the same result (test_sent.py)
     there_and_back(page, links.nth(1))
-    app, mail = [a.get_attribute("href") for a in page.locator(".sent a").all()]
+    app, again = [a.get_attribute("href") for a in page.locator(".sent a").all()]
     assert unquote(app).split("text=")[1] == unquote(links.nth(1).get_attribute("href")).split("text=")[1]
-    assert mail == "mailto:igor@vitnyrcoach.com"   # no contact section here to take it from
+    assert unquote(again) == unquote(mail)   # and so is the email, from the result's own link
+    page.locator(".sent button").click()
+    # a new sitting puts the footer's greeting back
+    tap(page, "#again")
+    assert foot.get_attribute("href") == foot.get_attribute("data-href-en")
     console_guard.assert_clean()
 
 
@@ -152,6 +162,9 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     assert "My goals: everyday life and travel; read papers for $& money; pass interviews. I’d like" in message()
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
+    letter = unquote(page.locator("#contact .contact__mail a").get_attribute("href"))
+    assert letter == f"mailto:igor@vitnyrcoach.com?subject=Бесплатное пробное занятие по английскому&body={message()}"
+    assert unquote(page.locator(".foot__move").get_attribute("href")).endswith("?text=" + message())
 
 
 def test_a_first_level_result_asks_for_no_voice_message(open_site):
