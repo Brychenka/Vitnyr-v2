@@ -10586,3 +10586,21 @@ mark above it and kept the reviews about 300px further down.
 - `.origin__coda` and `.origin__note` are now `.namestory` and
   `.namestory__text`, since the block has left `#origin`. The plate's paths and
   the words are unchanged.
+
+## A stronger grey, and the next step in ink (2027-01-02, `feature/stronger-grey`)
+
+Igor asked whether a grey menu and grey small print are right beside letters this
+big and black. The order is right: blurred, the title, the portrait and the three
+subjects come first. The grey itself was weak: 5.45:1 on cream, under labels of 11
+to 13px. Of ten well-made sites measured the same day, eight have a clearly
+darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
+
+- **`--fg2` is `#494E4F` on cream (7.1:1) and `#B8BBB9` on charcoal (9.5:1)**, from
+  `#5A5F60` and `#A8ABA9` (5.45 and 8:1). Same hue, every page.
+- **`.scrollcue` ("Where to start", and the same link on chess and climbing) is in
+  `--fg`**: it is a step to take, and the English page's links of that size
+  already were. Its hover keeps the arrow's nudge.
+- **Not a black menu:** the title still leads with one, but ink in the masthead
+  already marks the page you are on.
+- The share cards' pictures keep the old grey: at 30px it reads, and a new
+  picture needs a new file name.
