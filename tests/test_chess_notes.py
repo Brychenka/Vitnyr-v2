@@ -199,6 +199,20 @@ def test_the_byline_says_only_what_the_chess_page_says(open_site):
     assert not re.search("fide", page.content(), re.I)
 
 
+@pytest.mark.parametrize("note,shelf,role,role_ru", [
+    ("calculation", "chess", "chess coach in Yerevan", "тренер по шахматам в Ереване"),
+    ("talon-grip", "climbing", "climbing coach in Yerevan", "тренер по скалолазанию в Ереване"),
+    ("agree", "english", "English tutor in Yerevan", "преподаватель английского в Ереване"),
+])
+def test_the_author_line_leads_to_the_lessons(open_site, note, shelf, role, role_ru):
+    """English notes have linked Igor's role to the English page since
+    2026-12-19; chess and climbing notes had it as plain text until 2027-01-02."""
+    for lang, word in (("en", role), ("ru", role_ru)):
+        page, _ = open_site(path=f"notes/{note}/", lang=lang, reduced_motion=True)
+        link = page.locator(".note-byline a")
+        assert link.inner_text() == word and link.get_attribute("href").startswith(f"/{shelf}/")
+
+
 # ---- /notes/analysis/ (2026-12-23): Légal's mate, from Black's side
 ANALYSIS = "notes/analysis/"
 

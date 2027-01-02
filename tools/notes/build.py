@@ -65,7 +65,7 @@ SHELVES = [
      "lede_en": "Send me your Lichess or Chess.com username and tell me where your games go wrong. [[The 30-minute trial lesson is free, no strings attached]]. If we’re a good fit, we agree on a plan, online or in Yerevan.",
      "lede_ru": "Пришлите ник на Lichess или Chess.com и напишите, где ваши партии идут не так. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, онлайн или в Ереване.",
      "plate": ("vig--scorebook", vignettes.scorebook),
-     "byline": [("Igor Shatsev, chess coach", "Игорь Шацев, тренер по шахматам"),
+     "byline": [("chess coach in Yerevan", "тренер по шахматам в Ереване"),
                 ("2100 peak rating on Lichess", "пик рейтинга 2100 на Lichess"),
                 ("30+ students to 1800+", "30+ учеников до 1800+")]},
     {"id": "climbing", "path": "/notes/climbing/", "en": "Climbing", "ru": "Скалолазание", "icon": icon("/climbing/"),
@@ -86,7 +86,7 @@ SHELVES = [
      "lede_en": "Tell me what you climb now and where you get stuck: the grade, the style, the move. [[The 30-minute trial session is free, no strings attached]]. If we’re a good fit, we agree on a plan, in the gym in Yerevan or over video.",
      "lede_ru": "Напишите, что вы сейчас лазаете и где застреваете: категория, стиль, движение. [[Пробное занятие — 30 минут, бесплатно, без обязательств]]. Если подойдём друг другу, составим план, в зале в Ереване или по видео.",
      "plate": ("vig--route", vignettes.route_notebook),
-     "byline": [("Igor Shatsev, climbing coach", "Игорь Шацев, тренер по скалолазанию"),
+     "byline": [("climbing coach in Yerevan", "тренер по скалолазанию в Ереване"),
                 ("7c redpoint and Kilter", "7c редпоинт и Kilter")]},
 ]
 SHELF = {sh["id"]: sh for sh in SHELVES}
@@ -155,10 +155,15 @@ def minutes(n):
 
 
 def byline(sh):
-    """Who writes this shelf's notes: only facts the discipline page states."""
+    """Who writes this shelf's notes: only facts the discipline page states.
+    The role, the first of them, links to that page, as on the English notes
+    (lib.byline); until 2027-01-02 it was plain text here."""
+    span = lambda b: f'<span data-en="{b[0]}" data-ru="{b[1]}">{b[0]}</span>'
+    role, facts = sh["byline"][0], sh["byline"][1:]
+    who = (span(("Igor Shatsev", "Игорь Шацев"))
+           + f', <a class="note-source__link" href="/{sh["id"]}/" data-magnetic>{span(role)}</a>')
     sep = '\n        <span class="sep" aria-hidden="true">·</span>\n'
-    return sep.join(f'        <span>{b}</span>' if isinstance(b, str) else
-                    f'        <span data-en="{b[0]}" data-ru="{b[1]}">{b[0]}</span>' for b in sh["byline"])
+    return sep.join([f"        <span>{who}</span>"] + [f"        {span(b)}" for b in facts])
 
 
 def build_longform(note, nxt):
