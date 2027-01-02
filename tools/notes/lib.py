@@ -415,7 +415,7 @@ def ear_test(items, msg_en, msg_ru, href):
     <div class="ear__result" hidden>
       <p class="ear__score" aria-live="polite"></p>
       <p class="ear__habit"></p>
-      <a class="lede__link ear__send" href="{href}" target="_blank" rel="noopener" data-magnetic><span data-en="Send me your score" data-ru="Отправить мне результат">Send me your score</span></a>
+      <a class="lede__link ear__send" data-tap="score" href="{href}" target="_blank" rel="noopener" data-magnetic><span data-en="Send me your score" data-ru="Отправить мне результат">Send me your score</span></a>
     </div>
   </div>"""
 

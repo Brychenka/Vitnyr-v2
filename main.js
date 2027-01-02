@@ -12,6 +12,26 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* ---------- counting taps ----------
+     A tap on a Telegram or email link, and a level test finished (test.js says
+     when), each add one to the day's total: the page, its language and what the
+     link offers (data-tap; the free trial where there is none). Nothing about the
+     reader goes with it, and nothing they ticked or wrote. functions/tap.js keeps
+     the totals. The link never waits for this, and works the same without it.
+     Only on the built site (data-only): nobody is listening anywhere else. */
+  function count(what) {
+    try {
+      navigator.sendBeacon('/tap', JSON.stringify({ page: location.pathname, lang: root.getAttribute('data-only'), what: what }));
+    } catch (e) {}
+  }
+  if (root.hasAttribute('data-only')) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="https://t.me/"], a[href^="mailto:"]');
+      if (a) count(a.getAttribute('data-tap') || (a.protocol === 'mailto:' ? 'email' : a.search ? 'trial' : 'plain'));
+    });
+    document.addEventListener('vitnyr:finished', function () { count('finished'); });
+  }
+
   // If GSAP didn't arrive, drop the hidden state and stop.
   if (!window.gsap) { root.classList.remove('js'); return; }
 

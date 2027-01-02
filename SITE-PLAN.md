@@ -210,6 +210,30 @@ honest sentence each, on LinkedIn or Google. When real ones come in, the
 chess and climbing pages get their own review strip and the home strip
 loses the "English students" label.
 
+### H6. Read the tap counter [new] · S · Igor, in Cloudflare
+
+The site counts taps on the message links and finished level tests
+(`BUILD-NOTES.md`, "Counting taps"). The totals are in Cloudflare: **D1 SQL
+database** → `vitnyr-taps` → **Tables** → `taps`. That table appears with the
+first tap on the live site after `feature/count-message-taps` is merged.
+
+The database was added on 2027-01-02 and is attached to the `vitnyr-v2` project
+as `TAPS`, for Production and Preview (Settings → Bindings). If the totals ever
+stop growing, look there first.
+
+**Reading it.** Each row is a day, a page, a language, what was tapped, and how
+many times. For a summary paste one of these into the database's **Console**:
+
+```sql
+SELECT what, SUM(total) AS total FROM taps WHERE day > date('now', '-30 days') GROUP BY what ORDER BY total DESC;
+SELECT language, what, SUM(total) AS total FROM taps WHERE day > date('now', '-30 days') GROUP BY language, what ORDER BY language, total DESC;
+```
+
+The first is the last 30 days by link, the second the same split by language.
+Set them beside the messages that came: if the Russian pages have many taps and
+few messages, Telegram isn't opening for people. These are taps, not people, and
+your own count too. `taps_preview` holds the taps made on previews.
+
 ### H3. English club schedule [new] · S · waits (Igor)
 
 If the English club runs on a fixed day, add one line to the English page's
