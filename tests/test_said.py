@@ -59,16 +59,24 @@ def test_the_early_review_stands_once_on_the_page():
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_google_figure_is_one_line_under_the_button(open_site, lang, width):
     """Under the button at every width, clear of its tail, with the level test
-    beside the button where both fit and after the figure where they don't."""
+    beside the button where both fit and after the figure where they don't.
+    In Russian "или по почте" comes first (2027-01-02): beside the figure, which
+    keeps its height on the page, or above it on a phone."""
     page, _ = open_site(path="english/", lang=lang, viewport={"width": width, "height": 800}, has_touch=width < 800, reduced_motion=True)
     # in one go, with the fonts in: measured one by one on a busy machine, the
     # page settled between two of them
     page.evaluate("document.fonts.ready.then(() => true)")
-    button, figure, test = page.evaluate("""s => s.map(q => { const b = document.querySelector(q).getBoundingClientRect();
+    button, figure, test, mail = page.evaluate("""s => s.map(q => { const b = document.querySelector(q).getBoundingClientRect();
         return {x: b.x, y: b.y, width: b.width, height: b.height}; })""",
-        [".page-cta--msg", ".page-hero__sum a", ".page-hero__actions > .more-link"])
-    assert figure["x"] == pytest.approx(button["x"], abs=1) and figure["x"] + figure["width"] <= width
-    assert 20 <= figure["y"] - (button["y"] + button["height"]) <= 34
+        [".page-cta--msg", ".page-hero__sum a", ".page-hero__actions > .more-link", ".page-hero__mail a"])
+    first = mail if lang == "ru" else figure
+    assert first["x"] == pytest.approx(button["x"], abs=1) and figure["x"] + figure["width"] <= width
+    if lang == "ru" and width < 480:
+        assert figure["x"] == pytest.approx(button["x"], abs=1)
+        assert 20 <= mail["y"] - (button["y"] + button["height"]) <= 34 and 20 <= figure["y"] - (mail["y"] + mail["height"]) <= 34
+    else:
+        assert 20 <= figure["y"] - (button["y"] + button["height"]) <= 34
+        assert lang == "en" or figure["x"] >= mail["x"] + mail["width"] + 20
     assert figure["height"] < 44      # one line: two would be 60 and up
     beside = test["x"] >= button["x"] + button["width"] and test["y"] + test["height"] <= button["y"] + button["height"]
     assert beside or test["y"] >= figure["y"] + figure["height"] + 14

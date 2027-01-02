@@ -6,6 +6,8 @@ import re
 
 import pytest
 
+from conftest import bring_who_row
+
 
 def visible_text(page):
     return page.evaluate("() => document.body.innerText")
@@ -190,6 +192,31 @@ def test_email_is_offered_beside_telegram(open_site, path, lang, word):
     shown = page.locator(".channels a[href^='mailto:']")
     assert shown.get_attribute("href") == address
     assert shown.locator(".ch__v").inner_text() == address[len("mailto:"):]
+
+
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])
+@pytest.mark.parametrize("width", [320, 375, 1280])
+def test_russian_pages_offer_email_under_the_button(open_site, path, width):
+    """2027-01-02: the button and the phone bar open only Telegram, which mostly
+    fails from Russia, and email was first offered at the end of the page. The
+    link is the contact section's own: the same words, subject and ticked lines.
+    A finger hits it, and the links after it keep their own 44px."""
+    page, _ = open_site(path=path, lang="ru", viewport={"width": width, "height": 812}, has_touch=width < 600, reduced_motion=True)
+    hero, contact = page.locator("#hero .page-hero__mail a"), page.locator(".contact__mail a")
+    assert hero.inner_text() == contact.inner_text() == "или по почте"
+    assert hero.get_attribute("href") == contact.get_attribute("href")
+    reach = page.evaluate("""() => [...document.querySelectorAll('#hero .page-hero__actions a:not(.page-cta)')].map(el => {
+        el.scrollIntoView({block: 'center', behavior: 'instant'});
+        const r = el.getBoundingClientRect(), x = r.left + Math.min(r.width / 2, 40), mid = r.top + r.height / 2;
+        const hit = y => { const t = document.elementFromPoint(x, y); return !!t && el.contains(t); };
+        let up = 0, down = 0; while (up < 60 && hit(mid - up - 1)) up++; while (down < 60 && hit(mid + down + 1)) down++;
+        return up + down + 1; })""")
+    assert reach[0] >= 43 and (width > 600 or min(reach) >= 43), reach
+    bring_who_row(page, 0)
+    page.locator(".rows > li:not(.rows__kid) .row__pick").first.click()
+    assert "&body=" in hero.get_attribute("href") and hero.get_attribute("href") == contact.get_attribute("href")
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    assert contact.inner_text() == "or by email" and not hero.is_visible()   # English keeps the button alone
 
 
 @pytest.mark.parametrize("path", OWN_CHANNEL)
