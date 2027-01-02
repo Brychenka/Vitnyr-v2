@@ -225,7 +225,7 @@ def test_a_strangers_words_are_not_kept(counter, body):
 
 @needs_wrangler
 def test_without_a_database_nothing_breaks(deploy):
-    """As the live site is until Igor adds the database in Cloudflare."""
+    """As the live site would be if the database were ever taken off the project."""
     with cloudflare(deploy) as url:
         assert post(url, said()) == 202
         assert post(url, "{}") == 400

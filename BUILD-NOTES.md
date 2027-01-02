@@ -10717,11 +10717,15 @@ test, adds one to a total for that day, page and language.
   months and is read through an API. KV can't add one safely: two taps at once
   can count as one. D1 adds in one step, keeps the totals, and shows them as a
   table in the dashboard. Free up to 100,000 rows written a day.
-- **It needs two things only Igor can do in Cloudflare**: make the database and
-  attach it to the project (`SITE-PLAN.md`, H6). Until then `/tap` answers 202
-  instead of 204 and keeps nothing. The function makes its own table. Not done
-  through a `wrangler.toml`: that file would take over the project's other
-  settings too.
+- **The database is set up in the Cloudflare dashboard**, not in the repo:
+  `vitnyr-taps`, attached to the project as `TAPS` for Production and Preview
+  (2027-01-02). `/tap` answers 204 when it has counted. Without the database it
+  answers 202, keeps nothing, and the site works as before. The function makes
+  its own table. Not done through a `wrangler.toml`: that file would take over
+  the project's other settings too.
+- **Checked on a preview with the database** (2027-01-02): six taps on `/english/`,
+  `/chess/` (both in Russian) and `/climbing/` (in English) gave the right totals
+  in the table. A whole level test sent one count at its end, answered 204.
 - **Previews count apart**, in `taps_preview`, so trying one out doesn't touch
   the real totals. The day is Yerevan's.
 - **What the numbers are:** taps, not people. Two taps by one reader are two,
