@@ -161,7 +161,8 @@ Shared files, each with one job, plus one HTML file per page:
   view's doors, and loads `style.css` and `theme.js`, not `main.js`.
 - **`assets/share/`**: the share cards, exported from `share-card.html`
   (`?page=`, `?lang=ru`) at 1200x630; a built Russian page names the `-ru`
-  twin. **`tools/engraving/`** generates the engraved
+  twin. A card whose picture changes takes a new number (`og-share-2`), because
+  `/assets/*` is cached for a year. **`tools/engraving/`** generates the engraved
   plates and vignettes; regenerate rather than hand-edit their paths.
 
 ### i18n: dual-language DOM, not a template system
@@ -228,7 +229,9 @@ Two fixed pairs, swapped wholesale by `data-theme`:
 **In the content, amber means a mistake and nothing else** (Igor,
 2026-12-24): a link's underline is green, and a line that only separates is
 `--rule` or isn't there. Amber stays in the brand's own ink: the mark, the
-English and chess doors that echo its strokes, the scroll line that turns
+English and chess doors around it that echo its strokes, the two amber strokes
+beside "English" and "chess" in home's title (Igor, 2027-01-02, "for now"),
+the scroll line that turns
 from amber to green, and the pointer dot.
 
 `--cursor-active-ink` (the pointer dot over a control) is amber on cream
@@ -279,15 +282,17 @@ These came from Igor directly, so nothing in the code says them:
 - **Real material only.** No invented clients, results, testimonials or
   statistics, ever. Every claim is real or a clearly marked placeholder.
 - **The confirmed facts, worded this way:** 10 years coaching, 100+
-  one-on-one clients, a **2100 peak rating** in chess, never with "FIDE"
+  one-on-one clients in English and **200+ clients across all three** (Igor,
+  2027-01-02; home's hero and its share card, nowhere else), a **2100 peak rating** in chess, never with "FIDE"
   (Igor, 2026-11-21: his live rating moves between about 1950 and 2100, so
   the site says "peak" and the number links to his Lichess profile,
   `lichess.org/@/yngvibrychenka`), **7c redpoint and Kilter**, said as one
   figure (Igor, 2026-12-22; before that two separate grades). Coaching outcomes, as
   the pages word them: **C2 · IELTS 9** (Igor's own English), **30+
   students to 1800+** (chess), **5,000+ analysed games** (the chess pattern bank), **50+
-  climbers back from injury or up a grade** (climbing; Igor, 2026-12-30: it counts
-  those who recovered or improved, not everyone he has coached). Nothing
+  climbers back from injury or up a grade** (climbing, and its door on home; Igor,
+  2026-12-30: it counts those who recovered or improved, not everyone he has
+  coached, so never shorten it to "50+ climbers"). Nothing
   beyond these is asserted about outcomes.
 - **The person's name: "Igor Shatsev" in English, "Игорь Шацев" in Russian**
   (Igor, 2026-12-21; it was Latin in both before). Every Russian twin
@@ -295,6 +300,8 @@ These came from Igor directly, so nothing in the code says them:
   fields) says Игорь Шацев. JSON-LD and the English `og:image:alt` keep the
   Latin name. Vitnyr is the umbrella brand, the name is the person; both stay
   visible.
+- **The site may say Igor grew up in Belarus** (Igor, 2027-01-02): one line in
+  §03 of the English page. Say no more about his past than he has written.
 - **In Russian Igor is "преподаватель английского"**, not "коуч" (Igor,
   2026-12-24); chess and climbing stay "тренер". "Репетитор", the word
   people search for, is only on the English page (its title, the line
@@ -305,6 +312,11 @@ These came from Igor directly, so nothing in the code says them:
   2026-12-24): school English, but not ЕГЭ or ОГЭ, which the page doesn't
   mention at his word. The hero and the reviews speak to adults; §03's For me / For my child switch, its intro,
   the contact text and the search description say the rest.
+- **Igor holds the right answer back so the student finds it** (Igor,
+  2027-01-02), so no page may say he corrects on the spot. The aim is the four
+  steps under the method cards (`.steps`, his carousel of 2026-09-07): he
+  catches the mistake, you catch it after, you catch it before, it's gone. They
+  are his model, not a research finding: never call them science.
 - **Chess and climbing are full disciplines, weighted behind English**, not
   proof that the English method transfers. English leads: first door, the
   page with nine testimonials (all real, from Igor's LinkedIn
@@ -315,18 +327,24 @@ These came from Igor directly, so nothing in the code says them:
   The mark is a switch to the original (Igor, 2026-12-30): mark the
   English paragraph `data-original="en"` and the build keeps it.
 - **A home page that sends people to a page per discipline** (2026-10-31).
-  Home: hero (all three disciplines in the headline: "Every plateau / is a
-  habit." / "Каждое плато — / это привычка."), §01 the mark with three
-  doors (`#origin`) and the "See me at work" photo strip, the reviews, §02
-  the method's five names, §03 contact. Every sentence on a discipline page
-  must make sense to someone who only wants that discipline, and the page
-  ends on contact: the closing "bridge" to the other two was removed
+  Home: hero (all three disciplines in the headline: "Mistakes don’t / fix
+  themselves." / "Ошибки сами / не исправятся."), §01 the mark with three
+  doors (`#origin`), the reviews, the "See me at work" photo strip with the
+  notes strip (`#work`; after the reviews since 2027-01-02, Igor), §02 the
+  method's five names, §03 contact, which ends on the name story and its rune
+  stone (`.namestory`, right above "Your move"; Igor, 2027-01-02). Every
+  sentence on a discipline page must make sense to someone who only wants
+  that discipline, and the page ends on contact: the closing "bridge" to the other two was removed
   (2026-11-23, Igor: redundant with the masthead and home), and so was
   "How sessions run" (2026-11-23): format and place live in the contact
   text, who it's for under "Which of these is you?", so a discipline page
   runs 01-04. The masthead's three icons always link to the discipline
   pages; "Photos" and "Notes" are text links. New blocks are unnumbered,
   so the counts stand.
+- **"Плато" is off the home page** (Igor, 2027-01-02): people told him "Каждое
+  плато — это привычка" sounded odd. Chess and climbing say «застряли» in §03
+  too. The climbing headline keeps «плато», a climber's word. The English page
+  and the level test still have it in a few Russian lines, not decided yet.
 - **The photo view is a routed view inside the home page**, not a separate
   page: `#collage`, deep-linkable; Back closes it, focus moves to its
   heading. **It has no bar of its own**: the site's masthead stays on screen
@@ -354,7 +372,8 @@ These came from Igor directly, so nothing in the code says them:
   (`tests/test_said.py`). Not on chess or climbing unless some of those reviews
   turn out to be about them.
 - **A review stands once on a page** (Igor, 2027-01-01): the English page's
-  ninth is under its opening (`#said`), so it isn't in the row.
+  ninth is under its opening (`#said`), so it isn't in the row. Climbing does
+  the same with Vlad's (6a+ to 7a), Igor's pick (2027-01-02).
 - **The theme follows the OS** until the reader picks one with the theme
   control.
 - **Motion and the pointer:** Igor likes the magnetic pull on controls and

@@ -24,9 +24,9 @@ def test_switch_to_russian_updates_dom_and_button(open_site):
     assert html.get_attribute("lang") == "ru"
     assert page.locator(".masthead .langswitch").inner_text().strip() == "EN"
     # a data-en/data-ru node now shows its Russian text
-    eyebrow_city = page.locator('.eyebrow span[data-ru="Ереван и онлайн"]')
+    eyebrow_city = page.locator('.eyebrow span[data-ru="Уроки в Ереване и онлайн"]')
     # text_content(), not inner_text(): the eyebrow is text-transform:uppercase
-    assert eyebrow_city.text_content().strip() == "Ереван и онлайн"
+    assert eyebrow_city.text_content().strip() == "Уроки в Ереване и онлайн"
 
 
 def test_data_l_blocks_swap_visibility(open_site):
@@ -133,18 +133,19 @@ def test_language_swap_fades_app_but_not_the_masthead(open_site):
     page, _ = open_site()
     assert page.evaluate("typeof window.__vitnyrLangFade") == "function"
 
-    page.locator(".masthead .langswitch").click()
     # fromTo() sets #app to opacity 0 on the same tick as the click, then
-    # tweens it back — so a read taken right after the click catches the dip.
-    assert page.locator("#app").evaluate(
-        "el => parseFloat(getComputedStyle(el).opacity)"
-    ) < 0.9
+    # tweens it back. All three are read on that tick: a read sent after the
+    # click came too late on a busy machine (0.9028, 2027-01-02).
+    app, masthead, lang = page.evaluate("""() => {
+        document.querySelector('.masthead .langswitch').click();
+        const opacity = s => parseFloat(getComputedStyle(document.querySelector(s)).opacity);
+        return [opacity('#app'), opacity('.masthead'), document.documentElement.dataset.lang];
+    }""")
+    assert app < 0.1
     # the control the reader just pressed must stay solid to answer them
-    assert page.locator(".masthead").evaluate(
-        "el => parseFloat(getComputedStyle(el).opacity)"
-    ) == 1
+    assert masthead == 1
     # the swap itself still happened synchronously
-    assert page.locator("html").get_attribute("data-lang") == "ru"
+    assert lang == "ru"
 
     page.wait_for_timeout(900)
     assert page.locator("#app").evaluate(

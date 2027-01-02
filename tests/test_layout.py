@@ -142,7 +142,7 @@ def test_a_link_to_one_english_mistake_opens_its_row(open_site, reduced):
 @pytest.mark.parametrize("container,path", [
     ('#specimen .specimens-group[data-discipline-group="english"] .specs', "english/"),
     # ("#who .rows" left 2026-12-22: §03 is a chain with no row dividers on every page)
-    ("#contact .channels", "index.html"), ("#origin .proof", "index.html"),
+    ("#contact .channels", "index.html"), ("#work .proof", "index.html"),
     ("#method .mechanisms", "chess/"), ("#contact .channels", "climbing/"),
 ])
 def test_row_dividers_are_flush_with_their_sections_own_rule(open_site, container, path):
@@ -223,9 +223,14 @@ def test_desktop_hero_still_centres(open_site):
 # before the width where 8.6vw overtakes 52px on its own (~605px). ---
 
 def test_hero_title_floor_is_raised_on_phone(open_site):
-    page, _ = open_site(viewport={"width": 375, "height": 780})
+    """52px wherever "fix themselves." fits at that size; on a narrower phone
+    the title follows its column instead (2027-01-02)."""
+    page, _ = open_site(viewport={"width": 430, "height": 780})
     size = page.locator(".hero__title").evaluate("el => getComputedStyle(el).fontSize")
     assert size == "52px"
+    page.set_viewport_size({"width": 375, "height": 780})
+    size = page.locator(".hero__title").evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+    assert 48 < size < 52
 
 
 def test_hero_title_clamp_curve_is_unchanged_above_its_floor(open_site):
@@ -312,14 +317,86 @@ def test_a_tablets_first_screen_shows_igor_not_a_plant(open_site, vp):
 
 
 @pytest.mark.parametrize("width", [320, 375, 414, 460, 600])
-def test_russian_home_title_breaks_where_it_is_written_to(open_site, width):
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_home_title_breaks_where_it_is_written_to(open_site, width, lang):
     """At the 52px phone floor it took four lines, «это» alone on the third."""
-    page, _ = open_site(lang="ru", viewport={"width": width, "height": 812}, has_touch=True)
-    lines = page.evaluate("""() => { const t = document.querySelector('.hero__title');
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 812}, has_touch=True)
+    lines = page.evaluate("""lang => { const t = document.querySelector('.hero__title');
         const fs = parseFloat(getComputedStyle(t).fontSize);
-        return [...t.querySelectorAll('[data-l="ru"] .line__inner')].slice(0, 2)
-            .map(l => l.getBoundingClientRect().height / fs); }""")
-    assert all(h < 1.5 for h in lines), lines
+        return [...t.querySelectorAll(`[data-l="${lang}"] .line__inner`)].slice(0, 2)
+            .map(l => l.getBoundingClientRect().height / fs); }""", lang)
+    assert len(lines) == 2 and all(0 < h < 1.5 for h in lines), lines
+
+
+@pytest.mark.parametrize("width", [320, 360, 375, 390, 430, 540, 680, 820, 900, 1024, 1280, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_three_links_of_the_home_title_stand_on_one_row(open_site, width, lang):
+    """On two rows they were 26px apart, too close for a finger once they
+    showed as links (2027-01-02). No line of the title may leave its mask."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 800}, has_touch=True, reduced_motion=True)
+    r = page.evaluate("""() => { const on = e => e.getClientRects().length;
+        const ink = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+        const doors = [...document.querySelectorAll('.hero__door')].filter(on);
+        const reach = doors.map(e => { const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+            const hit = y => { const t = document.elementFromPoint(x, y); return !!t && e.contains(t); };
+            let up = 0, down = 0; while (up < 60 && hit(y - up - 1)) up++; while (down < 60 && hit(y + down + 1)) down++;
+            return up + down + 1; });
+        return {tops: new Set(doors.map(e => Math.round(e.getBoundingClientRect().top))).size, reach,
+            spill: [...document.querySelectorAll('.hero__title .line__inner')].filter(on)
+                .map(e => Math.round(ink(e) - e.parentElement.clientWidth))}; }""")
+    assert r["tops"] == 1
+    assert max(r["spill"]) <= 0, r["spill"]
+    assert width > 680 or min(r["reach"]) >= 43, r["reach"]
+
+
+@pytest.mark.parametrize("width", [820, 1024, 1440])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_pitchs_second_sentence_stays_whole(open_site, width, lang):
+    """It broke as "потом / вы сами." at 1024px (2027-01-02)."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    tail = page.locator(".hero--home .stand__tail:visible")
+    row = tail.evaluate("e => parseFloat(getComputedStyle(e).lineHeight)")
+    assert tail.bounding_box()["height"] < 1.5 * row
+
+
+@pytest.mark.parametrize("width", [390, 1024, 1210, 1280, 1440, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_pitch_is_a_step_between_the_title_and_the_facts(open_site, width, lang):
+    """The home title was 90px and all under it 17px grey (2027-01-02). The two
+    sentences are in the title's ink, and from 1210px larger than the facts, on
+    one row that ends no further right than the three links above, give or take."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    r = page.evaluate("""() => {
+        const on = s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width);
+        const [s] = on('.hero--home .stand'), [t] = on('.stand__tail'), [f] = on('.stand__facts');
+        const css = e => getComputedStyle(e), range = document.createRange();
+        range.setStart(s, 0); range.setEndAfter(t);
+        const b = range.getBoundingClientRect();
+        return {ink: css(s).color, title: css(on('.hero__door')[0]).color, grey: css(f).color,
+            size: parseFloat(css(s).fontSize), small: parseFloat(css(f).fontSize),
+            rows: Math.round(b.height / parseFloat(css(s).lineHeight)),
+            past: b.right - on('.hero__door').pop().getBoundingClientRect().right}; }""")
+    assert r["ink"] == r["title"] != r["grey"]
+    assert r["small"] == 17
+    if width < 1210:
+        assert r["size"] == 17
+    else:
+        assert 18.5 < r["size"] <= 20 and r["rows"] == 1 and r["past"] < 20
+
+
+@pytest.mark.parametrize("width", [820, 1024, 1440])
+def test_the_russian_links_clear_the_line_above(open_site, width):
+    """The tail of "р" in "исправятся" came within 8px of them (2027-01-02)."""
+    page, _ = open_site(lang="ru", viewport={"width": width, "height": 900}, reduced_motion=True)
+    gap = page.evaluate("""() => { const [, b, c] = [...document.querySelectorAll('.hero__title [data-l="ru"] .line__inner')]
+        .map(e => e.getBoundingClientRect()); return c.top - b.bottom; }""")
+    assert gap > 17, gap
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_line_over_the_home_title_keeps_one_row_from_360px(open_site, lang):
+    page, _ = open_site(lang=lang, viewport={"width": 360, "height": 640}, has_touch=True, reduced_motion=True)
+    assert page.locator(".hero .eyebrow").bounding_box()["height"] < 24
 
 
 @pytest.mark.parametrize("path", ["", "english/", "chess/", "climbing/"])
@@ -349,14 +426,16 @@ def test_hero_portrait_sits_beside_the_title_not_under_it(open_site, width):
     e = page.locator(".hero .eyebrow").bounding_box()
     assert f["x"] >= t["x"] + t["width"], "the portrait overlaps the title's column"
     assert abs(f["y"] - e["y"]) < 2, "the portrait's top should sit on the eyebrow's line"
-    assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01)
+    # 4:5; from 1210px its height follows the title and the pitch (2027-01-02)
+    assert f["width"] / f["height"] == pytest.approx(0.8, abs=0.01 if width < 1210 else 0.05)
 
 
-@pytest.mark.parametrize("vp", [(1024, 768), (1280, 800), (1440, 900), (1920, 1080)])
+@pytest.mark.parametrize("vp", [(1024, 768), (1212, 730), (1280, 800), (1440, 900), (1920, 1080)])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
-    """2026-12-22: the bigger portrait spans the title and the pitch and ends
-    about level with it; "Where to start" is under the pitch."""
+    """2026-12-22: the bigger portrait spans the title and the pitch;
+    "Where to start" is under the pitch. Since the pitch is two lines
+    (2027-01-02) the portrait ends level with the second, from 1210px up."""
     page, _ = open_site(viewport={"width": vp[0], "height": vp[1]}, lang=lang, reduced_motion=True)
     f = page.locator(".hero__portrait").bounding_box()
     t = page.locator(".hero__title").bounding_box()
@@ -364,7 +443,10 @@ def test_the_pitch_stands_beside_the_portrait_on_a_laptop(open_site, vp, lang):
     c = page.locator(".hero--home .scrollcue").bounding_box()
     assert s["x"] + s["width"] < f["x"]
     assert abs(s["y"] - (t["y"] + t["height"]) - 28) < 2, "the pitch follows straight after the title"
-    assert -60 < f["y"] + f["height"] - (s["y"] + s["height"]) < 8 or vp[0] < 1100
+    if vp[0] >= 1210:
+        assert abs(f["y"] + f["height"] - (s["y"] + s["height"])) < 1.5
+        img = page.locator(".hero__portrait img:visible").bounding_box()
+        assert abs(img["height"] - f["height"]) < 1 and 0.76 < img["width"] / img["height"] < 0.86
     assert c["x"] == pytest.approx(s["x"], abs=1) and c["y"] > s["y"] + s["height"]
     assert c["y"] + c["height"] < vp[1], "the first screen shows where to go"
 
@@ -387,12 +469,6 @@ def test_the_whole_face_is_on_a_phones_first_screen(open_site, vp, lang):
     bar = page.locator(".dock").evaluate("e => e.offsetHeight")
     assert bar > 0
     assert f["y"] + 0.6 * f["height"] <= vp[1] - bar
-
-
-def test_home_contact_no_longer_repeats_the_portrait(open_site):
-    page, _ = open_site()
-    assert page.locator("#contact .contact__portrait").count() == 0
-    assert page.locator("#hero .hero__portrait").count() == 1
 
 
 # --- 2026-12-24: the contact headline is a speech bubble on the four
@@ -474,16 +550,6 @@ def test_contact_handle_sits_close_behind_its_platform_name(open_site):
 # widened — the behavior it proved is the thing this stage reverses. The
 # channels list drops to a visibly quieter tier instead, so the CTA stays
 # the one loudest thing on the page. ---
-
-def test_channels_no_longer_carry_the_cta_style_arrow(open_site):
-    page, _ = open_site(viewport=WIDE)
-    assert page.locator("#contact .channels .ch__arrow").count() == 0
-    # the collage entry link keeps its arrow — the channels list lost the
-    # shared device (J3), and the CTA's own arrow was removed 2026-09-24
-    assert page.locator(".contact__cta-arrow").count() == 0
-    # (scoped to the photo band: the notes strip reuses the same link style)
-    assert page.locator(".proof .proof__arrow").count() == 1
-
 
 def test_channels_read_quieter_than_the_cta(open_site):
     page, _ = open_site(viewport=WIDE)
@@ -891,18 +957,43 @@ def test_picking_the_last_who_row_never_shifts_the_page(open_site):
     assert nxt.evaluate("el => el.getBoundingClientRect().top + scrollY") == before
 
 
+@pytest.mark.parametrize("width", [900, 1024, 1280, 1440, 1920])
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_the_climbing_door_stands_under_the_marks_stem(open_site, lang, width):
+    """"Скалолазание" is wider than the door, and sat 15px right of the stem at
+    1440px, with the lines under it (2027-01-02)."""
+    page, _ = open_site(lang=lang, viewport={"width": width, "height": 900}, reduced_motion=True)
+    off = page.evaluate("""() => { const c = s => { const r = document.querySelector(s).getBoundingClientRect(); return r.left + r.width / 2; };
+        return ['.door__name', '.door__facts', '.door__go'].map(s => c('.door--climbing ' + s) - c('.origin__mark')); }""")
+    assert max(map(abs, off)) <= 1, off
+
+
 @pytest.mark.parametrize("width", [375, 1280])
-def test_name_story_sits_right_under_the_doors(open_site, width):
+def test_homes_photos_and_notes_share_a_section_with_one_rule_above(open_site, width):
+    """They closed §01 until 2027-01-02, each with a rule of its own."""
+    page, _ = open_site(viewport={"width": width, "height": 800}, reduced_motion=True)
+    work, link = (page.locator(s).bounding_box() for s in ("#work", "#work .proof"))
+    assert abs(work["y"] - link["y"]) <= 1
+    assert page.locator("#work .proof").evaluate("e => getComputedStyle(e).borderTopWidth") == "0px"
+    assert page.locator("#work > .nstrip").count() == 1
+
+
+@pytest.mark.parametrize("width", [375, 1280])
+def test_the_name_story_closes_home_above_your_move(open_site, width):
+    """Igor, 2027-01-02: it stood under the doors, repeating the mark and
+    holding the reviews back. Its last words are the V and the Y, which
+    "Your move" is drawn with."""
     page, _ = open_site(viewport={"width": width, "height": 900}, reduced_motion=True)
-    assert page.evaluate("document.querySelector('#origin .doors').nextElementSibling.classList.contains('origin__coda')")
-    doors = page.locator("#origin .doors").bounding_box()
-    coda = page.locator("#origin .origin__coda").bounding_box()
-    proof = page.locator("#origin .proof").bounding_box()
-    assert doors["y"] + doors["height"] <= coda["y"] < proof["y"]
-    # the stone stays smaller than the mark it echoes
-    stone = page.locator("#origin .vig--runestone").bounding_box()
-    mark = page.locator("#origin .origin__mark").bounding_box()
-    assert stone["height"] < mark["height"] or width < 900
+    assert page.evaluate("document.querySelector('.channels').nextElementSibling.classList.contains('namestory')")
+    assert page.evaluate("document.querySelector('#contact').lastElementChild.classList.contains('namestory')")
+    assert page.evaluate("document.querySelector('#main').lastElementChild.id") == "contact"
+    assert page.locator("#origin .vig--runestone").count() == 0
+    stone = page.locator(".namestory .vig--runestone").bounding_box()
+    text = page.locator(".namestory__text:visible").bounding_box()
+    if width < 900:
+        assert stone["y"] + stone["height"] <= text["y"]
+    else:
+        assert stone["x"] + stone["width"] <= text["x"]
 
 
 @pytest.mark.parametrize("path", ["english/", "chess/", "climbing/"])

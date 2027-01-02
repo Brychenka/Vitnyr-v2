@@ -6110,7 +6110,6 @@ phones: the chess door's facts now take two lines. A second run of the old
 `main` against itself shows the same 28px flicker at the bottom of
 `english-en-1280-light`, so that one is noise.
 
-
 ## Footer: the three readings out (2026-11-21, `feature/footer-clean`)
 
 Igor, with a screenshot of the readings row: "can we remove this and adjust
@@ -7091,7 +7090,6 @@ CSS or JS change.
   fine" punned on fine, so this note says "A few are right".
 - **Checked:** both themes and languages at 375 and 1280, no overflow, no
   console errors; `tests/test_notes.py` 258 passed. Full suite not run.
-
 
 ## Russian share titles (2026-11-29, `feature/ru-og-title`)
 
@@ -8314,7 +8312,6 @@ beside the title, no engraving on a phone, one rule between chapters.
 Baseline on main before the change: 1043 passed.
 
 Not in the artifact: it holds the four main pages only.
-
 
 ## Lighthouse pass: WebP photos, honest sizes, deferred scripts (2026-12-08, `feature/lighthouse`)
 
@@ -10026,6 +10023,33 @@ its weight, and `.essay > .puzzle { max-width: none }`, which had never
 applied, began to. The chess note grew 21px. Only the pixel comparison with
 the old build saw it.
 
+## Every note, edited twice (2026-12-25, `feature/notes-line-edit`)
+
+Igor asked for two passes over the 36 notes instead of approving each line:
+one as an English editor, one as a Russian editor. About 80 small changes; no
+note changed its point, its headline or its share card.
+
+- **English:** lines translated word for word from Russian ("the one to fix",
+  "how they sound to a native ear"), a dangling "as a noun, the weight…",
+  "Finally I managed to" (which reads as relief) to "In the end". One
+  spelling for the whole library, British: analyse, recognise. A bare `)` as a
+  smile is Russian; the English has `:)`.
+- **Russian:** phrases built on English ones («разная работа», «наслушанный
+  паттерн»), the report tone in the calculation note, missing dashes before
+  «это», and phonetics words: consonants are feminine throughout, and s is a
+  свистящий, so used to «свистит», not «шипит».
+- **A number was wrong.** Danion's grip study (PubMed 17879895) gives the
+  margin on top of the minimum: 155% for climbers, 148% for others. That is
+  about two and a half times the force needed. The Russian said one and a
+  half; the English could be read both ways.
+- **The overgrip note has its sources**, five studies. Four
+  abstracts were read; Fuss 2020 only through a search summary.
+  Igor's elbows are back in the Russian: both of his own drafts have them.
+- **Aagaard is «Огард» in Russian**, as on his Russian editions.
+- Still not readable from here: McVittie's elbow article (NQ40).
+- **Read once more on 2027-01-01,** every changed line in full: ten of the edits
+  were reworded (two English, eight Russian), at Igor's word.
+
 ## The test's start, Russian line breaks, a lighter photo (2026-12-25, `feature/test-start-breaks-photo`)
 
 Four changes Igor picked from the design review, each built in the simplest
@@ -10300,6 +10324,23 @@ message itself.
 - **The Russian line under Email is «Если Telegram не открывается»**, not «Если у
   вас нет Telegram»: the link fails for people who do have it.
 
+## The wall's heading (2027-01-02, `feature/more-mistakes-heading`)
+
+"More mistakes" / «Ещё ошибки», without "notes from the lessons" (Igor). The
+text is in `STRIP_PAGES` in `tools/notes/build.py`.
+
+## The line above the three examples (2027-01-02, `feature/three-examples-line`)
+
+On the English page it is now only "Here are three examples." / «Вот три
+примера.»; Igor cut the second sentence, about the speaker not hearing them.
+
+## Where he learned his English (2027-01-02, `feature/grew-up-in-belarus`)
+
+One sentence in §03 of the English page, from Igor's own post of 24 July 2026:
+"C2 · IELTS 9" reads like a certificate and didn't say he had been through it.
+Not in the hero: a line more there pushes the message button to the bottom edge
+of a 1280x800 window.
+
 ## Proof where people still look (2026-12-30, `feature/proof-near-top`)
 
 Small pieces from the marketing review, at Igor's word; the second round
@@ -10339,3 +10380,209 @@ Small pieces from the marketing review, at Igor's word; the second round
 - **Chess says "Kids & adults"** («Детям и взрослым») in the line over the
   headline. From 375px it fits the two lines that were there,
   so nothing moved down (Russian at 320px takes a third).
+
+## One mark, not two (2027-01-02, `feature/one-mark`)
+
+Igor noticed that home's big mark wasn't the masthead's: the green ended in a
+different place. Same paths, two differences. The big one painted the stem
+last, so its round top sat on the V inside a pale ring, and the `--bg` keyline
+from 2026-09-06 (C5's "extra fix") ate into every stroke. Now the stem is painted
+first and the V over it, at full width, as in the brand file, the masthead,
+the footer, the favicon and the share cards. No path was touched, and the
+draw-in keeps its order (the arms, then the stem).
+
+Igor wanted the pale ring kept here, where the strokes are three ways to go.
+So it is a shape of its own, `.glyph__gap`: the V's outline in `--bg`, between
+the stem and the V. It cuts the stem only, by the same 1.25 units as before,
+and no stroke gets thinner. The logo everywhere else has no gap.
+
+With the V on top, a hair of the page showed down its middle on some screens,
+where the two halves are clipped to meet at 50. The masthead had it too, very
+faintly, on most screens measured. In `style.css` the left half now runs 3
+units under the right one, on both marks (half a unit is less than a pixel in
+the masthead).
+
+## You start catching it yourself (2027-01-02, `feature/catch-it-yourself`)
+
+From the second marketing review, at Igor's word.
+
+- **The first method card said the opposite of how he teaches.** "A mistake is
+  easiest to fix the second you make it" reads as correcting on the spot; his own
+  carousel says a good coach doesn't, because people nod and say it wrong again a
+  week later. Now: "I catch the mistake. You fix it." The same line stands on
+  home and opens the card on all three discipline pages. In Russian the card's
+  name lost "Мгновенная" for the same reason.
+- **Four steps under the cards** (`.steps`), his slide «Четыре ступени» in each
+  page's words. They answer "how will I know it works" without a number nobody
+  has. The line over a step is amber while the mistake still gets out (1, 2) and
+  green once it doesn't (3, 4).
+- **It adds height:** about half a phone screen on a page that is already long.
+- Not on home: there the method is five names with a line each.
+
+## Home says it plainly (2027-01-02, `feature/clearer-headline`)
+
+People told Igor that "Каждое плато — это привычка" sounded odd. Outside sport
+"плато" is a landform, and a standstill isn't a habit in either language. He
+picked the new line after four rounds of mock-ups.
+
+- **Headline:** "Mistakes don’t / fix themselves." / "Ошибки сами / не
+  исправятся." The level test's title said the old one too, and now reads
+  "Mistakes don’t fix themselves. Find yours."
+- **The text under it is one thought and one fact.** It used to list the three
+  disciplines again, in the same words as the doors a screen below. It has to
+  make sense alone: on a phone the portrait stands between it and the headline.
+  "At first I catch them, then you do" is the four steps in one line.
+- **The three links show as links.** Their underline appeared only on hover, so
+  on a phone never. It was a green line at rest first; Igor didn't like it, and
+  he was right: a green line on this site marks the right answer, while most
+  text links have a grey hairline. Now each name is in full ink with **its own
+  stroke of the mark** beside it, the one it has in the navigation below, and
+  pointing at one dims the other two, as the mark does. He chose it on his
+  phone, "for now", over small arrows (`feature/try-links-arrows`), the clearest
+  sign of a link and the one to try next if people don't tap. Tried and dropped:
+  a grey line, arrows in a row (they read as steps in order), icons, boxes,
+  tiles, slashes, coloured first letters, the names in amber and green. The
+  amber stands beside a word, never under or through it: that is a mistake. The
+  commas are still there for a screen reader (`.vh`).
+- **On a phone they stand on one row**, with a 44px finger area; on two rows
+  they were 26px apart. In Russian that takes the line from 26px to 18px at
+  390px wide, and the portrait moves up about 20px (30px in English).
+- **The headline's size follows its own longest line** (the divisors in
+  `.hero--home .hero__title`). A new headline needs them measured again.
+- **After a look at the finished page** (same day, Igor said yes to all five):
+  the links' underline is thinner (gone since, see above); the Russian links stand
+  clear of the "р" above them; from 1210px the portrait takes the height of the
+  title and the pitch, so its foot is level with the last line (it ended
+  anywhere from 14px above to 27px below); above a phone's width the second
+  sentence moves down whole; the Russian share card has its three names on one
+  row.
+- **The fact line counts all three** (Igor, same day): "Ten years of teaching,
+  200+ clients across all three." / "Десять лет преподаю, больше двухсот
+  учеников по всем трём направлениям." It said "coaching English, 100+". The
+  words "across all three" are there because the English door a screen below
+  still says 100+, its own number. Home's share card says 200+ too.
+- **The line over the title says he teaches:** "Coach in Yerevan & online" /
+  "Уроки в Ереване и онлайн". It used to give only the place.
+- **Share card:** `og-share-2`, with "Игорь Шацев" on the Russian one. The old
+  files stay, for links that already point at them. The Russian cards of the
+  English page, the notes index and 28 notes (those exported before
+  2026-12-22) still show the name in Latin; chess and climbing don't.
+- «Упёрлись в плато» became «застряли» on chess and climbing (§03). «Плато»
+  still stands in Russian in the climbing headline and its §01 (climbers say
+  it), twice on the English page and in the level test's result.
+
+## Faster tests (2027-01-02, `feature/faster-tests`)
+
+Igor asked whether all the tests are needed. Nearly all: the cost was time, and
+40% of it was one file. `tests/` only, nothing on the site changed.
+
+- **The level test ignores a tap for 400ms** after each answer, and its tests
+  waited that out before every tap, 76 times in a sitting: about 35 seconds.
+  `tap()` now moves the page's `Date.now()` on by the same amount, so the page
+  still applies its own rule: about 3 seconds. The double-click test waits for
+  real, and now also checks that the rule ends.
+- **The language fade** is read on the same tick as the click. Read a moment
+  later, on a busy machine, it was at 0.9028 where the test wanted under 0.9.
+- **Five tests deleted** that only checked something removed long ago was
+  still gone: the arrow on the contact links, the portrait in home's contact,
+  the mark's scaling stem, home's specimens, the D0.6 placeholders.
+- **`tests/README.md`** still said the site ignores the OS theme.
+
+## Lighter headlines (2027-01-02, `feature/lighter-headlines`)
+
+Lora was tried on the site's own pages at 400, 450, 500 and 600, beside
+Alegreya, Source Serif 4, Piazzolla and EB Garamond. Igor chose Lora 400.
+
+- **The largest type only:** the page titles (notes too), the contact headline
+  on the four pages and the footer's line. Section titles, card titles, quotes
+  and buttons keep 500: small letters need the weight.
+- **The weight is set on the font's axis** (`font-variation-settings`), because
+  the faces are declared 500 and 600. A 400 face would also have thinned every
+  small serif line that names no weight.
+- **Lora's italic files hold one weight.** The upright ones hold them all, so
+  400 costs nothing there; the last line in italics needed its own two files
+  (`lora-italic-400-*`, 23 KB Latin, 13 KB Cyrillic), as the family
+  `Lora Light`. Without them the italic stood heavier than the words above it.
+- **The grey last line stays grey.** Full ink was tried, and so was the page's
+  own stroke of the mark beside it: on home that stroke marks a link, and amber
+  by "you speak it" reads as a mistake. Igor likes the grey for its mood.
+- **In Russian that line is now the English size** on the three discipline
+  pages (78% of the title, 66% or less on a phone). It was half, a size made
+  for home's three names, and "чем на нём говорите" turns the whole sentence.
+- **Lines stand a little further apart:** 1.05 in the titles, where "p" stood
+  about 1px over "b" on the climbing page, and 1.07 in the contact headline,
+  where "g" nearly met "i". The message button moves down by 10 to 23px at
+  1280x800 and stays on the first screen. At 1024x768 the Russian English page
+  had only 7px to spare, so on desktop screens under 800px high the gaps
+  around a discipline page's title are 4vh, not 5vh.
+- **Under 390px a page's title shrinks with the column** (`.hero--page`), so
+  every smaller phone breaks it where a 390px one does. It used to stop at 40px:
+  at 360px "Вы" stood alone over "проигрываете", and on the narrowest phones
+  "Прилагательное" lost its last letters. A written line wider than 8.7em needs
+  a new divisor.
+- **Measure line breaks on the built pages** (`build.sh`, then `dist/`), not on
+  the source: only the build glues a dash and a one-letter word to their
+  neighbour, so the source shows breaks no reader sees.
+- Source Serif 4 was the other finalist (`feature/try-type-source-serif`).
+
+## The reviews come sooner (2027-01-02, `feature/reviews-higher`)
+
+Igor asked whether the reviews should stand closer to the top. Measured on the
+live site, in screens on a phone: home 4.4, climbing 7.5, English 2.2 (one
+review under the opening since 2027-01-01), chess has none.
+
+- **Climbing:** Vlad's review stands straight after the opening, whole, at 1.7.
+  Of the seven it has the clearest result (6a+ to 7a in eight months), says why
+  it worked and is the shortest of those with a grade. Moved, not copied: the
+  row keeps the other six and now opens with Nastya's. The block is the English
+  page's `#said`; nothing new in the CSS or `main.js`. It was first built on
+  `feature/results-first`, with home text that has been replaced since.
+- **Home:** the reviews follow the three doors, at 3.4. The photo strip and the
+  notes strip, which stood between, moved after them into a section of their own
+  (`#work`, unnumbered): both lead away from the page. Not above the doors:
+  choosing is home's job, and the reviews there are all from English students.
+- **English** stays as it is. **Chess** waits for a real review.
+
+## Home's climbing door has a result (2027-01-02, `feature/climbing-door-results`)
+
+English and chess each gave Igor's own level and his students'; climbing gave
+only his 7c. It now adds the climbing page's figure, word for word: "50+ climbers
+back from injury or up a grade". It is the longest of the three lines: two rows
+on a phone in English, three in Russian. The idea is from `feature/results-first`
+(closed unmerged: the rest of it is live or out of date). On a laptop the Russian
+door stood 15px right of the mark's stem, as "Скалолазание" is wider than the
+door's 32ch; it is centred now.
+
+## Home: a step between the title and the small print (2027-01-02, `feature/home-key-line`)
+
+Igor asked whether the big white title and the small grey words under it are too
+far apart. The contrast itself is fine: the title is 16:1 on charcoal and 13.5:1
+on cream, the grey 8:1 and 5.5:1. But on home the size and the colour dropped at
+the same moment, 90px to 17px and ink to grey, with nothing between. The
+discipline pages have a phrase in full ink inside the grey; home had none.
+
+- **The two sentences are in `--fg`, the facts stay in `--fg2`.** From 1210px the
+  sentences are 18.8 to 20px and end about level with the three links.
+- **Phones and tablets keep 17px**: at 20px the facts slid under the phone bar.
+- Tried and left: only "At first I catch them, then you do." in ink, with and
+  without weight (a line in two colours, and its "them" has lost its noun); the
+  same on a row of its own; both sentences in Lora (a second, smaller title); a
+  softer title (it looked faded, and the grey no clearer).
+
+## The name closes the page (2027-01-02, `feature/name-at-the-end`)
+
+Igor asked for a better place for the rune stone and the note on the name. They
+stood under the three doors since 2026-12-06, where the stone repeated the big
+mark above it and kept the reviews about 300px further down.
+
+- **Now they are home's last words:** after the contact links, right above
+  "Your move". The note ends on the V and the Y, and the footer's line is drawn
+  with both. Nothing a reader needs waits behind it.
+- **Tried first: between the notes strip and §02.** It reads as a loose end
+  under the notes, much as it did before 2026-12-06, and its last sentence is
+  about the mark, not the method.
+- **The price:** fewer people scroll that far, and three drawings (the table,
+  the stone, the chess clock) now follow one another.
+- `.origin__coda` and `.origin__note` are now `.namestory` and
+  `.namestory__text`, since the block has left `#origin`. The plate's paths and
+  the words are unchanged.

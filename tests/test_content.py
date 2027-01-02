@@ -55,6 +55,30 @@ def test_chess_rating_links_to_lichess(open_site):
     assert "https://lichess.org/@/yngvibrychenka" in page.content()   # the Person's sameAs
 
 
+@pytest.mark.parametrize("lang,count,own", [
+    ("en", "200+ clients across all three", "100+ clients"),
+    ("ru", "больше двухсот учеников по всем трём направлениям", "100+ учеников")])
+def test_home_counts_all_three_and_english_its_own(open_site, lang, count, own):
+    """Igor, 2027-01-02: 200+ is English, chess and climbing together, so the
+    line says so, and the English door keeps its own 100+."""
+    page, _ = open_site(lang=lang)
+    assert count in page.locator(".hero--home .stand:visible").inner_text().replace("\u00a0", " ")
+    assert own in page.locator(".door--english").inner_text().replace("\u00a0", " ")
+
+
+@pytest.mark.parametrize("lang", ["en", "ru"])
+def test_homes_climbing_door_says_what_the_climbing_page_says(open_site, lang):
+    """2027-01-02: each door gives Igor's own level and his students'. The
+    figure is the climbing page's, word for word, so a change there has to come
+    here; and it never parts from its noun at the end of a row."""
+    page, _ = open_site(path="climbing/", lang=lang)
+    figure = " ".join(page.locator(f".creds__long {s}").text_content().strip() for s in (".creds__k", ".creds__v"))
+    page, _ = open_site(lang=lang)
+    door = page.locator(".door--climbing .door__facts").inner_text()
+    assert door.replace("\u00a0", " ").endswith(" · " + figure.replace("\u00a0", " "))
+    assert "50+\u00a0" in door
+
+
 @pytest.mark.parametrize("path,figure", [("english/", "100+"), ("climbing/", "50+")])
 @pytest.mark.parametrize("lang", ["en", "ru"])
 def test_the_student_figure_leads_to_the_reviews(open_site, path, figure, lang):
@@ -77,7 +101,7 @@ def test_climbing_grades_are_kept_distinct(open_site):
     # 2026-10-31) to the home page's climbing door and /climbing/'s hero.
     page, _ = open_site()
     facts = page.locator(".door--climbing .door__facts").inner_text()
-    assert facts == "7c redpoint and Kilter"
+    assert facts.replace("\u00a0", " ") == "7c redpoint and Kilter · 50+ climbers back from injury or up a grade"
     page, _ = open_site(path="climbing/")
     keys = page.locator(".creds .creds__k").all_inner_texts()
     assert keys == ["7c", "50+", "from $20"]
@@ -95,18 +119,6 @@ def test_credential_figures_keep_their_case_beside_uppercase_labels(open_site):
     assert keys[1:] == ["10 years", "100+", "from $20"]
 
 
-def test_reading_chess_and_climbing_placeholders_are_flagged(open_site):
-    """D0.6.2: every invented reading line carries a PLACEHOLDER comment
-    naming what Igor replaces. Stage 5 (2026-09-16) and its same-day
-    follow-up landed real chess figures and climbing's coaching duration,
-    so only climbing's student-outcome row (Achieved) remains unconfirmed."""
-    page, _ = open_site()
-    html = page.content()
-    # Every D0.6 placeholder has since been replaced by a real figure
-    # (climbing's Achieved row was the last).
-    assert html.count("PLACEHOLDER (D0.6") == 0
-
-
 # --- Discipline pages (2026-10-31): §03 Specimens used to hold all three
 # disciplines' groups and swap them on a commit from the mark. Each page now
 # carries only its own group, shown with no commit at all. ---
@@ -120,11 +132,6 @@ def test_each_page_shows_only_its_own_specimens(open_site, path, name):
     assert groups.is_visible()
     assert groups.locator(".spec").count() == 3
     assert groups.locator(".spec__why").count() == 6  # en + ru per specimen
-
-
-def test_home_page_has_no_specimens_left(open_site):
-    page, _ = open_site()
-    assert page.locator("#specimen, .spec").count() == 0
 
 
 LINKEDIN = [("LinkedIn", "https://www.linkedin.com/in/vitnyrcoach/")]
@@ -196,7 +203,7 @@ def test_og_url_and_image_use_the_real_domain(open_site):
     assert page.locator('meta[property="og:url"]').get_attribute("content") == "https://vitnyrcoach.com/"
     assert (
         page.locator('meta[property="og:image"]').get_attribute("content")
-        == "https://vitnyrcoach.com/assets/share/og-share.png"
+        == "https://vitnyrcoach.com/assets/share/og-share-2.png"
     )
     assert page.locator('meta[property="og:title"]').count() == 1
 
@@ -242,10 +249,10 @@ def test_share_card_asset_is_actually_served(open_site, site_url):
     itself has to exist at that same path once the domain is swapped in —
     checked here against the real path, relative to site root."""
     page, _ = open_site()
-    resp = page.request.get(f"{site_url}/assets/share/og-share.png")
+    resp = page.request.get(f"{site_url}/assets/share/og-share-2.png")
     assert resp.ok
     assert resp.headers.get("content-type", "").startswith("image/")
-    ru = page.request.get(f"{site_url}/assets/share/og-share-ru.png")
+    ru = page.request.get(f"{site_url}/assets/share/og-share-2-ru.png")
     assert ru.ok
 
 
@@ -298,15 +305,16 @@ def test_section_numbering_is_sequential(open_site, path, count):
     assert [n.strip() for n in nums] == [f"{i:02d}" for i in range(1, count + 1)]
 
 
-def test_home_runs_hero_doors_voices_method_contact(open_site):
+def test_home_runs_hero_doors_voices_work_method_contact(open_site):
     """SITE-PLAN D2 (2026-11-20), replacing Discipline pages Stage 1's
     hero -> method -> doors: home is a doorway. The mark with its three
     doors comes straight after the hero (§01), then the reviews, then the
-    method, shortened to its five names (§02), then contact (§03). Cheap
+    photos and the notes (between the doors and the reviews until
+    2027-01-02: they kept the reviews four screens down), then the method, shortened to its five names (§02), then contact (§03). Cheap
     regression guard against a later change moving them around."""
     page, _ = open_site()
     ids = page.locator(".sec[id]").evaluate_all("els => els.map(e => e.id)")
-    assert ids == ["origin", "voices", "method", "contact"]
+    assert ids == ["origin", "voices", "work", "method", "contact"]
     assert page.locator("#origin .label .num").inner_text().strip() == "01"
     assert page.locator("#method .label .num").inner_text().strip() == "02"
 

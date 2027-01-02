@@ -117,6 +117,20 @@
   src: url(assets/fonts/lora-latin-v37.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Lora's italic at 400, for the headline's last line only (.hero__title em).
+   The upright files above hold every weight; the italic ones hold 500 alone. */
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-cyrillic-v37.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora Light'; font-style: italic; font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/lora-italic-400-latin-v37.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* cyrillic */
 @font-face {
   font-family: 'Marck Script';
@@ -915,7 +929,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 .sec > .pull:last-child > .pull__row:last-child,
 .sec > .register:last-child > tbody > tr:last-child > :is(th, td) { border-bottom: 0; }
 .specimens-group:last-child > .nstrip:last-child .nstrip__row,
-.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home §01 ends on the notes strip */
+.sec > .nstrip:last-child .nstrip__row { border-bottom: 0; }   /* home's #work ends on the notes strip */
 /* ...and with the rule it gives back its bottom padding, so the section's
    own padding is the whole gap after the last line of text, as it is after
    every other section's last block (2026-12-06: the item's padding stacked
@@ -1015,8 +1029,8 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
 /* a 52px floor on phones; the curve and the 124px cap are unchanged */
 .hero__title {
   font-size: clamp(52px, 8.6vw, 124px);
-  font-weight: 500;                  /* 600 fills Lora's serifs in at display size */
-  line-height: 1;
+  font-weight: 500;                  /* drawn at 400, see "The largest type" below */
+  line-height: 1.05;                 /* at 1, "p" stood about 1px over "b" on /climbing/ */
   letter-spacing: -.025em;           /* -.035 collided serifs on adjacent stems */
   margin: 0;
 }
@@ -1053,6 +1067,17 @@ html.js .line:nth-child(n+4) > .line__inner { animation-delay: .24s; }
 /* At 68ch the Russian intro holds the same four lines as the English one.
    Language-specific because --measure feeds other copy too. */
 html[data-lang="ru"] .stand { max-width: 68ch; }
+/* home: the years and the clients, a line of their own; above a phone's
+   width the second sentence moves down whole when it doesn't fit beside the
+   first ("потом / вы сами" at 1024px). A phone breaks there by itself, and at
+   320px the sentence is wider than the column. */
+.stand__facts { display: block; margin-top: .55em; }
+@media (min-width: 681px) { .stand__tail { display: inline-block; } }
+/* home: the two sentences in full ink, the facts under them in grey, so there
+   is a step between the 90px title and the small print (2027-01-02). Both
+   sentences, not the promise alone: its "them" is the mistakes of the first. */
+.hero--home .stand { color: var(--fg); }
+.hero--home .stand__facts { color: var(--fg2); }
 
 .scrollcue {
   display: inline-flex; align-items: center; gap: 12px;
@@ -1078,15 +1103,42 @@ html[data-lang="ru"] .hero__title    { letter-spacing: -.018em; }
 html[data-lang="ru"] .hero__title em { font-size: .5em; letter-spacing: -.010em; margin-top: .25em; }
 /* The notes' Russian endings are one or two short words (мало., нечего.,
    с занятий.), so they keep the English size instead of shrinking to half. */
+/* home: clear of the tail of "р" in "исправятся" (it was 8px away) */
+html[data-lang="ru"] .hero--home .hero__title em { margin-top: .5em; }
 html[data-lang="ru"] .hero--note .hero__title em,
 html[data-lang="ru"] .hero--notes .hero__title em { font-size: .78em; margin-top: 0; }
-/* Home on a phone: at the 52px floor the title broke into four lines with
-   «это» alone on the third (2026-12-15). It follows the column instead
-   ("Каждое плато —" is 7.73em), so it breaks where it is written to. It
-   meets the 52px at ~450px wide. */
+/* The discipline pages' last lines are short too ("просто в разных дебютах."
+   is the longest, 12.5em), so they also take the English size: at half, the
+   grey line that turns the sentence was hard to notice (2027-01-02). On a
+   phone it follows the column. */
+html[data-lang="ru"] .hero--discipline .hero__title em { font-size: .78em; margin-top: .04em; }
+@media (max-width: 680px) {
+  html[data-lang="ru"] .hero--discipline .hero__title em { font-size: min(.66em, calc((100vw - 2 * var(--gut)) / 12.9)); }
+}
+/* The largest type is drawn at 400 (2027-01-02): the page titles, the contact
+   headline and the footer's line. Everything smaller keeps 500. Set on the
+   font's axis, not with font-weight: the faces are declared 500 and 600, and a
+   400 face would also thin every small serif line that names no weight. */
+.hero__title, .sec--contact:not(.sec--contact-note) .contact__big, .foot__line { font-variation-settings: "wght" 400; }
+.hero__title em { font-family: 'Lora Light', var(--serif); }
+/* Home on a phone: the title follows the column, so it breaks where it is
+   written to ("не исправятся." is 7.03em, "fix themselves." 6.61em; a longer
+   headline needs a new divisor). It meets the 52px at ~400px wide. */
 @media (max-width: 479.98px) {
-  html[data-lang="ru"] .hero--home .hero__title { font-size: min(52px, calc((100vw - 2 * var(--gut)) / 7.8)); }
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, .6em); }
+  html[data-lang="ru"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 7.15)); }
+  html[data-lang="en"] .hero--home .hero__title { font-size: min(var(--h1-cap, 52px), calc((100vw - 2 * var(--gut)) / 6.75)); }
+}
+/* The three links stand on one row on a phone (19.5em and 11.9em of their
+   own size with the strokes). On two rows "скалолазание" sat 26px under "Английский", too
+   close for a finger once they showed as links (2027-01-02). */
+@media (max-width: 680px) {
+  .hero--home .hero__title em, html[data-lang="ru"] .hero--home .hero__title em { margin-top: .3em; }
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: min(26px, calc((100vw - 2 * var(--gut)) / 19.85)); }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: min(.78em, calc((100vw - 2 * var(--gut)) / 12.15)); }
+  /* a 44px finger area: the mask grows upwards only, so the rise stays hidden */
+  .hero--home .line:last-child { padding-top: 18px; margin-top: -18px; }
+  .hero__door { position: relative; }
+  .hero__door::before { content: ""; position: absolute; inset: -24px 0 -8px; }
 }
 html[data-lang="ru"] .sec__head h2   { letter-spacing: -.010em; }
 html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
@@ -1114,12 +1166,21 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
 }
 /* A short phone (iPhone SE: 553px between Safari's bars): the title a step
    smaller and everything closer, or the message bar cuts the face at the
-   eyes (2026-12-25). The English line of links then fits on one row. */
+   eyes (2026-12-25). */
 @media (max-width: 680px) and (max-height: 600px) {
   .hero--home { padding-top: calc(var(--head) + 10px); }
   .hero--home, .hero--home > .hero__head { gap: 12px; }
+  .hero--home { --h1-cap: 43px; }
   .hero--home .hero__title { font-size: 43px; }
-  html[data-lang="en"] .hero--home .hero__title em { font-size: .68em; }
+}
+/* The line over the title says he teaches ("Coach in Yerevan & online"), and
+   at .1em it is 324px of Inter: closer letters keep it on one row down to
+   360px. Narrower, it takes two, without the stroke between them. */
+@media (max-width: 389.98px) { .hero--home .eyebrow { letter-spacing: .055em; } }
+@media (max-width: 359.98px) {
+  .hero--home .eyebrow { row-gap: 0; }
+  .hero--home .eyebrow .sep { display: none; }
+  .hero--home .eyebrow > :last-child { flex-basis: 100%; }
 }
 /* .hero__head holds the eyebrow and the title together, so the portrait
    beside them can't pull them apart. Its gap is .hero's own. */
@@ -1152,7 +1213,7 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
     grid-template-areas:
       "head  face"
       "stand face"
-      "cue   .";
+      "cue   face";
     align-content: center;
     column-gap: var(--face-gap);
     row-gap: 28px;
@@ -1165,11 +1226,36 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .hero--home > .hero__foot { display: contents; }
   .hero--home .stand { grid-area: stand; align-self: start; }
   .hero--home .scrollcue { grid-area: cue; justify-self: start; }
+  /* the years and the clients are one line of 724px in Russian: the whole
+     column, or the stand-in font breaks it and the text jumps as Inter lands */
+  html[data-lang="ru"] .hero--home .stand { max-width: none; }
   /* RU's trifecta line at the global .5em is 9.04em of the title size,
-     past the 8.6 the column allows, so it wrapped inside its mask. .46em
-     brings it to 8.32 and keeps the title itself the same size in both
-     languages. */
-  html[data-lang="ru"] .hero--home .hero__title em { font-size: .46em; }
+     past the 8.6 the column allows, so it wrapped inside its mask. With the
+     strokes the row is 19.5 of its own ems in Russian and 11.9 in English:
+     these two bring both to about 8.4, and the title itself stays the same
+     size in both languages. */
+  html[data-lang="ru"] .hero--home .hero__title em { font-size: .43em; }
+  html[data-lang="en"] .hero--home .hero__title em { font-size: .7em; }
+}
+/* From here the pitch is two single lines in both languages, and the portrait
+   ends level with the second: it takes the height of the title and the pitch
+   (0.77 to 0.84 wide, a few pixels off its 4:5) and "Where to start" hangs
+   below. Narrower, the Russian pitch wraps and the crop would get too thin. */
+@media (min-width: 1210px) {
+  .hero--home {
+    grid-template-areas:
+      "head  face"
+      "stand face"
+      "cue   .";
+  }
+  .hero--home > .hero__portrait { position: relative; align-self: stretch; }
+  .hero--home .hero__portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
+  /* the sentences end about level with "climbing" above them. 1.55vw keeps
+     the Russian ones on one row down to 1210px; --measure would break them.
+     1.4 keeps the row as tall as it was at 17px: the portrait stretches with
+     it, and a taller row makes its crop too thin on a small laptop. */
+  .hero--home .stand { font-size: clamp(var(--fs-body), 1.55vw, 20px); line-height: 1.4; max-width: none; }
+  .hero--home .stand__facts { font-size: var(--fs-body); line-height: 1.65; }
 }
 
 /* ---------- mechanisms ---------- */
@@ -1397,21 +1483,20 @@ html[data-lang="ru"] .contact__big   { letter-spacing: -.015em; }
   .vig .eng--alt { display: none; }
 }
 
-/* §01: the note on the name, with the stone, right under the doors (it
-   used to close the section, after the photo and notes strips, far from the
-   mark it explains). A caption to the mark: on a phone the stone, then the
-   lines, centred like §01's head; from 900px one compact pair, stone then
-   text, centred in the column. The stone stays smaller than the Y above. */
-.origin__coda { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: clamp(20px, 3vw, 32px); }
-.origin__coda .origin__note { margin-top: 0; text-align: center; margin-inline: auto; max-width: 46ch; }
-.origin__coda .vig--runestone { order: -1; }
+/* The note on the name, with the stone: home's last words, after the contact
+   links and right above "Your move". On a phone the stone, then the lines,
+   centred; from 900px one compact pair, stone then text, centred in the
+   column. */
+.namestory { margin-top: clamp(56px, 8vw, 110px); display: grid; gap: clamp(20px, 3vw, 32px); }
+.namestory__text { color: var(--fg2); text-align: center; margin-inline: auto; max-width: 46ch; }
+.namestory .vig--runestone { order: -1; }
 .vig--runestone { height: clamp(140px, 36vw, 170px); justify-self: center; }
 @media (min-width: 900px) {
-  .origin__coda {
+  .namestory {
     grid-template-columns: auto minmax(0, 46ch); justify-content: center;
     column-gap: clamp(32px, 4vw, 56px); align-items: center;
   }
-  .origin__coda .origin__note { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
+  .namestory__text { grid-column: 2; grid-row: 1; text-align: left; margin-inline: 0; }
   .vig--runestone { grid-column: 1; grid-row: 1; height: clamp(160px, 15vw, 200px); }
 }
 /* §02: a frieze between the lede and the five principles; on phones it is
@@ -1820,9 +1905,13 @@ button.page-cta { -webkit-appearance: none; appearance: none; background: none; 
 .glyph__part {
   transition: fill var(--t) var(--e);
 }
-/* A thin --bg keyline, painted last, cuts a clean edge where the amber V and
-   the green stem meet, so they read as three strokes; no path is redrawn. */
-.glyph__part { stroke: var(--bg); stroke-width: 1.25px; }
+/* Both marks: the V's left half runs 3 units under the right one. Two
+   edges meeting exactly at 50 let a hair of the page through the vertex. */
+#lockClipLeft rect, #glyphClipLeft rect { width: 53px; }
+/* The strokes are the masthead's, at their full width. The pale gap under the
+   V is its own shape, painted between the stem and the V: as a stroke on the
+   parts themselves it thinned all three (2027-01-02). Half of it shows. */
+.glyph__gap { fill: none; stroke: var(--bg); stroke-width: 2.5px; }
 /* Dimmed strokes use solid per-theme tokens, not opacity, so they can't
    bleed into the stroke they overlap. */
 .glyph__part--left.is-dim,
@@ -1878,10 +1967,6 @@ html.js .origin__mark.is-in #glyphClipStem  rect { animation: glyph-draw-stem .4
   outline: 2px solid var(--ink-target); outline-offset: 8px;
 }
 
-
-
-
-.origin__note { color: var(--fg2); max-width: var(--measure); margin-top: clamp(32px, 5vw, 56px); }
 
 /* ---------- who ---------- */
 /* One edge: every row's hairline runs to the section's edge like the top
@@ -2480,6 +2565,9 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    row. Full --fg at rest so it reads as a door; the drawn underline adds to
    the focus ring, never replaces it. */
 .proof { margin-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+/* home: it opens its own section, whose top rule is the link's */
+.sec--work { padding-top: 0; }
+.sec--work > .proof:first-child { margin-top: 0; border-top: 0; }
 .proof__link {
   display: flex; align-items: center; justify-content: space-between;
   gap: 24px; position: relative;
@@ -2525,7 +2613,7 @@ html[data-lang="ru"] .view__head > h2 { letter-spacing: -.008em; }
    beside a 12px gap and the 40px arrow). The notes' title under it follows. */
 .proof > .proof__link { column-gap: 12px; }
 .proof > .proof__link .proof__text { flex: 1 1 0; line-height: 1.15; }
-html[data-lang="ru"] #origin .proof__text {
+html[data-lang="ru"] #work .proof__text {
   font-size: min(var(--fs-title), calc((100vw - 2 * var(--gut) - 52px) / 11.75));
 }
 .proof > .proof__link::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
@@ -3018,7 +3106,7 @@ html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big {
 @media (min-width: 900px) {
   .sec--contact:not(.sec--contact-note) .contact__big {
     --tail: 30px; --tail-y: 92px;
-    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.02;
+    font-size: clamp(34px, 6.4vw, 88px); line-height: 1.07;
   }
   html[data-lang="ru"] .sec--contact:not(.sec--contact-note) .contact__big { font-size: clamp(34px, 6.4vw, 88px); }
   .sec--contact:not(.sec--contact-note) .contact__cta { padding: 34px 38px 42px; }
@@ -3517,25 +3605,38 @@ html.js .collage .reveal.is-in .collage__slot {
 
 /* ==========================================================================
    Home: the way out to the discipline pages. The hero's three links, the
-   method's per-discipline lines, and the mark with a door per stroke. Amber
-   for the two V arms (English, chess), green for the stem (climbing), as
-   rules and underlines only, never as text.
+   method's per-discipline lines, and the mark with a door per stroke. At the
+   mark, amber for the two V arms (English, chess) and green for the stem
+   (climbing), as rules only, never as text.
    ========================================================================== */
 
-/* Hero: the italic line is three links. The word keeps the line's own grey;
-   on hover/focus it takes full --fg and its stroke's ink as an underline. */
-.hero__door {
-  --door-ink: var(--ink-specimen);
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: .045em;
-  text-underline-offset: .14em;
-  transition: color var(--t) var(--e), text-decoration-color var(--t) var(--e);
+/* Hero: the italic line is three links, and says so at rest (2027-01-02; it
+   showed only on hover, which a phone never has). Each name has its own stroke
+   of the mark, the one it has in the navigation below, and is in full ink.
+   The amber here is the brand's own, beside a word, never under or through
+   it: that is a mistake. Pointing at one dims the other two, as the mark does.
+   The strokes are the mark's two arms and stem, as plain lines; both sides are
+   sized, so no browser has to work the width out. */
+.hero--home .hero__title em { word-spacing: .13em; }
+.hero__door { color: var(--fg); white-space: nowrap; transition: color var(--t) var(--e); }
+.hero__stroke {
+  --stroke: var(--amber); --stroke-dim: var(--amber-dim);
+  display: inline-block; width: .54em; height: .54em; margin-right: .17em; overflow: visible;
+  fill: none; stroke: var(--stroke); stroke-width: 10; stroke-linecap: round;
+  transition: stroke var(--t) var(--e);
 }
-.hero__door[data-discipline="climbing"] { --door-ink: var(--ink-target); }
-.hero__door:hover,
-.hero__door:focus-visible { color: var(--fg); text-decoration-color: var(--door-ink); }
+.hero__door[data-discipline="climbing"] .hero__stroke {
+  --stroke: var(--green); --stroke-dim: var(--green-dim);
+  width: .156em; margin-right: .24em;   /* further off, or it reads as an "l" */
+}
+/* the mask would cut the top off the focus ring */
+.line:has(.hero__door:focus-visible) { overflow: visible; }
+.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) { color: var(--fg2); }
+.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) .hero__stroke { stroke: var(--stroke-dim); }
+@media (hover: hover) {
+  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) { color: var(--fg2); }
+  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) .hero__stroke { stroke: var(--stroke-dim); }
+}
 
 /* §02 the mark, centred, with its three doors. Phones: the mark first, then
    the doors as a big-type index. >=900px: each door in its stroke's corner —
@@ -3624,12 +3725,12 @@ html.js .collage .reveal.is-in .collage__slot {
   .door--chess { grid-area: ch; justify-self: start; }
   .door--climbing {
     grid-area: cl; justify-self: center; justify-items: center; text-align: center;
+    justify-content: center;   /* "Скалолазание" is wider than the 32ch: it spills evenly, not to the right */
     padding-top: clamp(12px, 1.6vw, 24px);
   }
   .door--climbing .door__name { justify-self: center; }
   .door--climbing .door__name::after { transform-origin: center; }
 }
-.sec--doors .origin__coda { margin-top: clamp(56px, 8vw, 110px); }
 
 /* ==========================================================================
    Discipline pages: the parts a discipline page has that home doesn't.
@@ -3643,6 +3744,13 @@ html.js .collage .reveal.is-in .collage__slot {
 /* Hero: the home hero's line-mask title and its timing, smaller, because a
    discipline page's H1 is a sentence, not three words. */
 .hero--page .hero__title { font-size: clamp(40px, 6vw, 88px); }
+/* Under 390px the title shrinks with the column, so a small phone breaks it
+   where a 390px one does. At a fixed 40px, "Вы" stood alone over "проигрываете"
+   at 360px and "Прилагательное" was cut off at 344px (2027-01-02). The widest
+   written line that fits at 390px, "Change the subject,", is 8.7em. */
+@media (max-width: 680px) {
+  .hero--page .hero__title { font-size: min(clamp(40px, 6vw, 88px), calc((100vw - 2 * var(--gut)) / 8.75)); }
+}
 /* Not a full-screen statement like the home hero: the offer and the CTA
    have to be on the first screen at 1280x800, so the hero sizes to its
    content and starts right under the masthead. */
@@ -3681,6 +3789,11 @@ html.js .collage .reveal.is-in .collage__slot {
   html[data-lang="ru"] .hero--discipline .hero__title {
     font-size: min(6vw, 88px, calc((min(100vw, var(--maxw)) - 2 * var(--gut) - var(--face-w) - var(--face-gap)) / 11.2));
   }
+}
+/* A 768px-high screen: the Russian English page's message button ended 11px
+   below it once the title's lines stood further apart (2027-01-02). */
+@media (min-width: 900px) and (max-height: 799.98px) {
+  .hero--discipline { row-gap: clamp(24px, 4vh, 60px); }
 }
 .page-hero__foot { align-items: end; }
 .page-hero__text { display: grid; gap: clamp(24px, 3vw, 36px); }
@@ -3810,6 +3923,28 @@ html.js .collage .reveal.is-in .collage__slot {
    beside it, since amber would call it a mistake and a grey one would
    double the lines between the cards. */
 .mech__here { margin-top: 1.1em; color: var(--fg2); }
+
+/* Under the cards: the four steps a mistake goes through. The line over each
+   is amber while the mistake still gets out (1, 2) and green once it doesn't
+   (3, 4); the numeral takes the same ink, large enough for an accent. Two by
+   two on a phone, one row from 720px. */
+.steps { margin-top: clamp(36px, 4.5vw, 64px); }
+.steps__head {
+  margin: 0 auto; max-width: var(--measure); text-align: center; text-wrap: balance;
+  font-family: var(--serif); font-size: var(--fs-serif-s); font-weight: 400; line-height: 1.3;
+}
+.steps__row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px;
+  margin: clamp(20px, 2.4vw, 32px) 0 0; padding: 0; list-style: none; counter-reset: step;
+}
+.steps__row > li { --step: var(--ink-specimen); counter-increment: step; border-top: 2px solid var(--step); padding-top: 10px; }
+.steps__row > li:nth-child(n + 3) { --step: var(--ink-target); }
+.steps__row > li::before {
+  content: counter(step); display: block; margin-bottom: 2px;
+  font-family: var(--serif); font-size: 28px; line-height: 1.2; color: var(--step);
+}
+@media (max-width: 719.98px) { .steps__head { margin-inline: 0; text-align: left; } }
+@media (min-width: 720px) { .steps__row { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 32px); } }
 
 /* The method section closes on a photo drawn as an engraving, edge to edge
    (tools/engraving/photo.py). The files are transparent and carry the theme's

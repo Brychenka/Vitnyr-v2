@@ -161,7 +161,7 @@ def test_the_level_test_keeps_its_answers_across_the_switch(edge, reader):
     assert page.locator("h2").first.inner_text() == "Чем вы занимаетесь?"
     page.evaluate("localStorage.removeItem('vitnyr-test-v2')")
     page.reload()
-    assert page.locator("h1").inner_text().startswith("Каждое плато")
+    assert page.locator("h1").inner_text().startswith("Ошибки сами")
     assert page.locator(".tools__hint").get_attribute("href") == "/english/?lang=ru#contact"
     assert not page.errors
 

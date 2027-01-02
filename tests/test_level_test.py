@@ -22,7 +22,10 @@ LOCK = 430   # an answer ignores taps for 400ms, so a double click can't answer 
 
 
 def tap(page, selector):
-    page.wait_for_timeout(LOCK)
+    """A tap by a reader who took their time. The page's clock moves on instead
+    of the test waiting: the waits were nearly all of a sitting's 35 seconds.
+    The double-click test below waits for real."""
+    page.evaluate("ms => { const now = Date.now; Date.now = () => now() + ms; }", LOCK)
     page.locator(selector).first.click()
 
 
@@ -236,6 +239,9 @@ def test_a_double_click_answers_one_word(open_site):
     page.wait_for_timeout(LOCK)
     page.locator("[data-rf='1']").dblclick()
     assert len(page.evaluate(STATE)["rf"]) == 1
+    page.wait_for_timeout(LOCK)                       # and the next word can be answered by itself
+    page.locator("[data-rf='1']").click()
+    assert len(page.evaluate(STATE)["rf"]) == 2
 
 
 def test_answers_survive_a_reload_and_a_language_switch(open_site):
@@ -398,7 +404,7 @@ def test_it_runs_when_the_animation_scripts_never_arrive(open_site):
     assert page.locator("[data-field=it]").is_visible()
 
 
-@pytest.mark.parametrize("lang,start", [("en", "Every plateau"), ("ru", "Каждое плато")])
+@pytest.mark.parametrize("lang,start", [("en", "Mistakes don’t"), ("ru", "Ошибки сами")])
 @pytest.mark.parametrize("viewport", [WIDE, NARROW])
 def test_the_opening_screen(open_site, lang, start, viewport):
     page, _ = open_site(path=PATH, lang=lang, viewport=viewport, has_touch=viewport is NARROW)
@@ -473,7 +479,7 @@ def test_the_page_has_no_footer_down_its_sides(open_site, theme, viewport):
 
 def test_the_opening_screen_reads_without_scripts(open_site):
     page, _ = open_site(path=PATH, java_script_enabled=False)
-    assert page.locator("h1").inner_text().startswith("Every plateau")
+    assert page.locator("h1").inner_text().startswith("Mistakes don’t")
     assert "needs JavaScript" in page.locator("main").inner_text()
 
 

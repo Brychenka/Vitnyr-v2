@@ -231,6 +231,23 @@
   </div>
 </section>
 
+<!-- One review where it can still be read early, as on the English page: the
+     row itself is far down the page. Whole, like every climber's review, and
+     not in the row as well, so each review stands once on the page
+     (tests/test_climbing_said.py). -->
+<section class="sec said" id="said" aria-label="A climber’s words" data-label-ru="Слова ученика">
+  <figure class="said__quote reveal">
+    <p class="voice__tr" data-l="ru">Перевод с английского</p>
+    <blockquote class="voice__q">
+      <p data-l="en" data-original="en" lang="en">When I started training with Igor, I was climbing <span class="voice__was">6a+</span>. Eight months later I’m at <span class="voice__now">7a</span>. What helped most was his expertise in the way learning works and how to break moves down into chunks and <span class="nobr">in-depth</span> rehab knowledge about those goddamn elbows.</p>
+      <p data-l="ru">Когда мы с Игорем начали заниматься, мой потолок был <span class="voice__was">6a+</span>. Прошло восемь месяцев, и я лезу <span class="voice__now">7a</span>. Больше всего помогло, что он понимает, как люди вообще учатся, и умеет разложить движение по частям. И в реабилитации этих чёртовых локтей он разбирается досконально.</p>
+    </blockquote>
+    <figcaption class="voice__who">
+      <span class="voice__name" data-en="Vlad T." data-ru="Влад Т.">Vlad T.</span>
+    </figcaption>
+  </figure>
+</section>
+
 <section class="sec" id="specimen">
   <p class="label reveal"><span class="num">01</span><span data-en="Habits I fix" data-ru="Привычки, которые я исправляю">Habits I fix</span></p>
   <div class="specimens-group is-active" data-discipline-group="climbing">
@@ -299,11 +316,11 @@
 </figure>
   <ol class="mechanisms mechanisms--cards reveal" aria-labelledby="method-label">
     <li class="mechanism">
-      <h3 class="mech__name"><span data-en="Feedback loops" data-ru="Мгновенная обратная связь">Feedback loops</span></h3>
-      <p class="mech__core" data-l="en">A mistake is easiest to fix the second you make it.</p>
-      <p class="mech__core" data-l="ru">Ошибку проще всего исправить в ту секунду, когда вы её допустили.</p>
-      <p class="mech__here" data-l="en">A foot placement fixed mid-attempt changes your next go. Fixed from the ground afterwards, it’s a note you’ll forget by next session.</p>
-      <p class="mech__here" data-l="ru">Если поправить ногу прямо на трассе, следующая попытка пойдёт уже по-другому. А замечание, услышанное на земле, к следующей тренировке забудется.</p>
+      <h3 class="mech__name"><span data-en="Feedback loops" data-ru="Обратная связь">Feedback loops</span></h3>
+      <p class="mech__core" data-l="en">I catch the mistake. You fix it.</p>
+      <p class="mech__core" data-l="ru">Ошибку ловлю я. Исправляете её вы.</p>
+      <p class="mech__here" data-l="en">If I called out every foothold, you’d climb this route and make the same mistake on the next one. So I wait while you work it out.</p>
+      <p class="mech__here" data-l="ru">Если подсказывать каждую зацепку, эту трассу вы пролезете, а на следующей ошибётесь так же. Поэтому я жду, пока вы сами поймёте, в чём дело.</p>
     </li>
     <li class="mechanism">
       <h3 class="mech__name"><span data-en="Pattern recognition" data-ru="Поиск закономерностей">Pattern recognition</span></h3>
@@ -334,6 +351,19 @@
       <p class="mech__here" data-l="ru">Тренировка из одних мизеров закрепляет одно движение. Добавьте слоперы и динамику — и телу придётся выбирать, а не повторять заученное.</p>
     </li>
   </ol>
+  <!-- What the first card leads to: Igor's own four steps (LinkedIn,
+       2026-09-07). Amber while the mistake still gets out, green once it
+       doesn't. Same block on all three discipline pages, in each one's words. -->
+  <div class="steps reveal">
+    <h3 class="steps__head" data-l="en">You’ll feel your mistakes before you stop making them.</h3>
+    <h3 class="steps__head" data-l="ru">Сначала вы начнёте чувствовать свои ошибки, потом перестанете их делать.</h3>
+    <ol class="steps__row">
+    <li><span data-en="I catch it." data-ru="Ошибку ловлю я.">I catch it.</span></li>
+    <li><span data-en="You catch it just after you slip." data-ru="Ловите сами — когда уже сорвались.">You catch it just after you slip.</span></li>
+    <li><span data-en="You catch it before you move." data-ru="Ловите до движения.">You catch it before you move.</span></li>
+    <li><span data-en="It’s gone." data-ru="Ошибки больше нет.">It’s gone.</span></li>
+    </ol>
+  </div>
   <!-- A real photo drawn as an engraving (tools/engraving/photo.py), one file
        per theme: the other theme's is display: none, so it never downloads. -->
   <figure class="engraved reveal">
@@ -357,7 +387,7 @@
     <h2 class="reveal" data-l="ru">Где слабое звено?</h2>
     <div class="sec__lede">
       <p class="reveal" data-l="en">For climbers under 7a on a plateau: old injuries, technique that leaks energy, routes you can’t read, a head that gives out on lead.</p>
-      <p class="reveal" data-l="ru">Для тех, кто лазает до 7a и упёрся в плато: мешают старые травмы, техника съедает силы, трасса не читается, а на нижней сдаёт голова.</p>
+      <p class="reveal" data-l="ru">Для тех, кто лазает до 7a и застрял: мешают старые травмы, техника съедает силы, трасса не читается, а на нижней сдаёт голова.</p>
     </div>
   </div>
   <p class="rows__hint reveal"><span data-en="Spin the chain and tick what you recognise: I’ll see it in your message." data-ru="Покрутите цепь и отметьте, что вам знакомо: я увижу это в вашем сообщении.">Spin the chain and tick what you recognise: I’ll see it in your message.</span></p>
@@ -475,7 +505,8 @@
 </section>
 
 <!-- ================================================================
-     IN THEIR WORDS: seven climbers. Unnumbered, as on the home page. REAL:
+     IN THEIR WORDS: six climbers; the seventh, Vlad, is under the
+     opening. Unnumbered, as on the home page. REAL:
      all written in English and passed on by Igor (2026-12-30). Whole and in
      their words; only spelling is tidied ("exp" and "sth" spelled out, stray
      capitals and a sign-off gone). The Russian is a translation, says so, is
@@ -546,17 +577,6 @@
           </blockquote>
           <p class="voice__who">
             <span class="voice__name" data-en="Igor F." data-ru="Игорь Ф.">Igor F.</span>
-          </p>
-        </li>
-        <li class="voice">
-          <span class="voice__glyph" aria-hidden="true">“</span>
-          <p class="voice__tr" data-l="ru">Перевод с английского</p>
-          <blockquote class="voice__q">
-            <p data-l="en" data-original="en" lang="en">When I started training with Igor, I was climbing <span class="voice__was">6a+</span>. Eight months later I’m at <span class="voice__now">7a</span>. What helped most was his expertise in the way learning works and how to break moves down into chunks and in-depth rehab knowledge about those goddamn elbows.</p>
-            <p data-l="ru">Когда мы с Игорем начали заниматься, мой потолок был <span class="voice__was">6a+</span>. Прошло восемь месяцев, и я лезу <span class="voice__now">7a</span>. Больше всего помогло, что он понимает, как люди вообще учатся, и умеет разложить движение по частям. И в реабилитации этих чёртовых локтей он разбирается досконально.</p>
-          </blockquote>
-          <p class="voice__who">
-            <span class="voice__name" data-en="Vlad T." data-ru="Влад Т.">Vlad T.</span>
           </p>
         </li>
         <li class="voice">

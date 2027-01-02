@@ -199,7 +199,7 @@ def test_the_switch_works_in_the_copy_and_holds_the_row(open_site, touch):
 def test_a_drag_that_starts_on_the_switch_only_drags(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     _hold(page)
-    box = next(b for b in (f.bounding_box() for f in page.locator(".voice__flip").all())
+    box = next(b for b in (f.bounding_box() for f in page.locator(f"{BAND} .voice__flip").all())
                if 0 < b["x"] and b["x"] + b["width"] < 1000)
     loop, x = _loop(page), _x(page)
     page.mouse.move(box["x"] + 40, box["y"] + box["height"] / 2)
@@ -215,7 +215,7 @@ def test_a_drag_that_starts_on_the_switch_only_drags(open_site):
 def test_the_keyboard_reaches_every_switch_on_screen(open_site):
     page = _open(open_site, "climbing/", lang="ru")
     page.locator(FLIP).first.evaluate("b => { b.closest('.voices__band').setAttribute('tabindex', '-1'); b.closest('.voices__band').focus(); }")
-    for i in range(7):
+    for i in range(6):
         page.keyboard.press("Tab")
         page.wait_for_timeout(200)
         at = page.evaluate("""() => { const b = document.activeElement, r = b.getBoundingClientRect();
@@ -223,7 +223,7 @@ def test_the_keyboard_reaches_every_switch_on_screen(open_site):
                     document.querySelector('.voices__band').scrollLeft]; }""")
         assert at[0] == i and at[1] >= 0 and at[2] <= 1280 and at[3] == 0, at
     page.keyboard.press("Enter")
-    assert not _cyrillic(_shown(page, nth=6))
+    assert not _cyrillic(_shown(page, nth=5))
 
 
 @pytest.mark.parametrize("path", ["", "english/", "climbing/"])

@@ -225,31 +225,33 @@ def test_glyph_dim_state_is_a_solid_fill_not_partial_opacity(open_site):
     assert left.evaluate("el => getComputedStyle(el).fill") == "rgb(98, 74, 31)"  # --amber-dim
 
 
-def test_stem_no_longer_gets_an_extra_scale_on_activation(open_site):
-    """C5: the stem used to scale(1.1) on activation — an intensity of
-    feedback the two arms structurally can't match (they're clipped halves
-    of one shared path; scaling would tear the clip from the mark
-    underneath). Dropped rather than added to the arms, so colour is the one
-    channel all three hit regions carry identically."""
-    page, _ = open_site()
-    page.locator("#origin").scroll_into_view_if_needed()
-    page.locator('#origin .origin__hit[data-discipline="climbing"]').hover()
-    page.wait_for_timeout(700)
-    transform = page.locator("#origin .glyph__part--stem").evaluate(
-        "el => getComputedStyle(el).transform"
-    )
-    assert transform in ("none", "matrix(1, 0, 0, 1, 0, 0)")
-
-
-def test_glyph_parts_carry_a_bg_coloured_keyline(open_site):
-    """Alongside C5, not a separate finding: the amber V and the green stem
-    meet at a shared vertex, and two overlapping fills read as one two-tone
-    shape at exactly the seam the page's own copy calls three separate
-    strokes. A thin --bg stroke, not a change to any path coordinate, keeps
-    the seam clean."""
-    page, _ = open_site(theme="dark")
-    stroke = page.locator("#origin .glyph__part--stem").evaluate("el => getComputedStyle(el).stroke")
-    assert stroke == "rgb(23, 19, 16)"  # --bg on charcoal
+def test_the_big_mark_is_the_mastheads_mark(open_site):
+    """Igor, 2027-01-02: the two differed where the green ends. The big one had
+    the stem over the V and a --bg outline on every stroke; the original is the
+    stem first, the V over it, at full width. Home keeps one thing of its own,
+    a pale gap between the two, as a separate shape."""
+    page, _ = open_site(reduced_motion=True)
+    marks = page.evaluate("""() => {
+        const strokes = (sel, v) => [...document.querySelectorAll(sel)].map(e => {
+            const shape = e.tagName === 'use' ? document.querySelector(e.getAttribute('href')) : e;
+            const c = getComputedStyle(e);
+            return [shape.getAttribute('d'), c.fill, c.stroke];
+        });
+        return [strokes('.masthead .lockmark__part'), strokes('#origin .glyph__part')];
+    }""")
+    assert len(marks[0]) == 3 and marks[0] == marks[1], marks
+    assert marks[1][0][0].startswith("M 44.5 50"), "the stem is painted first"
+    order = page.evaluate("""() => [...document.querySelectorAll('#origin .glyph > use, #origin .glyph > path')]
+        .map(e => e.getAttribute('class').split('--').pop())""")
+    assert order == ["stem", "glyph__gap", "left", "right"], order
+    gap = page.locator("#origin .glyph__gap").evaluate(
+        "el => { const c = getComputedStyle(el), b = getComputedStyle(document.body).backgroundColor; return [c.fill, c.stroke === b, c.strokeWidth]; }")
+    assert gap == ["none", True, "2.5px"], gap
+    # the V's halves overlap, or a hair of the page shows between them
+    for clip in ("lockClip", "glyphClip"):
+        box = {side: page.locator(f"#{clip}{side} rect").evaluate("el => { const b = el.getBBox(); return [b.x, b.width]; }")
+               for side in ("Left", "Right")}
+        assert box["Left"] == [0, 53] and box["Right"][0] == 50, box
 
 
 def _progress_scale_x(page):
@@ -800,8 +802,8 @@ def test_origin_mark_holds_still_for_the_hover_states(open_site):
     is-active/is-dim states. Focusing a hit-region after the draw lights that
     stroke without disturbing the (now full) clip geometry."""
     page, _ = open_site()
-    # the mark itself: #origin also holds the notes strip and the name story,
-    # so scrolling to the section centres a point well below the mark
+    # the mark itself: #origin also holds the head and the doors' words, so
+    # scrolling to the section can centre a point away from the mark
     page.locator("#origin .doors__mark").scroll_into_view_if_needed()
     # D2.5: the draw only starts once the hero has landed (event, or the
     # sequence's own fallback timeout) — wait for that handoff first.
