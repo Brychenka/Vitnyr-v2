@@ -10569,6 +10569,31 @@ discipline pages have a phrase in full ink inside the grey; home had none.
   same on a row of its own; both sentences in Lora (a second, smaller title); a
   softer title (it looked faded, and the grey no clearer).
 
+## A stronger grey, and the next step in ink (2027-01-02, `feature/stronger-grey`)
+
+Igor asked whether a grey menu and grey small print are right beside letters this
+big and black. The order is right: blurred, the title, the portrait and the three
+subjects come first. The grey itself was weak: 5.45:1 on cream, under labels of 11
+to 13px. Of ten well-made sites measured the same day, eight have a clearly
+darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
+Most use a grey like the old one for side notes, but here it also carries the
+discipline pages' main paragraph.
+
+- **`--fg2` is `#494E4F` on cream (7.1:1) and `#B8BBB9` on charcoal (9.5:1)**, from
+  `#5A5F60` and `#A8ABA9` (5.45 and 8:1). Same hue, every page.
+- **`.scrollcue` ("Where to start", and the same link on chess and climbing) is in
+  `--fg`**: it is a step to take, and the English page's links of that size
+  already were. Its hover keeps the arrow's nudge.
+- **The title's italic line keeps the old grey, as `--fg2-large`** (Igor's pick of
+  three). The first build darkened it with the rest, and "you speak it." sat too
+  close to the black lines above it. The same ink looks darker on a big letter's
+  thick strokes than on a small one's, so one grey can't serve both. Home's three
+  subjects fade to it too, when one of them is pointed at. Nothing else uses it.
+- **Not a black menu:** the title still leads with one, but ink in the masthead
+  already marks the page you are on.
+- The share cards' pictures keep the old grey: at 30px it reads, and a new
+  picture needs a new file name.
+
 ## The name closes the page (2027-01-02, `feature/name-at-the-end`)
 
 Igor asked for a better place for the rune stone and the note on the name. They
@@ -10636,6 +10661,36 @@ Since 2027-01-02 the subject names the discipline, as the Telegram message does:
 "Free trial chess lesson", "Free trial climbing session". A letter with nothing
 ticked said only "Free trial lesson". Home names none; the notes follow their
 shelf.
+
+## The page rests (2027-01-02, `feature/smoother-pages`)
+
+Igor asked for the site's speed to be checked with different measures. Loading
+had been tuned four times; this pass looked at what happens afterwards, on the
+deploy build with the CPU slowed 4x.
+
+- **The one real waste: the page never rested.** Lenis and the reviews row each
+  had a listener on GSAP's ticker for the whole visit, so every open page woke
+  on every frame (60 a second, 120 on a fast screen), and GSAP, which stops its
+  ticker when nobody listens, never could. On a phone Lenis had nothing to do at
+  all: touch scrolls natively. Now Lenis is ticked only while it eases a scroll,
+  and the row only near the screen. Nothing moves differently.
+- **A stopped clock has to be reset.** Lenis counts from its last tick, so after
+  a rest the first step would be seconds long and the scroll would jump to its
+  end: `lenis.time = 0` at every start.
+- **Already good, left alone:** first text in 0.7-0.9s (phone, 1.6 Mbit/s,
+  150 ms) and 0.2s on a second visit, layout shift 0, hardly a dropped frame in
+  a phone's scroll, 24-72 ms from a tap to its answer, and nothing left behind by
+  opening and closing the photo view fifteen times.
+- **Not done:** home's portrait at a lower quality (16 KB, but it is his face),
+  and one italic file in place of two (the headline's last line needs the 400).
+- **`tests/test_speed.py`** keeps it: each page rests, the wheel still eases
+  after a rest, the row drifts and stops, and a page's weight and layout shift
+  stay under a limit.
+- **Two traps in measuring.** Playwright's `channel="chromium"` runs headless at
+  30 frames a second, on a blank page too; the default headless shell runs at
+  60. And its Python `wait_for_function` took a promise for a yes, so the first
+  version of the test passed on the old script.
+- No Safari and no real phone was measured.
 
 ## Email by the button, in Russian (2027-01-02, `feature/email-by-the-button`)
 

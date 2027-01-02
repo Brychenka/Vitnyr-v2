@@ -222,6 +222,9 @@ styles on hideable elements use `:not([hidden])`.
 Two fixed pairs, swapped wholesale by `data-theme`:
 
 - `--bg`/`--fg`/`--fg2`/`--rule`: the theme pair (cream, or charcoal).
+- `--fg2-large` is the softer grey of the title's big italic line (and of home's
+  three subjects as they fade), nothing else: the same grey looks darker on
+  thick strokes (2027-01-02).
 - `--amber` = the specimen (the mistake under examination), `--green` = the
   target (the correct form, interaction, an outcome). Use the semantic
   names `--ink-specimen` / `--ink-target` in component CSS.

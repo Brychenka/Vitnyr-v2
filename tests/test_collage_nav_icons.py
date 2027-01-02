@@ -127,7 +127,7 @@ def test_icon_glyphs_are_pasted_verbatim_from_the_handoff(open_site):
             assert icons.nth(i).locator("svg").get_attribute("viewBox") == "0 0 24 24"
 
 
-@pytest.mark.parametrize("scheme,expected_fg2", [("dark", "rgb(168, 171, 169)"), ("light", "rgb(90, 95, 96)")])
+@pytest.mark.parametrize("scheme,expected_fg2", [("dark", "rgb(184, 187, 185)"), ("light", "rgb(73, 78, 79)")])
 def test_icons_use_the_theme_ink_token_no_new_colour(open_site, scheme, expected_fg2):
     """No colour value in the handoff except currentColor/none — the glyph's
     rendered colour must trace to --fg2, the same token every other .tool
