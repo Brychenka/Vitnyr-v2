@@ -10569,24 +10569,6 @@ discipline pages have a phrase in full ink inside the grey; home had none.
   same on a row of its own; both sentences in Lora (a second, smaller title); a
   softer title (it looked faded, and the grey no clearer).
 
-## The name closes the page (2027-01-02, `feature/name-at-the-end`)
-
-Igor asked for a better place for the rune stone and the note on the name. They
-stood under the three doors since 2026-12-06, where the stone repeated the big
-mark above it and kept the reviews about 300px further down.
-
-- **Now they are home's last words:** after the contact links, right above
-  "Your move". The note ends on the V and the Y, and the footer's line is drawn
-  with both. Nothing a reader needs waits behind it.
-- **Tried first: between the notes strip and §02.** It reads as a loose end
-  under the notes, much as it did before 2026-12-06, and its last sentence is
-  about the mark, not the method.
-- **The price:** fewer people scroll that far, and three drawings (the table,
-  the stone, the chess clock) now follow one another.
-- `.origin__coda` and `.origin__note` are now `.namestory` and
-  `.namestory__text`, since the block has left `#origin`. The plate's paths and
-  the words are unchanged.
-
 ## A stronger grey, and the next step in ink (2027-01-02, `feature/stronger-grey`)
 
 Igor asked whether a grey menu and grey small print are right beside letters this
@@ -10611,6 +10593,59 @@ discipline pages' main paragraph.
   already marks the page you are on.
 - The share cards' pictures keep the old grey: at 30px it reads, and a new
   picture needs a new file name.
+
+## The name closes the page (2027-01-02, `feature/name-at-the-end`)
+
+Igor asked for a better place for the rune stone and the note on the name. They
+stood under the three doors since 2026-12-06, where the stone repeated the big
+mark above it and kept the reviews about 300px further down.
+
+- **Now they are home's last words:** after the contact links, right above
+  "Your move". The note ends on the V and the Y, and the footer's line is drawn
+  with both. Nothing a reader needs waits behind it.
+- **Tried first: between the notes strip and §02.** It reads as a loose end
+  under the notes, much as it did before 2026-12-06, and its last sentence is
+  about the mark, not the method.
+- **The price:** fewer people scroll that far, and three drawings (the table,
+  the stone, the chess clock) now follow one another.
+- `.origin__coda` and `.origin__note` are now `.namestory` and
+  `.namestory__text`, since the block has left `#origin`. The plate's paths and
+  the words are unchanged.
+
+## Three small fixes (2027-01-02, `feature/small-fixes-january`)
+
+- **The author line on chess and climbing notes links to their page**, as the
+  English notes' has since 2026-12-19: "chess coach in Yerevan", "climbing coach
+  in Yerevan" (`byline()` in `tools/notes/build.py`). Nothing else in a note's
+  text led there.
+- **The footer has no year.** It said "© 2026" on every page into 2027. A year
+  isn't needed, and one written by hand goes stale each January: "© Igor
+  Shatsev · Vitnyr".
+- **Instagram's line on climbing** says "Climbing, and coming back from injury"
+  («Скалолазание и возвращение после травм»). "Tendon and nerve rehab" read
+  like medical treatment.
+
+Looked at and left alone: climbing reviews on home (a climber meets Vlad's one
+tap later, and the row is English's), and hiding "I teach school students too"
+behind the switch (it is how a parent learns the switch is for them).
+
+## The contact section speaks to a parent (2027-01-02, `feature/for-my-child`)
+
+After "For my child" in §03 the contact section went on talking to an adult
+student. English swapped only the smaller first step (2026-12-26); "Trial
+lesson" still said "your mistakes" and "What to write" asked about work and
+calls. Chess swapped nothing: "one game you lost", "where your games go wrong".
+
+- Each part that differs now has a twin, `data-for="me"` / `data-for="child"`,
+  in the smaller first step and in `.terms`; the switch in `main.js` looks in
+  the whole `.contact__text`. Without JS the reader's own version shows.
+- **Chess asks a parent for any game the child lost**, not one "from a winning
+  position": a parent who doesn't play can't tell which that is.
+- The chess trial keeps its words. What happens in a chess or climbing trial is
+  still Igor's to say, so neither page describes it.
+- The sentence about children stays in the English page's own version, for the
+  parent who never touches the switch.
+- Drafts for Igor, both languages. Tests: `tests/test_chain.py`.
 
 ## Email carries the message (2026-12-26, `feature/email-carries-message`)
 

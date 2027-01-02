@@ -38,6 +38,12 @@ def test_footer_is_the_same_on_all_four_pages():
         assert norm(path) == base, f"{path}: footer has drifted from index.html's"
 
 
+def test_the_footer_has_no_year_to_go_stale():
+    """It said "© 2026" on every page into 2027 (2027-01-02)."""
+    for f in [*ROOT.glob("*.html"), *ROOT.glob("*/index.html"), *ROOT.glob("*/*/index.html")]:
+        assert not re.search(r"©\s*20\d\d", f.read_text()), f.relative_to(ROOT)
+
+
 def test_masthead_is_the_same_on_all_four_pages():
     def norm(path):
         h = _common(_block(path, r'<header class="masthead">.*?</header>'))
