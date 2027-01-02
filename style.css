@@ -237,6 +237,8 @@
   --green:  #3D6543;
   --fg:     #1D2224;
   --fg2:    #494E4F;
+  /* the same grey as it looks on thick strokes: the title's second voice only */
+  --fg2-large: #5A5F60;
   /* Tuned to about 2:1 on cream so the hairline survives a real screen; the
      dark block tunes its own. */
   --rule:   rgba(29,34,36,0.33);
@@ -364,6 +366,7 @@
   --green:  #4C7A52;
   --fg:     #F2EFE8;
   --fg2:    #B8BBB9;
+  --fg2-large: #A8ABA9;
   --rule:   rgba(242,239,232,0.235);   /* tuned to about 2:1 against this ground */
   --amber-text: var(--amber);   /* ink amber already clears 4.5:1 as text on charcoal (4.9:1) */
   --green-text: #578C5E;         /* ink green fails 4.5:1 here (3.58:1); same hue lightened to exactly 4.5:1 */
@@ -1039,7 +1042,7 @@ html[data-theme="dark"] .themeswitch svg { transform: rotate(180deg); }
   font-style: italic; font-weight: 500;
   font-size: .78em;                 /* longest line in the hero — keep it in bounds */
   letter-spacing: -.02em;
-  color: var(--fg2);
+  color: var(--fg2-large);
 }
 /* The mask needs room for descenders (g, q, y) — the negative margin gives
    the padding back so line spacing is unchanged. */
@@ -3335,6 +3338,7 @@ html:not([data-theme="dark"]) .foot {
   --green:  #4C7A52;
   --fg:     #F2EFE8;
   --fg2:    #B8BBB9;
+  --fg2-large: #A8ABA9;
   --rule:   rgba(242,239,232,0.235);
   --amber-text: var(--amber);
   --green-text: #578C5E;
@@ -3346,6 +3350,7 @@ html[data-theme="dark"] .foot {
   --green:  #3D6543;
   --fg:     #1D2224;
   --fg2:    #494E4F;
+  --fg2-large: #5A5F60;
   --rule:   rgba(29,34,36,0.33);
   --amber-text: #8C631D;
   --green-text: var(--green);
@@ -3629,10 +3634,10 @@ html.js .collage .reveal.is-in .collage__slot {
 }
 /* the mask would cut the top off the focus ring */
 .line:has(.hero__door:focus-visible) { overflow: visible; }
-.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) { color: var(--fg2); }
+.hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) { color: var(--fg2-large); }
 .hero__title:has(.hero__door:focus-visible) .hero__door:not(:focus-visible) .hero__stroke { stroke: var(--stroke-dim); }
 @media (hover: hover) {
-  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) { color: var(--fg2); }
+  .hero__title:has(.hero__door:hover) .hero__door:not(:hover) { color: var(--fg2-large); }
   .hero__title:has(.hero__door:hover) .hero__door:not(:hover) .hero__stroke { stroke: var(--stroke-dim); }
 }
 

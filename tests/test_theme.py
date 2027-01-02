@@ -142,6 +142,28 @@ def test_small_grey_reads_at_7to1_and_the_next_step_is_in_ink(open_site, scheme,
     )
 
 
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("path", ["english/", "chess/", "climbing/", "notes/", "english/test/"])
+def test_the_titles_italic_line_is_softer_than_the_small_grey(open_site, scheme, path):
+    """One grey looks darker on big strokes than on small ones, so the title's
+    second voice has a softer one (Igor's pick of three, 2027-01-02)."""
+    page, _ = open_site(theme=scheme, path=path)
+    line, soft, small = page.evaluate("""() => {
+        const of = v => {
+            const e = document.createElement('i');
+            e.style.color = v;
+            document.body.append(e);
+            const c = getComputedStyle(e).color;
+            e.remove();
+            return c;
+        };
+        const em = [...document.querySelectorAll('.hero__title em')].find(e => e.checkVisibility());
+        return [getComputedStyle(em).color, of('var(--fg2-large)'), of('var(--fg2)')];
+    }""")
+    assert line == soft
+    assert soft != small
+
+
 # --- SITE-PLAN C7 (2026-11-20): the OS decides on every page, not just home,
 # and a stored choice carries across pages (the 404 included). ---
 

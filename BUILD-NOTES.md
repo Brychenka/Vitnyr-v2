@@ -10600,6 +10600,11 @@ darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
 - **`.scrollcue` ("Where to start", and the same link on chess and climbing) is in
   `--fg`**: it is a step to take, and the English page's links of that size
   already were. Its hover keeps the arrow's nudge.
+- **The title's italic line keeps the old grey, as `--fg2-large`** (Igor's pick of
+  three). The first build darkened it with the rest, and "you speak it." sat too
+  close to the black lines above it. The same ink looks darker on a big letter's
+  thick strokes than on a small one's, so one grey can't serve both. Home's three
+  subjects fade to it too, when one of them is pointed at. Nothing else uses it.
 - **Not a black menu:** the title still leads with one, but ink in the masthead
   already marks the page you are on.
 - The share cards' pictures keep the old grey: at 30px it reads, and a new
