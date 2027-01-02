@@ -4128,10 +4128,11 @@ html.js .collage .reveal.is-in .collage__slot {
   margin-inline: .5em;
 }
 
-/* The trap letters: a specimen-ink underline, non-text ink, so the letters
-   themselves keep body contrast. */
+/* The trap: the Russian word or the English letters to look at. Nothing in it
+   is wrong, so its underline is the grey of the quiet text, not the amber of a
+   mistake; the letters themselves keep body contrast. */
 .hit {
-  text-decoration: underline; text-decoration-color: var(--ink-specimen);
+  text-decoration: underline; text-decoration-color: var(--fg2);
   text-decoration-thickness: 2px; text-underline-offset: .28em;
 }
 
