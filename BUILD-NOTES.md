@@ -10587,6 +10587,24 @@ mark above it and kept the reviews about 300px further down.
   `.namestory__text`, since the block has left `#origin`. The plate's paths and
   the words are unchanged.
 
+## The contact section speaks to a parent (2027-01-02, `feature/for-my-child`)
+
+After "For my child" in §03 the contact section went on talking to an adult
+student. English swapped only the smaller first step (2026-12-26); "Trial
+lesson" still said "your mistakes" and "What to write" asked about work and
+calls. Chess swapped nothing: "one game you lost", "where your games go wrong".
+
+- Each part that differs now has a twin, `data-for="me"` / `data-for="child"`,
+  in the smaller first step and in `.terms`; the switch in `main.js` looks in
+  the whole `.contact__text`. Without JS the reader's own version shows.
+- **Chess asks a parent for any game the child lost**, not one "from a winning
+  position": a parent who doesn't play can't tell which that is.
+- The chess trial keeps its words. What happens in a chess or climbing trial is
+  still Igor's to say, so neither page describes it.
+- The sentence about children stays in the English page's own version, for the
+  parent who never touches the switch.
+- Drafts for Igor, both languages. Tests: `tests/test_chain.py`.
+
 ## Email carries the message (2026-12-26, `feature/email-carries-message`)
 
 "or by email" opened an empty letter whatever was ticked. `updateCta()` now

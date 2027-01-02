@@ -168,6 +168,46 @@ def test_a_parent_gets_their_own_smaller_first_step(open_site):
     assert step.count() == 1 and "голосовое" in step.inner_text() and "голосовое" in text()
 
 
+# path: what only the reader's own version says, what only the parent's says (en, ru)
+TERMS = {
+    "english/": (("which of your mistakes", "on calls"), ("your child’s mistakes", "How old your child is"),
+                 ("у ребёнка повторяются", "В каком классе ребёнок")),
+    "chess/": (("you lost", "where your games go wrong"), ("your child lost", "How old your child is"),
+               ("ребёнок проиграл", "Сколько ребёнку лет")),
+}
+
+
+@pytest.mark.parametrize("path", TERMS)
+def test_the_contact_section_speaks_to_a_parent(open_site, path):
+    """2027-01-02: after "For my child" the trial and "What to write" still asked
+    the parent about their own work, calls and lost games. Each part has a twin
+    for the child; one shows at a time, in either language, and back again."""
+    page, _ = _open(open_site, path, viewport=NARROW, has_touch=True, reduced_motion=True)
+    own, child, child_ru = TERMS[path]
+    said = lambda: " ".join(page.locator(".contact__alt p:visible, .terms dd:visible").all_inner_texts()).replace("\u00a0", " ")
+    whole = lambda: page.locator(".contact__alt p:visible").count() == 1 and page.locator(".terms dd:visible").count() == 3
+    assert whole() and all(w in said() for w in own) and not any(w in said() for w in child)
+    page.locator(".chain__for button", has_text="For my child").click()
+    assert whole() and all(w in said() for w in child) and not any(w in said() for w in own)
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.wait_for_timeout(200)
+    assert whole() and all(w in said() for w in child_ru)
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.locator(".chain__for button").first.click()
+    assert whole() and all(w in said() for w in own)
+
+
+def test_a_parent_sends_the_childs_game(open_site):
+    page, _ = _open(open_site, "chess/", viewport=WIDE, reduced_motion=True)
+    sent = lambda: unquote(page.locator(".contact__alt a:visible").get_attribute("href"))
+    assert "a chess game I lost" in sent()
+    page.locator(".chain__for button", has_text="For my child").click()
+    assert "a chess game my child lost" in sent()
+    page.evaluate("document.querySelector('.masthead .langswitch').click()")
+    page.wait_for_timeout(200)
+    assert "которую проиграл мой ребёнок" in sent()
+
+
 @pytest.mark.parametrize("path", ["chess/", "english/"])
 def test_child_rows_follow_the_language(open_site, path):
     page, _ = _open(open_site, path, viewport=NARROW, has_touch=True, reduced_motion=True)
