@@ -3821,6 +3821,26 @@ html.js .collage .reveal.is-in .collage__slot {
   object-fit: cover; object-position: var(--crop, 50% 50%);
   filter: var(--collage-filter); mix-blend-mode: var(--photo-blend);
 }
+/* "Meet me": a clip the reader starts (main.js, initMeet). The whole photo is
+   the button, the plate in its corner says so. Until then it is the photo and
+   nothing moves. */
+.meet:not([hidden]) { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+.page-hero__photo .collage__slot:has(> .meet, > .meet__video) { position: relative; }
+.meet__plate {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 48px; padding: 0 20px 0 16px; box-sizing: border-box;
+  background: var(--bg); color: var(--fg);
+  font-size: var(--fs-label); font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  transition: background-color var(--t) var(--e), color var(--t) var(--e);
+}
+.meet__plate svg { width: 16px; height: 16px; flex: none; fill: var(--ink-target); }
+.meet:hover .meet__plate, .meet:focus-visible .meet__plate { background: var(--fg); color: var(--bg); }
+.meet__video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) { .meet__plate { transition: none; } }
+
 .page-hero__photo figcaption, .engraved figcaption {
   margin-top: 12px; font-size: var(--fs-small); color: var(--fg2); letter-spacing: .01em;
 }

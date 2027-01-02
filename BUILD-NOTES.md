@@ -9735,6 +9735,26 @@ charcoal, the colour portraits and the photo in the lightbox.
   (`--photo-lift`) and brightens as it grows, on the same curve and time.
 - `--lightbox-filter` keeps the lightbox at the old values.
 
+### 2027-01-01: a clip over the English photo (`feature/video-slot`, waits for Igor's clip)
+
+"Meet me · 40 sec" on the corner of the English hero's photo; the whole photo is
+the button (`.meet`, `initMeet()` in `main.js`).
+
+- **The reader starts it.** Nothing plays, moves or is fetched before the press
+  (video backgrounds stay on the "Not doing" list). At the end the photo is back.
+- **The browser's own controls**, captions on by default in the page's language:
+  one clip, spoken in English, two `.vtt` files.
+- **Served from the site**, so the security policy needs nothing new.
+- **Safari only plays a file it can ask for in pieces** (range requests, 206).
+  `vitnyrcoach.com` answers those for images, through Cloudflare's cache; a
+  `*.pages.dev` preview answers 200 with the whole file. So an iPhone may refuse
+  the clip on a preview, and the first thing to check once the real one is live:
+  `curl -r 0-99 -D - -o /dev/null <the clip's address>` has to say 206.
+- **What is there now is a stand-in that says PLACEHOLDER.** Don't merge with it.
+  The real clip gets a new name, since `/assets/` is cached for a year.
+- The tests stub `play()`: Playwright's Chromium has no H.264. Played by hand in
+  Chrome.
+
 ## School students on the English page (2026-12-24, `feature/english-school-exams`)
 
 Igor teaches school students too, and the page only spoke to

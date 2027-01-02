@@ -156,6 +156,9 @@ Shared files, each with one job, plus one HTML file per page:
   discipline page, drawn as a line engraving from a real photo by
   `tools/engraving/photo.py`, one file per theme and size. The name carries a
   version (`-v1`): a redrawn plate gets a new one.
+- **`assets/video/`**: the clip on the English hero's photo, which only plays
+  when the reader presses it, and its captions in both languages. A new cut
+  takes a new name.
 - **`404.html`**: served at whatever address was wrong, so every path in it
   is root-absolute. It copies the masthead's mark and switches and the photo
   view's doors, and loads `style.css` and `theme.js`, not `main.js`.

@@ -230,6 +230,16 @@
              sizes="(min-width: 900px) min(47vw, 600px), 90vw"
              width="900" height="1125" decoding="async" fetchpriority="high"
              alt="Igor Shatsev leading an English conversation club in a café at night, listening to a participant; two others sit with their backs to the camera." data-alt-ru="Игорь Шацев ведёт разговорный клуб по английскому вечером в кафе и слушает участницу; двое других сидят спиной к камере."></picture>
+        <!-- PLACEHOLDER: the clip and its two caption files are stand-ins, and so are
+             the words and the "40 sec". Igor's own clip takes a new name (meet-v1.mp4,
+             .en.vtt, .ru.vtt), since /assets/ is cached for a year. Without a script
+             this is a plain link to the file (main.js, initMeet). -->
+        <a class="meet" href="/assets/video/meet-placeholder.mp4">
+          <span class="meet__plate">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>
+            <span><span class="vh" data-en="Play the video: " data-ru="Включить видео: ">Play the video: </span><span data-en="Meet me · 40 sec" data-ru="Познакомимся · 40 сек">Meet me · 40 sec</span></span>
+          </span>
+        </a>
       </div>
     </figure>
   </div>
