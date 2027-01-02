@@ -10594,6 +10594,8 @@ big and black. The order is right: blurred, the title, the portrait and the thre
 subjects come first. The grey itself was weak: 5.45:1 on cream, under labels of 11
 to 13px. Of ten well-made sites measured the same day, eight have a clearly
 darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
+Most use a grey like the old one for side notes, but here it also carries the
+discipline pages' main paragraph.
 
 - **`--fg2` is `#494E4F` on cream (7.1:1) and `#B8BBB9` on charcoal (9.5:1)**, from
   `#5A5F60` and `#A8ABA9` (5.45 and 8:1). Same hue, every page.
@@ -10609,3 +10611,18 @@ darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
   already marks the page you are on.
 - The share cards' pictures keep the old grey: at 30px it reads, and a new
   picture needs a new file name.
+
+## Email carries the message (2026-12-26, `feature/email-carries-message`)
+
+"or by email" opened an empty letter whatever was ticked. `updateCta()` now
+writes the composed message into it as `&body=`; unticked, it is the subject
+alone again. The level test's result has the same "Opens Telegram · or by email"
+line as the four pages, and its footer sends the result (`footMove()` in
+`test.js`, which copies the button's link). `theme.js` puts the footer's plain
+link back on load and on a switch, so `footMove()` also runs on
+`vitnyr:langchange`.
+
+Since 2027-01-02 the subject names the discipline, as the Telegram message does:
+"Free trial chess lesson", "Free trial climbing session". A letter with nothing
+ticked said only "Free trial lesson". Home names none; the notes follow their
+shelf.
