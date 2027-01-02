@@ -210,6 +210,39 @@ honest sentence each, on LinkedIn or Google. When real ones come in, the
 chess and climbing pages get their own review strip and the home strip
 loses the "English students" label.
 
+### H6. Turn on the tap counter [new] · S · Igor, in Cloudflare
+
+The site can count taps on the message links and finished level tests
+(`BUILD-NOTES.md`, "Counting taps"), but it needs a database to keep the totals
+in. Until this is done it counts nothing; everything else works.
+
+1. In the Cloudflare dashboard open **D1 SQL database** (the search at the top
+   finds it) → **Create Database**. Name: `vitnyr-taps`. Leave the rest as it is
+   → **Create**.
+2. Open **Workers & Pages** → `vitnyr-v2` → **Settings** → **Bindings** →
+   **Add** → **D1 database**. Variable name: `TAPS`, in capitals. Database:
+   `vitnyr-taps`. Save.
+3. Do step 2 for both environments, **Production** and **Preview** (the choice
+   is on the same Settings page).
+4. It starts with the next deploy. To have it at once: **Deployments** → the
+   newest one → **Retry deployment**.
+
+To check: tap a message button on the site, then open D1 SQL database →
+`vitnyr-taps` → **Tables** → `taps`. The table appears with the first tap.
+
+**Reading it.** Each row is a day, a page, a language, what was tapped, and how
+many times. For a summary paste one of these into the database's **Console**:
+
+```sql
+SELECT what, SUM(total) AS total FROM taps WHERE day > date('now', '-30 days') GROUP BY what ORDER BY total DESC;
+SELECT language, what, SUM(total) AS total FROM taps WHERE day > date('now', '-30 days') GROUP BY language, what ORDER BY language, total DESC;
+```
+
+The first is the last 30 days by link, the second the same split by language.
+Set them beside the messages that came: if the Russian pages have many taps and
+few messages, Telegram isn't opening for people. These are taps, not people, and
+your own count too. `taps_preview` holds the taps made on previews.
+
 ### H3. English club schedule [new] · S · waits (Igor)
 
 If the English club runs on a fixed day, add one line to the English page's

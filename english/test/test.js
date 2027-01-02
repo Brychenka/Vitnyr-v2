@@ -1,9 +1,10 @@
 /* The English level test at /english/test/: its questions, its scoring and its screens.
    Built 2026-12-20 from Igor's test; how it was reworked is in BUILD-NOTES.md.
    The page gives it a frame (masthead, opening screen, footer) and two things
-   from theme.js: the theme, and the language (html[data-lang]). Nothing leaves
-   the browser: the answers sit in localStorage, and the result goes into the
-   Telegram message only when the reader sends it. */
+   from theme.js: the theme, and the language (html[data-lang]). The answers
+   and the level stay in the browser: they sit in localStorage, and the result
+   goes into the Telegram message only when the reader sends it. All main.js is
+   told, for the day's count, is that a test was finished (vitnyr:finished). */
 
 /* Vitnyr English test: content. Item text is English; help text is EN + RU.
    b = difficulty on a 1..6 scale (A1=1, A2=2, B1=3, B2=4, C1=5, C2=6). */
@@ -789,7 +790,7 @@ const hold = () => { lock = Date.now() + 400; };
 function go(sc) { S.sc = sc; hold(); save(); render(true); toTop(); }
 /* main.js's smooth scroll would carry on from where it was, so it is told too. */
 function toTop() { if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo({ top: 0, behavior: 'instant' }); }
-function advance() { go(FLOW[FLOW.indexOf(S.sc) + 1]); }
+function advance() { go(FLOW[FLOW.indexOf(S.sc) + 1]); if (S.sc === 'result') document.dispatchEvent(new CustomEvent('vitnyr:finished')); }
 /* One step back, only where the right answer hasn't been shown yet. */
 function canUndo() {
   return { self: true, study: true, rf: Object.keys(S.rf).length > 0, predB: true, sen: S.sen.length > 0, glorp: true, hab: S.hi > 0 }[S.sc] || false;
@@ -999,7 +1000,7 @@ function resultHTML() {
   const vm = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(lang() === 'ru'
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}. Вот голосовое на минуту — по-английски.`
     : `Hi! I took your English test. It puts me at ${said(r)}. Here's a 60-second voice message in English.`)}`;
-  const alt = r.show[0] === 0 ? '' : `<p class="res__alt">${esc(lx.alt[0])} <a class="lede__link" href="${esc(vm)}" target="_blank" rel="noopener">${esc(lx.alt[1]).replace('60-second', '<span class="nobr">$&</span>')}</a>${esc(lx.alt[2])}</p>`;
+  const alt = r.show[0] === 0 ? '' : `<p class="res__alt">${esc(lx.alt[0])} <a class="lede__link" data-tap="voice" href="${esc(vm)}" target="_blank" rel="noopener">${esc(lx.alt[1]).replace('60-second', '<span class="nobr">$&</span>')}</a>${esc(lx.alt[2])}</p>`;
   const cta = esc(lx.cta).replace('30-minute', '<span class="nobr">$&</span>');
   return `<section class="res res--level">
     <p class="label">${esc(lx.rLevel)}</p>
@@ -1010,7 +1011,7 @@ function resultHTML() {
     <div class="sure"><h2>${esc(lx.sureH)}</h2><ul class="plain">${[top ? lx.sureTop : !b && a === L[0] ? lx.sureLow : lx.sureMid, ...lx.sureAll].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <p class="tlede">${esc(b ? lx.both.replace('{a}', a).replace('{b}', b) : tt('lv')[a])}</p>
     ${selfLine ? `<p class="aside">${esc(selfLine)}</p>` : ''}
-    <p class="tnow"><a class="page-cta page-cta--msg" href="${esc(tg)}" target="_blank" rel="noopener"><span>${cta}</span> ${ARROW}</a></p>
+    <p class="tnow"><a class="page-cta page-cta--msg" data-tap="result" href="${esc(tg)}" target="_blank" rel="noopener"><span>${cta}</span> ${ARROW}</a></p>
     ${cando(r)}
     </div>
   </section>
@@ -1023,7 +1024,7 @@ function resultHTML() {
   <section class="res"><h2>${esc(lx.rBugs)}</h2><div class="res__body">${ms.length ? `<ul class="ms">${ms.join('')}</ul>` : `<p>${esc(lx.noBugs)}</p>`}</div></section>
   <section class="res"><h2>${esc(lx.rPlan)}</h2><div class="res__body"><ol class="plan">${plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
-    <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
+    <a class="page-cta tcta" data-tap="result" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
     <p class="contact__via">${esc(lx.via)} · @${TELEGRAM}<span class="contact__mail"> · <a href="${esc(mail)}">${esc(lx.byMail)}</a></span></p>
     <p class="muted">${esc(lx.ctaP)}</p>
     ${alt}
@@ -1147,7 +1148,9 @@ function render(moved) {
 /* The footer's "Your move" says what the result's own button says; before that, its plain greeting. */
 function footMove() {
   const foot = document.querySelector('.foot__move'), res = $('app').querySelector('.tcta');
-  if (foot) foot.setAttribute('href', res ? res.getAttribute('href') : foot.getAttribute('data-href-' + lang()));
+  if (!foot) return;
+  foot.setAttribute('href', res ? res.getAttribute('href') : foot.getAttribute('data-href-' + lang()));
+  foot.dataset.tap = res ? 'result' : 'trial';
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 2 && Date.now() - d.t0 < 7 * 864e5) return d; } catch (e) {} return null; }
