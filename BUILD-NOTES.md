@@ -10636,3 +10636,25 @@ Since 2027-01-02 the subject names the discipline, as the Telegram message does:
 "Free trial chess lesson", "Free trial climbing session". A letter with nothing
 ticked said only "Free trial lesson". Home names none; the notes follow their
 shelf.
+
+## Email by the button, in Russian (2027-01-02, `feature/email-by-the-button`)
+
+On a Russian discipline page the hero's button and the phone bar both open
+Telegram, and about four in five tests of `t.me` from Russia fail ("From reading
+to writing"). The first email link was in the contact section, 8 to 13 phone
+screens down. Now "или по почте" stands under the button too. Igor asked for the
+three Russian pages only: nothing on the English pages moved (27 layouts
+measured before and after, 320 to 1920px).
+
+- **It is the contact section's link again**: the same words, type and subject,
+  and `updateCta()` writes the ticked lines into both. `.page-hero__mail` is a
+  `data-l="ru"` element without an English twin, so the English build drops it.
+- **On chess and climbing the button now has the English page's block around
+  it** (`.page-hero__offer`), so the link stays with the button where "С чем я
+  работаю" wraps. The shared baseline is for Russian there: in English it would
+  have moved that link by 2 to 3px.
+- **On the English page it shares a row with the Google figure from 480px**, and
+  stands above it on a phone. On a row of its own it pushed the figure off a
+  laptop's first screen.
+- The phone bar still opens Telegram only. Whoever comes back from a link that
+  failed gets the line with the app and the email (`initSent()`).

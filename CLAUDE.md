@@ -353,7 +353,9 @@ These came from Igor directly, so nothing in the code says them:
   above the title; the three group links sit beside the count. Three groups,
   **English, then chess, then climbing**, unnumbered.
 - **Contact channels: Telegram, the page's own, then email, in that order**
-  (Igor, 2026-12-22; email also stands as "or by email" under the CTA). The
+  (Igor, 2026-12-22; email also stands as "or by email" under the CTA, and in
+  Russian under the hero's button on the three discipline pages, because
+  Telegram links mostly fail from Russia; Igor, 2027-01-02). The
   page's own is LinkedIn on home and English, Lichess on chess and Instagram
   on climbing; LinkedIn came off those two because the profile is about
   English (Igor, 2026-12-30). Notes follow their shelf. Telegram's line says

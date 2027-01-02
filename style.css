@@ -2944,12 +2944,14 @@ html[data-lang="ru"] .is-original .voice__q p:not([data-original]) { visibility:
   color: var(--fg2); letter-spacing: .01em;
   margin: calc(-1 * clamp(24px, 3vw, 40px) + 18px) 0 clamp(24px, 3vw, 40px);   /* 18px clears the g of "English" */
 }
-/* The way in for a reader without Telegram, on the same quiet line. The
-   ::before widens the tap target without moving the text. */
+/* The way in for a reader without Telegram, on the same quiet line, and under
+   the hero's button on the Russian discipline pages. The ::before widens the
+   tap target without moving the text. */
 .contact__mail { white-space: nowrap; }
-.contact__mail a { position: relative; color: inherit; text-decoration: underline; text-underline-offset: .25em; }
-.contact__mail a::before { content: ""; position: absolute; inset: -14px -8px; }
-.contact__mail a:hover, .contact__mail a:focus-visible { color: var(--fg); text-decoration-color: var(--ink-target); }
+.contact__mail a, .page-hero__mail a { position: relative; color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+.contact__mail a::before, .page-hero__mail a::before { content: ""; position: absolute; inset: -14px -8px; }
+.contact__mail a:hover, .contact__mail a:focus-visible,
+.page-hero__mail a:hover, .page-hero__mail a:focus-visible { color: var(--fg); text-decoration-color: var(--ink-target); }
 /* The composed Telegram message while a "who" row is picked, so the reader
    sees what they'll send. The same 2px leading rule and gutter as the
    picked row. Fade only. */
@@ -3867,11 +3869,21 @@ html.js .collage .reveal.is-in .collage__slot {
 .creds__more svg { width: 7px; height: 14px; }
 
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px clamp(28px, 4vw, 48px); }
-/* The Google figure on one line under the button (English page). The two are one
-   block, so the figure stays with the button where the second link wraps; the
-   links then share a baseline, since centred the second would hang between. */
-.page-hero__actions:has(.page-hero__offer) { align-items: baseline; }
+/* What belongs to the button stands under it, in one block with it: the Google
+   figure (English page) and, in Russian, "или по почте". So it stays with the
+   button where the second link wraps; the links then share a baseline, since
+   centred the second would hang between. */
+.page-hero__actions:has(.page-hero__sum),
+html[data-lang="ru"] .page-hero__actions:has(.page-hero__mail) { align-items: baseline; }
 .page-hero__sum { margin-top: 24px; }   /* clear of the bubble's tail, and on a 1280x800 first screen */
+/* "или по почте", Russian only: in the type of "Opens Telegram", clear of the tail */
+.page-hero__mail { margin-top: 24px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .01em; color: var(--fg2); }
+/* Beside the Google figure where the button is wide enough for both, so the
+   figure keeps its place on a laptop's first screen. */
+@media (min-width: 480px) {
+  html[data-lang="ru"] .page-hero__offer:has(.page-hero__sum) { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: baseline; justify-items: start; }
+  html[data-lang="ru"] .page-hero__offer:has(.page-hero__sum) > .page-cta { grid-column: 1 / -1; }
+}
 .page-hero__sum .creds__link { display: inline-flex; align-items: baseline; gap: 10px; }
 /* Inline text, not a flex row: when "Message me for a free trial lesson"
    wraps on a phone, the arrow follows the last word instead of standing at

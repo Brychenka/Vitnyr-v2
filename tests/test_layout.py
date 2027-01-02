@@ -1020,7 +1020,7 @@ def test_the_hero_offer_is_a_message_button(open_site, path, theme, lang, width)
     b.focus()
     on = b.evaluate(look)
     assert on["ground"] != rest["ground"] and on["ratio"] >= 4.5, on
-    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions a").nth(1).bounding_box()
+    box, after = b.bounding_box(), page.locator("#hero .page-hero__actions a:visible").nth(1).bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= width
     assert box["height"] >= 44
     beside = after["x"] >= box["x"] + box["width"]
