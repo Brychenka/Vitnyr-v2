@@ -75,8 +75,25 @@
   if (window.Lenis && !reduce) {
     lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     window.__lenis = lenis;   // handle for debugging / disabling smooth scroll
-    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
+    /* Lenis is ticked only while it is easing a scroll. Ticked all the time, it
+       woke the page on every frame for the whole visit (on a phone for nothing:
+       touch scrolls natively) and kept GSAP's ticker, which sleeps when nobody
+       listens, from ever stopping. Every eased scroll starts in scrollTo, the
+       wheel's too. */
+    var easing = false;
+    var easeScroll = function (time) {
+      lenis.raf(time * 1000);
+      if (!lenis.isSmooth) { easing = false; gsap.ticker.remove(easeScroll); }
+    };
+    var ease = lenis.scrollTo;
+    lenis.scrollTo = function () {
+      ease.apply(lenis, arguments);
+      if (!lenis.isSmooth || easing) return;
+      easing = true;
+      lenis.time = 0;                      // the clock starts now, not at the last scroll
+      gsap.ticker.add(easeScroll);
+    };
   }
 
   // Drives the masthead's opaque ground — see .is-scrolled in the stylesheet.
@@ -977,11 +994,12 @@
       if (loopW > 0) x = x % loopW;
     }
 
-    gsap.ticker.add(function (time, dtMs) {
+    // On the ticker only while the row is near the screen (`visible`, below).
+    function drift(time, dtMs) {
       var y = scrollPos();
       var dy = y - lastY;
       lastY = y;
-      if (!visible || !loopW) return;
+      if (!loopW) return;
       var dt = Math.min(dtMs || 16, 64) / 1000;
       var v = dy / (dt * 60);                         // px per 60fps frame
       if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
@@ -999,13 +1017,19 @@
       // direction of travel, then straightens as it settles to the drift.
       var skew = -dir * Math.min(Math.max(speed - 1, 0) * 0.8, 6);
       track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
-    });
+    }
+    function near(on) {
+      if (on === visible) return;
+      visible = on;
+      lastY = scrollPos();                 // the scroll that happened meanwhile is no push
+      if (on) gsap.ticker.add(drift); else gsap.ticker.remove(drift);
+    }
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        visible = entries[entries.length - 1].isIntersecting;
+        near(entries[entries.length - 1].isIntersecting);
       }, { rootMargin: '120px 0px' }).observe(band);
-    } else visible = true;
+    } else near(true);
 
     if (finePointer) {
       band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });

@@ -6,8 +6,9 @@ build and the live addresses, and the facts and wording rules in `../CLAUDE.md`.
 
 Stack: **pytest + Playwright (Python)**. Self-contained in this folder; the
 site has no `package.json`. A throwaway `python -m http.server` on a free port
-serves the source files. Only `test_build.py`, `test_one_language.py` and
-`test_taps.py` run the deploy build (`../build.sh`, in a folder of its own).
+serves the source files. Only `test_build.py`, `test_one_language.py`,
+`test_speed.py` and `test_taps.py` run the deploy build (`../build.sh`, in a
+folder of its own).
 
 GitHub runs all of it on every pull request and every push to `main`, in six
 parts side by side (`.github/workflows/tests.yml`).

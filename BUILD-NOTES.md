@@ -10662,6 +10662,36 @@ Since 2027-01-02 the subject names the discipline, as the Telegram message does:
 ticked said only "Free trial lesson". Home names none; the notes follow their
 shelf.
 
+## The page rests (2027-01-02, `feature/smoother-pages`)
+
+Igor asked for the site's speed to be checked with different measures. Loading
+had been tuned four times; this pass looked at what happens afterwards, on the
+deploy build with the CPU slowed 4x.
+
+- **The one real waste: the page never rested.** Lenis and the reviews row each
+  had a listener on GSAP's ticker for the whole visit, so every open page woke
+  on every frame (60 a second, 120 on a fast screen), and GSAP, which stops its
+  ticker when nobody listens, never could. On a phone Lenis had nothing to do at
+  all: touch scrolls natively. Now Lenis is ticked only while it eases a scroll,
+  and the row only near the screen. Nothing moves differently.
+- **A stopped clock has to be reset.** Lenis counts from its last tick, so after
+  a rest the first step would be seconds long and the scroll would jump to its
+  end: `lenis.time = 0` at every start.
+- **Already good, left alone:** first text in 0.7-0.9s (phone, 1.6 Mbit/s,
+  150 ms) and 0.2s on a second visit, layout shift 0, hardly a dropped frame in
+  a phone's scroll, 24-72 ms from a tap to its answer, and nothing left behind by
+  opening and closing the photo view fifteen times.
+- **Not done:** home's portrait at a lower quality (16 KB, but it is his face),
+  and one italic file in place of two (the headline's last line needs the 400).
+- **`tests/test_speed.py`** keeps it: each page rests, the wheel still eases
+  after a rest, the row drifts and stops, and a page's weight and layout shift
+  stay under a limit.
+- **Two traps in measuring.** Playwright's `channel="chromium"` runs headless at
+  30 frames a second, on a blank page too; the default headless shell runs at
+  60. And its Python `wait_for_function` took a promise for a yes, so the first
+  version of the test passed on the old script.
+- No Safari and no real phone was measured.
+
 ## Counting taps (2027-01-02, `feature/count-message-taps`)
 
 A message says which page it came from, but a tap that never became a message
