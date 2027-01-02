@@ -10586,3 +10586,20 @@ mark above it and kept the reviews about 300px further down.
 - `.origin__coda` and `.origin__note` are now `.namestory` and
   `.namestory__text`, since the block has left `#origin`. The plate's paths and
   the words are unchanged.
+
+## Three small fixes (2027-01-02, `feature/small-fixes-january`)
+
+- **The author line on chess and climbing notes links to their page**, as the
+  English notes' has since 2026-12-19: "chess coach in Yerevan", "climbing coach
+  in Yerevan" (`byline()` in `tools/notes/build.py`). Nothing else in a note's
+  text led there.
+- **The footer has no year.** It said "© 2026" on every page into 2027. A year
+  isn't needed, and one written by hand goes stale each January: "© Igor
+  Shatsev · Vitnyr".
+- **Instagram's line on climbing** says "Climbing, and coming back from injury"
+  («Скалолазание и возвращение после травм»). "Tendon and nerve rehab" read
+  like medical treatment.
+
+Looked at and left alone: climbing reviews on home (a climber meets Vlad's one
+tap later, and the row is English's), and hiding "I teach school students too"
+behind the switch (it is how a parent learns the switch is for them).
