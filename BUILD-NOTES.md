@@ -10569,6 +10569,31 @@ discipline pages have a phrase in full ink inside the grey; home had none.
   same on a row of its own; both sentences in Lora (a second, smaller title); a
   softer title (it looked faded, and the grey no clearer).
 
+## A stronger grey, and the next step in ink (2027-01-02, `feature/stronger-grey`)
+
+Igor asked whether a grey menu and grey small print are right beside letters this
+big and black. The order is right: blurred, the title, the portrait and the three
+subjects come first. The grey itself was weak: 5.45:1 on cream, under labels of 11
+to 13px. Of ten well-made sites measured the same day, eight have a clearly
+darker menu (Anthropic 9.9:1, Apple 12.1:1, Stripe 17.4:1).
+Most use a grey like the old one for side notes, but here it also carries the
+discipline pages' main paragraph.
+
+- **`--fg2` is `#494E4F` on cream (7.1:1) and `#B8BBB9` on charcoal (9.5:1)**, from
+  `#5A5F60` and `#A8ABA9` (5.45 and 8:1). Same hue, every page.
+- **`.scrollcue` ("Where to start", and the same link on chess and climbing) is in
+  `--fg`**: it is a step to take, and the English page's links of that size
+  already were. Its hover keeps the arrow's nudge.
+- **The title's italic line keeps the old grey, as `--fg2-large`** (Igor's pick of
+  three). The first build darkened it with the rest, and "you speak it." sat too
+  close to the black lines above it. The same ink looks darker on a big letter's
+  thick strokes than on a small one's, so one grey can't serve both. Home's three
+  subjects fade to it too, when one of them is pointed at. Nothing else uses it.
+- **Not a black menu:** the title still leads with one, but ink in the masthead
+  already marks the page you are on.
+- The share cards' pictures keep the old grey: at 30px it reads, and a new
+  picture needs a new file name.
+
 ## The name closes the page (2027-01-02, `feature/name-at-the-end`)
 
 Igor asked for a better place for the rune stone and the note on the name. They
