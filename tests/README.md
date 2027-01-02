@@ -6,8 +6,9 @@ build and the live addresses, and the facts and wording rules in `../CLAUDE.md`.
 
 Stack: **pytest + Playwright (Python)**. Self-contained in this folder; the
 site has no `package.json`. A throwaway `python -m http.server` on a free port
-serves the source files. Only `test_build.py`, `test_one_language.py`
-and `test_speed.py` run the deploy build (`../build.sh`, in a folder of its own).
+serves the source files. Only `test_build.py`, `test_one_language.py`,
+`test_speed.py` and `test_taps.py` run the deploy build (`../build.sh`, in a
+folder of its own).
 
 GitHub runs all of it on every pull request and every push to `main`, in six
 parts side by side (`.github/workflows/tests.yml`).
@@ -34,10 +35,10 @@ tests/.venv/bin/pytest tests -q --headed --slowmo 250   # watch it drive
 for i in 1 2 3 4; do SHARD=$i/4 tests/.venv/bin/pytest tests -q & done; wait   # four parts side by side
 ```
 
-Without wrangler `test_one_language.py` is skipped here; on GitHub it fails
-instead, so the edge function never goes untested. On a busy machine (another
-chat's run, say) timing tests can fail by a hair: run a failure alone before
-believing it.
+Without wrangler `test_one_language.py` and part of `test_taps.py` are skipped
+here; on GitHub they fail instead, so the edge functions never go untested. On
+a busy machine (another chat's run, say) timing tests can fail by a hair: run a
+failure alone before believing it.
 
 ## Choosing the pair
 

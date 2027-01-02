@@ -18,6 +18,7 @@ import socket
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -94,6 +95,27 @@ def http_server():
 def deploy_server(deploy):
     """The built pages on a plain static server: English, no edge function."""
     yield from _serve(deploy / "dist")
+
+
+@contextmanager
+def cloudflare(deploy, *options):
+    """The deploy build under Cloudflare's own local runner, functions/ and all."""
+    wrangler = tool("wrangler")
+    assert wrangler, "wrangler is missing: see tests/README.md"
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    proc = subprocess.Popen(
+        [wrangler, "pages", "dev", "dist", "--port", str(port), "--ip", "127.0.0.1", "--compatibility-date", "2026-01-01",
+         "--inspector-port", "0", *options],     # its fixed default stops two runs side by side
+        cwd=deploy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        env={**os.environ, "WRANGLER_SEND_METRICS": "false", "CI": "1"})
+    try:
+        _wait_for_port("127.0.0.1", port, 60)
+        yield f"http://127.0.0.1:{port}"
+    finally:
+        proc.terminate()
+        proc.wait(timeout=15)
 
 
 def _serve(folder):

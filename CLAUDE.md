@@ -136,6 +136,12 @@ Shared files, each with one job, plus one HTML file per page:
   duration. The headline's rise and the masthead mark's drawing are CSS
   animations here, so they start with the first paint; don't move them
   behind a script.
+- **`functions/tap.js`**: the count of taps on the message links and of finished
+  level tests, as totals per day, page and language in Cloudflare's D1
+  (`SITE-PLAN.md`, H6). It is anonymous and has to stay so: never send or keep
+  anything about the reader, their message or their answers. `main.js`'s
+  `count()` does the sending, on the built site only. A Telegram link that
+  offers something other than the free trial says so in `data-tap`.
 - **`tools/build/`**: what turns the source into the live site, in `dist/`
   only: `site.py` writes `dist/<page>` in English and `dist/_ru/<page>` in
   Russian, names CSS and JS by content (a new shared file goes in its

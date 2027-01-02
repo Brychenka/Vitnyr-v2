@@ -8,14 +8,12 @@ the one piece of server code can't go untested unnoticed."""
 
 import os
 import re
-import socket
-import subprocess
 import urllib.error
 import urllib.request
 
 import pytest
 
-from conftest import NARROW, _wait_for_port, tool
+from conftest import NARROW, cloudflare, tool
 
 WRANGLER = tool("wrangler")
 pytestmark = pytest.mark.skipif(not WRANGLER and not os.environ.get("CI"),
@@ -27,21 +25,8 @@ PAGES = ["/", "/english/", "/chess/", "/climbing/", "/notes/", "/notes/feel/", "
 
 @pytest.fixture(scope="module")
 def edge(deploy):
-    assert WRANGLER, "wrangler is missing: see tests/README.md"
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    proc = subprocess.Popen(
-        [WRANGLER, "pages", "dev", "dist", "--port", str(port), "--ip", "127.0.0.1", "--compatibility-date", "2026-01-01",
-         "--inspector-port", "0"],     # its fixed default stops two runs side by side
-        cwd=deploy, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        env={**os.environ, "WRANGLER_SEND_METRICS": "false", "CI": "1"})
-    try:
-        _wait_for_port("127.0.0.1", port, 60)
-        yield f"http://127.0.0.1:{port}"
-    finally:
-        proc.terminate()
-        proc.wait(timeout=15)
+    with cloudflare(deploy) as url:
+        yield url
 
 
 @pytest.fixture

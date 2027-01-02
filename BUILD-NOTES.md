@@ -10692,6 +10692,48 @@ deploy build with the CPU slowed 4x.
   version of the test passed on the old script.
 - No Safari and no real phone was measured.
 
+## Counting taps (2027-01-02, `feature/count-message-taps`)
+
+A message says which page it came from, but a tap that never became a message
+left no trace, and in Russia `t.me` fails most of the time ("From reading to
+writing"). Now each tap on a Telegram or email link, and each finished level
+test, adds one to a total for that day, page and language.
+
+- **Three parts.** A link says what it offers in `data-tap` (voice, child, game,
+  clip, result, score); without it, it is the free trial, or "Telegram, no
+  message" where nothing is written for the reader. `count()` in `main.js` sends
+  that word with `sendBeacon`. `functions/tap.js` adds one to the total.
+  `tests/test_taps.py` fails if a link with a new kind of message has no
+  `data-tap`, because it would be counted as a trial.
+- **Nothing about the reader is sent or kept**: the request holds the page, its
+  language and that one word. No cookie, address, message text, ticked problem,
+  answer or level. `test.js` only announces that a test was finished
+  (`vitnyr:finished`), so "your answers stay in this browser" is still true and
+  no wording changed. The result kept in the browser isn't counted again on a
+  reload.
+- **The link never waits for it.** With the counter missing, blocked, broken or
+  silent, the link opens the same, and so it does without scripts.
+- **Cloudflare's D1, a small database.** Analytics Engine forgets after three
+  months and is read through an API. KV can't add one safely: two taps at once
+  can count as one. D1 adds in one step, keeps the totals, and shows them as a
+  table in the dashboard. Free up to 100,000 rows written a day.
+- **The database is set up in the Cloudflare dashboard**, not in the repo:
+  `vitnyr-taps`, attached to the project as `TAPS` for Production and Preview
+  (2027-01-02). `/tap` answers 204 when it has counted. Without the database it
+  answers 202, keeps nothing, and the site works as before. The function makes
+  its own table. Not done through a `wrangler.toml`: that file would take over
+  the project's other settings too.
+- **Checked on a preview with the database** (2027-01-02): six taps on `/english/`,
+  `/chess/` (both in Russian) and `/climbing/` (in English) gave the right totals
+  in the table. A whole level test sent one count at its end, answered 204.
+- **Previews count apart**, in `taps_preview`, so trying one out doesn't touch
+  the real totals. The day is Yerevan's.
+- **What the numbers are:** taps, not people. Two taps by one reader are two,
+  and Igor's own count too. Anyone who finds the address can add to a total, but
+  only for a page and a link the site has. The 404 page's link isn't counted (it
+  doesn't load `main.js`), nor is "Try the app" in the line for whoever comes
+  back from Telegram.
+
 ## Email by the button, in Russian (2027-01-02, `feature/email-by-the-button`)
 
 On a Russian discipline page the hero's button and the phone bar both open
