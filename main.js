@@ -1816,8 +1816,8 @@
           var on = !!i;
           if (on === wrap.classList.contains('is-kid')) return;
           wrap.classList.toggle('is-kid', on);
-          // the contact section's smaller first step has a parent's twin (English)
-          Array.prototype.forEach.call(document.querySelectorAll('.contact__alt [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
+          // the contact section's smaller first step and its terms have a parent's twin
+          Array.prototype.forEach.call(document.querySelectorAll('.contact__text [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
           Array.prototype.forEach.call(group.querySelectorAll('button'), function (x, j) { x.setAttribute('aria-pressed', (j === 1) === on ? 'true' : 'false'); });
           rows.forEach(function (li) {
             var twin = li.querySelector('.row__kid'), name = li.querySelector('.row__pick .vh');
