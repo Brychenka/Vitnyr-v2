@@ -516,7 +516,7 @@ GOALS.splice(3, 0, ['life', 'Everyday life and travel', 'Повседневна�
 Object.assign(KIND, { articles: ['Articles (a, the, no article)', 'Артикли (a, the, без артикля)'], tags: ['Question tags', 'Разделительные вопросы'] });
 
 {
-const TELEGRAM = 'vitnyr';
+const TELEGRAM = 'vitnyr', EMAIL = 'igor@vitnyrcoach.com';
 const ROOT = document.documentElement;
 /* ---------- text ---------- */
 const T = {
@@ -553,6 +553,7 @@ const T = {
     rHold: 'What holds you back', rWork: 'What already works', fixIt: 'Try this',
     rBugs: 'Your mistakes, fixed', right: 'Right',
     rPlan: 'Where I\'d start', cta: 'Book a free 30-minute trial lesson',
+    via: 'Opens Telegram', byMail: 'or by email', mailS: 'Free trial English lesson',
     ctaP: 'I\'ll listen to how you speak, which this test can\'t do, and we\'ll make a plan from there.',
     alt: ['Not ready for a lesson?', 'Send me a 60-second voice message in English', ', about your work or your day. I\'ll reply with the one habit I hear.'],
     tg: 'Message me on Telegram',                     again: 'Take the test again',
@@ -602,6 +603,7 @@ const T = {
     rHold: 'Что вас тормозит', rWork: 'Что уже получается', fixIt: 'Попробуйте',
     rBugs: 'Разбор ваших ошибок', right: 'Верно',
     rPlan: 'С чего бы я начал', cta: 'Бесплатное пробное занятие, 30 минут',
+    via: 'Откроется Telegram', byMail: 'или по почте', mailS: 'Бесплатное пробное занятие по английскому',
     ctaP: 'Послушаю, как вы говорите (тест этого не умеет), и составим план.',
     alt: ['Не готовы к занятию?', 'Пришлите голосовое на минуту', ' — по-английски, о работе или о своём дне. Я скажу, какую привычку в нём слышу.'],
     tg: 'Написать мне в Telegram',                     again: 'Пройти тест ещё раз',
@@ -992,6 +994,7 @@ function resultHTML() {
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}, тип «${A[0]}».${goals ? ` Мои цели: ${goals}.` : ''} Хочу записаться на пробное занятие.`
     : `Hi! I took your English test. It puts me at ${said(r)}, and my type is ${A[0]}.${goals ? ` My goals: ${goals}.` : ''} I'd like a free trial lesson.`;
   const tg = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(tgText)}`;
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(lx.mailS)}&body=${encodeURIComponent(tgText)}`;
   // The smaller first step, as at the end of /english/. Not at A1: a minute of speaking is too much to ask there.
   const vm = `https://t.me/${TELEGRAM}?text=${encodeURIComponent(lang() === 'ru'
     ? `Здравствуйте! Мой результат в вашем тесте по английскому: ${said(r)}. Вот голосовое на минуту — по-английски.`
@@ -1021,6 +1024,7 @@ function resultHTML() {
   <section class="res"><h2>${esc(lx.rPlan)}</h2><div class="res__body"><ol class="plan">${plan.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>
   <section class="res res--contact" id="contact"><h2 class="vh">${esc(lx.cta)}</h2><div class="res__body">
     <a class="page-cta tcta" href="${esc(tg)}" target="_blank" rel="noopener">${cta} ${ARROW}</a>
+    <p class="contact__via">${esc(lx.via)} · @${TELEGRAM}<span class="contact__mail"> · <a href="${esc(mail)}">${esc(lx.byMail)}</a></span></p>
     <p class="muted">${esc(lx.ctaP)}</p>
     ${alt}
     <p class="quick"><button class="tlink" id="share">${esc(lx.share)}</button><button class="tlink" id="again">${esc(lx.again)}</button></p>
@@ -1134,10 +1138,16 @@ function render(moved) {
   // The opening screen is already on the page, its title rising: leave it be.
   if (drawn || S.sc !== 'intro') $('app').innerHTML = SCREENS[S.sc]() + (S.sc !== 'intro' && S.sc !== 'result' ? `<p class="quick restart">${canUndo() ? `<button class="tlink" id="undo">← ${esc(t().prev)}</button>` : ''}<button class="tlink" id="restart">${esc(t().back)}</button></p>` : '');
   drawn = true;
+  footMove();
   // Keep keyboard and screen-reader users in place: the new question, the Next button, or the control they just used.
   const spot = moved ? 'h1,h2' : !had ? '' : S.sc === 'rf' ? '.word' : S.sc === 'sen' ? '.ctx' : S.sc === 'hab' ? 'h2' : S.sc === 'bug' ? (S.bugTap !== null ? '#nx' : 'h2') : (S.sc === 'log' && S.logDone) || (S.sc === 'recall' && S.recDone) ? '#nx' : same;
   if (spot) { const h = $('app').querySelector(spot) || $('app').querySelector('h1,h2'); if (h) { if (!h.matches('button,input,textarea,a')) h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   const f = $('app').querySelector('input:not([disabled]):not([type=checkbox])'); if (f && (S.sc === 'log' || S.sc === 'recall')) f.focus({ preventScroll: true });
+}
+/* The footer's "Your move" says what the result's own button says; before that, its plain greeting. */
+function footMove() {
+  const foot = document.querySelector('.foot__move'), res = $('app').querySelector('.tcta');
+  if (foot) foot.setAttribute('href', res ? res.getAttribute('href') : foot.getAttribute('data-href-' + lang()));
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 2 && Date.now() - d.t0 < 7 * 864e5) return d; } catch (e) {} return null; }
@@ -1152,6 +1162,6 @@ bind(); render();
 /* The title rises once, on load (style.css). Put back later, it is simply there. */
 INTRO = INTRO.replaceAll('class="line__inner"', 'class="line__inner" style="animation:none"');
 /* The static files swap language in place; the live site opens the other address, and the saved answers carry over. */
-let drawnIn = lang();   // theme.js also fires this once on load, which changes nothing
-document.addEventListener('vitnyr:langchange', () => { if (lang() !== drawnIn) { drawnIn = lang(); render(); } });
+let drawnIn = lang();   // theme.js also fires this once on load, which only puts the footer's plain link back
+document.addEventListener('vitnyr:langchange', () => { if (lang() !== drawnIn) { drawnIn = lang(); render(); } else footMove(); });
 }

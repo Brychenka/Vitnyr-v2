@@ -1627,6 +1627,8 @@
     // and each ticked row's clause (full sentences) in the current language.
     // .page-cta only where it already opens Telegram: the quiz's goes to the level test.
     var targets = document.querySelectorAll('.contact__cta, a.dock, .dock__msg, .foot__move, .page-cta[href*="t.me/"]');
+    // "or by email" keeps its own address and subject, and gets the picks as the letter's text.
+    var mail = document.querySelector('.contact__mail a');
     var draft = document.querySelector('.contact__draft');
     // the phone bar counts the picks under its offer (style.css, [data-picked])
     var offer = document.querySelector('.dock__k, .dock__msg .dock__v > span');
@@ -1640,6 +1642,8 @@
         href = BASE + encodeURIComponent(message);
       }
       targets.forEach(function (a) { a.setAttribute('href', href); });
+      if (mail) mail.setAttribute('href', mail.getAttribute('data-href-' + l)
+        + (message === null ? '' : '&body=' + encodeURIComponent(message)));
       if (offer) {
         if (picked.length) offer.setAttribute('data-picked', (l === 'ru' ? 'В сообщении: ' : 'In your message: ') + picked.length);
         else offer.removeAttribute('data-picked');
@@ -1816,8 +1820,8 @@
           var on = !!i;
           if (on === wrap.classList.contains('is-kid')) return;
           wrap.classList.toggle('is-kid', on);
-          // the contact section's smaller first step has a parent's twin (English)
-          Array.prototype.forEach.call(document.querySelectorAll('.contact__alt [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
+          // the contact section's smaller first step and its terms have a parent's twin
+          Array.prototype.forEach.call(document.querySelectorAll('.contact__text [data-for]'), function (p) { p.hidden = (p.getAttribute('data-for') === 'child') !== on; });
           Array.prototype.forEach.call(group.querySelectorAll('button'), function (x, j) { x.setAttribute('aria-pressed', (j === 1) === on ? 'true' : 'false'); });
           rows.forEach(function (li) {
             var twin = li.querySelector('.row__kid'), name = li.querySelector('.row__pick .vh');

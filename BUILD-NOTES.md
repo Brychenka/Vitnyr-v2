@@ -10603,3 +10603,36 @@ mark above it and kept the reviews about 300px further down.
 Looked at and left alone: climbing reviews on home (a climber meets Vlad's one
 tap later, and the row is English's), and hiding "I teach school students too"
 behind the switch (it is how a parent learns the switch is for them).
+
+## The contact section speaks to a parent (2027-01-02, `feature/for-my-child`)
+
+After "For my child" in §03 the contact section went on talking to an adult
+student. English swapped only the smaller first step (2026-12-26); "Trial
+lesson" still said "your mistakes" and "What to write" asked about work and
+calls. Chess swapped nothing: "one game you lost", "where your games go wrong".
+
+- Each part that differs now has a twin, `data-for="me"` / `data-for="child"`,
+  in the smaller first step and in `.terms`; the switch in `main.js` looks in
+  the whole `.contact__text`. Without JS the reader's own version shows.
+- **Chess asks a parent for any game the child lost**, not one "from a winning
+  position": a parent who doesn't play can't tell which that is.
+- The chess trial keeps its words. What happens in a chess or climbing trial is
+  still Igor's to say, so neither page describes it.
+- The sentence about children stays in the English page's own version, for the
+  parent who never touches the switch.
+- Drafts for Igor, both languages. Tests: `tests/test_chain.py`.
+
+## Email carries the message (2026-12-26, `feature/email-carries-message`)
+
+"or by email" opened an empty letter whatever was ticked. `updateCta()` now
+writes the composed message into it as `&body=`; unticked, it is the subject
+alone again. The level test's result has the same "Opens Telegram · or by email"
+line as the four pages, and its footer sends the result (`footMove()` in
+`test.js`, which copies the button's link). `theme.js` puts the footer's plain
+link back on load and on a switch, so `footMove()` also runs on
+`vitnyr:langchange`.
+
+Since 2027-01-02 the subject names the discipline, as the Telegram message does:
+"Free trial chess lesson", "Free trial climbing session". A letter with nothing
+ticked said only "Free trial lesson". Home names none; the notes follow their
+shelf.
