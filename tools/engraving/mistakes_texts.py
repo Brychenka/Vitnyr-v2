@@ -33,10 +33,10 @@ CLIMB=[
   right=(I('You push [[with your legs, hips to the wall, arms almost straight and just there for balance]].'),I('Толкаетесь [[ногами, таз у стены, руки почти прямые и нужны только для баланса]].')),
   why=('Your arms take the most strain. That doesn’t mean they should be doing the most work. They need help from the rest of your body — neck, back, legs, hips, feet all play a part.','Первыми устают руки, но это не повод работать только ими. Помогайте им всем телом: ногами, тазом, спиной, стопами, даже шеей.')),
  dict(id='specimen-climbing-beta',
-  name=('Improvising the sequence mid-route','Придумываете связку на ходу'),
+  name=('Improvising the sequence mid-route','Придумываете расклад на ходу'),
   wrong=(D('You waste [[precious seconds figuring out the move on the wall]].'),D('Висите на стене [[и придумываете следующее движение, пока уходят силы]].')),
-  right=(I('You read the route from the ground [[and rehearse the sequence in your head and body before touching the wall]].'),I('Читаете трассу с земли [[и прогоняете связку в голове и руками ещё до первой зацепки]].')),
-  why=('Improvising has its place in climbing. But it takes away your chance to catch a bad sequence before you leave the ground, and fixing it up there costs far more.','Импровизировать на трассе тоже надо уметь. Но если не прочитать трассу заранее, неудачную связку вы заметите уже наверху, а исправлять её там куда дороже.')),
+  right=(I('You read the route from the ground [[and rehearse the sequence in your head and body before touching the wall]].'),I('Читаете трассу с земли [[и прогоняете расклад в голове и руками ещё до первой зацепки]].')),
+  why=('Improvising has its place in climbing. But it takes away your chance to catch a bad sequence before you leave the ground, and fixing it up there costs far more.','Импровизировать на трассе тоже надо уметь. Но если не прочитать трассу заранее, неудачный расклад вы заметите уже наверху, а исправлять его там куда дороже.')),
 ]
 
 # Round 4: what happens in the body or the head, with sources (new wording for approval)
