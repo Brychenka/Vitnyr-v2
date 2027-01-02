@@ -10586,3 +10586,18 @@ mark above it and kept the reviews about 300px further down.
 - `.origin__coda` and `.origin__note` are now `.namestory` and
   `.namestory__text`, since the block has left `#origin`. The plate's paths and
   the words are unchanged.
+
+## Email carries the message (2026-12-26, `feature/email-carries-message`)
+
+"or by email" opened an empty letter whatever was ticked. `updateCta()` now
+writes the composed message into it as `&body=`; unticked, it is the subject
+alone again. The level test's result has the same "Opens Telegram · or by email"
+line as the four pages, and its footer sends the result (`footMove()` in
+`test.js`, which copies the button's link). `theme.js` puts the footer's plain
+link back on load and on a switch, so `footMove()` also runs on
+`vitnyr:langchange`.
+
+Since 2027-01-02 the subject names the discipline, as the Telegram message does:
+"Free trial chess lesson", "Free trial climbing session". A letter with nothing
+ticked said only "Free trial lesson". Home names none; the notes follow their
+shelf.

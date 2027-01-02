@@ -163,14 +163,24 @@ def test_contact_handles_are_real(open_site, path):
     ]
 
 
-@pytest.mark.parametrize("lang,word,subject", [
-    ("en", "or by email", "Free trial lesson"),
-    ("ru", "или по почте", "Бесплатное пробное занятие"),
-])
-@pytest.mark.parametrize("path", ["index.html", "english/", "chess/", "climbing/", "notes/agree/"])
-def test_email_is_offered_beside_telegram(open_site, path, lang, word, subject):
-    """The line under the CTA offers email too, with the subject written in
-    the reader's language, and to the address the channels row shows."""
+SUBJECTS = {   # home is for all three, so it names none
+    "index.html": ("Free trial lesson", "Бесплатное пробное занятие"),
+    "english/": ("Free trial English lesson", "Бесплатное пробное занятие по английскому"),
+    "chess/": ("Free trial chess lesson", "Бесплатное пробное занятие по шахматам"),
+    "climbing/": ("Free trial climbing session", "Бесплатное пробное занятие по скалолазанию"),
+    "notes/agree/": ("Free trial English lesson", "Бесплатное пробное занятие по английскому"),
+    "notes/calculation/": ("Free trial chess lesson", "Бесплатное пробное занятие по шахматам"),
+    "notes/talon-grip/": ("Free trial climbing session", "Бесплатное пробное занятие по скалолазанию"),
+}
+
+
+@pytest.mark.parametrize("lang,word", [("en", "or by email"), ("ru", "или по почте")])
+@pytest.mark.parametrize("path", SUBJECTS)
+def test_email_is_offered_beside_telegram(open_site, path, lang, word):
+    """The line under the CTA offers email too, to the address the channels row
+    shows. Its subject is in the reader's language and, since 2027-01-02, says
+    which of the three the letter is about, as the Telegram message does."""
+    subject = SUBJECTS[path][lang == "ru"]
     from urllib.parse import unquote
     page, _ = open_site(path=path, lang=lang)
     link = page.locator(".contact__via a")

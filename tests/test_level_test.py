@@ -81,7 +81,7 @@ def test_a_sitting_ends_in_a_result_and_a_way_to_message_igor(open_site, console
     foot = page.locator(".foot__move")
     assert foot.get_attribute("href") == links.nth(1).get_attribute("href")
     mail = page.locator("#contact .contact__mail a").get_attribute("href")
-    assert mail.startswith("mailto:igor@vitnyrcoach.com?subject=Free%20trial%20lesson&body=")
+    assert mail.startswith("mailto:igor@vitnyrcoach.com?subject=Free%20trial%20English%20lesson&body=")
     assert mail.split("&body=")[1] == links.nth(1).get_attribute("href").split("?text=")[1]
     # the answers stay in the browser, as the opening screen promises
     assert asked == [], asked
@@ -163,7 +163,7 @@ def test_up_to_three_goals_each_with_a_line_in_the_plan(open_site):
     page.locator(".langswitch").click()
     assert "Мои цели: повседневная жизнь и путешествия; read papers for $& money; пройти собеседования. Хочу" in message()
     letter = unquote(page.locator("#contact .contact__mail a").get_attribute("href"))
-    assert letter == f"mailto:igor@vitnyrcoach.com?subject=Бесплатное пробное занятие&body={message()}"
+    assert letter == f"mailto:igor@vitnyrcoach.com?subject=Бесплатное пробное занятие по английскому&body={message()}"
     assert unquote(page.locator(".foot__move").get_attribute("href")).endswith("?text=" + message())
 
 
